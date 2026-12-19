@@ -1,0 +1,148 @@
+# Objectives & scoring: monitoring verifies, modules weight, hosts
+# adjudicate. Leaderboards are local/per-session only (FR-71).
+
+/runs/{runId}/objectives:
+  get:
+    operationId: listObjectives
+    summary: Live objective tracker
+    description: |
+      Secret objectives appear only for the owning player or the host.
+      View tokens see the public tracker shown on goose-stage.
+    tags:
+      - objectives
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: Objectives with live progress.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/objectives.yaml#/ObjectiveList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/objectives/{objectiveId}:
+  get:
+    operationId: getObjective
+    summary: One objective with monitoring evidence
+    tags:
+      - objectives
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/ObjectiveId
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: The objective.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/objectives.yaml#/Objective
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/scores:
+  get:
+    operationId: getScoreboard
+    summary: Live scoreboard — flock and per-player
+    description: Six dimensions, each 0–100, module-weighted (FR-30/70).
+    tags:
+      - objectives
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    responses:
+      '200':
+        description: The scoreboard.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/objectives.yaml#/Scoreboard
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/scores/{playerId}:
+  patch:
+    operationId: adjudicateScore
+    summary: Adjust a player's scores (host adjudication)
+    description: Hosts can adjudicate disputes and adjust results (FR-33). Adjustments are replay-logged.
+    tags:
+      - objectives
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/PlayerId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/run.yaml#/ScoreAdjustmentRequest
+    responses:
+      '200':
+        description: Updated scoreboard.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/objectives.yaml#/Scoreboard
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/leaderboard:
+  get:
+    operationId: getLeaderboard
+    summary: Session or local leaderboard
+    description: |
+      Free game: local and per-session leaderboards and personal bests
+      (FR-71). Central/global leaderboards are commercial-edition only.
+    tags:
+      - objectives
+    parameters:
+      - name: scope
+        in: query
+        schema:
+          type: string
+          enum:
+            - session
+            - local
+          default: session
+      - name: moduleSlug
+        in: query
+        schema:
+          $ref: ../components/schemas/common.yaml#/Slug
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+    responses:
+      '200':
+        description: The leaderboard.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/objectives.yaml#/Leaderboard
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

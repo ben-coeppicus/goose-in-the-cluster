@@ -1,0 +1,100 @@
+# Auth & identity area (FR-83–89): local-bound identity by default,
+# session-code join, optional OIDC, three bearer principals.
+
+AuthConfig:
+  type: object
+  description: Public authentication configuration of this operator.
+  required:
+    - identityMode
+  properties:
+    identityMode:
+      $ref: common.yaml#/IdentityMode
+    oidc:
+      $ref: '#/OidcConfig'
+    sessionName:
+      type: string
+      description: Display name of the session, shown on the join screen.
+
+OidcConfig:
+  type: object
+  description: Present only when the operator is configured with an OIDC provider (FR-83).
+  required:
+    - issuer
+    - clientId
+  properties:
+    issuer:
+      type: string
+      format: uri
+    clientId:
+      type: string
+
+JoinRequest:
+  type: object
+  description: |
+    Exchange a session code/link (FR-85) for a player bearer token. To
+    re-attach a held seat after a disconnect (FR-77), pass the same
+    `playerId` the local profile remembers; the operator restores state
+    and role.
+  required:
+    - code
+  properties:
+    code:
+      type: string
+      description: The session join code.
+    playerId:
+      $ref: common.yaml#/ULID
+    displayName:
+      type: string
+      minLength: 1
+      maxLength: 64
+
+HostAuthRequest:
+  type: object
+  description: |
+    Exchange the host key (configured by the goose CLI at operator deploy)
+    for a host bearer token. Host controls live in the CLI (FR-95).
+  required:
+    - hostKey
+  properties:
+    hostKey:
+      type: string
+
+ViewTokenRequest:
+  type: object
+  description: |
+    Host creates a read-only view token for goose-stage / spectators
+    (FR-48/95).
+  properties:
+    label:
+      type: string
+      description: Human label, e.g. "big TV".
+    expiresAt:
+      type: string
+      format: date-time
+
+OidcLoginRedirect:
+  type: object
+  description: Authorization URL for native clients that cannot follow redirects.
+  required:
+    - authorizationUrl
+  properties:
+    authorizationUrl:
+      type: string
+      format: uri
+
+TokenResponse:
+  type: object
+  required:
+    - token
+    - principal
+  properties:
+    token:
+      type: string
+      description: Bearer token. Stored in the OS keychain by the CLI (FR-89).
+    principal:
+      $ref: common.yaml#/Principal
+    player:
+      $ref: players.yaml#/Player
+    expiresAt:
+      type: string
+      format: date-time

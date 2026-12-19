@@ -1,0 +1,248 @@
+# Modules & content: repo-based sources (host-managed at runtime), the
+# catalog, example companies, the role roster, and mastery badges.
+
+/content/sources:
+  get:
+    operationId: listContentSources
+    summary: Content repositories this operator loads from
+    tags:
+      - content
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+    responses:
+      '200':
+        description: A page of sources.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/content.yaml#/ContentSourceList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  post:
+    operationId: addContentSource
+    summary: Point the operator at another content repository (host)
+    description: Community content is automatically validated on sync (FR-99).
+    tags:
+      - content
+    x-principal: host
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/content.yaml#/ContentSourceRequest
+    responses:
+      '201':
+        description: Source added; initial sync started.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/content.yaml#/ContentSource
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/content/sources/{sourceId}:
+  delete:
+    operationId: removeContentSource
+    summary: Remove a content source (host)
+    description: The official source cannot be removed.
+    tags:
+      - content
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/SourceId
+    responses:
+      '204':
+        description: Source removed.
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/content/sources/{sourceId}/sync:
+  post:
+    operationId: syncContentSource
+    summary: Re-sync a content source (host)
+    tags:
+      - content
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/SourceId
+    responses:
+      '202':
+        description: Sync started.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/content.yaml#/ContentSource
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/modules:
+  get:
+    operationId: listModules
+    summary: The module catalog across all sources
+    description: |
+      Anthology by default, optional campaigns (FR-37). `unlocked` is
+      computed for the requesting player; introductory content is always
+      open (FR-36/74).
+    tags:
+      - content
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+      - name: company
+        in: query
+        schema:
+          $ref: ../components/schemas/common.yaml#/Slug
+      - name: lengthBand
+        in: query
+        schema:
+          $ref: ../components/schemas/common.yaml#/LengthBand
+      - name: frame
+        in: query
+        schema:
+          $ref: ../components/schemas/common.yaml#/Frame
+    responses:
+      '200':
+        description: A page of the catalog.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/content.yaml#/ModuleList
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/modules/{slug}:
+  get:
+    operationId: getModule
+    summary: Full module declaration
+    description: Beats, objectives, scoring weights, difficulty knobs, entry requirements (FR-40).
+    tags:
+      - content
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/ModuleSlug
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: The module.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/content.yaml#/Module
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/companies:
+  get:
+    operationId: listCompanies
+    summary: Example companies
+    tags:
+      - content
+    responses:
+      '200':
+        description: The companies, in difficulty order (FR-105).
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/content.yaml#/CompanyList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/companies/{slug}:
+  get:
+    operationId: getCompany
+    summary: Company profile — fiction, cast, applications, problem catalog
+    tags:
+      - content
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/CompanySlug
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: The company.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/content.yaml#/Company
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/roles:
+  get:
+    operationId: listRoles
+    summary: The launch role roster
+    description: RBAC templates, abilities, information, appearance (FR-23/67–69).
+    tags:
+      - content
+    responses:
+      '200':
+        description: All role definitions.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/content.yaml#/RoleList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/badges:
+  get:
+    operationId: listBadges
+    summary: The mastery-badge / concept map
+    description: Fine-grained concepts across seven domains (FR-64).
+    tags:
+      - content
+    parameters:
+      - name: domain
+        in: query
+        schema:
+          $ref: ../components/schemas/common.yaml#/ConceptDomain
+    responses:
+      '200':
+        description: Badge definitions.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/content.yaml#/BadgeList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

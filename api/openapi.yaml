@@ -1,33 +1,583 @@
 openapi: 3.1.0
 info:
   title: GOOSE Operator API
-  version: 0.0.0
-  summary: HTTP API of the goose-operator — scaffold, grows with the design.
+  version: 0.1.0
+  summary: HTTP API of the goose-operator and the local goose background process.
   description: |
-    Multi-file OpenAPI 3.1 source for the GOOSE game API (FR-53).
+    Multi-file OpenAPI 3.1 source for the GOOSE game API (FR-53/91).
 
-    The spec will cover eight resource areas: sessions, modules & content,
-    story & events, objectives & scoring, players & roles, cluster & staging,
-    metrics, and auth & identity. Live game events are server-sent event
-    endpoints with shared event schemas.
+    Eight resource areas: sessions, modules & content, story & events,
+    objectives & scoring, players & roles, cluster & staging, metrics, and
+    auth & identity — plus a `local` section served only by the goose
+    background process on localhost (FR-5/86). The background process
+    proxies every operator path 1:1, so goose-player uses one client.
+
+    Conventions:
+    - All operator paths are prefixed `/api/v1` (see servers).
+    - Bearer tokens carry one of three principals: player, host, view.
+      Operations marked `x-principal: host` require a host token; view
+      tokens are read-only. Optional OIDC login is a second scheme.
+    - Runtime entities use ULIDs; content uses stable slugs.
+    - Lists are cursor-paginated (`cursor` + `limit`, `nextCursor`).
+    - Narrative content is localized via `Accept-Language` (NFR-2).
+    - Live events: one SSE stream (`GET /events`) of typed Event envelopes
+      with Last-Event-ID resume.
 
     Layout: this root document plus per-area path files under paths/ and
     shared schemas under components/schemas/. Bundle into a single artifact
-    with `task api:bundle` (Redocly).
+    with `task api:bundle` (Redocly); regenerate clients with `task generate`.
   contact:
     name: GOOSE maintainers
     url: https://github.com/ben-coeppicus/goose-in-the-cluster
   license:
     name: Custom free use (commercial rights reserved)
     url: https://github.com/ben-coeppicus/goose-in-the-cluster#-license--commercial-use
-# Same origin: the operator is reached via port-forward/tunnel (FR-86).
 servers:
-  - url: /
-    description: The operator serving this API
+  - url: /api/v1
+    description: The goose-operator, reached via port-forward/tunnel (FR-86).
+  - url: http://localhost:{port}/api/v1
+    description: |
+      The local goose background process serving goose-player: proxies the
+      operator paths and serves the /local section.
+    variables:
+      port:
+        default: '8080'
+security:
+  - bearerAuth: []
+  - oidcAuth: []
+tags:
+  - name: auth
+    description: Auth & identity — join codes, host keys, view tokens, optional OIDC.
+  - name: session
+    description: Sessions — the singleton session this operator hosts.
+  - name: runs
+    description: Runs — module playthroughs and host controls (sessions area).
+  - name: content
+    description: Modules & content — sources, catalog, companies, roles, badges.
+  - name: story
+    description: Story & events — the SSE stream, beats, declarations, hints, table talk.
+  - name: objectives
+    description: Objectives & scoring — live tracker, scoreboards, leaderboards, adjudication.
+  - name: players
+    description: Players & roles — the flock, private progression, role swaps.
+  - name: cluster
+    description: Cluster & staging — vitals, inventory, readiness, preview/apply, reset.
+  - name: metrics
+    description: Metrics — forced consent choice, collector status, reference ingest.
+  - name: local
+    description: Local-only endpoints of the goose background process (never the operator).
+  - name: health
+    description: Liveness probes.
 paths:
   /healthz:
     $ref: paths/health.yaml
+  /auth/config:
+    $ref: 'paths/auth.yaml#/~1auth~1config'
+  /auth/join:
+    $ref: 'paths/auth.yaml#/~1auth~1join'
+  /auth/host:
+    $ref: 'paths/auth.yaml#/~1auth~1host'
+  /auth/tokens:
+    $ref: 'paths/auth.yaml#/~1auth~1tokens'
+  /auth/token:
+    $ref: 'paths/auth.yaml#/~1auth~1token'
+  /auth/oidc/login:
+    $ref: 'paths/auth.yaml#/~1auth~1oidc~1login'
+  /auth/oidc/callback:
+    $ref: 'paths/auth.yaml#/~1auth~1oidc~1callback'
+  /session:
+    $ref: 'paths/session.yaml#/~1session'
+  /session/end:
+    $ref: 'paths/session.yaml#/~1session~1end'
+  /runs:
+    $ref: 'paths/runs.yaml#/~1runs'
+  /runs/{runId}:
+    $ref: 'paths/runs.yaml#/~1runs~1{runId}'
+  /runs/{runId}/pause:
+    $ref: 'paths/runs.yaml#/~1runs~1{runId}~1pause'
+  /runs/{runId}/resume:
+    $ref: 'paths/runs.yaml#/~1runs~1{runId}~1resume'
+  /runs/{runId}/advance:
+    $ref: 'paths/runs.yaml#/~1runs~1{runId}~1advance'
+  /runs/{runId}/chaos:
+    $ref: 'paths/runs.yaml#/~1runs~1{runId}~1chaos'
+  /runs/{runId}/assist:
+    $ref: 'paths/runs.yaml#/~1runs~1{runId}~1assist'
+  /runs/{runId}/reset:
+    $ref: 'paths/runs.yaml#/~1runs~1{runId}~1reset'
+  /runs/{runId}/debrief:
+    $ref: 'paths/runs.yaml#/~1runs~1{runId}~1debrief'
+  /runs/{runId}/replay:
+    $ref: 'paths/runs.yaml#/~1runs~1{runId}~1replay'
+  /content/sources:
+    $ref: 'paths/content.yaml#/~1content~1sources'
+  /content/sources/{sourceId}:
+    $ref: 'paths/content.yaml#/~1content~1sources~1{sourceId}'
+  /content/sources/{sourceId}/sync:
+    $ref: 'paths/content.yaml#/~1content~1sources~1{sourceId}~1sync'
+  /modules:
+    $ref: 'paths/content.yaml#/~1modules'
+  /modules/{slug}:
+    $ref: 'paths/content.yaml#/~1modules~1{slug}'
+  /companies:
+    $ref: 'paths/content.yaml#/~1companies'
+  /companies/{slug}:
+    $ref: 'paths/content.yaml#/~1companies~1{slug}'
+  /roles:
+    $ref: 'paths/content.yaml#/~1roles'
+  /badges:
+    $ref: 'paths/content.yaml#/~1badges'
+  /events:
+    $ref: 'paths/story.yaml#/~1events'
+  /runs/{runId}/story:
+    $ref: 'paths/story.yaml#/~1runs~1{runId}~1story'
+  /runs/{runId}/declarations:
+    $ref: 'paths/story.yaml#/~1runs~1{runId}~1declarations'
+  /runs/{runId}/hints:
+    $ref: 'paths/story.yaml#/~1runs~1{runId}~1hints'
+  /runs/{runId}/messages:
+    $ref: 'paths/story.yaml#/~1runs~1{runId}~1messages'
+  /runs/{runId}/votes:
+    $ref: 'paths/story.yaml#/~1runs~1{runId}~1votes'
+  /runs/{runId}/reveal:
+    $ref: 'paths/story.yaml#/~1runs~1{runId}~1reveal'
+  /runs/{runId}/objectives:
+    $ref: 'paths/objectives.yaml#/~1runs~1{runId}~1objectives'
+  /runs/{runId}/objectives/{objectiveId}:
+    $ref: 'paths/objectives.yaml#/~1runs~1{runId}~1objectives~1{objectiveId}'
+  /runs/{runId}/scores:
+    $ref: 'paths/objectives.yaml#/~1runs~1{runId}~1scores'
+  /runs/{runId}/scores/{playerId}:
+    $ref: 'paths/objectives.yaml#/~1runs~1{runId}~1scores~1{playerId}'
+  /leaderboard:
+    $ref: 'paths/objectives.yaml#/~1leaderboard'
+  /players:
+    $ref: 'paths/players.yaml#/~1players'
+  /players/me:
+    $ref: 'paths/players.yaml#/~1players~1me'
+  /players/me/briefing:
+    $ref: 'paths/players.yaml#/~1players~1me~1briefing'
+  /players/me/career:
+    $ref: 'paths/players.yaml#/~1players~1me~1career'
+  /players/me/role-request:
+    $ref: 'paths/players.yaml#/~1players~1me~1role-request'
+  /players/role-requests:
+    $ref: 'paths/players.yaml#/~1players~1role-requests'
+  /players/{playerId}:
+    $ref: 'paths/players.yaml#/~1players~1{playerId}'
+  /players/{playerId}/role:
+    $ref: 'paths/players.yaml#/~1players~1{playerId}~1role'
+  /cluster/vitals:
+    $ref: 'paths/cluster.yaml#/~1cluster~1vitals'
+  /cluster/inventory:
+    $ref: 'paths/cluster.yaml#/~1cluster~1inventory'
+  /cluster/readiness:
+    $ref: 'paths/cluster.yaml#/~1cluster~1readiness'
+  /cluster/reset:
+    $ref: 'paths/cluster.yaml#/~1cluster~1reset'
+  /staging/preview:
+    $ref: 'paths/cluster.yaml#/~1staging~1preview'
+  /staging/apply:
+    $ref: 'paths/cluster.yaml#/~1staging~1apply'
+  /staging/jobs/{jobId}:
+    $ref: 'paths/cluster.yaml#/~1staging~1jobs~1{jobId}'
+  /metrics/consent:
+    $ref: 'paths/metrics.yaml#/~1metrics~1consent'
+  /metrics/status:
+    $ref: 'paths/metrics.yaml#/~1metrics~1status'
+  /metrics/events:
+    $ref: 'paths/metrics.yaml#/~1metrics~1events'
+  /local/state:
+    $ref: 'paths/local.yaml#/~1local~1state'
+  /local/readiness:
+    $ref: 'paths/local.yaml#/~1local~1readiness'
+  /local/profile:
+    $ref: 'paths/local.yaml#/~1local~1profile'
+  /local/sessions:
+    $ref: 'paths/local.yaml#/~1local~1sessions'
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+      description: |
+        Player, host, or view token. Join codes are exchanged at /auth/join,
+        host keys at /auth/host, view tokens are issued at /auth/tokens.
+        The principal is carried by the token; host-only operations are
+        marked `x-principal: host`.
+    oidcAuth:
+      type: openIdConnect
+      openIdConnectUrl: https://oidc.invalid/.well-known/openid-configuration
+      description: |
+        Optional OIDC provider configured at operator deploy (FR-83). The
+        real issuer is discovered via GET /auth/config; this URL is a
+        placeholder for tooling.
+    collectorKey:
+      type: apiKey
+      in: header
+      name: X-Goose-Collector-Key
+      description: Key protecting the reference metrics ingest endpoint.
+  parameters:
+    Cursor:
+      $ref: components/parameters/common.yaml#/Cursor
+    Limit:
+      $ref: components/parameters/common.yaml#/Limit
+    AcceptLanguage:
+      $ref: components/parameters/common.yaml#/AcceptLanguage
+    RunId:
+      $ref: components/parameters/common.yaml#/RunId
+    PlayerId:
+      $ref: components/parameters/common.yaml#/PlayerId
+    ObjectiveId:
+      $ref: components/parameters/common.yaml#/ObjectiveId
+    SourceId:
+      $ref: components/parameters/common.yaml#/SourceId
+    JobId:
+      $ref: components/parameters/common.yaml#/JobId
+    ModuleSlug:
+      $ref: components/parameters/common.yaml#/ModuleSlug
+    CompanySlug:
+      $ref: components/parameters/common.yaml#/CompanySlug
+    LastEventId:
+      $ref: components/parameters/common.yaml#/LastEventId
+  responses:
+    BadRequest:
+      $ref: components/responses/common.yaml#/BadRequest
+    Unauthorized:
+      $ref: components/responses/common.yaml#/Unauthorized
+    Forbidden:
+      $ref: components/responses/common.yaml#/Forbidden
+    NotFound:
+      $ref: components/responses/common.yaml#/NotFound
+    Conflict:
+      $ref: components/responses/common.yaml#/Conflict
+    InternalError:
+      $ref: components/responses/common.yaml#/InternalError
   schemas:
     Error:
-      $ref: components/schemas/Error.yaml
+      $ref: components/schemas/error.yaml
+    ULID:
+      $ref: components/schemas/common.yaml#/ULID
+    Slug:
+      $ref: components/schemas/common.yaml#/Slug
+    SessionPhase:
+      $ref: components/schemas/common.yaml#/SessionPhase
+    RunPhase:
+      $ref: components/schemas/common.yaml#/RunPhase
+    Frame:
+      $ref: components/schemas/common.yaml#/Frame
+    LengthBand:
+      $ref: components/schemas/common.yaml#/LengthBand
+    ClusterPath:
+      $ref: components/schemas/common.yaml#/ClusterPath
+    HardeningLevel:
+      $ref: components/schemas/common.yaml#/HardeningLevel
+    DifficultyRating:
+      $ref: components/schemas/common.yaml#/DifficultyRating
+    ScoringDimension:
+      $ref: components/schemas/common.yaml#/ScoringDimension
+    ChaosLayer:
+      $ref: components/schemas/common.yaml#/ChaosLayer
+    RoleId:
+      $ref: components/schemas/common.yaml#/RoleId
+    GooseRank:
+      $ref: components/schemas/common.yaml#/GooseRank
+    ConceptDomain:
+      $ref: components/schemas/common.yaml#/ConceptDomain
+    DeclarationKind:
+      $ref: components/schemas/common.yaml#/DeclarationKind
+    ObjectiveState:
+      $ref: components/schemas/common.yaml#/ObjectiveState
+    ObjectiveVerb:
+      $ref: components/schemas/common.yaml#/ObjectiveVerb
+    VerificationMode:
+      $ref: components/schemas/common.yaml#/VerificationMode
+    ConnectionState:
+      $ref: components/schemas/common.yaml#/ConnectionState
+    VitalsHealth:
+      $ref: components/schemas/common.yaml#/VitalsHealth
+    MetricsChoice:
+      $ref: components/schemas/common.yaml#/MetricsChoice
+    IdentityMode:
+      $ref: components/schemas/common.yaml#/IdentityMode
+    EventVisibility:
+      $ref: components/schemas/common.yaml#/EventVisibility
+    StagingJobState:
+      $ref: components/schemas/common.yaml#/StagingJobState
+    NarratorMood:
+      $ref: components/schemas/common.yaml#/NarratorMood
+    NarratorTone:
+      $ref: components/schemas/common.yaml#/NarratorTone
+    Principal:
+      $ref: components/schemas/common.yaml#/Principal
+    AuthConfig:
+      $ref: components/schemas/auth.yaml#/AuthConfig
+    OidcConfig:
+      $ref: components/schemas/auth.yaml#/OidcConfig
+    JoinRequest:
+      $ref: components/schemas/auth.yaml#/JoinRequest
+    HostAuthRequest:
+      $ref: components/schemas/auth.yaml#/HostAuthRequest
+    ViewTokenRequest:
+      $ref: components/schemas/auth.yaml#/ViewTokenRequest
+    OidcLoginRedirect:
+      $ref: components/schemas/auth.yaml#/OidcLoginRedirect
+    TokenResponse:
+      $ref: components/schemas/auth.yaml#/TokenResponse
+    Session:
+      $ref: components/schemas/session.yaml#/Session
+    SessionSettings:
+      $ref: components/schemas/session.yaml#/SessionSettings
+    SessionPatch:
+      $ref: components/schemas/session.yaml#/SessionPatch
+    SessionEndResult:
+      $ref: components/schemas/session.yaml#/SessionEndResult
+    RunStartRequest:
+      $ref: components/schemas/run.yaml#/RunStartRequest
+    DifficultyKnobs:
+      $ref: components/schemas/run.yaml#/DifficultyKnobs
+    RunSettings:
+      $ref: components/schemas/run.yaml#/RunSettings
+    ChaosState:
+      $ref: components/schemas/run.yaml#/ChaosState
+    RunSummary:
+      $ref: components/schemas/run.yaml#/RunSummary
+    Run:
+      $ref: components/schemas/run.yaml#/Run
+    RunList:
+      $ref: components/schemas/run.yaml#/RunList
+    RunAdvanceRequest:
+      $ref: components/schemas/run.yaml#/RunAdvanceRequest
+    ChaosTuneRequest:
+      $ref: components/schemas/run.yaml#/ChaosTuneRequest
+    AssistRequest:
+      $ref: components/schemas/run.yaml#/AssistRequest
+    ScoreAdjustmentRequest:
+      $ref: components/schemas/run.yaml#/ScoreAdjustmentRequest
+    Debrief:
+      $ref: components/schemas/run.yaml#/Debrief
+    DebriefSection:
+      $ref: components/schemas/run.yaml#/DebriefSection
+    QuizItem:
+      $ref: components/schemas/run.yaml#/QuizItem
+    ReplayEntry:
+      $ref: components/schemas/run.yaml#/ReplayEntry
+    ReplayTrail:
+      $ref: components/schemas/run.yaml#/ReplayTrail
+    ContentSource:
+      $ref: components/schemas/content.yaml#/ContentSource
+    ContentSourceRequest:
+      $ref: components/schemas/content.yaml#/ContentSourceRequest
+    ContentSourceList:
+      $ref: components/schemas/content.yaml#/ContentSourceList
+    ModuleSummary:
+      $ref: components/schemas/content.yaml#/ModuleSummary
+    Module:
+      $ref: components/schemas/content.yaml#/Module
+    ModuleEntryRequirements:
+      $ref: components/schemas/content.yaml#/ModuleEntryRequirements
+    ScoringWeights:
+      $ref: components/schemas/content.yaml#/ScoringWeights
+    BeatOutline:
+      $ref: components/schemas/content.yaml#/BeatOutline
+    ObjectiveDecl:
+      $ref: components/schemas/content.yaml#/ObjectiveDecl
+    ModuleList:
+      $ref: components/schemas/content.yaml#/ModuleList
+    CompanySummary:
+      $ref: components/schemas/content.yaml#/CompanySummary
+    Company:
+      $ref: components/schemas/content.yaml#/Company
+    CastMember:
+      $ref: components/schemas/content.yaml#/CastMember
+    Application:
+      $ref: components/schemas/content.yaml#/Application
+    Problem:
+      $ref: components/schemas/content.yaml#/Problem
+    CompanyList:
+      $ref: components/schemas/content.yaml#/CompanyList
+    RoleDefinition:
+      $ref: components/schemas/content.yaml#/RoleDefinition
+    RoleAbility:
+      $ref: components/schemas/content.yaml#/RoleAbility
+    RoleList:
+      $ref: components/schemas/content.yaml#/RoleList
+    Badge:
+      $ref: components/schemas/content.yaml#/Badge
+    BadgeList:
+      $ref: components/schemas/content.yaml#/BadgeList
+    StoryState:
+      $ref: components/schemas/story.yaml#/StoryState
+    Beat:
+      $ref: components/schemas/story.yaml#/Beat
+    Choice:
+      $ref: components/schemas/story.yaml#/Choice
+    NarratorLine:
+      $ref: components/schemas/story.yaml#/NarratorLine
+    DeclarationRequest:
+      $ref: components/schemas/story.yaml#/DeclarationRequest
+    Declaration:
+      $ref: components/schemas/story.yaml#/Declaration
+    DeclarationList:
+      $ref: components/schemas/story.yaml#/DeclarationList
+    HintRequest:
+      $ref: components/schemas/story.yaml#/HintRequest
+    Hint:
+      $ref: components/schemas/story.yaml#/Hint
+    HintList:
+      $ref: components/schemas/story.yaml#/HintList
+    MessageRequest:
+      $ref: components/schemas/story.yaml#/MessageRequest
+    Message:
+      $ref: components/schemas/story.yaml#/Message
+    MessageList:
+      $ref: components/schemas/story.yaml#/MessageList
+    VoteRequest:
+      $ref: components/schemas/story.yaml#/VoteRequest
+    VoteTally:
+      $ref: components/schemas/story.yaml#/VoteTally
+    Objective:
+      $ref: components/schemas/objectives.yaml#/Objective
+    ObjectiveList:
+      $ref: components/schemas/objectives.yaml#/ObjectiveList
+    DimensionScore:
+      $ref: components/schemas/objectives.yaml#/DimensionScore
+    PlayerScore:
+      $ref: components/schemas/objectives.yaml#/PlayerScore
+    FlockScore:
+      $ref: components/schemas/objectives.yaml#/FlockScore
+    Scoreboard:
+      $ref: components/schemas/objectives.yaml#/Scoreboard
+    LeaderboardEntry:
+      $ref: components/schemas/objectives.yaml#/LeaderboardEntry
+    Leaderboard:
+      $ref: components/schemas/objectives.yaml#/Leaderboard
+    PlayerSummary:
+      $ref: components/schemas/players.yaml#/PlayerSummary
+    Player:
+      $ref: components/schemas/players.yaml#/Player
+    PlayerPrivate:
+      $ref: components/schemas/players.yaml#/PlayerPrivate
+    Career:
+      $ref: components/schemas/players.yaml#/Career
+    BadgeAward:
+      $ref: components/schemas/players.yaml#/BadgeAward
+    PersonalBest:
+      $ref: components/schemas/players.yaml#/PersonalBest
+    SecretObjective:
+      $ref: components/schemas/players.yaml#/SecretObjective
+    Briefing:
+      $ref: components/schemas/players.yaml#/Briefing
+    PlayerPatch:
+      $ref: components/schemas/players.yaml#/PlayerPatch
+    RoleSwapRequest:
+      $ref: components/schemas/players.yaml#/RoleSwapRequest
+    RoleRequest:
+      $ref: components/schemas/players.yaml#/RoleRequest
+    RoleRequestList:
+      $ref: components/schemas/players.yaml#/RoleRequestList
+    RoleAssignRequest:
+      $ref: components/schemas/players.yaml#/RoleAssignRequest
+    PlayerList:
+      $ref: components/schemas/players.yaml#/PlayerList
+    ProgressionExport:
+      $ref: components/schemas/players.yaml#/ProgressionExport
+    DataDeletionResult:
+      $ref: components/schemas/players.yaml#/DataDeletionResult
+    Vitals:
+      $ref: components/schemas/cluster.yaml#/Vitals
+    NodeVital:
+      $ref: components/schemas/cluster.yaml#/NodeVital
+    WorkloadVital:
+      $ref: components/schemas/cluster.yaml#/WorkloadVital
+    ClusterEvent:
+      $ref: components/schemas/cluster.yaml#/ClusterEvent
+    InventoryItem:
+      $ref: components/schemas/cluster.yaml#/InventoryItem
+    InventoryList:
+      $ref: components/schemas/cluster.yaml#/InventoryList
+    StagingPreviewRequest:
+      $ref: components/schemas/cluster.yaml#/StagingPreviewRequest
+    StagingChange:
+      $ref: components/schemas/cluster.yaml#/StagingChange
+    StagingPreview:
+      $ref: components/schemas/cluster.yaml#/StagingPreview
+    StagingApplyRequest:
+      $ref: components/schemas/cluster.yaml#/StagingApplyRequest
+    StagingJob:
+      $ref: components/schemas/cluster.yaml#/StagingJob
+    ReadinessCheck:
+      $ref: components/schemas/cluster.yaml#/ReadinessCheck
+    ReadinessReport:
+      $ref: components/schemas/cluster.yaml#/ReadinessReport
+    ResetResult:
+      $ref: components/schemas/cluster.yaml#/ResetResult
+    MetricsConsent:
+      $ref: components/schemas/metrics.yaml#/MetricsConsent
+    MetricsConsentRequest:
+      $ref: components/schemas/metrics.yaml#/MetricsConsentRequest
+    MetricsStatus:
+      $ref: components/schemas/metrics.yaml#/MetricsStatus
+    MetricEvent:
+      $ref: components/schemas/metrics.yaml#/MetricEvent
+    MetricsBatch:
+      $ref: components/schemas/metrics.yaml#/MetricsBatch
+    MetricsIngestResult:
+      $ref: components/schemas/metrics.yaml#/MetricsIngestResult
+    LocalState:
+      $ref: components/schemas/local.yaml#/LocalState
+    LocalProfile:
+      $ref: components/schemas/local.yaml#/LocalProfile
+    LocalProfilePatch:
+      $ref: components/schemas/local.yaml#/LocalProfilePatch
+    LocalSessionRef:
+      $ref: components/schemas/local.yaml#/LocalSessionRef
+    LocalSessionList:
+      $ref: components/schemas/local.yaml#/LocalSessionList
+    EventType:
+      $ref: components/schemas/events.yaml#/EventType
+    Event:
+      $ref: components/schemas/events.yaml#/Event
+    SessionPhasePayload:
+      $ref: components/schemas/events.yaml#/SessionPhasePayload
+    SessionEndedPayload:
+      $ref: components/schemas/events.yaml#/SessionEndedPayload
+    PlayerJoinedPayload:
+      $ref: components/schemas/events.yaml#/PlayerJoinedPayload
+    PlayerLeftPayload:
+      $ref: components/schemas/events.yaml#/PlayerLeftPayload
+    PlayerRolePayload:
+      $ref: components/schemas/events.yaml#/PlayerRolePayload
+    StoryBeatPayload:
+      $ref: components/schemas/events.yaml#/StoryBeatPayload
+    NarratorPayload:
+      $ref: components/schemas/events.yaml#/NarratorPayload
+    ChaosIncidentPayload:
+      $ref: components/schemas/events.yaml#/ChaosIncidentPayload
+    ChaosTierPayload:
+      $ref: components/schemas/events.yaml#/ChaosTierPayload
+    GooseDefeatedPayload:
+      $ref: components/schemas/events.yaml#/GooseDefeatedPayload
+    ObjectiveProgressPayload:
+      $ref: components/schemas/events.yaml#/ObjectiveProgressPayload
+    ObjectiveVerifiedPayload:
+      $ref: components/schemas/events.yaml#/ObjectiveVerifiedPayload
+    ScoreUpdatePayload:
+      $ref: components/schemas/events.yaml#/ScoreUpdatePayload
+    VitalsPayload:
+      $ref: components/schemas/events.yaml#/VitalsPayload
+    StagingPayload:
+      $ref: components/schemas/events.yaml#/StagingPayload
+    TableMessagePayload:
+      $ref: components/schemas/events.yaml#/TableMessagePayload
+    DeclarationPayload:
+      $ref: components/schemas/events.yaml#/DeclarationPayload
+    VoteUpdatePayload:
+      $ref: components/schemas/events.yaml#/VoteUpdatePayload
+    HintAvailablePayload:
+      $ref: components/schemas/events.yaml#/HintAvailablePayload
+    DebriefReadyPayload:
+      $ref: components/schemas/events.yaml#/DebriefReadyPayload
+    RunPhasePayload:
+      $ref: components/schemas/events.yaml#/RunPhasePayload

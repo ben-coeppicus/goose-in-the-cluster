@@ -1,0 +1,10 @@
+# Public surface: generated types + client for the operator API.
+# Consumed by the CLI, the background process, the operator, and extension
+# authors (FR-54: pkg/ is the stable public extension surface).
+package: api
+output: ../pkg/api/goose.gen.go
+generate:
+  models: true
+  client: true
+output-options:
+  skip-fmt: false

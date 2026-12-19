@@ -1,0 +1,350 @@
+# Story & events area (FR-16–21, FR-59): story state, declarations, hints,
+# table talk, and the saboteur endgame vote.
+
+StoryState:
+  type: object
+  required:
+    - runId
+    - narratorMood
+    - narration
+  properties:
+    runId:
+      $ref: common.yaml#/ULID
+    currentBeat:
+      $ref: '#/Beat'
+    narratorMood:
+      $ref: common.yaml#/NarratorMood
+    narration:
+      type: array
+      description: Recent narrator lines, newest last.
+      items:
+        $ref: '#/NarratorLine'
+    upcomingBeatIds:
+      type: array
+      description: Host-only preview of the scripted spine; omitted for other principals.
+      items:
+        type: string
+
+Beat:
+  type: object
+  required:
+    - id
+    - title
+    - kind
+    - body
+  properties:
+    id:
+      type: string
+    title:
+      type: string
+    kind:
+      type: string
+      enum:
+        - scripted
+        - chaos
+        - reactive
+        - choice
+    body:
+      type: string
+      description: Markdown narrative, localized via Accept-Language.
+    revealedAt:
+      type: string
+      format: date-time
+    choices:
+      type: array
+      items:
+        $ref: '#/Choice'
+
+Choice:
+  type: object
+  description: A player choice that branches the story (FR-18).
+  required:
+    - id
+    - prompt
+    - options
+  properties:
+    id:
+      type: string
+    prompt:
+      type: string
+    options:
+      type: array
+      minItems: 2
+      items:
+        type: object
+        required:
+          - id
+          - label
+        properties:
+          id:
+            type: string
+          label:
+            type: string
+          description:
+            type: string
+
+NarratorLine:
+  type: object
+  description: |
+    One line from the guide goose (Honkbert), the chaos goose, or a company
+    character. The adaptive narrator scales voice with difficulty and chaos
+    (FR-59) but never states anything false (FR-65).
+  required:
+    - id
+    - speaker
+    - text
+    - tone
+    - at
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    speaker:
+      type: string
+      enum:
+        - honkbert
+        - chaos-goose
+        - character
+    characterId:
+      type: string
+      description: Cast member id when speaker is `character`.
+    text:
+      type: string
+    tone:
+      $ref: common.yaml#/NarratorTone
+    at:
+      type: string
+      format: date-time
+
+DeclarationRequest:
+  type: object
+  description: |
+    Player-provided information (FR-17): findings, deductions, accusations,
+    choices. Adds narrative context and steers the story; never earns points
+    by itself (FR-31).
+  required:
+    - kind
+    - text
+  properties:
+    kind:
+      $ref: common.yaml#/DeclarationKind
+    text:
+      type: string
+      minLength: 1
+      maxLength: 4000
+    targetPlayerId:
+      $ref: common.yaml#/ULID
+    choiceId:
+      type: string
+      description: The chosen option id when kind is `choice`.
+    evidence:
+      type: array
+      description: Free-form evidence references (log lines, resource names, event ids).
+      items:
+        type: string
+
+Declaration:
+  type: object
+  required:
+    - id
+    - runId
+    - playerId
+    - kind
+    - text
+    - status
+    - at
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    runId:
+      $ref: common.yaml#/ULID
+    playerId:
+      $ref: common.yaml#/ULID
+    kind:
+      $ref: common.yaml#/DeclarationKind
+    text:
+      type: string
+    targetPlayerId:
+      $ref: common.yaml#/ULID
+    choiceId:
+      type: string
+    evidence:
+      type: array
+      items:
+        type: string
+    status:
+      type: string
+      enum:
+        - recorded
+        - acknowledged
+        - acted-upon
+    response:
+      $ref: '#/NarratorLine'
+    at:
+      type: string
+      format: date-time
+
+DeclarationList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Declaration'
+    nextCursor:
+      type: string
+
+HintRequest:
+  type: object
+  description: Hints on tap (FR-43); directness scales with the narrator mood.
+  properties:
+    objectiveId:
+      type: string
+    level:
+      type: integer
+      minimum: 1
+      maximum: 3
+      description: 1 = nudge, 3 = near-solution. Defaults to the next unused level.
+
+Hint:
+  type: object
+  required:
+    - id
+    - level
+    - text
+    - at
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    objectiveId:
+      type: string
+    level:
+      type: integer
+      minimum: 1
+      maximum: 3
+    text:
+      type: string
+    at:
+      type: string
+      format: date-time
+
+HintList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Hint'
+
+MessageRequest:
+  type: object
+  description: Table talk — in-game chat for coordination (core-gameplay.md).
+  required:
+    - text
+  properties:
+    text:
+      type: string
+      minLength: 1
+      maxLength: 4000
+    channel:
+      type: string
+      enum:
+        - table
+        - role
+      default: table
+      description: '`role` channels are visible only to players holding the same role.'
+
+Message:
+  type: object
+  required:
+    - id
+    - runId
+    - playerId
+    - displayName
+    - channel
+    - text
+    - at
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    runId:
+      $ref: common.yaml#/ULID
+    playerId:
+      $ref: common.yaml#/ULID
+    displayName:
+      type: string
+    channel:
+      type: string
+      enum:
+        - table
+        - role
+    text:
+      type: string
+    at:
+      type: string
+      format: date-time
+
+MessageList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Message'
+    nextCursor:
+      type: string
+
+VoteRequest:
+  type: object
+  description: |
+    Accusation vote in the hidden-saboteur endgame (FR-27). Public evidence
+    plus secret objectives; nothing is masked.
+  required:
+    - accusedPlayerId
+  properties:
+    accusedPlayerId:
+      $ref: common.yaml#/ULID
+    reason:
+      type: string
+
+VoteTally:
+  type: object
+  required:
+    - runId
+    - votesCast
+    - eligible
+    - tally
+    - revealed
+  properties:
+    runId:
+      $ref: common.yaml#/ULID
+    votesCast:
+      type: integer
+      minimum: 0
+    eligible:
+      type: integer
+      minimum: 0
+    tally:
+      type: array
+      items:
+        type: object
+        required:
+          - playerId
+          - votes
+        properties:
+          playerId:
+            $ref: common.yaml#/ULID
+          votes:
+            type: integer
+            minimum: 0
+    revealAt:
+      type: string
+      format: date-time
+      description: Scheduled timed reveal, when the module uses one.
+    revealed:
+      type: boolean

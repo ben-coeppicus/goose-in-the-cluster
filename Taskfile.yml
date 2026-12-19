@@ -38,6 +38,11 @@ tasks:
     cmds:
       - task: tool:embed
 
+  generate:
+    desc: Regenerate API clients from the OpenAPI spec (Go + TypeScript)
+    cmds:
+      - task: api:generate
+
   test:
     desc: Run Go unit tests
     cmds:

@@ -1,0 +1,189 @@
+# Auth & identity: join-code exchange, host key exchange, view tokens,
+# optional OIDC login. Token storage is the client's job (OS keychain, FR-89).
+
+/auth/config:
+  get:
+    operationId: getAuthConfig
+    summary: Public auth configuration of this operator
+    description: Tells the join screen whether identity is local or OIDC (FR-83).
+    tags:
+      - auth
+    security: []
+    responses:
+      '200':
+        description: Auth configuration.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/auth.yaml#/AuthConfig
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/auth/join:
+  post:
+    operationId: joinSession
+    summary: Exchange a session code for a player token
+    description: |
+      Join via session code/link (FR-85). Passing a remembered `playerId`
+      re-attaches a held seat with state and role intact (FR-77).
+    tags:
+      - auth
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/auth.yaml#/JoinRequest
+    responses:
+      '200':
+        description: Player token and seated player.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/auth.yaml#/TokenResponse
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/auth/host:
+  post:
+    operationId: authenticateHost
+    summary: Exchange the host key for a host token
+    description: The goose CLI receives the host key at operator deploy.
+    tags:
+      - auth
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/auth.yaml#/HostAuthRequest
+    responses:
+      '200':
+        description: Host token.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/auth.yaml#/TokenResponse
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/auth/tokens:
+  post:
+    operationId: createViewToken
+    summary: Issue a read-only view token (host)
+    description: For goose-stage on the big TV and read-only spectators (FR-48/95).
+    tags:
+      - auth
+    x-principal: host
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/auth.yaml#/ViewTokenRequest
+    responses:
+      '201':
+        description: View token created.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/auth.yaml#/TokenResponse
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/auth/token:
+  delete:
+    operationId: revokeToken
+    summary: Revoke the presented token
+    tags:
+      - auth
+    responses:
+      '204':
+        description: Token revoked.
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/auth/oidc/login:
+  get:
+    operationId: oidcLogin
+    summary: Start the optional OIDC login flow
+    description: |
+      Only available when the operator is configured with an OIDC provider
+      (FR-83). Redirects to the provider; the callback lands on
+      /auth/oidc/callback.
+    tags:
+      - auth
+    security: []
+    responses:
+      '200':
+        description: |
+          For native/CLI clients (Accept: application/json): the authorization
+          URL to open in a browser instead of a redirect.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/auth.yaml#/OidcLoginRedirect
+      '302':
+        description: Redirect to the OIDC provider.
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/auth/oidc/callback:
+  get:
+    operationId: oidcCallback
+    summary: OIDC callback — completes login and seats the player
+    tags:
+      - auth
+    security: []
+    parameters:
+      - name: code
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: state
+        in: query
+        required: true
+        schema:
+          type: string
+    responses:
+      '200':
+        description: |
+          For native/CLI clients (Accept: application/json): the player token
+          directly instead of a redirect.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/auth.yaml#/TokenResponse
+      '302':
+        description: Redirect back to the app with the session established.
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

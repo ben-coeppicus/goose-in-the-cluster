@@ -1,0 +1,525 @@
+# Modules & content area (FR-37/40/45/46): repo-based content sources, the
+# module catalog, example companies, roles, and mastery badges.
+
+ContentSource:
+  type: object
+  description: A repository goose loads content from (FR-46).
+  required:
+    - id
+    - repoUrl
+    - kind
+    - state
+    - moduleCount
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    repoUrl:
+      type: string
+      format: uri
+    ref:
+      type: string
+      description: Branch/tag/commit; defaults to the repo's default branch.
+    kind:
+      type: string
+      enum:
+        - official
+        - community
+    state:
+      type: string
+      enum:
+        - synced
+        - syncing
+        - error
+    lastSyncAt:
+      type: string
+      format: date-time
+    moduleCount:
+      type: integer
+      minimum: 0
+    error:
+      type: string
+
+ContentSourceRequest:
+  type: object
+  required:
+    - repoUrl
+  properties:
+    repoUrl:
+      type: string
+      format: uri
+    ref:
+      type: string
+
+ContentSourceList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/ContentSource'
+    nextCursor:
+      type: string
+
+ModuleSummary:
+  type: object
+  description: Catalog entry with everything needed to match entry requirements (FR-40).
+  required:
+    - slug
+    - title
+    - companySlug
+    - lengthBand
+    - frames
+    - minPlayers
+    - maxPlayers
+    - difficulty
+    - recommendedRoles
+    - clusterPaths
+    - sourceId
+    - unlocked
+  properties:
+    slug:
+      $ref: common.yaml#/Slug
+    title:
+      type: string
+    tagline:
+      type: string
+    companySlug:
+      $ref: common.yaml#/Slug
+    lengthBand:
+      $ref: common.yaml#/LengthBand
+    frames:
+      type: array
+      minItems: 1
+      items:
+        $ref: common.yaml#/Frame
+    minPlayers:
+      type: integer
+      minimum: 1
+    maxPlayers:
+      type: integer
+      minimum: 1
+    difficulty:
+      $ref: common.yaml#/DifficultyRating
+    assumedKnowledge:
+      type: array
+      items:
+        type: string
+    recommendedRoles:
+      type: array
+      items:
+        $ref: common.yaml#/RoleId
+    clusterPaths:
+      type: array
+      items:
+        $ref: common.yaml#/ClusterPath
+    sourceId:
+      $ref: common.yaml#/ULID
+    unlocked:
+      type: boolean
+      description: |
+        For the requesting player. Unlock gates are gentle (FR-74);
+        introductory content is always open (FR-36).
+    unlockGate:
+      type: string
+      description: Human-readable gate when locked (badge, score threshold, campaign).
+    campaignSlug:
+      $ref: common.yaml#/Slug
+
+Module:
+  allOf:
+    - $ref: '#/ModuleSummary'
+    - type: object
+      required:
+        - description
+        - entryRequirements
+        - difficultyKnobs
+        - scoringWeights
+        - beats
+        - objectives
+        - hardening
+        - concepts
+      properties:
+        description:
+          type: string
+          description: Markdown.
+        entryRequirements:
+          $ref: '#/ModuleEntryRequirements'
+        difficultyKnobs:
+          $ref: run.yaml#/DifficultyKnobs
+        scoringWeights:
+          $ref: '#/ScoringWeights'
+        beats:
+          type: array
+          items:
+            $ref: '#/BeatOutline'
+        objectives:
+          type: array
+          items:
+            $ref: '#/ObjectiveDecl'
+        hardening:
+          $ref: common.yaml#/HardeningLevel
+        concepts:
+          type: array
+          description: Badge ids of the concepts this module exercises (FR-42/64).
+          items:
+            type: string
+
+ModuleEntryRequirements:
+  type: object
+  required:
+    - tools
+    - knowledge
+    - clusterPaths
+  properties:
+    tools:
+      type: array
+      description: At least one of these must be present (FR-82 readiness).
+      items:
+        type: string
+    knowledge:
+      type: array
+      items:
+        type: string
+    clusterPaths:
+      type: array
+      items:
+        $ref: common.yaml#/ClusterPath
+
+ScoringWeights:
+  type: object
+  description: |
+    Module weights over the six dimensions (FR-30/70). Weights sum to 1;
+    each dimension is scored 0–100 and multiplied by its weight.
+  required:
+    - speed
+    - correctness
+    - cost
+    - style
+    - learning
+    - teamwork
+  properties:
+    speed:
+      type: number
+      minimum: 0
+      maximum: 1
+    correctness:
+      type: number
+      minimum: 0
+      maximum: 1
+    cost:
+      type: number
+      minimum: 0
+      maximum: 1
+    style:
+      type: number
+      minimum: 0
+      maximum: 1
+    learning:
+      type: number
+      minimum: 0
+      maximum: 1
+    teamwork:
+      type: number
+      minimum: 0
+      maximum: 1
+
+BeatOutline:
+  type: object
+  required:
+    - id
+    - title
+    - kind
+  properties:
+    id:
+      type: string
+    title:
+      type: string
+    kind:
+      type: string
+      enum:
+        - scripted
+        - chaos
+        - reactive
+        - choice
+    summary:
+      type: string
+
+ObjectiveDecl:
+  type: object
+  required:
+    - id
+    - title
+    - verb
+    - verification
+    - weight
+  properties:
+    id:
+      type: string
+    title:
+      type: string
+    description:
+      type: string
+    verb:
+      $ref: common.yaml#/ObjectiveVerb
+    verification:
+      $ref: common.yaml#/VerificationMode
+    weight:
+      type: number
+      minimum: 0
+      maximum: 1
+    concepts:
+      type: array
+      items:
+        type: string
+
+ModuleList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/ModuleSummary'
+    nextCursor:
+      type: string
+
+CompanySummary:
+  type: object
+  required:
+    - slug
+    - name
+    - industry
+    - domain
+    - difficultyOrder
+  properties:
+    slug:
+      $ref: common.yaml#/Slug
+    name:
+      type: string
+    industry:
+      type: string
+    domain:
+      type: string
+      description: Teaching domain lean (FR-105).
+      enum:
+        - workloads
+        - networking
+        - security
+    difficultyOrder:
+      type: integer
+      description: Ordered progression, 1 = Featherworks (FR-105).
+    tagline:
+      type: string
+
+Company:
+  allOf:
+    - $ref: '#/CompanySummary'
+    - type: object
+      required:
+        - fiction
+        - cast
+        - applications
+        - problemCatalog
+      properties:
+        fiction:
+          type: string
+          description: Markdown — the company's story and internal politics (FR-61).
+        cast:
+          type: array
+          items:
+            $ref: '#/CastMember'
+        applications:
+          type: array
+          items:
+            $ref: '#/Application'
+        problemCatalog:
+          type: array
+          items:
+            $ref: '#/Problem'
+
+CastMember:
+  type: object
+  required:
+    - id
+    - name
+    - role
+  properties:
+    id:
+      $ref: common.yaml#/Slug
+    name:
+      type: string
+    role:
+      type: string
+      description: Role in the company fiction, not a player RoleId.
+    personality:
+      type: string
+    avatarAsset:
+      type: string
+      description: Path to the low-poly model / static fallback asset.
+
+Application:
+  type: object
+  description: A fully working, deployable service with scheduled data generators (FR-58/103).
+  required:
+    - slug
+    - name
+    - architecture
+  properties:
+    slug:
+      $ref: common.yaml#/Slug
+    name:
+      type: string
+    description:
+      type: string
+    architecture:
+      type: string
+      enum:
+        - monolith
+        - microservices
+        - event-driven
+        - mixed
+    repoPath:
+      type: string
+      description: Path under content/ where the application lives.
+
+Problem:
+  type: object
+  description: An entry of the company's problem catalog (FR-104).
+  required:
+    - id
+    - title
+    - chaosLayer
+    - severity
+  properties:
+    id:
+      $ref: common.yaml#/Slug
+    title:
+      type: string
+    summary:
+      type: string
+    chaosLayer:
+      $ref: common.yaml#/ChaosLayer
+    severity:
+      type: string
+      enum:
+        - low
+        - medium
+        - high
+
+CompanyList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/CompanySummary'
+
+RoleDefinition:
+  type: object
+  description: |
+    A launch-roster role (FR-22/23/67–69): RBAC template, four ability kinds,
+    asymmetric information, and role-based appearance (FR-60).
+  required:
+    - id
+    - title
+    - rbacTemplate
+    - abilities
+  properties:
+    id:
+      $ref: common.yaml#/RoleId
+    title:
+      type: string
+    description:
+      type: string
+    rbacTemplate:
+      type: string
+      description: Name of the predefined Role/ClusterRole template staged by the game.
+    abilities:
+      type: array
+      items:
+        $ref: '#/RoleAbility'
+    appearance:
+      type: object
+      required:
+        - modelAsset
+        - fallbackAsset
+      properties:
+        modelAsset:
+          type: string
+          description: glTF/GLB low-poly goose model for Threlte.
+        fallbackAsset:
+          type: string
+          description: Static 2D fallback (NFR-7).
+    information:
+      type: array
+      description: What this role sees that others don't (private briefings, clues, whispers).
+      items:
+        type: string
+
+RoleAbility:
+  type: object
+  required:
+    - kind
+    - name
+  properties:
+    kind:
+      type: string
+      description: The four ability kinds beyond cluster access (FR-68).
+      enum:
+        - report
+        - favor
+        - intervention
+        - shortcut
+    name:
+      type: string
+    description:
+      type: string
+    uses:
+      type: integer
+      minimum: 1
+      description: Uses per run; absent = unlimited.
+
+RoleList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/RoleDefinition'
+
+Badge:
+  type: object
+  description: A mastery badge tied to one concept of the ~56-concept map (FR-64).
+  required:
+    - id
+    - title
+    - concept
+    - domain
+  properties:
+    id:
+      $ref: common.yaml#/Slug
+    title:
+      type: string
+    concept:
+      type: string
+    domain:
+      $ref: common.yaml#/ConceptDomain
+    description:
+      type: string
+
+BadgeList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Badge'

@@ -1,0 +1,109 @@
+# Metrics area (FR-52): optional, anonymous-only usage metrics. Forced
+# yes/no choice at operator setup — no default. Destination is pluggable
+# via pkg/metrics collectors.
+
+MetricsConsent:
+  type: object
+  required:
+    - choice
+  properties:
+    choice:
+      $ref: common.yaml#/MetricsChoice
+    chosenAt:
+      type: string
+      format: date-time
+    chosenBy:
+      type: string
+      description: Host player ULID who answered the forced choice.
+
+MetricsConsentRequest:
+  type: object
+  description: |
+    The forced choice. Must be answered yes or no before play begins;
+    `unset` is not an acceptable answer.
+  required:
+    - choice
+  properties:
+    choice:
+      type: string
+      enum:
+        - 'yes'
+        - 'no'
+
+MetricsStatus:
+  type: object
+  required:
+    - enabled
+    - consent
+    - collector
+    - queued
+    - sent
+  properties:
+    enabled:
+      type: boolean
+    consent:
+      $ref: common.yaml#/MetricsChoice
+    collector:
+      type: string
+      description: Name of the plugged-in collector (pkg/metrics).
+    destination:
+      type: string
+      description: Where the collector sends; owner-configured.
+    queued:
+      type: integer
+      minimum: 0
+    sent:
+      type: integer
+      minimum: 0
+    lastSendAt:
+      type: string
+      format: date-time
+    lastError:
+      type: string
+
+MetricEvent:
+  type: object
+  description: |
+    Anonymous only — no personal identifiers (FR-52). May cover gameplay
+    events, learning signals, and setup & environment. `sessionRef` is an
+    opaque per-session random id, never a player identity.
+  required:
+    - name
+    - at
+  properties:
+    name:
+      type: string
+      example: module.completed
+    at:
+      type: string
+      format: date-time
+    sessionRef:
+      type: string
+      description: Opaque anonymous session reference.
+    properties:
+      type: object
+      additionalProperties: true
+
+MetricsBatch:
+  type: object
+  required:
+    - events
+    - sentAt
+  properties:
+    events:
+      type: array
+      minItems: 1
+      items:
+        $ref: '#/MetricEvent'
+    sentAt:
+      type: string
+      format: date-time
+
+MetricsIngestResult:
+  type: object
+  required:
+    - accepted
+  properties:
+    accepted:
+      type: integer
+      minimum: 0

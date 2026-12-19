@@ -1,0 +1,242 @@
+# Players & roles: the flock, private progression, auto-assigned roles with
+# swap requests, host role assignment, and data deletion.
+#
+# Reserved literal `me` takes precedence over {playerId} (see redocly.yaml).
+
+/players:
+  get:
+    operationId: listPlayers
+    summary: The flock — seats, roles, connection state
+    tags:
+      - players
+    responses:
+      '200':
+        description: All seated players, including held seats (FR-77).
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/PlayerList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/players/me:
+  get:
+    operationId: getMe
+    summary: My private player state
+    description: |
+      Career, badges, secret objectives, role abilities, personal bests
+      (FR-69/84). Only ever returned to the owning player token.
+    tags:
+      - players
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: The private player projection.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/PlayerPrivate
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  patch:
+    operationId: updateMe
+    summary: Update my display name or language
+    tags:
+      - players
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/players.yaml#/PlayerPatch
+    responses:
+      '200':
+        description: Updated private player state.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/PlayerPrivate
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  delete:
+    operationId: deleteMyData
+    summary: Delete my data from this operator
+    description: Minimal retention, user-deletable (FR-90). Releases the seat.
+    tags:
+      - players
+    responses:
+      '200':
+        description: Data deleted.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/DataDeletionResult
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/players/me/briefing:
+  get:
+    operationId: getMyBriefing
+    summary: My private role briefing and whispers
+    description: Asymmetric role information (FR-69).
+    tags:
+      - players
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: The briefing.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/Briefing
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/players/me/career:
+  get:
+    operationId: exportMyProgression
+    summary: Export my progression for local persistence
+    description: |
+      The background process fetches this and merges it into the local-bound
+      profile so career, badges, and scores survive session teardown (FR-84).
+    tags:
+      - players
+    responses:
+      '200':
+        description: Progression export.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/ProgressionExport
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/players/me/role-request:
+  post:
+    operationId: requestRoleSwap
+    summary: Request a role swap
+    description: |
+      Roles are auto-assigned and balanced on join; this requests a change.
+      The host resolves via PUT /players/{playerId}/role.
+    tags:
+      - players
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/players.yaml#/RoleSwapRequest
+    responses:
+      '201':
+        description: Swap request recorded.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/RoleRequest
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/players/role-requests:
+  get:
+    operationId: listRoleRequests
+    summary: Pending role swap requests (host)
+    tags:
+      - players
+    x-principal: host
+    responses:
+      '200':
+        description: Swap requests.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/RoleRequestList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/players/{playerId}:
+  get:
+    operationId: getPlayer
+    summary: Public view of a player
+    tags:
+      - players
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/PlayerId
+    responses:
+      '200':
+        description: The public player projection.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/Player
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/players/{playerId}/role:
+  put:
+    operationId: setPlayerRole
+    summary: Assign or change a player's role (host)
+    description: |
+      Resolves swap requests and rebalances the flock. The cluster enforces
+      the role's RBAC rights (FR-22/67/88).
+    tags:
+      - players
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/PlayerId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/players.yaml#/RoleAssignRequest
+    responses:
+      '200':
+        description: Updated player.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/Player
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

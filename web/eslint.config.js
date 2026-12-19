@@ -12,6 +12,7 @@ export default ts.config(
 			'**/dist/**',
 			'**/.svelte-kit/**',
 			'**/src/lib/paraglide/**',
+			'**/src/gen/**',
 			'**/test-results/**',
 			'**/playwright-report/**'
 		]

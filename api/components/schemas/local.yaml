@@ -1,0 +1,110 @@
+# Local section: served ONLY by the goose background process on localhost
+# (FR-5/86), never by the operator. The background process also proxies the
+# operator API 1:1, so goose-player uses one client for both.
+
+LocalState:
+  type: object
+  required:
+    - connection
+    - gooseVersion
+  properties:
+    connection:
+      type: string
+      enum:
+        - connected
+        - reconnecting
+        - offline
+    operatorUrl:
+      type: string
+      description: Tunnel/port-forward URL of the operator (FR-86).
+    sessionCode:
+      type: string
+    sessionId:
+      $ref: common.yaml#/ULID
+    playerId:
+      $ref: common.yaml#/ULID
+    gooseVersion:
+      type: string
+    operatorVersion:
+      type: string
+
+LocalProfile:
+  type: object
+  description: |
+    The local-bound goose profile (FR-83/84): career, badges, and personal
+    bests persisted across sessions. The cluster never persists (FR-35).
+  required:
+    - career
+    - badges
+    - personalBests
+  properties:
+    displayName:
+      type: string
+    language:
+      type: string
+    career:
+      $ref: players.yaml#/Career
+    badges:
+      type: array
+      items:
+        $ref: players.yaml#/BadgeAward
+    personalBests:
+      type: array
+      items:
+        $ref: players.yaml#/PersonalBest
+    createdAt:
+      type: string
+      format: date-time
+    updatedAt:
+      type: string
+      format: date-time
+
+LocalProfilePatch:
+  type: object
+  properties:
+    displayName:
+      type: string
+      minLength: 1
+      maxLength: 64
+    language:
+      type: string
+    mergeProgression:
+      $ref: players.yaml#/ProgressionExport
+      description: |
+        Session results fetched from the operator (GET /players/me/career)
+        merged into the local profile so they survive teardown (FR-84).
+
+LocalSessionRef:
+  type: object
+  description: A session this machine knows about; tokens live in the OS keychain (FR-89).
+  required:
+    - sessionId
+    - operatorUrl
+    - joinedAt
+    - lastSeenAt
+    - ended
+  properties:
+    sessionId:
+      $ref: common.yaml#/ULID
+    name:
+      type: string
+    operatorUrl:
+      type: string
+    joinedAt:
+      type: string
+      format: date-time
+    lastSeenAt:
+      type: string
+      format: date-time
+    ended:
+      type: boolean
+
+LocalSessionList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/LocalSessionRef'

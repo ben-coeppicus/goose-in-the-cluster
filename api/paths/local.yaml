@@ -1,0 +1,131 @@
+# Local section: served ONLY by the goose background process on localhost
+# (FR-5/86) — never by the operator. The background process proxies every
+# other path in this spec 1:1 to the operator, so goose-player uses one
+# client and one set of generated types for both surfaces.
+
+/local/state:
+  get:
+    operationId: getLocalState
+    summary: Background process connection state
+    tags:
+      - local
+    security: []
+    responses:
+      '200':
+        description: Connection, session, and version state.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/LocalState
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/local/readiness:
+  get:
+    operationId: getLocalReadiness
+    summary: Last local readiness report
+    description: |
+      goose checks locally that the player is ready before play (FR-6/82):
+      connection, tools, access, version compatibility.
+    tags:
+      - local
+    security: []
+    responses:
+      '200':
+        description: The readiness report.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/ReadinessReport
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  post:
+    operationId: runLocalReadiness
+    summary: Re-run local readiness checks (goose doctor)
+    tags:
+      - local
+    security: []
+    responses:
+      '200':
+        description: Fresh readiness report.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/ReadinessReport
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/local/profile:
+  get:
+    operationId: getLocalProfile
+    summary: The local-bound goose profile
+    description: Career, badges, personal bests — persisted across sessions (FR-83/84).
+    tags:
+      - local
+    security: []
+    responses:
+      '200':
+        description: The local profile.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/LocalProfile
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  put:
+    operationId: updateLocalProfile
+    summary: Update the local profile / merge session progression
+    tags:
+      - local
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/local.yaml#/LocalProfilePatch
+    responses:
+      '200':
+        description: Updated profile.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/LocalProfile
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  delete:
+    operationId: deleteLocalProfile
+    summary: Delete local data
+    description: User-deletable (FR-90). Also clears keychain tokens for this profile.
+    tags:
+      - local
+    security: []
+    responses:
+      '200':
+        description: Local data deleted.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/DataDeletionResult
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/local/sessions:
+  get:
+    operationId: listLocalSessions
+    summary: Sessions this machine knows about
+    description: Join history for seamless rejoin (FR-77); tokens stay in the OS keychain (FR-89).
+    tags:
+      - local
+    security: []
+    responses:
+      '200':
+        description: Known sessions.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/LocalSessionList
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

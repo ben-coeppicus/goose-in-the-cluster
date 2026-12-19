@@ -1,0 +1,104 @@
+# Metrics: forced consent choice, collector status, and the reference
+# collector ingest endpoint (FR-52).
+
+/metrics/consent:
+  get:
+    operationId: getMetricsConsent
+    summary: Current metrics consent state
+    tags:
+      - metrics
+    responses:
+      '200':
+        description: Consent state; `unset` blocks play.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/metrics.yaml#/MetricsConsent
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  put:
+    operationId: setMetricsConsent
+    summary: Answer the forced metrics choice (host)
+    description: |
+      Must be answered yes or no before play begins — no default (FR-52).
+      May be revisited later; changing to `no` stops collection immediately.
+    tags:
+      - metrics
+    x-principal: host
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/metrics.yaml#/MetricsConsentRequest
+    responses:
+      '200':
+        description: Consent recorded.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/metrics.yaml#/MetricsConsent
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/metrics/status:
+  get:
+    operationId: getMetricsStatus
+    summary: Collector status (host)
+    tags:
+      - metrics
+    x-principal: host
+    responses:
+      '200':
+        description: Collector, queue, and last-send state.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/metrics.yaml#/MetricsStatus
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/metrics/events:
+  post:
+    operationId: ingestMetrics
+    summary: Reference collector ingest endpoint
+    description: |
+      The shape a pluggable destination may implement (pkg/metrics). The
+      operator's default collector POSTs anonymous batches here when the
+      owner plugs this endpoint in as the destination. Deployments MUST
+      protect it with the collector key; payloads are anonymous only.
+    tags:
+      - metrics
+    security:
+      - collectorKey: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/metrics.yaml#/MetricsBatch
+    responses:
+      '202':
+        description: Batch accepted.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/metrics.yaml#/MetricsIngestResult
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

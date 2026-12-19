@@ -12,9 +12,15 @@
 		"./package.json": "./package.json"
 	},
 	"scripts": {
+		"generate": "openapi-typescript ../../../api/dist/openapi.yaml -o src/gen/schema.ts",
 		"check": "tsc --noEmit"
 	},
+	"dependencies": {
+		"eventsource": "catalog:",
+		"openapi-fetch": "catalog:"
+	},
 	"devDependencies": {
+		"openapi-typescript": "catalog:",
 		"typescript": "catalog:"
 	}
 }

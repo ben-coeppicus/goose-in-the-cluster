@@ -1,0 +1,428 @@
+# Live game events (FR-53): one SSE stream per session. Every message is a
+# JSON Event envelope; the SSE `id:` field equals `Event.id` (a ULID) so
+# Last-Event-ID resume works. Payloads form a discriminated union on `type`.
+#
+# Visibility: the stream filters by the authenticated principal. `role`
+# events reach only matching-role players; `player` events only the
+# addressed player. View tokens (goose-stage) receive public events only.
+
+EventType:
+  type: string
+  enum:
+    - session.phase
+    - session.ended
+    - player.joined
+    - player.left
+    - player.role
+    - story.beat
+    - story.narrator
+    - chaos.incident
+    - chaos.tier
+    - goose.defeated
+    - objective.progress
+    - objective.verified
+    - score.update
+    - cluster.vitals
+    - cluster.staging
+    - table.message
+    - declaration.new
+    - vote.update
+    - hint.available
+    - debrief.ready
+    - run.phase
+
+Event:
+  type: object
+  required:
+    - id
+    - type
+    - time
+    - visibility
+    - payload
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    type:
+      $ref: '#/EventType'
+    time:
+      type: string
+      format: date-time
+    runId:
+      $ref: common.yaml#/ULID
+    visibility:
+      $ref: common.yaml#/EventVisibility
+    roleId:
+      $ref: common.yaml#/RoleId
+      description: Set when visibility is `role`.
+    playerId:
+      $ref: common.yaml#/ULID
+      description: Set when visibility is `player`.
+    payload:
+      oneOf:
+        - $ref: '#/SessionPhasePayload'
+        - $ref: '#/SessionEndedPayload'
+        - $ref: '#/PlayerJoinedPayload'
+        - $ref: '#/PlayerLeftPayload'
+        - $ref: '#/PlayerRolePayload'
+        - $ref: '#/StoryBeatPayload'
+        - $ref: '#/NarratorPayload'
+        - $ref: '#/ChaosIncidentPayload'
+        - $ref: '#/ChaosTierPayload'
+        - $ref: '#/GooseDefeatedPayload'
+        - $ref: '#/ObjectiveProgressPayload'
+        - $ref: '#/ObjectiveVerifiedPayload'
+        - $ref: '#/ScoreUpdatePayload'
+        - $ref: '#/VitalsPayload'
+        - $ref: '#/StagingPayload'
+        - $ref: '#/TableMessagePayload'
+        - $ref: '#/DeclarationPayload'
+        - $ref: '#/VoteUpdatePayload'
+        - $ref: '#/HintAvailablePayload'
+        - $ref: '#/DebriefReadyPayload'
+        - $ref: '#/RunPhasePayload'
+      discriminator:
+        propertyName: type
+        mapping:
+          session.phase: '#/SessionPhasePayload'
+          session.ended: '#/SessionEndedPayload'
+          player.joined: '#/PlayerJoinedPayload'
+          player.left: '#/PlayerLeftPayload'
+          player.role: '#/PlayerRolePayload'
+          story.beat: '#/StoryBeatPayload'
+          story.narrator: '#/NarratorPayload'
+          chaos.incident: '#/ChaosIncidentPayload'
+          chaos.tier: '#/ChaosTierPayload'
+          goose.defeated: '#/GooseDefeatedPayload'
+          objective.progress: '#/ObjectiveProgressPayload'
+          objective.verified: '#/ObjectiveVerifiedPayload'
+          score.update: '#/ScoreUpdatePayload'
+          cluster.vitals: '#/VitalsPayload'
+          cluster.staging: '#/StagingPayload'
+          table.message: '#/TableMessagePayload'
+          declaration.new: '#/DeclarationPayload'
+          vote.update: '#/VoteUpdatePayload'
+          hint.available: '#/HintAvailablePayload'
+          debrief.ready: '#/DebriefReadyPayload'
+          run.phase: '#/RunPhasePayload'
+
+SessionPhasePayload:
+  type: object
+  required:
+    - type
+    - phase
+  properties:
+    type:
+      type: string
+      enum:
+        - session.phase
+    phase:
+      $ref: common.yaml#/SessionPhase
+
+SessionEndedPayload:
+  type: object
+  required:
+    - type
+    - reason
+  properties:
+    type:
+      type: string
+      enum:
+        - session.ended
+    reason:
+      type: string
+
+PlayerJoinedPayload:
+  type: object
+  required:
+    - type
+    - player
+  properties:
+    type:
+      type: string
+      enum:
+        - player.joined
+    player:
+      $ref: players.yaml#/PlayerSummary
+
+PlayerLeftPayload:
+  type: object
+  required:
+    - type
+    - player
+  properties:
+    type:
+      type: string
+      enum:
+        - player.left
+    player:
+      $ref: players.yaml#/PlayerSummary
+
+PlayerRolePayload:
+  type: object
+  required:
+    - type
+    - player
+    - role
+  properties:
+    type:
+      type: string
+      enum:
+        - player.role
+    player:
+      $ref: players.yaml#/PlayerSummary
+    role:
+      $ref: common.yaml#/RoleId
+
+StoryBeatPayload:
+  type: object
+  required:
+    - type
+    - beat
+    - narration
+  properties:
+    type:
+      type: string
+      enum:
+        - story.beat
+    beat:
+      $ref: story.yaml#/Beat
+    narration:
+      $ref: story.yaml#/NarratorLine
+
+NarratorPayload:
+  type: object
+  description: A narrator line — public taunts or private role whispers (FR-69).
+  required:
+    - type
+    - line
+  properties:
+    type:
+      type: string
+      enum:
+        - story.narrator
+    line:
+      $ref: story.yaml#/NarratorLine
+
+ChaosIncidentPayload:
+  type: object
+  required:
+    - type
+    - incidentId
+    - layer
+    - title
+    - severity
+  properties:
+    type:
+      type: string
+      enum:
+        - chaos.incident
+    incidentId:
+      $ref: common.yaml#/Slug
+    layer:
+      $ref: common.yaml#/ChaosLayer
+    title:
+      type: string
+    severity:
+      type: string
+      enum:
+        - low
+        - medium
+        - high
+    targetRef:
+      type: string
+      description: namespace/kind/name of the targeted resource, when public.
+
+ChaosTierPayload:
+  type: object
+  required:
+    - type
+    - tier
+    - budgetRemaining
+  properties:
+    type:
+      type: string
+      enum:
+        - chaos.tier
+    tier:
+      type: integer
+      minimum: 1
+      maximum: 5
+    budgetRemaining:
+      type: integer
+      minimum: 0
+      maximum: 100
+
+GooseDefeatedPayload:
+  type: object
+  description: Counterplay defeated the goose — the story shifts to its finale (FR-21).
+  required:
+    - type
+    - finaleBeatId
+  properties:
+    type:
+      type: string
+      enum:
+        - goose.defeated
+    finaleBeatId:
+      type: string
+
+ObjectiveProgressPayload:
+  type: object
+  required:
+    - type
+    - objectiveId
+    - progress
+    - state
+  properties:
+    type:
+      type: string
+      enum:
+        - objective.progress
+    objectiveId:
+      type: string
+    progress:
+      type: number
+      minimum: 0
+      maximum: 100
+    state:
+      $ref: common.yaml#/ObjectiveState
+
+ObjectiveVerifiedPayload:
+  type: object
+  required:
+    - type
+    - objectiveId
+    - evidence
+  properties:
+    type:
+      type: string
+      enum:
+        - objective.verified
+    objectiveId:
+      type: string
+    evidence:
+      type: array
+      items:
+        type: string
+
+ScoreUpdatePayload:
+  type: object
+  required:
+    - type
+    - scoreboard
+  properties:
+    type:
+      type: string
+      enum:
+        - score.update
+    scoreboard:
+      $ref: objectives.yaml#/Scoreboard
+
+VitalsPayload:
+  type: object
+  required:
+    - type
+    - vitals
+  properties:
+    type:
+      type: string
+      enum:
+        - cluster.vitals
+    vitals:
+      $ref: cluster.yaml#/Vitals
+
+StagingPayload:
+  type: object
+  required:
+    - type
+    - job
+  properties:
+    type:
+      type: string
+      enum:
+        - cluster.staging
+    job:
+      $ref: cluster.yaml#/StagingJob
+
+TableMessagePayload:
+  type: object
+  required:
+    - type
+    - message
+  properties:
+    type:
+      type: string
+      enum:
+        - table.message
+    message:
+      $ref: story.yaml#/Message
+
+DeclarationPayload:
+  type: object
+  required:
+    - type
+    - declaration
+  properties:
+    type:
+      type: string
+      enum:
+        - declaration.new
+    declaration:
+      $ref: story.yaml#/Declaration
+
+VoteUpdatePayload:
+  type: object
+  required:
+    - type
+    - tally
+  properties:
+    type:
+      type: string
+      enum:
+        - vote.update
+    tally:
+      $ref: story.yaml#/VoteTally
+
+HintAvailablePayload:
+  type: object
+  required:
+    - type
+    - hintId
+  properties:
+    type:
+      type: string
+      enum:
+        - hint.available
+    hintId:
+      $ref: common.yaml#/ULID
+    objectiveId:
+      type: string
+
+DebriefReadyPayload:
+  type: object
+  required:
+    - type
+    - runId
+  properties:
+    type:
+      type: string
+      enum:
+        - debrief.ready
+    runId:
+      $ref: common.yaml#/ULID
+
+RunPhasePayload:
+  type: object
+  required:
+    - type
+    - runId
+    - phase
+  properties:
+    type:
+      type: string
+      enum:
+        - run.phase
+    runId:
+      $ref: common.yaml#/ULID
+    phase:
+      $ref: common.yaml#/RunPhase

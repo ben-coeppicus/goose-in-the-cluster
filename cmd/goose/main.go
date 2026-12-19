@@ -4,7 +4,7 @@ package main
 import (
 	"os"
 
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/cli"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cli"
 )
 
 func main() {

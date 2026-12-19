@@ -1,0 +1,11 @@
+# Server interface for the operator (chi), part of the api feature.
+# Types come from the public pkg/api package via a dot-import so there is
+# exactly one set of schema types in the module. internal/ stays private
+# (FR-54).
+package: apiserver
+output: ../internal/feature/api/server.gen.go
+generate:
+  chi-server: true
+additional-imports:
+  - alias: .
+    package: github.com/ben-coeppicus/goose-in-the-cluster/pkg/api

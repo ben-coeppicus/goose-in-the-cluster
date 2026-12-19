@@ -1,0 +1,346 @@
+# Runs: one playthrough of a module. Host-started; the solo player is their
+# own host. Host controls implement FR-49 (pause, skip, tune, help).
+
+/runs:
+  post:
+    operationId: startRun
+    summary: Start a module run (host)
+    description: |
+      Picks the module, frame, and difficulty knobs. Roles are auto-assigned
+      and balanced across the seated flock; players may request swaps.
+      Fails with 409 while another run is active, or while metrics consent
+      is still `unset` (FR-52).
+    tags:
+      - runs
+    x-principal: host
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/run.yaml#/RunStartRequest
+    responses:
+      '201':
+        description: Run created; staging begins.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/Run
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  get:
+    operationId: listRuns
+    summary: Run history of this session
+    tags:
+      - runs
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+      - name: phase
+        in: query
+        description: Filter by phase; use `phase=adventure&limit=1` to find the active run.
+        schema:
+          $ref: ../components/schemas/common.yaml#/RunPhase
+    responses:
+      '200':
+        description: A page of runs, newest first.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/RunList
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}:
+  get:
+    operationId: getRun
+    summary: Full run state
+    description: |
+      Objectives, scoreboard, chaos state, and current beat. Secret
+      objectives are included only for the owning player or the host.
+    tags:
+      - runs
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: The run.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/Run
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/pause:
+  post:
+    operationId: pauseRun
+    summary: Pause the run (host)
+    description: Freezes the story clock and chaos; the cluster keeps running (FR-49).
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    responses:
+      '200':
+        description: Run paused.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/Run
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/resume:
+  post:
+    operationId: resumeRun
+    summary: Resume a paused run (host)
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    responses:
+      '200':
+        description: Run resumed.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/Run
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/advance:
+  post:
+    operationId: advanceRun
+    summary: Skip a beat or jump a phase (host)
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/run.yaml#/RunAdvanceRequest
+    responses:
+      '200':
+        description: Run advanced.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/Run
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/chaos:
+  post:
+    operationId: tuneChaos
+    summary: Tune the chaos budget, tier, or director (host)
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/run.yaml#/ChaosTuneRequest
+    responses:
+      '200':
+        description: Updated run with the new chaos state.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/Run
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/assist:
+  post:
+    operationId: assistFlock
+    summary: Help a struggling flock (host)
+    description: Delivers extra hints or a narrator nudge (FR-49).
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/run.yaml#/AssistRequest
+    responses:
+      '202':
+        description: Assist delivered to the story engine.
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/reset:
+  post:
+    operationId: resetRun
+    summary: Full reset — clean slate (host)
+    description: |
+      Every scenario starts from a clean slate; anything goes (FR-13).
+      Wipes the play area and restages the module from scratch.
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    responses:
+      '202':
+        description: Reset started.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/ResetResult
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/debrief:
+  get:
+    operationId: getDebrief
+    summary: Debrief report, per flock or per player (JSON or Markdown)
+    description: Exportable after-action review (FR-50); no hard fail (FR-34).
+    tags:
+      - runs
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+      - name: scope
+        in: query
+        schema:
+          type: string
+          enum:
+            - flock
+            - player
+          default: flock
+      - name: playerId
+        in: query
+        description: Required when scope=player and the requester is the host.
+        schema:
+          $ref: ../components/schemas/common.yaml#/ULID
+      - name: format
+        in: query
+        schema:
+          type: string
+          enum:
+            - json
+            - md
+          default: json
+    responses:
+      '200':
+        description: The debrief.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/Debrief
+          text/markdown:
+            schema:
+              type: string
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/replay:
+  get:
+    operationId: getReplay
+    summary: Reconstructable replay audit trail
+    description: Every run leaves a replay reconstructable at debrief (FR-32).
+    tags:
+      - runs
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+    responses:
+      '200':
+        description: A page of the trail, in sequence order.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/ReplayTrail
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

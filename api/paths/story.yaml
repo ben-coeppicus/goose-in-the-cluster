@@ -1,0 +1,314 @@
+# Story & events: the single SSE stream plus story state, declarations,
+# hints, table talk, and the saboteur endgame vote.
+
+/events:
+  get:
+    operationId: streamEvents
+    summary: Live game events (server-sent events)
+    description: |
+      One stream per session (FR-53). Each SSE message's `data:` is a JSON
+      `Event` envelope; the SSE `id:` field equals `Event.id`. Reconnect with
+      `Last-Event-ID` to resume from the buffer.
+
+      The stream is filtered by principal: view tokens receive public events
+      only; role/player events reach only their audience. Browser
+      `EventSource` cannot send Authorization headers, so a short-lived
+      token may be passed as `?token=` instead (localhost/tunnel exposure
+      only — FR-86).
+    tags:
+      - story
+    parameters:
+      - name: topics
+        in: query
+        description: |
+          Comma-separated event types or prefixes (e.g. `story.,chaos.`).
+          Omit for everything the principal may see.
+        style: form
+        explode: false
+        schema:
+          type: array
+          items:
+            type: string
+      - name: token
+        in: query
+        description: Bearer token alternative for browser EventSource clients.
+        schema:
+          type: string
+      - $ref: ../components/parameters/common.yaml#/LastEventId
+    responses:
+      '200':
+        description: An SSE stream of Event envelopes.
+        content:
+          text/event-stream:
+            schema:
+              $ref: ../components/schemas/events.yaml#/Event
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/story:
+  get:
+    operationId: getStoryState
+    summary: Current story state — beat, narration, narrator mood
+    tags:
+      - story
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: Story state.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/StoryState
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/declarations:
+  post:
+    operationId: createDeclaration
+    summary: Declare a finding, deduction, accusation, or choice
+    description: |
+      Player-provided information steers the story (FR-17); reality verifies
+      the work, declarations never earn points alone (FR-31).
+    tags:
+      - story
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/story.yaml#/DeclarationRequest
+    responses:
+      '201':
+        description: Declaration recorded; the story engine reacts.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/Declaration
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  get:
+    operationId: listDeclarations
+    summary: Declarations made during the run
+    tags:
+      - story
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+    responses:
+      '200':
+        description: A page of declarations.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/DeclarationList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/hints:
+  post:
+    operationId: requestHint
+    summary: Ask the guide goose for a hint
+    description: Hints on tap (FR-43); directness follows the adaptive narrator (FR-59).
+    tags:
+      - story
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/story.yaml#/HintRequest
+    responses:
+      '201':
+        description: A hint.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/Hint
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  get:
+    operationId: listHints
+    summary: Hints received so far
+    tags:
+      - story
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    responses:
+      '200':
+        description: Hints for the requesting player.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/HintList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/messages:
+  post:
+    operationId: postMessage
+    summary: Table talk — post a chat message
+    tags:
+      - story
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/story.yaml#/MessageRequest
+    responses:
+      '201':
+        description: Message posted; broadcast on the event stream.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/Message
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  get:
+    operationId: listMessages
+    summary: Table talk history
+    tags:
+      - story
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+    responses:
+      '200':
+        description: A page of messages visible to the requester.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/MessageList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/votes:
+  post:
+    operationId: castVote
+    summary: Cast an accusation vote (hidden-saboteur endgame)
+    tags:
+      - story
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/story.yaml#/VoteRequest
+    responses:
+      '200':
+        description: Vote recorded; updated tally.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/VoteTally
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  get:
+    operationId: getVoteTally
+    summary: Current accusation tally
+    tags:
+      - story
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    responses:
+      '200':
+        description: The tally.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/VoteTally
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/reveal:
+  post:
+    operationId: revealSaboteur
+    summary: Trigger the timed reveal (host)
+    description: Endgames mix accusation vote, objective race, and timed reveal (FR-27).
+    tags:
+      - story
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    responses:
+      '200':
+        description: Reveal executed; the story shifts to its finale.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/VoteTally
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

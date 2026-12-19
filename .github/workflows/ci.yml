@@ -9,6 +9,44 @@ permissions:
   contents: read
 
 jobs:
+  api:
+    name: API spec & codegen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.x"
+
+      - uses: arduino/setup-task@v2
+        with:
+          version: 3.55.0
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install web dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: web
+
+      - name: Lint the OpenAPI sources
+        run: task api:lint
+
+      - name: Regenerate clients
+        run: task generate
+
+      - name: Generated code must be committed (no drift)
+        run: task api:check
+
   go:
     name: Go
     runs-on: ubuntu-latest

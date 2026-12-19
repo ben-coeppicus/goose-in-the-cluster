@@ -1,0 +1,274 @@
+# Shared primitives and enums used across all eight resource areas.
+
+ULID:
+  type: string
+  pattern: '^[0-9A-HJKMNP-TV-Z]{26}$'
+  description: |
+    ULID identifier for runtime entities (session, run, player, event, job).
+    Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+  example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+
+Slug:
+  type: string
+  pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+  description: Stable content identifier (modules, companies, roles, badges).
+  example: the-night-outage
+
+SessionPhase:
+  type: string
+  description: |
+    Lifecycle phase of the session. Mirrors the active run's phase while one
+    is running; `lobby` before the first run and between runs.
+  enum:
+    - lobby
+    - staging
+    - brief
+    - adventure
+    - reckoning
+    - debrief
+    - reset
+    - ended
+
+RunPhase:
+  type: string
+  description: |
+    The session arc of one module playthrough (core-gameplay.md):
+    staging → brief → adventure → reckoning → debrief → ended.
+  enum:
+    - staging
+    - brief
+    - adventure
+    - reckoning
+    - debrief
+    - ended
+
+Frame:
+  type: string
+  description: One of the five competitive frames (FR-26).
+  enum:
+    - coop
+    - saboteur
+    - parallel
+    - race
+    - mastery
+
+LengthBand:
+  type: string
+  description: Module length band (FR-39).
+  enum:
+    - short
+    - medium
+    - long
+    - epic
+    - capstone
+
+ClusterPath:
+  type: string
+  description: How the play cluster came to be (FR-8).
+  enum:
+    - byo
+    - provisioned
+
+HardeningLevel:
+  type: string
+  description: |
+    Cluster hardening chosen per module to match what it teaches (FR-80).
+  enum:
+    - relaxed
+    - standard
+    - hardened
+
+DifficultyRating:
+  type: string
+  description: Overall difficulty rating of a module (FR-40).
+  enum:
+    - gentle
+    - standard
+    - spicy
+    - brutal
+
+ScoringDimension:
+  type: string
+  description: The six scoring dimensions, each scored 0–100 (FR-30, FR-70).
+  enum:
+    - speed
+    - correctness
+    - cost
+    - style
+    - learning
+    - teamwork
+
+ChaosLayer:
+  type: string
+  description: The four layers the chaos goose reaches (FR-19).
+  enum:
+    - workload
+    - infrastructure
+    - security
+    - misinformation
+
+RoleId:
+  type: string
+  description: Launch role roster (FR-23).
+  enum:
+    - sre
+    - developer
+    - security
+    - observability
+    - network
+    - release
+    - lead
+    - intern
+
+GooseRank:
+  type: string
+  description: Career ranks from Intern up to Chief Goose (FR-72).
+  enum:
+    - intern-goose
+    - gosling
+    - goose
+    - senior-goose
+    - staff-goose
+    - principal-goose
+    - chief-goose
+
+ConceptDomain:
+  type: string
+  description: Curriculum domains of the concept/mastery-badge map (FR-64).
+  enum:
+    - workloads
+    - networking
+    - storage
+    - security
+    - observability
+    - ci-cd
+    - architecture
+
+DeclarationKind:
+  type: string
+  description: Player-provided information that steers the story (FR-17).
+  enum:
+    - finding
+    - deduction
+    - accusation
+    - choice
+
+ObjectiveState:
+  type: string
+  description: |
+    Objectives are scored, never pass/fail (FR-34). `verified` means the
+    monitoring authority confirmed real cluster state (FR-31).
+  enum:
+    - pending
+    - active
+    - verified
+    - partial
+    - missed
+
+ObjectiveVerb:
+  type: string
+  description: The four player verbs (core-gameplay.md).
+  enum:
+    - investigate
+    - fix
+    - build
+    - harden
+
+VerificationMode:
+  type: string
+  description: |
+    How an objective is verified. Monitoring is the scoring authority;
+    declarations alone never earn points (FR-31).
+  enum:
+    - monitoring
+    - declaration
+    - hybrid
+
+ConnectionState:
+  type: string
+  description: |
+    A disconnected player's seat, state, and role are held for seamless
+    auto-rejoin (FR-77).
+  enum:
+    - online
+    - away
+    - disconnected
+
+VitalsHealth:
+  type: string
+  description: |
+    Colorblind-safe health states (NFR-1): always paired with text labels,
+    never color alone.
+  enum:
+    - healthy
+    - degraded
+    - critical
+    - unknown
+
+MetricsChoice:
+  type: string
+  description: |
+    Forced choice at operator setup — no default; `unset` blocks play
+    (FR-52).
+  enum:
+    - unset
+    - 'yes'
+    - 'no'
+
+IdentityMode:
+  type: string
+  description: Local-bound identity by default; optional OIDC (FR-83).
+  enum:
+    - local
+    - oidc
+
+EventVisibility:
+  type: string
+  description: |
+    Who may receive an event. `role` events go only to players holding the
+    matching role; `player` events only to the addressed player. The stream
+    filters by the authenticated principal — nothing secret leaks to the
+    read-only stage.
+  enum:
+    - public
+    - role
+    - player
+
+StagingJobState:
+  type: string
+  enum:
+    - pending
+    - running
+    - succeeded
+    - failed
+
+NarratorMood:
+  type: string
+  description: |
+    Adaptive narrator voice (FR-59): warm and clear when calm, increasingly
+    cryptic and taunting as pressure rises — never false (FR-65).
+  enum:
+    - calm
+    - wry
+    - cryptic
+    - taunting
+    - chaotic
+
+NarratorTone:
+  type: string
+  enum:
+    - warm
+    - dry
+    - cryptic
+    - taunting
+
+Principal:
+  type: string
+  description: |
+    The three bearer-token principals. Player tokens act as a seated player;
+    host tokens additionally carry host controls (FR-47/49); view tokens are
+    read-only (goose-stage, spectators — FR-48/95).
+  enum:
+    - player
+    - host
+    - view

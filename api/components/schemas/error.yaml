@@ -1,0 +1,29 @@
+type: object
+description: |
+  Uniform error body for all non-2xx responses. `code` is stable and
+  machine-readable; `message` is human-readable (English, not localized).
+required:
+  - code
+  - message
+properties:
+  code:
+    type: string
+    description: Machine-readable error code (e.g. `seat-taken`, `consent-required`).
+    example: objective-not-found
+  message:
+    type: string
+    description: Human-readable error message.
+  details:
+    type: array
+    description: Field-level detail, present on validation errors.
+    items:
+      type: object
+      required:
+        - reason
+      properties:
+        field:
+          type: string
+          description: JSON path of the offending field, when applicable.
+        reason:
+          type: string
+          description: Why the field or request was rejected.

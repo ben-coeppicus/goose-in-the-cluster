@@ -1,0 +1,326 @@
+# Players & roles area (FR-22–24, FR-67–74, FR-77, FR-84): seats held for
+# rejoin, auto-assigned roles with swap requests, operator-held progression
+# exported back to the local profile.
+
+PlayerSummary:
+  type: object
+  required:
+    - id
+    - displayName
+    - connection
+    - seatHeld
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    displayName:
+      type: string
+    role:
+      $ref: common.yaml#/RoleId
+    connection:
+      $ref: common.yaml#/ConnectionState
+    seatHeld:
+      type: boolean
+      description: True while a disconnected player's seat is being held (FR-77).
+    avatarAsset:
+      type: string
+      description: Role-based goose model asset (FR-60).
+
+Player:
+  allOf:
+    - $ref: '#/PlayerSummary'
+    - type: object
+      required:
+        - joinedAt
+        - lastSeenAt
+        - gooseRank
+        - careerPoints
+        - isHost
+      properties:
+        joinedAt:
+          type: string
+          format: date-time
+        lastSeenAt:
+          type: string
+          format: date-time
+        gooseRank:
+          $ref: common.yaml#/GooseRank
+        careerPoints:
+          type: integer
+          minimum: 0
+        isHost:
+          type: boolean
+        badges:
+          type: array
+          items:
+            $ref: '#/BadgeAward'
+
+PlayerPrivate:
+  allOf:
+    - $ref: '#/Player'
+    - type: object
+      description: |
+        Only ever returned to the owning player (or host for adjudication).
+        Carries the asymmetric role information (FR-69) and the progression
+        the operator holds during the session (FR-84).
+      required:
+        - career
+        - secretObjectives
+        - roleAbilities
+        - personalBests
+      properties:
+        career:
+          $ref: '#/Career'
+        secretObjectives:
+          type: array
+          items:
+            $ref: '#/SecretObjective'
+        privateBriefing:
+          $ref: '#/Briefing'
+        roleAbilities:
+          type: array
+          items:
+            $ref: content.yaml#/RoleAbility
+        personalBests:
+          type: array
+          items:
+            $ref: '#/PersonalBest'
+
+Career:
+  type: object
+  required:
+    - rank
+    - points
+    - unlocks
+    - reputation
+  properties:
+    rank:
+      $ref: common.yaml#/GooseRank
+    points:
+      type: integer
+      minimum: 0
+    unlocks:
+      type: array
+      description: Unlocked module slugs and role ids (FR-35/36).
+      items:
+        type: string
+    reputation:
+      type: number
+      minimum: 0
+      description: Mentoring reputation (FR-73).
+    mentoring:
+      type: object
+      required:
+        - mentorSessions
+        - learnerSessions
+      properties:
+        mentorSessions:
+          type: integer
+          minimum: 0
+        learnerSessions:
+          type: integer
+          minimum: 0
+
+BadgeAward:
+  type: object
+  required:
+    - badgeId
+    - awardedAt
+  properties:
+    badgeId:
+      $ref: common.yaml#/Slug
+    awardedAt:
+      type: string
+      format: date-time
+    runId:
+      $ref: common.yaml#/ULID
+    evidence:
+      type: array
+      description: Verified-play evidence backing the award (FR-51).
+      items:
+        type: string
+
+PersonalBest:
+  type: object
+  required:
+    - moduleSlug
+    - score
+    - achievedAt
+  properties:
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    score:
+      type: number
+      minimum: 0
+      maximum: 100
+    achievedAt:
+      type: string
+      format: date-time
+    runId:
+      $ref: common.yaml#/ULID
+
+SecretObjective:
+  type: object
+  required:
+    - id
+    - title
+    - description
+    - progress
+    - revealed
+  properties:
+    id:
+      type: string
+    title:
+      type: string
+    description:
+      type: string
+    progress:
+      type: number
+      minimum: 0
+      maximum: 100
+    revealed:
+      type: boolean
+
+Briefing:
+  type: object
+  description: Private role briefing and narrator whispers (FR-69).
+  required:
+    - title
+    - body
+  properties:
+    title:
+      type: string
+    body:
+      type: string
+      description: Markdown, localized via Accept-Language.
+    roleNotes:
+      type: string
+    whispers:
+      type: array
+      items:
+        $ref: story.yaml#/NarratorLine
+
+PlayerPatch:
+  type: object
+  properties:
+    displayName:
+      type: string
+      minLength: 1
+      maxLength: 64
+    language:
+      type: string
+      description: Preferred narrative language (BCP-47).
+
+RoleSwapRequest:
+  type: object
+  description: |
+    Roles are auto-assigned and balanced on join; players request swaps.
+    The host resolves by assigning a role (PUT /players/{playerId}/role).
+  required:
+    - requestedRole
+  properties:
+    requestedRole:
+      $ref: common.yaml#/RoleId
+    reason:
+      type: string
+
+RoleRequest:
+  type: object
+  required:
+    - id
+    - playerId
+    - displayName
+    - requestedRole
+    - state
+    - at
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    playerId:
+      $ref: common.yaml#/ULID
+    displayName:
+      type: string
+    currentRole:
+      $ref: common.yaml#/RoleId
+    requestedRole:
+      $ref: common.yaml#/RoleId
+    reason:
+      type: string
+    state:
+      type: string
+      enum:
+        - pending
+        - approved
+        - denied
+    at:
+      type: string
+      format: date-time
+
+RoleRequestList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/RoleRequest'
+
+RoleAssignRequest:
+  type: object
+  required:
+    - role
+  properties:
+    role:
+      $ref: common.yaml#/RoleId
+
+PlayerList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Player'
+
+ProgressionExport:
+  type: object
+  description: |
+    Everything the operator holds for this player, shaped for persistence
+    back into the local-bound profile so it survives session teardown
+    (FR-84). The background process fetches this and merges it locally.
+  required:
+    - playerId
+    - exportedAt
+    - career
+    - badges
+    - personalBests
+  properties:
+    playerId:
+      $ref: common.yaml#/ULID
+    exportedAt:
+      type: string
+      format: date-time
+    career:
+      $ref: '#/Career'
+    badges:
+      type: array
+      items:
+        $ref: '#/BadgeAward'
+    personalBests:
+      type: array
+      items:
+        $ref: '#/PersonalBest'
+
+DataDeletionResult:
+  type: object
+  description: Minimal retention, user-deletable (FR-90).
+  required:
+    - deleted
+    - deletedAt
+  properties:
+    deleted:
+      type: boolean
+    deletedAt:
+      type: string
+      format: date-time

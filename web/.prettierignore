@@ -4,6 +4,7 @@ dist
 .svelte-kit
 pnpm-lock.yaml
 **/src/lib/paraglide
+**/src/gen
 **/project.inlang/cache
 test-results
 playwright-report

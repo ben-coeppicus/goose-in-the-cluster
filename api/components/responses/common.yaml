@@ -1,0 +1,43 @@
+BadRequest:
+  description: The request is malformed or fails validation.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/error.yaml
+
+Unauthorized:
+  description: Missing or invalid bearer token.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/error.yaml
+
+Forbidden:
+  description: |
+    The authenticated principal may not perform this operation (e.g. a
+    player token calling a host control, or a view token writing).
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/error.yaml
+
+NotFound:
+  description: The addressed resource does not exist.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/error.yaml
+
+Conflict:
+  description: The request conflicts with current state (e.g. a run is already active).
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/error.yaml
+
+InternalError:
+  description: Unexpected operator error.
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/error.yaml

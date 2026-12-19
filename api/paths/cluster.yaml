@@ -1,0 +1,181 @@
+# Cluster & staging (operator-side): vitals, play-area inventory, readiness,
+# dry-run preview → apply, and full reset. Provisioning lives in the CLI.
+
+/cluster/vitals:
+  get:
+    operationId: getClusterVitals
+    summary: Read-only cluster health and events
+    description: For players without their own dashboards (FR-14); colorblind-safe labels (NFR-1).
+    tags:
+      - cluster
+    responses:
+      '200':
+        description: Current vitals.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/Vitals
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/cluster/inventory:
+  get:
+    operationId: listClusterInventory
+    summary: Resources inside the isolated play area
+    tags:
+      - cluster
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+      - name: namespace
+        in: query
+        schema:
+          type: string
+    responses:
+      '200':
+        description: A page of play-area resources (FR-10).
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/InventoryList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/cluster/readiness:
+  get:
+    operationId: getClusterReadiness
+    summary: Operator-side readiness checks
+    description: Cluster reachable, credentials & permissions work, version compatible (FR-82).
+    tags:
+      - cluster
+    responses:
+      '200':
+        description: The readiness report.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/ReadinessReport
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/cluster/reset:
+  post:
+    operationId: resetCluster
+    summary: Full cluster reset (host)
+    description: |
+      Anything goes, full reset (FR-13): wipes the play area back to a clean
+      slate. The cluster is expendable.
+    tags:
+      - cluster
+    x-principal: host
+    responses:
+      '202':
+        description: Reset started.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/ResetResult
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/staging/preview:
+  post:
+    operationId: previewStaging
+    summary: Dry-run preview of what a module will touch
+    description: |
+      Mandatory BYO safeguard (FR-11, NFR-3): shows every create/modify/delete
+      before anything is connected. Returns the confirmation token required
+      by /staging/apply.
+    tags:
+      - cluster
+    x-principal: host
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/cluster.yaml#/StagingPreviewRequest
+    responses:
+      '200':
+        description: The preview.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/StagingPreview
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/staging/apply:
+  post:
+    operationId: applyStaging
+    summary: Stage the module into the play area (host)
+    description: |
+      Requires the preview's confirmation token. Staging stays inside the
+      isolated play area (FR-10) using the game's cluster-admin service
+      account (FR-12/87).
+    tags:
+      - cluster
+    x-principal: host
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/cluster.yaml#/StagingApplyRequest
+    responses:
+      '202':
+        description: Staging job started; progress arrives on the event stream.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/StagingJob
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/staging/jobs/{jobId}:
+  get:
+    operationId: getStagingJob
+    summary: Staging job status
+    tags:
+      - cluster
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/JobId
+    responses:
+      '200':
+        description: The job.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/StagingJob
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

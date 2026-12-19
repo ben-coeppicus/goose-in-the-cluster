@@ -33,6 +33,10 @@ catalog:
   prettier: ^3.10.3
   prettier-plugin-svelte: ^4.2.0
   prettier-plugin-tailwindcss: ^0.8.1
+  # OpenAPI codegen + typed client for @goose/api (FR-53).
+  openapi-typescript: ^7.0.0
+  openapi-fetch: ^0.15.0
+  eventsource: ^3.0.0
 
 minimumReleaseAgeExclude:
   - svelte@5.62.0

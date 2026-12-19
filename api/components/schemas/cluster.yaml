@@ -1,0 +1,316 @@
+# Cluster & staging area (FR-10–13, FR-16, FR-82, FR-87): operator-side
+# only. Provisioning (Pulumi/Hetzner) happens in the CLI before the operator
+# exists and is reported through the /local section.
+
+Vitals:
+  type: object
+  description: |
+    Read-only cluster health for players without their own dashboards
+    (FR-14). Statuses are colorblind-safe text labels (NFR-1).
+  required:
+    - collectedAt
+    - overall
+    - nodes
+    - workloads
+    - recentEvents
+  properties:
+    collectedAt:
+      type: string
+      format: date-time
+    overall:
+      $ref: common.yaml#/VitalsHealth
+    nodes:
+      type: array
+      items:
+        $ref: '#/NodeVital'
+    workloads:
+      type: array
+      items:
+        $ref: '#/WorkloadVital'
+    recentEvents:
+      type: array
+      items:
+        $ref: '#/ClusterEvent'
+
+NodeVital:
+  type: object
+  required:
+    - name
+    - health
+    - cpuPercent
+    - memoryPercent
+  properties:
+    name:
+      type: string
+    health:
+      $ref: common.yaml#/VitalsHealth
+    cpuPercent:
+      type: number
+      minimum: 0
+      maximum: 100
+    memoryPercent:
+      type: number
+      minimum: 0
+      maximum: 100
+    conditions:
+      type: array
+      items:
+        type: string
+
+WorkloadVital:
+  type: object
+  required:
+    - namespace
+    - kind
+    - name
+    - health
+    - readyReplicas
+    - desiredReplicas
+    - restarts
+  properties:
+    namespace:
+      type: string
+    kind:
+      type: string
+    name:
+      type: string
+    health:
+      $ref: common.yaml#/VitalsHealth
+    readyReplicas:
+      type: integer
+      minimum: 0
+    desiredReplicas:
+      type: integer
+      minimum: 0
+    restarts:
+      type: integer
+      minimum: 0
+    issues:
+      type: array
+      items:
+        type: string
+
+ClusterEvent:
+  type: object
+  required:
+    - type
+    - reason
+    - message
+    - objectRef
+    - at
+  properties:
+    type:
+      type: string
+      enum:
+        - normal
+        - warning
+    reason:
+      type: string
+    message:
+      type: string
+    objectRef:
+      type: string
+      description: namespace/kind/name of the involved object.
+    at:
+      type: string
+      format: date-time
+
+InventoryItem:
+  type: object
+  description: A resource inside the isolated play area (FR-10).
+  required:
+    - namespace
+    - kind
+    - name
+    - createdAt
+    - managedBy
+  properties:
+    namespace:
+      type: string
+    kind:
+      type: string
+    name:
+      type: string
+    createdAt:
+      type: string
+      format: date-time
+    labels:
+      type: object
+      additionalProperties:
+        type: string
+    managedBy:
+      type: string
+      enum:
+        - game
+        - player
+        - unknown
+
+InventoryList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/InventoryItem'
+    nextCursor:
+      type: string
+
+StagingPreviewRequest:
+  type: object
+  required:
+    - moduleSlug
+  properties:
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    hardening:
+      $ref: common.yaml#/HardeningLevel
+
+StagingChange:
+  type: object
+  required:
+    - action
+    - resource
+    - description
+  properties:
+    action:
+      type: string
+      enum:
+        - create
+        - modify
+        - delete
+    resource:
+      type: object
+      required:
+        - namespace
+        - kind
+        - name
+      properties:
+        namespace:
+          type: string
+        kind:
+          type: string
+        name:
+          type: string
+    description:
+      type: string
+
+StagingPreview:
+  type: object
+  description: |
+    Dry-run preview of what a module will touch before anything is connected
+    (FR-11). The confirmationToken must be echoed to apply.
+  required:
+    - moduleSlug
+    - namespaces
+    - changes
+    - confirmationToken
+    - warnings
+  properties:
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    namespaces:
+      type: array
+      description: The isolated play area namespaces staging will stay inside (FR-10).
+      items:
+        type: string
+    changes:
+      type: array
+      items:
+        $ref: '#/StagingChange'
+    confirmationToken:
+      type: string
+    warnings:
+      type: array
+      items:
+        type: string
+
+StagingApplyRequest:
+  type: object
+  required:
+    - moduleSlug
+    - confirmationToken
+  properties:
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    confirmationToken:
+      type: string
+      description: Token from the matching preview — proves the dry-run was seen.
+    hardening:
+      $ref: common.yaml#/HardeningLevel
+
+StagingJob:
+  type: object
+  required:
+    - id
+    - state
+    - moduleSlug
+    - progress
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    state:
+      $ref: common.yaml#/StagingJobState
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    startedAt:
+      type: string
+      format: date-time
+    finishedAt:
+      type: string
+      format: date-time
+    progress:
+      type: number
+      minimum: 0
+      maximum: 100
+    error:
+      type: string
+
+ReadinessCheck:
+  type: object
+  required:
+    - name
+    - passed
+    - required
+  properties:
+    name:
+      type: string
+      description: e.g. cluster-reachable, credentials-work, tool-present, version-compatible.
+    passed:
+      type: boolean
+    required:
+      type: boolean
+    detail:
+      type: string
+
+ReadinessReport:
+  type: object
+  description: Readiness checks before play (FR-6/82).
+  required:
+    - ready
+    - checkedAt
+    - checks
+  properties:
+    ready:
+      type: boolean
+    checkedAt:
+      type: string
+      format: date-time
+    checks:
+      type: array
+      items:
+        $ref: '#/ReadinessCheck'
+
+ResetResult:
+  type: object
+  required:
+    - state
+  properties:
+    state:
+      type: string
+      enum:
+        - resetting
+    runId:
+      $ref: common.yaml#/ULID
+      description: The run whose slate is being wiped, when run-scoped.

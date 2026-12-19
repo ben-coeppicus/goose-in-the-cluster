@@ -1,0 +1,85 @@
+# Sessions area (FR-75–78): one session per cluster; the operator IS the
+# session, so this is a singleton resource, not a collection.
+
+Session:
+  type: object
+  required:
+    - id
+    - phase
+    - clusterPath
+    - hardening
+    - createdAt
+    - settings
+    - metricsConsent
+    - operatorVersion
+    - playerCount
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    joinCode:
+      type: string
+      description: |
+        Visible to host and seated players only; omitted for view tokens.
+    phase:
+      $ref: common.yaml#/SessionPhase
+    clusterPath:
+      $ref: common.yaml#/ClusterPath
+    hardening:
+      $ref: common.yaml#/HardeningLevel
+    createdAt:
+      type: string
+      format: date-time
+    settings:
+      $ref: '#/SessionSettings'
+    activeRunId:
+      $ref: common.yaml#/ULID
+    metricsConsent:
+      $ref: common.yaml#/MetricsChoice
+    operatorVersion:
+      type: string
+    playerCount:
+      type: integer
+      minimum: 0
+
+SessionSettings:
+  type: object
+  properties:
+    name:
+      type: string
+      maxLength: 128
+    language:
+      type: string
+      description: Default narrative language (BCP-47) for the table.
+      default: en
+    allowSpectators:
+      type: boolean
+      description: Whether view tokens may be issued for this session.
+      default: true
+
+SessionPatch:
+  type: object
+  description: Host-editable session settings.
+  properties:
+    name:
+      type: string
+      maxLength: 128
+    language:
+      type: string
+    allowSpectators:
+      type: boolean
+
+SessionEndResult:
+  type: object
+  required:
+    - state
+    - disposeCluster
+  properties:
+    state:
+      type: string
+      enum:
+        - ending
+    disposeCluster:
+      type: boolean
+      description: |
+        True for provisioned clusters (disposed on end); false for BYO
+        (operator removed, cluster stays — FR-78).

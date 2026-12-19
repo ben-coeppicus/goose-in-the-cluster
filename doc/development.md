@@ -25,6 +25,8 @@ end; game features are not implemented yet. Design decisions live in
 | `task lint` / `task fmt` | golangci-lint run / format |
 | `task embed` | Build the web apps and refresh the embedded assets |
 | `task api:lint` / `task api:bundle` | Redocly lint / bundle the OpenAPI spec |
+| `task generate` | Regenerate API clients from the spec: Go types + client (`pkg/api`), chi server interface (`internal/feature/api`), TS types (`@goose/api`) |
+| `task api:check` | Fail if committed generated code drifted from the spec |
 | `task ci` | Everything CI runs for the Go side |
 | `task web:*` | Web workspace tasks (see web/Taskfile.yml) |
 
@@ -34,15 +36,16 @@ end; game features are not implemented yet. Design decisions live in
 |------|----------------|
 | cmd/goose | CLI entry point (FR-1) |
 | cmd/goose-operator | Operator entry point: controller-runtime manager skeleton (FR-4) |
-| internal/cli | Cobra command layer of the goose CLI (commands-only, FR-93) |
+| internal/feature/cli | Cobra command layer of the goose CLI (commands-only, FR-93) |
 | internal/platform/ | Shared modules used across binaries: config, log, buildinfo, web |
 | internal/platform/config | Viper loader: flags > GOOSE_* env > file > defaults |
 | internal/platform/log | Charm log/v2 wrapper (JSON by default) |
 | internal/platform/buildinfo | Version metadata injected via ldflags |
 | internal/platform/web | Embedded web apps: committed placeholders, generated builds (FR-7) |
-| internal/scenario, internal/feature/ | Future game logic (private) |
-| pkg/ | Future public extension surface (FR-54) |
-| api/ | Multi-file OpenAPI 3.1 source + Redocly config (FR-53) |
+| internal/feature/api | Generated chi server interface of the operator API (implements `ServerInterface`) |
+| internal/scenario, internal/feature/ | Game logic (private), organized per feature |
+| pkg/ | Public extension surface (FR-54); `pkg/api` holds the generated API types + client |
+| api/ | Multi-file OpenAPI 3.1 source + Redocly config + codegen configs (FR-53); see [api.md](api.md) |
 | test/e2e | Build-tagged (`e2e`) smoke tests |
 | tool/script | Build and embed scripts |
 | deploy/ | Future deployment manifests |
@@ -89,6 +92,7 @@ cross-builds.
 
 ## CI
 
-`.github/workflows/ci.yml` runs the Go side (lint, unit tests, build, e2e)
-and the web side (install, check, lint, test, build) on push to main and on
-pull requests.
+`.github/workflows/ci.yml` runs the API side (Redocly lint, regenerate
+clients, committed-codegen drift check), the Go side (lint, unit tests,
+build, e2e) and the web side (install, check, lint, test, build) on push to
+main and on pull requests.

@@ -1,0 +1,76 @@
+# Sessions: singleton resource — one session per cluster, the operator IS
+# the session (FR-75).
+
+/session:
+  get:
+    operationId: getSession
+    summary: Current session state
+    description: |
+      View tokens receive the public projection (no join code). Host controls
+      live in the CLI; this is the state they read (FR-95).
+    tags:
+      - session
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: The session.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/session.yaml#/Session
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  patch:
+    operationId: updateSession
+    summary: Update session settings (host)
+    tags:
+      - session
+    x-principal: host
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/session.yaml#/SessionPatch
+    responses:
+      '200':
+        description: Updated session.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/session.yaml#/Session
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/session/end:
+  post:
+    operationId: endSession
+    summary: End the session (host)
+    description: |
+      Removes the operator; a provisioned cluster is disposed (FR-78).
+      Progression is exported to local profiles before teardown (FR-84).
+    tags:
+      - session
+    x-principal: host
+    responses:
+      '202':
+        description: Teardown started.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/session.yaml#/SessionEndResult
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

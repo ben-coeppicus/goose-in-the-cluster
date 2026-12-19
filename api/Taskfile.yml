@@ -13,3 +13,31 @@ tasks:
     desc: Bundle the multi-file spec into dist/openapi.yaml
     cmds:
       - '{{.REDOCLY}} bundle openapi.yaml -o dist/openapi.yaml'
+
+  generate:go:
+    desc: Generate Go types + client (pkg/api) and chi server interface (internal/feature/api)
+    deps:
+      - bundle
+    cmds:
+      - go tool oapi-codegen --config oapi-codegen.public.yaml dist/openapi.yaml
+      - go tool oapi-codegen --config oapi-codegen.server.yaml dist/openapi.yaml
+
+  generate:ts:
+    desc: Generate TypeScript types into @goose/api (requires pnpm install in web/)
+    deps:
+      - bundle
+    dir: ..
+    cmds:
+      - pnpm --filter @goose/api generate
+
+  generate:
+    desc: Regenerate all clients from the spec (Go + TypeScript)
+    cmds:
+      - task: generate:go
+      - task: generate:ts
+
+  check:
+    desc: Fail if committed generated code drifted from the spec (run after generate)
+    dir: ..
+    cmds:
+      - git diff --exit-code -- pkg/api internal/feature/api web/package/api/src/gen

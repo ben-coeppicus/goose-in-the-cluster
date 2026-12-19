@@ -2,7 +2,11 @@ extends:
   - recommended
 
 rules:
-  # The scaffold has no authenticated operations yet; revisit with auth & identity.
-  security-defined: off
+  # Reserved literal segments (`me`, `role-requests`, `active`-style filters)
+  # intentionally take precedence over parameterized siblings; chi routes
+  # literals first. The ambiguity is by convention, not accident.
+  no-ambiguous-paths: off
+  # goose-player is served on localhost by design (FR-5/86).
+  no-server-example.com: off
   # Health probes answer 200/500 only; client-error responses do not apply.
   operation-4xx-response: off

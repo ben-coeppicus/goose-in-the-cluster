@@ -13,7 +13,7 @@ pnpm workspace with the three SvelteKit apps and their shared packages, per
 | `package/ui`            | `@goose/ui` — daisyUI-based shared components (theme toggle, locale switcher) + light/dark theme logic.                   |
 | `package/motion-grafik` | `@goose/motion-grafik` — Threlte 3D geese (placeholder primitive models today, glTF/GLB later), 2D fallback, WebGL probe. |
 | `package/auth`          | `@goose/auth` — local-bound profile provider; OIDC seam for later.                                                        |
-| `package/api`           | `@goose/api` — typed placeholder for the operator API client; codegen lands with `api/`.                                  |
+| `package/api`           | `@goose/api` — generated types + typed client (openapi-fetch) + SSE subscription for the operator API. Regenerate: `task generate`. |
 
 Shared packages export **source** (`.svelte`/`.ts`) — the apps' Vite pipelines
 compile them; no per-package build step. Versions are centralized in the
@@ -61,7 +61,9 @@ Community translators edit the JSON files directly (FR-98).
   compile (cached afterwards).
 - Replace placeholder geese with real glTF models + animation clips
   (`@threlte/extras` `useGltf`, Draco) when assets exist.
-- Wire `@goose/api` to the bundled OpenAPI artifact once `api/` is authored;
-  SSE endpoints carry live story events.
+- `@goose/api` is wired to the bundled OpenAPI artifact (`api/dist/openapi.yaml`):
+  generated types in `src/gen/schema.ts`, `createGooseApi()` wraps them with
+  openapi-fetch and an SSE subscription (`subscribeEvents`). After spec
+  changes run `task generate` from the repo root and commit the result.
 - Playwright video is the seed of the required marketing recordings
   (doc/architecture.md → marketing recording).

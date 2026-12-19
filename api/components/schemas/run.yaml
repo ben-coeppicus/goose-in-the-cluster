@@ -1,0 +1,366 @@
+# Runs: one playthrough of a module. Host-started (solo player is their own
+# host). Carries the session arc, chaos state, and the replay/debrief trail.
+
+RunStartRequest:
+  type: object
+  required:
+    - moduleSlug
+  properties:
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    frame:
+      $ref: common.yaml#/Frame
+    difficulty:
+      $ref: '#/DifficultyKnobs'
+    hardening:
+      $ref: common.yaml#/HardeningLevel
+    solo:
+      type: boolean
+      description: Auto-scale the module for solo play (FR-25).
+      default: false
+
+DifficultyKnobs:
+  type: object
+  description: The five difficulty knobs (FR-41). Omitted knobs use the module's defaults.
+  properties:
+    conceptTier:
+      type: integer
+      minimum: 1
+      maximum: 5
+    chaosIntensity:
+      type: integer
+      minimum: 0
+      maximum: 100
+    timePressure:
+      type: integer
+      minimum: 0
+      maximum: 100
+    informationScarcity:
+      type: integer
+      minimum: 0
+      maximum: 100
+    coordinationComplexity:
+      type: integer
+      minimum: 0
+      maximum: 100
+
+RunSettings:
+  type: object
+  required:
+    - frame
+    - difficulty
+    - hardening
+    - solo
+  properties:
+    frame:
+      $ref: common.yaml#/Frame
+    difficulty:
+      $ref: '#/DifficultyKnobs'
+    hardening:
+      $ref: common.yaml#/HardeningLevel
+    solo:
+      type: boolean
+    timeBudgetMinutes:
+      type: integer
+      description: The module's time budget, adjusted for the chosen knobs.
+
+ChaosState:
+  type: object
+  description: Chaos budget, escalation tier, and adaptive director (FR-20).
+  required:
+    - tier
+    - budgetRemaining
+    - directorMode
+  properties:
+    tier:
+      type: integer
+      minimum: 1
+      maximum: 5
+      description: Escalation tier.
+    budgetRemaining:
+      type: integer
+      minimum: 0
+      maximum: 100
+      description: Remaining chaos budget, percent.
+    directorMode:
+      type: string
+      enum:
+        - adaptive
+        - manual
+      description: Adaptive director reads player performance; manual = host at the wheel.
+    lastIncidentAt:
+      type: string
+      format: date-time
+
+RunSummary:
+  type: object
+  required:
+    - id
+    - moduleSlug
+    - moduleTitle
+    - frame
+    - phase
+    - startedAt
+    - playerCount
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    moduleTitle:
+      type: string
+    frame:
+      $ref: common.yaml#/Frame
+    phase:
+      $ref: common.yaml#/RunPhase
+    startedAt:
+      type: string
+      format: date-time
+    endedAt:
+      type: string
+      format: date-time
+    playerCount:
+      type: integer
+      minimum: 0
+    paused:
+      type: boolean
+      default: false
+
+Run:
+  allOf:
+    - $ref: '#/RunSummary'
+    - type: object
+      required:
+        - settings
+        - chaos
+        - objectives
+        - scoreboard
+      properties:
+        settings:
+          $ref: '#/RunSettings'
+        chaos:
+          $ref: '#/ChaosState'
+        currentBeatId:
+          type: string
+        objectives:
+          type: array
+          items:
+            $ref: objectives.yaml#/Objective
+        scoreboard:
+          $ref: objectives.yaml#/Scoreboard
+        debriefAvailable:
+          type: boolean
+          default: false
+
+RunList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/RunSummary'
+    nextCursor:
+      type: string
+      description: Absent when this is the last page.
+
+RunAdvanceRequest:
+  type: object
+  description: Host moves the story forward — skip a beat or jump a phase (FR-49).
+  properties:
+    toPhase:
+      $ref: common.yaml#/RunPhase
+    skipBeat:
+      type: boolean
+      description: Skip the current scripted beat.
+      default: false
+
+ChaosTuneRequest:
+  type: object
+  description: Host tunes the goose mid-run (FR-49).
+  properties:
+    tier:
+      type: integer
+      minimum: 1
+      maximum: 5
+    budgetRemaining:
+      type: integer
+      minimum: 0
+      maximum: 100
+    directorMode:
+      type: string
+      enum:
+        - adaptive
+        - manual
+
+AssistRequest:
+  type: object
+  description: Host helps a struggling flock (FR-49) — extra hints or a nudge.
+  properties:
+    playerId:
+      $ref: common.yaml#/ULID
+    objectiveId:
+      type: string
+    note:
+      type: string
+      description: Optional narrator note delivered with the assist.
+
+ScoreAdjustmentRequest:
+  type: object
+  description: Host adjudicates a dispute and adjusts results (FR-33).
+  required:
+    - reason
+    - adjustments
+  properties:
+    reason:
+      type: string
+      minLength: 1
+    adjustments:
+      type: array
+      minItems: 1
+      items:
+        type: object
+        required:
+          - dimension
+          - delta
+        properties:
+          dimension:
+            $ref: common.yaml#/ScoringDimension
+          delta:
+            type: number
+            description: Points added (may be negative) to the raw 0–100 dimension score.
+
+Debrief:
+  type: object
+  description: |
+    After-action review (FR-34/50/51): what slipped and why, scores, lessons,
+    badges, and optional comprehension checks. Exportable per flock or per
+    player, as JSON or Markdown.
+  required:
+    - runId
+    - scope
+    - generatedAt
+    - summary
+    - sections
+    - lessons
+  properties:
+    runId:
+      $ref: common.yaml#/ULID
+    scope:
+      type: string
+      enum:
+        - flock
+        - player
+    playerId:
+      $ref: common.yaml#/ULID
+    generatedAt:
+      type: string
+      format: date-time
+    summary:
+      $ref: story.yaml#/NarratorLine
+    sections:
+      type: array
+      items:
+        $ref: '#/DebriefSection'
+    scoreboard:
+      $ref: objectives.yaml#/Scoreboard
+    lessons:
+      type: array
+      items:
+        type: string
+    badges:
+      type: array
+      items:
+        $ref: players.yaml#/BadgeAward
+    comprehensionChecks:
+      type: array
+      items:
+        $ref: '#/QuizItem'
+
+DebriefSection:
+  type: object
+  required:
+    - title
+    - body
+  properties:
+    title:
+      type: string
+    body:
+      type: string
+      description: Markdown.
+    objectiveIds:
+      type: array
+      items:
+        type: string
+
+QuizItem:
+  type: object
+  description: Debrief comprehension check (FR-51).
+  required:
+    - id
+    - question
+    - options
+  properties:
+    id:
+      type: string
+    question:
+      type: string
+    options:
+      type: array
+      items:
+        type: object
+        required:
+          - id
+          - label
+        properties:
+          id:
+            type: string
+          label:
+            type: string
+    correctOptionId:
+      type: string
+      description: Present in exports; used for scoring the check.
+
+ReplayEntry:
+  type: object
+  description: |
+    One entry of the reconstructable audit trail (FR-32): every run leaves a
+    replay that can be walked at debrief.
+  required:
+    - seq
+    - eventId
+    - type
+    - time
+  properties:
+    seq:
+      type: integer
+      minimum: 0
+    eventId:
+      $ref: common.yaml#/ULID
+    type:
+      $ref: events.yaml#/EventType
+    time:
+      type: string
+      format: date-time
+    actor:
+      type: string
+      description: Player ULID, "goose", or "system".
+    data:
+      type: object
+      additionalProperties: true
+
+ReplayTrail:
+  type: object
+  required:
+    - runId
+    - items
+  properties:
+    runId:
+      $ref: common.yaml#/ULID
+    items:
+      type: array
+      items:
+        $ref: '#/ReplayEntry'
+    nextCursor:
+      type: string

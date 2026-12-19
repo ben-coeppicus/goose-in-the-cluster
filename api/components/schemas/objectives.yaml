@@ -1,0 +1,205 @@
+# Objectives & scoring area (FR-30–34, FR-70–71): monitoring is the scoring
+# authority; six dimensions 0–100; module-weighted; host adjudication.
+
+Objective:
+  type: object
+  required:
+    - id
+    - title
+    - verb
+    - verification
+    - state
+    - progress
+    - weight
+    - secret
+  properties:
+    id:
+      type: string
+    title:
+      type: string
+    description:
+      type: string
+    verb:
+      $ref: common.yaml#/ObjectiveVerb
+    verification:
+      $ref: common.yaml#/VerificationMode
+    state:
+      $ref: common.yaml#/ObjectiveState
+    progress:
+      type: number
+      minimum: 0
+      maximum: 100
+      description: Live progress from monitoring, percent.
+    weight:
+      type: number
+      minimum: 0
+      maximum: 1
+    concepts:
+      type: array
+      items:
+        type: string
+    assignedRoleIds:
+      type: array
+      description: Roles this objective is primarily addressed to.
+      items:
+        $ref: common.yaml#/RoleId
+    secret:
+      type: boolean
+      description: |
+        Secret objectives (FR-27/69) are only included in responses to the
+        owning player or the host.
+    verifiedAt:
+      type: string
+      format: date-time
+    evidence:
+      type: array
+      description: Monitoring evidence that verified the objective (FR-16/31).
+      items:
+        type: string
+
+ObjectiveList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Objective'
+
+DimensionScore:
+  type: object
+  required:
+    - dimension
+    - raw
+    - weight
+    - weighted
+  properties:
+    dimension:
+      $ref: common.yaml#/ScoringDimension
+    raw:
+      type: number
+      minimum: 0
+      maximum: 100
+    weight:
+      type: number
+      minimum: 0
+      maximum: 1
+    weighted:
+      type: number
+      description: raw × weight.
+
+PlayerScore:
+  type: object
+  required:
+    - playerId
+    - displayName
+    - dimensions
+    - total
+  properties:
+    playerId:
+      $ref: common.yaml#/ULID
+    displayName:
+      type: string
+    role:
+      $ref: common.yaml#/RoleId
+    dimensions:
+      type: array
+      items:
+        $ref: '#/DimensionScore'
+    total:
+      type: number
+      minimum: 0
+      maximum: 100
+      description: Sum of weighted dimensions.
+    rank:
+      type: integer
+      minimum: 1
+
+FlockScore:
+  type: object
+  required:
+    - dimensions
+    - total
+  properties:
+    dimensions:
+      type: array
+      items:
+        $ref: '#/DimensionScore'
+    total:
+      type: number
+      minimum: 0
+      maximum: 100
+
+Scoreboard:
+  type: object
+  required:
+    - runId
+    - flock
+    - players
+    - updatedAt
+  properties:
+    runId:
+      $ref: common.yaml#/ULID
+    flock:
+      $ref: '#/FlockScore'
+    players:
+      type: array
+      items:
+        $ref: '#/PlayerScore'
+    updatedAt:
+      type: string
+      format: date-time
+
+LeaderboardEntry:
+  type: object
+  required:
+    - rank
+    - displayName
+    - moduleSlug
+    - score
+    - achievedAt
+  properties:
+    rank:
+      type: integer
+      minimum: 1
+    playerId:
+      $ref: common.yaml#/ULID
+    displayName:
+      type: string
+    gooseRank:
+      $ref: common.yaml#/GooseRank
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    score:
+      type: number
+      minimum: 0
+      maximum: 100
+    achievedAt:
+      type: string
+      format: date-time
+    runId:
+      $ref: common.yaml#/ULID
+
+Leaderboard:
+  type: object
+  description: |
+    Local and per-session leaderboards are free (FR-71); central/global
+    leaderboards are a commercial-edition feature and not part of this API.
+  required:
+    - scope
+    - items
+  properties:
+    scope:
+      type: string
+      enum:
+        - session
+        - local
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    items:
+      type: array
+      items:
+        $ref: '#/LeaderboardEntry'
+    nextCursor:
+      type: string
