@@ -4,9 +4,69 @@ includes:
   web:
     taskfile: ./web
     dir: ./web
+  cmd:
+    taskfile: ./cmd
+    dir: ./cmd
+  api:
+    taskfile: ./api
+    dir: ./api
+  test:
+    taskfile: ./test
+    dir: ./test
+  tool:
+    taskfile: ./tool
+    dir: ./tool
 
 tasks:
   default:
     cmds:
       - task --list
     silent: true
+
+  build:
+    desc: Build both Go binaries into bin/ (with version metadata)
+    cmds:
+      - task: cmd:build
+
+  install:
+    desc: Install goose and goose-operator into GOBIN
+    cmds:
+      - task: cmd:install
+
+  embed:
+    desc: Build the web apps and refresh the embedded assets (FR-7)
+    cmds:
+      - task: tool:embed
+
+  test:
+    desc: Run Go unit tests
+    cmds:
+      - task: test:unit
+
+  e2e:
+    desc: Run Go end-to-end smoke tests
+    cmds:
+      - task: test:e2e
+
+  lint:
+    desc: Lint Go code
+    cmds:
+      - golangci-lint run
+
+  fmt:
+    desc: Format Go code
+    cmds:
+      - golangci-lint fmt
+
+  tidy:
+    desc: Tidy go.mod / go.sum
+    cmds:
+      - go mod tidy
+
+  ci:
+    desc: Everything CI runs for the Go side
+    cmds:
+      - task: lint
+      - task: test
+      - task: build
+      - task: e2e

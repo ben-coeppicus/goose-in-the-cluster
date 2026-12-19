@@ -1,0 +1,14 @@
+version: '3'
+
+tasks:
+  unit:
+    desc: Run Go unit tests
+    dir: ..
+    cmds:
+      - go test ./...
+
+  e2e:
+    desc: Run Go e2e smoke tests (builds the CLI, exercises version/config)
+    dir: ..
+    cmds:
+      - go test -tags e2e -count=1 ./test/e2e/...

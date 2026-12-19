@@ -1,0 +1,33 @@
+openapi: 3.1.0
+info:
+  title: GOOSE Operator API
+  version: 0.0.0
+  summary: HTTP API of the goose-operator — scaffold, grows with the design.
+  description: |
+    Multi-file OpenAPI 3.1 source for the GOOSE game API (FR-53).
+
+    The spec will cover eight resource areas: sessions, modules & content,
+    story & events, objectives & scoring, players & roles, cluster & staging,
+    metrics, and auth & identity. Live game events are server-sent event
+    endpoints with shared event schemas.
+
+    Layout: this root document plus per-area path files under paths/ and
+    shared schemas under components/schemas/. Bundle into a single artifact
+    with `task api:bundle` (Redocly).
+  contact:
+    name: GOOSE maintainers
+    url: https://github.com/ben-coeppicus/goose-in-the-cluster
+  license:
+    name: Custom free use (commercial rights reserved)
+    url: https://github.com/ben-coeppicus/goose-in-the-cluster#-license--commercial-use
+# Same origin: the operator is reached via port-forward/tunnel (FR-86).
+servers:
+  - url: /
+    description: The operator serving this API
+paths:
+  /healthz:
+    $ref: paths/health.yaml
+components:
+  schemas:
+    Error:
+      $ref: components/schemas/Error.yaml

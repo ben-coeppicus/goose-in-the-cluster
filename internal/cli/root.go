@@ -1,0 +1,62 @@
+// Package cli implements the goose command line: commands-only, no full TUI
+// (FR-93). Cobra drives the commands, Viper-backed config and the Charm
+// logger are wired in the root command's persistent pre-run.
+package cli
+
+import (
+	charmlog "charm.land/log/v2"
+	"github.com/spf13/cobra"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/config"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/log"
+)
+
+// NewRootCommand builds the goose root command with all subcommands.
+func NewRootCommand() *cobra.Command {
+	root := &cobra.Command{
+		Use:   "goose",
+		Short: "GOOSE — In the Cluster: a Kubernetes adventure game",
+		Long: "GOOSE — In the Cluster.\n\n" +
+			"A story-driven adventure game that teaches Kubernetes and DevSecOps\n" +
+			"on a real cluster. The goose did it. Probably.\n\n" +
+			"Configuration: flags > GOOSE_* environment > " +
+			"~/.config/goose/config.yaml > defaults.",
+		SilenceUsage: true,
+		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
+			cfg, err := config.Load(cmd.Flags())
+			if err != nil {
+				return err
+			}
+			logger, err := log.New(log.Options{
+				Level:  cfg.Log.Level,
+				Format: cfg.Log.Format,
+			})
+			if err != nil {
+				return err
+			}
+			cmd.SetContext(charmlog.WithContext(cmd.Context(), logger))
+			return nil
+		},
+	}
+
+	root.PersistentFlags().String("config", "", "config file (default ~/.config/goose/config.yaml)")
+	root.PersistentFlags().String("log-level", "", "log level: debug, info, warn, error (default info)")
+	root.PersistentFlags().String("log-format", "", "log format: json, text, logfmt (default json)")
+
+	root.AddCommand(
+		newVersionCommand(),
+		newConfigCommand(),
+		newDaemonCommand(),
+	)
+	return root
+}
+
+// Execute runs the goose CLI.
+func Execute() error {
+	return NewRootCommand().Execute()
+}
+
+// loggerFrom retrieves the logger stored by the root command's pre-run.
+func loggerFrom(cmd *cobra.Command) *charmlog.Logger {
+	return charmlog.FromContext(cmd.Context())
+}

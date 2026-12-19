@@ -1,0 +1,25 @@
+get:
+  operationId: getHealth
+  summary: Liveness probe of the goose-operator
+  tags:
+    - health
+  responses:
+    '200':
+      description: The operator is alive.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - status
+            properties:
+              status:
+                type: string
+                enum:
+                  - ok
+    '500':
+      description: Unexpected error.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Error.yaml

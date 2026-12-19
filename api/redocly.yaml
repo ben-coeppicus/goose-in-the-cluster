@@ -1,0 +1,8 @@
+extends:
+  - recommended
+
+rules:
+  # The scaffold has no authenticated operations yet; revisit with auth & identity.
+  security-defined: off
+  # Health probes answer 200/500 only; client-error responses do not apply.
+  operation-4xx-response: off

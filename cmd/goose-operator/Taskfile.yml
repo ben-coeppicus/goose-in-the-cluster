@@ -1,0 +1,20 @@
+version: '3'
+
+tasks:
+  build:
+    desc: Build goose-operator into bin/
+    dir: ../..
+    cmds:
+      - ./tool/script/build.sh goose-operator
+
+  install:
+    desc: Install goose-operator into GOBIN
+    dir: ../..
+    cmds:
+      - go install ./cmd/goose-operator
+
+  run:
+    desc: Run goose-operator against the current kubeconfig (args after --)
+    dir: ../..
+    cmds:
+      - go run ./cmd/goose-operator {{.CLI_ARGS}}

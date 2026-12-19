@@ -1,0 +1,22 @@
+version: '3'
+
+includes:
+  goose:
+    taskfile: ./goose
+    dir: ./goose
+  goose-operator:
+    taskfile: ./goose-operator
+    dir: ./goose-operator
+
+tasks:
+  build:
+    desc: Build both binaries into bin/
+    cmds:
+      - task: goose:build
+      - task: goose-operator:build
+
+  install:
+    desc: Install both binaries into GOBIN
+    cmds:
+      - task: goose:install
+      - task: goose-operator:install

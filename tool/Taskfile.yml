@@ -1,0 +1,17 @@
+version: '3'
+
+tasks:
+  embed:
+    desc: Build the web apps and refresh internal/platform/web/*/dist
+    dir: ..
+    cmds:
+      - ./tool/script/embed-web.sh
+
+  check:
+    desc: Verify the required development tools are installed
+    cmds:
+      - go version
+      - task --version
+      - golangci-lint version
+      - node --version
+      - pnpm --version

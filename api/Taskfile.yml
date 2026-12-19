@@ -1,0 +1,15 @@
+version: '3'
+
+vars:
+  REDOCLY: npx --yes @redocly/cli@2
+
+tasks:
+  lint:
+    desc: Lint the OpenAPI sources
+    cmds:
+      - '{{.REDOCLY}} lint openapi.yaml'
+
+  bundle:
+    desc: Bundle the multi-file spec into dist/openapi.yaml
+    cmds:
+      - '{{.REDOCLY}} bundle openapi.yaml -o dist/openapi.yaml'

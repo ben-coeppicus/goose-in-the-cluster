@@ -5,7 +5,7 @@
 **A production cluster is on fire. The goose did it. Probably.**
 
 [![Release](https://img.shields.io/github/v/release/ben-coeppicus/goose-in-the-cluster?include_prereleases&sort=semver&label=release)](https://github.com/ben-coeppicus/goose-in-the-cluster/releases)
-[![Build / CI](https://img.shields.io/badge/build-CI%20pending-lightgrey)](#)
+[![Build / CI](https://github.com/ben-coeppicus/goose-in-the-cluster/actions/workflows/ci.yml/badge.svg)](https://github.com/ben-coeppicus/goose-in-the-cluster/actions/workflows/ci.yml)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/ben-coeppicus/goose-in-the-cluster)](https://github.com/ben-coeppicus/goose-in-the-cluster/blob/main/go.mod)
 [![License: Custom Free Use](https://img.shields.io/badge/license-custom%20free%20use-blue)](#-license--commercial-use)
 
