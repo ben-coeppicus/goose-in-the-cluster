@@ -18,7 +18,7 @@ end; game features are not implemented yet. Design decisions live in
 
 | Task | What it does |
 |------|--------------|
-| `task build` | Build `bin/goose` and `bin/goose-operator` with version metadata |
+| `task build` | Build `bin/goose` and `bin/goose-operator` with version metadata, and `go install` the goose CLI into GOBIN |
 | `task install` | `go install` both binaries into GOBIN |
 | `task test` | Go unit tests |
 | `task e2e` | E2E smoke tests (build the CLI, exercise version/config) |

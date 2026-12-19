@@ -10,7 +10,7 @@ includes:
 
 tasks:
   build:
-    desc: Build both binaries into bin/
+    desc: Build both binaries into bin/ and install the goose CLI into GOBIN
     cmds:
       - task: goose:build
       - task: goose-operator:build

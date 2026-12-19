@@ -2,16 +2,17 @@ version: '3'
 
 tasks:
   build:
-    desc: Build the goose CLI into bin/
+    desc: Build the goose CLI into bin/ and install it into GOBIN
     dir: ../..
     cmds:
       - ./tool/script/build.sh goose
+      - CGO_ENABLED=0 go install -trimpath -ldflags "$(./tool/script/ldflags.sh)" ./cmd/goose
 
   install:
-    desc: Install the goose CLI into GOBIN
+    desc: Install the goose CLI into GOBIN (with version metadata)
     dir: ../..
     cmds:
-      - go install ./cmd/goose
+      - CGO_ENABLED=0 go install -trimpath -ldflags "$(./tool/script/ldflags.sh)" ./cmd/goose
 
   run:
     desc: Run the goose CLI (args after --)

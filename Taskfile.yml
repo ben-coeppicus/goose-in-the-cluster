@@ -24,7 +24,7 @@ tasks:
     silent: true
 
   build:
-    desc: Build both Go binaries into bin/ (with version metadata)
+    desc: Build both Go binaries into bin/ and install the goose CLI into GOBIN
     cmds:
       - task: cmd:build
 
