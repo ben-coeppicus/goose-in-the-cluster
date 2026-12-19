@@ -1,0 +1,12 @@
+{
+	"app_title": "GOOSE — Docs",
+	"hero_title": "Kubernetes lernen, indem man den Vorfall erlebt",
+	"hero_body": "GOOSE: In the Cluster ist ein geschichtengetriebenes Abenteuerspiel auf einem echten Kubernetes-Cluster. Doku und Showcase leben hier.",
+	"getting_started_title": "Loslegen",
+	"getting_started_body": "Installiere die goose-CLI, erstelle oder tritt einer Session bei und spiele. Die vollständige Anleitung kommt mit dem ersten Release.",
+	"topics_title": "Themen",
+	"scaffold_notice": "Nur ein Gerüst — die Doku kommt mit dem ersten spielbaren Build.",
+	"language_label": "Sprache",
+	"theme_label": "Theme wechseln",
+	"back_home": "Zurück zur Übersicht"
+}

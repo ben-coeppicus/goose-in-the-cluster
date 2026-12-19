@@ -1,0 +1,10 @@
+{
+	"app_title": "GOOSE — Player",
+	"tagline": "El clúster es el tablero de juego.",
+	"scaffold_notice": "Solo el esqueleto: la primera versión jugable está en camino.",
+	"current_point_title": "Tu primera misión se está escribiendo",
+	"current_point_body": "Honkbert te guiará aquí, escena a escena. Por ahora, disfruta del ganso.",
+	"avatar_caption": "Tu ganso (modelo provisional)",
+	"language_label": "Idioma",
+	"theme_label": "Cambiar tema"
+}

@@ -1,0 +1,12 @@
+version: '3'
+
+includes:
+  web:
+    taskfile: ./web
+    dir: ./web
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true

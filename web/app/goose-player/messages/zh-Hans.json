@@ -1,0 +1,10 @@
+{
+	"app_title": "GOOSE — Player",
+	"tagline": "集群就是游戏棋盘。",
+	"scaffold_notice": "仅为脚手架——首个可玩版本即将到来。",
+	"current_point_title": "你的第一个任务正在编写中",
+	"current_point_body": "Honkbert 会在这里一步步引导你。现在，先欣赏这只鹅吧。",
+	"avatar_caption": "你的鹅（占位模型）",
+	"language_label": "语言",
+	"theme_label": "切换主题"
+}

@@ -1,0 +1,10 @@
+{
+	"app_title": "GOOSE — Player",
+	"tagline": "叢集就是遊戲棋盤。",
+	"scaffold_notice": "僅為腳手架——首個可玩版本即將到來。",
+	"current_point_title": "你的第一個任務正在編寫中",
+	"current_point_body": "Honkbert 會在這裡一步步引導你。現在，先欣賞這隻鵝吧。",
+	"avatar_caption": "你的鵝（佔位模型）",
+	"language_label": "語言",
+	"theme_label": "切換主題"
+}

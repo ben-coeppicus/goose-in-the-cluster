@@ -1,1 +1,16 @@
 .idea/
+node_modules/
+.svelte-kit/
+build/
+dist/
+.task/
+test-results/
+playwright-report/
+blob-report/
+*.log
+.DS_Store
+
+# Paraglide JS compiler output (regenerated on dev/build/check)
+web/app/*/src/lib/paraglide/
+# Paraglide / inlang compiler cache
+web/app/*/project.inlang/cache/

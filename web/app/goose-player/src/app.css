@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+	themes:
+		light --default,
+		dark;
+}
+
+/* Shared packages are consumed as source; make Tailwind scan their classes. */
+@source '../../../package/ui/src';
+@source '../../../package/motion-grafik/src';

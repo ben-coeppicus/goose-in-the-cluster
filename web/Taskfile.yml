@@ -1,0 +1,57 @@
+version: '3'
+
+tasks:
+  install:
+    desc: Install workspace dependencies
+    cmds:
+      - pnpm install
+
+  dev:
+    desc: Run all three apps (player 5173, stage 5174, doc 5175)
+    cmds:
+      - pnpm dev
+
+  dev:player:
+    desc: Run goose-player only
+    cmds:
+      - pnpm --filter @goose/player dev
+
+  dev:stage:
+    desc: Run goose-stage only
+    cmds:
+      - pnpm --filter @goose/stage dev
+
+  dev:doc:
+    desc: Run goose-doc only
+    cmds:
+      - pnpm --filter @goose/doc dev
+
+  build:
+    desc: Static builds of all three apps (each into its build/ dir)
+    cmds:
+      - pnpm build
+
+  check:
+    desc: Type-check packages and apps (compiles i18n messages first)
+    cmds:
+      - pnpm check
+
+  lint:
+    desc: ESLint across the workspace
+    cmds:
+      - pnpm lint
+
+  format:
+    desc: Prettier across the workspace
+    cmds:
+      - pnpm format
+
+  test:
+    desc: Unit tests (shared packages)
+    cmds:
+      - pnpm test
+
+  e2e:
+    desc: Playwright smoke tests with video recording
+    cmds:
+      - pnpm e2e

@@ -1,0 +1,67 @@
+# web/ — the GOOSE web workspace
+
+pnpm workspace with the three SvelteKit apps and their shared packages, per
+`doc/architecture.md`.
+
+## Layout
+
+| Path                    | What it is                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `app/goose-player`      | Personal, guided-progression app on localhost (FR-108). SPA: `ssr = false`, static build with fallback. Port **5173**.    |
+| `app/goose-stage`       | Cinematic, read-only big-screen presentation (FR-109). SPA like player. Port **5174**.                                    |
+| `app/goose-doc`         | Docs-by-topic + marketing site (FR-94, FR-101). Fully prerendered SSG with localized URLs. Port **5175**.                 |
+| `package/ui`            | `@goose/ui` — daisyUI-based shared components (theme toggle, locale switcher) + light/dark theme logic.                   |
+| `package/motion-grafik` | `@goose/motion-grafik` — Threlte 3D geese (placeholder primitive models today, glTF/GLB later), 2D fallback, WebGL probe. |
+| `package/auth`          | `@goose/auth` — local-bound profile provider; OIDC seam for later.                                                        |
+| `package/api`           | `@goose/api` — typed placeholder for the operator API client; codegen lands with `api/`.                                  |
+
+Shared packages export **source** (`.svelte`/`.ts`) — the apps' Vite pipelines
+compile them; no per-package build step. Versions are centralized in the
+`catalog:` of `pnpm-workspace.yaml`.
+
+## Commands (from `web/`, or `task web:<name>` from the repo root)
+
+```sh
+pnpm install        # once
+pnpm dev            # all three apps in parallel
+pnpm build          # static builds → app/*/build (embedded into Go binaries later)
+pnpm check          # paraglide compile + svelte-kit sync + svelte-check / tsc
+pnpm lint           # eslint
+pnpm format         # prettier
+pnpm test           # vitest (shared packages)
+pnpm e2e            # playwright smoke tests, video always recorded → test-results/
+```
+
+First e2e run needs browsers: `pnpm exec playwright install chromium`.
+
+## i18n (Paraglide JS)
+
+Six launch locales: `en` (base), `de`, `fr`, `es`, `zh-Hant`, `zh-Hans`.
+Each app owns `messages/*.json` + `project.inlang/settings.json`; the compiler
+emits typed message functions to `src/lib/paraglide` (gitignored, regenerated
+on dev/build/check).
+
+- **player / stage**: `['cookie', 'baseLocale']` — personal localhost apps,
+  no localized URLs; `setLocale()` reloads.
+- **doc**: `['url', 'cookie', 'baseLocale']` — SEO-friendly `/de/…` URLs;
+  the link-based locale switcher lets SvelteKit prerender every locale.
+
+Community translators edit the JSON files directly (FR-98).
+
+> **Gotcha:** the inlang `pathPattern` must use `{languageTag}` (not `{locale}`)
+> to match `@inlang/plugin-json@4`. A wrong placeholder compiles "successfully"
+> but yields an **empty** message catalog — every `m.*()` call then becomes
+> `void 0` at runtime. If translations vanish, check this first.
+
+## Notes & next steps
+
+- SvelteKit **3**: config lives in `vite.config.ts` (`sveltekit({ adapter, … })`),
+  `#lib` subpath imports, tsconfig extends `$app/tsconfig`. No `svelte.config.js`.
+- The Paraglide compiler fetches its inlang plugin from jsDelivr on first
+  compile (cached afterwards).
+- Replace placeholder geese with real glTF models + animation clips
+  (`@threlte/extras` `useGltf`, Draco) when assets exist.
+- Wire `@goose/api` to the bundled OpenAPI artifact once `api/` is authored;
+  SSE endpoints carry live story events.
+- Playwright video is the seed of the required marketing recordings
+  (doc/architecture.md → marketing recording).

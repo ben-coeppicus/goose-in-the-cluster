@@ -1,0 +1,10 @@
+{
+	"app_title": "GOOSE — Stage",
+	"tagline": "A production cluster is on fire. The goose did it. Probably.",
+	"scaffold_notice": "Scaffold only — the first playable build is on the way.",
+	"objectives_title": "Objectives",
+	"vitals_title": "Cluster vitals",
+	"chaos_title": "Chaos alerts",
+	"coming_soon": "Coming with the first playable build.",
+	"flock_caption": "The flock (placeholder models)"
+}

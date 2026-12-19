@@ -1,0 +1,12 @@
+{
+	"app_title": "GOOSE — Docs",
+	"hero_title": "在親歷事故中學會 Kubernetes",
+	"hero_body": "GOOSE: In the Cluster 是一款在真實 Kubernetes 叢集上遊玩的故事驅動冒險遊戲。文件與展示都在這裡。",
+	"getting_started_title": "快速上手",
+	"getting_started_body": "安裝 goose CLI，建立或加入工作階段，然後開始遊戲。完整說明隨首個版本發布。",
+	"topics_title": "主題",
+	"scaffold_notice": "僅為腳手架——文件隨首個可玩版本推出。",
+	"language_label": "語言",
+	"theme_label": "切換主題",
+	"back_home": "返回概覽"
+}

@@ -1,0 +1,7 @@
+{
+	"$schema": "https://inlang.com/schema/project-settings",
+	"baseLocale": "en",
+	"locales": ["en", "de", "fr", "es", "zh-Hant", "zh-Hans"],
+	"modules": ["https://cdn.jsdelivr.net/npm/@inlang/plugin-json@4/dist/index.js"],
+	"plugin.inlang.json": { "pathPattern": "./messages/{languageTag}.json" }
+}
