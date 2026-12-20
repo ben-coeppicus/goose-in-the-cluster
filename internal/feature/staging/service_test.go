@@ -89,3 +89,27 @@ func TestPreviewApplyFlow(t *testing.T) {
 		t.Fatalf("get job: %v %+v", err, got)
 	}
 }
+
+func TestRoleBindingsIdempotent(t *testing.T) {
+	svc, _, ctx := newSvc(t)
+	ref := module.RBACRef{Kind: "Role", Name: "sre-role"}
+	for i := 0; i < 2; i++ { // second pass must not fail
+		if err := svc.applyRBAC(ctx, "sre", ref, []string{"play-a", "play-b"}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var rbs rbacv1.RoleBindingList
+	if err := svc.client.List(ctx, &rbs); err != nil || len(rbs.Items) != 2 {
+		t.Fatalf("want 2 rolebindings, got %d (%v)", len(rbs.Items), err)
+	}
+	if g := rbs.Items[0].Subjects[0]; g.Kind != "Group" || g.Name != "goose:role:sre" {
+		t.Fatalf("bad subject %+v", g)
+	}
+	if err := svc.applyRBAC(ctx, "sre", module.RBACRef{Kind: "ClusterRole", Name: "sre-cr"}, nil); err != nil {
+		t.Fatal(err)
+	}
+	var crbs rbacv1.ClusterRoleBindingList
+	if err := svc.client.List(ctx, &crbs); err != nil || len(crbs.Items) != 1 {
+		t.Fatalf("want 1 clusterrolebinding, got %d (%v)", len(crbs.Items), err)
+	}
+}

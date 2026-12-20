@@ -23,7 +23,7 @@ func (s *Service) applyRBAC(ctx context.Context, roleID string, ref module.RBACR
 		if err := s.client.Create(ctx, cr); err != nil && !errors.IsAlreadyExists(err) {
 			return err
 		}
-		return nil
+		return s.bindClusterRole(ctx, roleID, ref.Name)
 	}
 	for _, ns := range namespaces {
 		role := &rbacv1.Role{
@@ -34,7 +34,7 @@ func (s *Service) applyRBAC(ctx context.Context, roleID string, ref module.RBACR
 			return err
 		}
 	}
-	return nil
+	return s.bindRoles(ctx, roleID, ref.Name, namespaces)
 }
 
 // roleRules returns the predefined permissions for a launch role. These are the

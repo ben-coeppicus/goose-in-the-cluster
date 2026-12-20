@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: goose-operator
+  namespace: goose-system
+  labels:
+    app.kubernetes.io/name: goose-operator
+---
+# Decision (docs/superpowers/specs/2026-12-20-go-backend-design.md): the operator
+# owns the isolated play area, mints per-role RBAC and signs player CSRs, so it
+# needs cluster-admin. Player credentials are separately role-scoped (FR-22).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: goose-operator
+  labels:
+    app.kubernetes.io/name: goose-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: goose-operator
+    namespace: goose-system

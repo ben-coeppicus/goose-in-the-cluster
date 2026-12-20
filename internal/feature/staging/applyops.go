@@ -1,0 +1,79 @@
+package staging
+
+import (
+	"context"
+	"fmt"
+
+	corev1 "k8s.io/api/core/v1"
+	"k8s.io/apimachinery/pkg/api/errors"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
+	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
+)
+
+// applyModule creates namespaces, manifests and role RBAC templates.
+func (s *Service) applyModule(ctx context.Context, m module.Module, namespaces []string) error {
+	for _, ns := range namespaces {
+		if err := s.ensureNamespace(ctx, ns); err != nil {
+			return err
+		}
+	}
+	for _, mf := range m.Staging.Manifests {
+		if err := s.applyManifest(ctx, mf); err != nil {
+			return fmt.Errorf("stage %s/%s: %w", mf.Kind, mf.Name, err)
+		}
+	}
+	for roleID, ref := range m.Staging.RBAC {
+		if err := s.applyRBAC(ctx, roleID, ref, namespaces); err != nil {
+			return fmt.Errorf("stage rbac for %s: %w", roleID, err)
+		}
+	}
+	return nil
+}
+
+func (s *Service) ensureNamespace(ctx context.Context, ns string) error {
+	obj := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{
+		Name: ns, Labels: map[string]string{cluster.PlayAreaLabel: "true", cluster.ManagedByLabel: "game"},
+	}}
+	err := s.client.Create(ctx, obj)
+	if errors.IsAlreadyExists(err) {
+		return nil
+	}
+	return err
+}
+
+func (s *Service) applyManifest(ctx context.Context, mf module.Manifest) error {
+	obj := &unstructured.Unstructured{Object: map[string]any{}}
+	obj.SetAPIVersion(mf.APIVersion)
+	obj.SetKind(mf.Kind)
+	obj.SetName(mf.Name)
+	if mf.Namespace != "" {
+		obj.SetNamespace(mf.Namespace)
+	}
+	labels := map[string]string{cluster.ManagedByLabel: "game"}
+	obj.SetLabels(labels)
+	for k, v := range mf.Spec {
+		obj.Object[k] = v
+	}
+	return s.apply(ctx, obj)
+}
+
+// apply stages an object idempotently: create when absent, update when present.
+// Create-or-update works against both real clusters and the fake client (which
+// does not support server-side apply of unstructured objects).
+func (s *Service) apply(ctx context.Context, obj *unstructured.Unstructured) error {
+	existing := &unstructured.Unstructured{}
+	existing.SetGroupVersionKind(obj.GroupVersionKind())
+	err := s.client.Get(ctx, client.ObjectKeyFromObject(obj), existing)
+	if errors.IsNotFound(err) {
+		return s.client.Create(ctx, obj)
+	}
+	if err != nil {
+		return err
+	}
+	obj.SetResourceVersion(existing.GetResourceVersion())
+	return s.client.Update(ctx, obj)
+}

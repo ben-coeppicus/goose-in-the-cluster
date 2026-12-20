@@ -1,0 +1,8 @@
+# Release image: GoReleaser (dockers_v2 in .goreleaser.yaml) supplies the
+# already-built static binary per platform. Use Dockerfile for local builds.
+FROM gcr.io/distroless/static-debian12:nonroot
+ARG TARGETPLATFORM
+COPY ${TARGETPLATFORM}/goose-operator /goose-operator
+USER 65532:65532
+EXPOSE 8080 8081 8082
+ENTRYPOINT ["/goose-operator"]

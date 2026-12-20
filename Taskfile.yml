@@ -57,6 +57,21 @@ tasks:
     cmds:
       - task: test:e2e
 
+  image:operator:
+    desc: Build the goose-operator container image (VERSION=dev, PUSH=true to push multi-arch to ghcr.io)
+    vars:
+      VERSION: '{{.VERSION | default "dev"}}'
+      IMAGE: ghcr.io/ben-coeppicus/goose-operator
+    cmds:
+      - task: embed
+      - cmd: >-
+          docker buildx build
+          {{if eq .PUSH "true"}}--platform linux/amd64,linux/arm64 --push{{else}}--load{{end}}
+          --build-arg VERSION={{.VERSION}}
+          --build-arg COMMIT=$(git rev-parse --short HEAD)
+          --build-arg DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          -t {{.IMAGE}}:{{.VERSION}} .
+
   lint:
     desc: Lint Go code
     cmds:

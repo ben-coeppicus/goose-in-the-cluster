@@ -1,0 +1,13 @@
+.git
+.github
+bin
+dist
+docs
+doc
+node_modules
+**/node_modules
+web/**/.svelte-kit
+web/**/build
+**/*.test
+*.md
+!content/**/*.md

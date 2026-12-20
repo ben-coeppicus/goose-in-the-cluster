@@ -10,15 +10,12 @@ import (
 	"fmt"
 	"time"
 
-	corev1 "k8s.io/api/core/v1"
-	"k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-	"k8s.io/apimachinery/pkg/runtime/schema"
-	"k8s.io/apimachinery/pkg/types"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/content"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
@@ -27,7 +24,6 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
-	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
 
 // Service stages and resets the play area.
@@ -107,14 +103,14 @@ func (s *Service) Apply(ctx context.Context, req api.StagingApplyRequest) (api.S
 	namespaces := jsonx.Strings(tok.Namespaces)
 	if err := s.applyModule(ctx, m, namespaces); err != nil {
 		_ = s.st.Q.UpdateStagingJob(ctx, storegen.UpdateStagingJobParams{
-			State: "failed", Progress: 0, Error: strPtr(err.Error()),
-			FinishedAt: ptrTime(time.Now()), ID: job.ID,
+			State: "failed", Progress: 0, Error: ptr.OrNil(err.Error()),
+			FinishedAt: timex.Ptr(time.Now()), ID: job.ID,
 		})
 		return api.StagingJob{}, apperr.Wrap(err)
 	}
 
 	_ = s.st.Q.UpdateStagingJob(ctx, storegen.UpdateStagingJobParams{
-		State: "succeeded", Progress: 100, Error: nil, FinishedAt: ptrTime(time.Now()), ID: job.ID,
+		State: "succeeded", Progress: 100, Error: nil, FinishedAt: timex.Ptr(time.Now()), ID: job.ID,
 	})
 	updated, _ := s.st.Q.GetStagingJob(ctx, job.ID)
 	projected := projectJob(updated)
@@ -123,153 +119,4 @@ func (s *Service) Apply(ctx context.Context, req api.StagingApplyRequest) (api.S
 		Payload: api.StagingPayload{Job: projected},
 	})
 	return projected, nil
-}
-
-// applyModule creates namespaces, manifests and role RBAC templates.
-func (s *Service) applyModule(ctx context.Context, m module.Module, namespaces []string) error {
-	for _, ns := range namespaces {
-		if err := s.ensureNamespace(ctx, ns); err != nil {
-			return err
-		}
-	}
-	for _, mf := range m.Staging.Manifests {
-		if err := s.applyManifest(ctx, mf); err != nil {
-			return fmt.Errorf("stage %s/%s: %w", mf.Kind, mf.Name, err)
-		}
-	}
-	for roleID, ref := range m.Staging.RBAC {
-		if err := s.applyRBAC(ctx, roleID, ref, namespaces); err != nil {
-			return fmt.Errorf("stage rbac for %s: %w", roleID, err)
-		}
-	}
-	return nil
-}
-
-func (s *Service) ensureNamespace(ctx context.Context, ns string) error {
-	obj := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{
-		Name: ns, Labels: map[string]string{cluster.PlayAreaLabel: "true", cluster.ManagedByLabel: "game"},
-	}}
-	err := s.client.Create(ctx, obj)
-	if errors.IsAlreadyExists(err) {
-		return nil
-	}
-	return err
-}
-
-func (s *Service) applyManifest(ctx context.Context, mf module.Manifest) error {
-	obj := &unstructured.Unstructured{Object: map[string]any{}}
-	obj.SetAPIVersion(mf.APIVersion)
-	obj.SetKind(mf.Kind)
-	obj.SetName(mf.Name)
-	if mf.Namespace != "" {
-		obj.SetNamespace(mf.Namespace)
-	}
-	labels := map[string]string{cluster.ManagedByLabel: "game"}
-	obj.SetLabels(labels)
-	for k, v := range mf.Spec {
-		obj.Object[k] = v
-	}
-	return s.apply(ctx, obj)
-}
-
-// apply stages an object idempotently: create when absent, update when present.
-// Create-or-update works against both real clusters and the fake client (which
-// does not support server-side apply of unstructured objects).
-func (s *Service) apply(ctx context.Context, obj *unstructured.Unstructured) error {
-	existing := &unstructured.Unstructured{}
-	existing.SetGroupVersionKind(obj.GroupVersionKind())
-	err := s.client.Get(ctx, client.ObjectKeyFromObject(obj), existing)
-	if errors.IsNotFound(err) {
-		return s.client.Create(ctx, obj)
-	}
-	if err != nil {
-		return err
-	}
-	obj.SetResourceVersion(existing.GetResourceVersion())
-	return s.client.Update(ctx, obj)
-}
-
-// GetJob returns a staging job's status.
-func (s *Service) GetJob(ctx context.Context, id string) (api.StagingJob, error) {
-	row, err := s.st.Q.GetStagingJob(ctx, id)
-	if err != nil {
-		return api.StagingJob{}, apperr.NotFound("job-not-found", "no such staging job")
-	}
-	return projectJob(row), nil
-}
-
-// Reset wipes the play area for a run (FR-13): delete play-area namespaces'
-// game-managed content and restage. Here we delete the play namespaces.
-func (s *Service) Reset(ctx context.Context, runID string) (api.ResetResult, error) {
-	var nsList corev1.NamespaceList
-	if err := s.client.List(ctx, &nsList, client.MatchingLabels{cluster.PlayAreaLabel: "true"}); err != nil {
-		return api.ResetResult{}, apperr.Wrap(err)
-	}
-	for _, ns := range nsList.Items {
-		obj := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: ns.Name}}
-		if err := s.client.Delete(ctx, obj); err != nil && !errors.IsNotFound(err) {
-			return api.ResetResult{}, apperr.Wrap(err)
-		}
-	}
-	res := api.ResetResult{State: api.Resetting}
-	if runID != "" {
-		res.RunId = &runID
-	}
-	return res, nil
-}
-
-// DeleteObject removes a single staged object (used by chaos/reset helpers).
-func (s *Service) DeleteObject(ctx context.Context, gvk schema.GroupVersionKind, nn types.NamespacedName) error {
-	obj := &unstructured.Unstructured{Object: map[string]any{}}
-	obj.SetGroupVersionKind(gvk)
-	obj.SetName(nn.Name)
-	obj.SetNamespace(nn.Namespace)
-	if err := s.client.Delete(ctx, obj); err != nil && !errors.IsNotFound(err) {
-		return err
-	}
-	return nil
-}
-
-func change(action api.StagingChangeAction, kind, name, ns, desc string) api.StagingChange {
-	c := api.StagingChange{Action: action, Description: desc}
-	c.Resource.Kind = kind
-	c.Resource.Name = name
-	c.Resource.Namespace = ns
-	return c
-}
-
-func projectJob(r storegen.StagingJob) api.StagingJob {
-	j := api.StagingJob{
-		Id: r.ID, ModuleSlug: r.ModuleSlug, State: api.StagingJobState(r.State),
-		Progress: float32(r.Progress), Error: r.Error,
-	}
-	if r.StartedAt != "" {
-		t := parseTime(r.StartedAt)
-		j.StartedAt = &t
-	}
-	if r.FinishedAt != nil {
-		t := parseTime(*r.FinishedAt)
-		j.FinishedAt = &t
-	}
-	return j
-}
-
-func strPtr(s string) *string {
-	if s == "" {
-		return nil
-	}
-	return &s
-}
-
-func ptrTime(t time.Time) *string {
-	s := t.UTC().Format(time.RFC3339)
-	return &s
-}
-
-func parseTime(s string) time.Time {
-	t, err := time.Parse(time.RFC3339Nano, s)
-	if err != nil {
-		t, _ = time.Parse(time.RFC3339, s)
-	}
-	return t.UTC()
 }

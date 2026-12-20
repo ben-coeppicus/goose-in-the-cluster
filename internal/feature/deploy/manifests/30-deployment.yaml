@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goose-operator
+  namespace: goose-system
+  labels:
+    app.kubernetes.io/name: goose-operator
+    app.kubernetes.io/version: {{ q .VersionLabel }}
+    goose.dev/version: {{ q .VersionLabel }}
+spec:
+  replicas: 1
+  # SQLite is single-writer: never run two operators at once.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: goose-operator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: goose-operator
+        goose.dev/version: {{ q .VersionLabel }}
+    spec:
+      serviceAccountName: goose-operator
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: operator
+          image: {{ q .Image }}
+          imagePullPolicy: IfNotPresent
+          args:
+            - --server-addr=:8080
+            - --db-path=/var/lib/goose/goose.db
+            - --health-probe-bind-address=:8081
+            - --metrics-bind-address=:8082
+            - --log-format=json
+          env:
+            - name: XDG_CONFIG_HOME
+              value: /tmp
+            - name: GOOSE_HOST_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: goose-operator-host
+                  key: host-key
+            - name: GOOSE_SESSION_NAME
+              value: {{ q .SessionName }}
+            - name: GOOSE_SESSION_LANGUAGE
+              value: {{ q .Language }}
+            - name: GOOSE_SESSION_RULESMODE
+              value: {{ q .RulesMode }}
+            - name: GOOSE_SESSION_ALLOWSPECTATORS
+              value: {{ q .AllowSpectators }}
+            - name: GOOSE_SESSION_CLUSTERPATH
+              value: {{ q .ClusterPath }}
+            # Metrics forced choice (FR-52): always explicit, never defaulted.
+            - name: GOOSE_METRICS_CONSENT
+              value: {{ q .MetricsConsent }}
+            - name: GOOSE_METRICS_COLLECTOR
+              value: {{ q .MetricsCollector }}
+            - name: GOOSE_METRICS_ENDPOINT
+              value: {{ q .MetricsEndpoint }}
+          ports:
+            - {name: http, containerPort: 8080}
+            - {name: probes, containerPort: 8081}
+            - {name: metrics, containerPort: 8082}
+          livenessProbe:
+            httpGet: {path: /healthz, port: probes}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /readyz, port: probes}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/goose}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        # The session lives exactly as long as the operator pod (FR-75).
+        - name: data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}

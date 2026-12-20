@@ -61,6 +61,26 @@ archives:
     formats:
       - tar.gz
 
+dockers_v2:
+  - id: goose-operator
+    ids:
+      - goose-operator
+    dockerfile: Dockerfile.release
+    images:
+      - ghcr.io/ben-coeppicus/goose-operator
+    tags:
+      - "{{ .Version }}"
+      - "{{ .Major }}.{{ .Minor }}"
+      - latest
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels:
+      org.opencontainers.image.title: goose-operator
+      org.opencontainers.image.source: https://github.com/ben-coeppicus/goose-in-the-cluster
+      org.opencontainers.image.version: "{{ .Version }}"
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+
 checksum:
   name_template: checksums.txt
 
