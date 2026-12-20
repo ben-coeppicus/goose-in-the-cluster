@@ -18,24 +18,13 @@ func newViper(flags *pflag.FlagSet) (*viper.Viper, error) {
 		return nil, err
 	}
 	v := viper.New()
-	v.SetDefault(KeyLogLevel, "info")
-	v.SetDefault(KeyLogFormat, "json")
-	v.SetDefault(KeyServerAddr, ":8080")
-	v.SetDefault(KeyDBPath, "/var/lib/goose/goose.db")
-	v.SetDefault(KeySessionName, "GOOSE table")
-	v.SetDefault(KeySessionClusterPath, "byo")
-	v.SetDefault(KeySessionHardening, "standard")
-	v.SetDefault(KeySessionLanguage, "en")
-	v.SetDefault(KeySessionAllowSpectators, true)
-	v.SetDefault(KeySessionRulesMode, "coop")
-	v.SetDefault(KeyOIDCIssuer, "")
-	v.SetDefault(KeyOIDCClientID, "")
-	v.SetDefault(KeyOIDCRedirectURL, "")
-	v.SetDefault(KeyMetricsCollector, "noop")
-	v.SetDefault(KeyMetricsEndpoint, "")
-	v.SetDefault(KeyDaemonAddr, "127.0.0.1:7777")
-	v.SetDefault(KeyClusterKubeconfig, "")
-	v.SetDefault(KeyClusterContext, "")
+	for _, sp := range specs {
+		if sp.Type == TypeBool {
+			v.SetDefault(sp.Key, sp.Default == "true")
+		} else {
+			v.SetDefault(sp.Key, sp.Default)
+		}
+	}
 	v.SetEnvPrefix(EnvPrefix)
 	v.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
 	v.AutomaticEnv()
@@ -48,13 +37,11 @@ func newViper(flags *pflag.FlagSet) (*viper.Viper, error) {
 			}
 			return nil
 		}
-		for _, b := range []struct{ key, flag string }{
-			{KeyLogLevel, "log-level"},
-			{KeyLogFormat, "log-format"},
-			{KeyServerAddr, "server-addr"},
-			{KeyDBPath, "db-path"},
-		} {
-			if err := bind(b.key, b.flag); err != nil {
+		for _, sp := range specs {
+			if sp.Flag == "" {
+				continue
+			}
+			if err := bind(sp.Key, sp.Flag); err != nil {
 				return nil, err
 			}
 		}
@@ -62,20 +49,25 @@ func newViper(flags *pflag.FlagSet) (*viper.Viper, error) {
 	return v, nil
 }
 
-// readFile reads the config file, tolerating a missing file.
+// readFile reads the config file, tolerating a missing file. A malformed
+// file yields an error naming its path.
 func readFile(v *viper.Viper) error {
+	if _, err := readFileMap(v.ConfigFileUsed()); err != nil {
+		return err
+	}
 	if err := v.ReadInConfig(); err != nil {
 		var notFound viper.ConfigFileNotFoundError
 		if errors.As(err, &notFound) || errors.Is(err, fs.ErrNotExist) {
 			return nil
 		}
-		return fmt.Errorf("read config: %w", err)
+		return fmt.Errorf("read config %s: %w", v.ConfigFileUsed(), err)
 	}
 	return nil
 }
 
 // Load reads the effective configuration. flags may be nil; when given, it
-// should carry the --config, --log-level and --log-format flags.
+// should carry the --config, --log-level and --log-format flags. Invalid
+// values are reported with the key, its source and the file path.
 func Load(flags *pflag.FlagSet) (*Config, error) {
 	v, err := newViper(flags)
 	if err != nil {
@@ -84,12 +76,35 @@ func Load(flags *pflag.FlagSet) (*Config, error) {
 	if err := readFile(v); err != nil {
 		return nil, err
 	}
+	if err := validateEffective(flags); err != nil {
+		return nil, err
+	}
 	var cfg Config
 	if err := v.Unmarshal(&cfg); err != nil {
-		return nil, fmt.Errorf("parse config: %w", err)
+		return nil, fmt.Errorf("parse config %s: %w", v.ConfigFileUsed(), err)
 	}
 	if err := cfg.Validate(); err != nil {
 		return nil, err
 	}
 	return &cfg, nil
+}
+
+// validateEffective checks every effective value and names its origin.
+func validateEffective(flags *pflag.FlagSet) error {
+	entries, err := Entries(flags)
+	if err != nil {
+		return err
+	}
+	for _, e := range entries {
+		if err := ValidateValue(e.Spec.Key, e.Value); err != nil {
+			switch e.Source {
+			case SourceFile:
+				return fmt.Errorf("config file %s: %w (fix it with `goose config set %s VALUE`)", e.Origin, err, e.Spec.Key)
+			case SourceEnv, SourceFlag:
+				return fmt.Errorf("%s: %w", e.Origin, err)
+			}
+			return err
+		}
+	}
+	return nil
 }

@@ -5,12 +5,6 @@
 // (falling back to ~/.config/goose/config.yaml), overridable with --config.
 package config
 
-import (
-	"fmt"
-	"slices"
-	"strings"
-)
-
 const (
 	// EnvPrefix prefixes environment overrides, e.g. GOOSE_LOG_LEVEL.
 	EnvPrefix = "GOOSE"
@@ -120,32 +114,4 @@ func (c Config) IdentityMode() string {
 		return "oidc"
 	}
 	return "local"
-}
-
-var (
-	validLevels       = []string{"debug", "info", "warn", "error"}
-	validFormats      = []string{"json", "text", "logfmt"}
-	validClusterPaths = []string{"byo", "provisioned"}
-	validHardening    = []string{"relaxed", "standard", "hardened"}
-	validRulesModes   = []string{"coop", "race"}
-)
-
-// Validate checks the configuration values.
-func (c Config) Validate() error {
-	if !slices.Contains(validLevels, c.Log.Level) {
-		return fmt.Errorf("invalid %s %q (want one of %s)", KeyLogLevel, c.Log.Level, strings.Join(validLevels, ", "))
-	}
-	if !slices.Contains(validFormats, c.Log.Format) {
-		return fmt.Errorf("invalid %s %q (want one of %s)", KeyLogFormat, c.Log.Format, strings.Join(validFormats, ", "))
-	}
-	if !slices.Contains(validClusterPaths, c.Session.ClusterPath) {
-		return fmt.Errorf("invalid %s %q (want one of %s)", KeySessionClusterPath, c.Session.ClusterPath, strings.Join(validClusterPaths, ", "))
-	}
-	if !slices.Contains(validHardening, c.Session.Hardening) {
-		return fmt.Errorf("invalid %s %q (want one of %s)", KeySessionHardening, c.Session.Hardening, strings.Join(validHardening, ", "))
-	}
-	if !slices.Contains(validRulesModes, c.Session.RulesMode) {
-		return fmt.Errorf("invalid %s %q (want one of %s)", KeySessionRulesMode, c.Session.RulesMode, strings.Join(validRulesModes, ", "))
-	}
-	return nil
 }

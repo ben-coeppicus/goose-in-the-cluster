@@ -7,6 +7,7 @@ import (
 	charmlog "charm.land/log/v2"
 	"github.com/spf13/cobra"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/cliui"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/config"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/log"
 )
@@ -25,7 +26,14 @@ func NewRootCommand() *cobra.Command {
 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
 			cfg, err := config.Load(cmd.Flags())
 			if err != nil {
-				return err
+				// `goose config ...` must stay usable to repair a broken config.
+				if !underConfig(cmd) {
+					return err
+				}
+				cliui.Warn(cmd.ErrOrStderr(), "%v", err)
+				cfg = &config.Config{Log: config.LogConfig{Level: "info", Format: "json"}}
+			} else if !underConfig(cmd) {
+				warnUnknown(cmd)
 			}
 			logger, err := log.New(log.Options{
 				Level:  cfg.Log.Level,
@@ -66,4 +74,14 @@ func Execute() error {
 // loggerFrom retrieves the logger stored by the root command's pre-run.
 func loggerFrom(cmd *cobra.Command) *charmlog.Logger {
 	return charmlog.FromContext(cmd.Context())
+}
+
+// underConfig reports whether cmd is `goose config` or one of its children.
+func underConfig(cmd *cobra.Command) bool {
+	for c := cmd; c != nil; c = c.Parent() {
+		if c.Name() == "config" && c.Parent() != nil && c.Parent().Parent() == nil {
+			return true
+		}
+	}
+	return false
 }

@@ -62,35 +62,42 @@ func newMetricsStatusCommand() *cobra.Command {
 
 func newMetricsConsentCommand() *cobra.Command {
 	return &cobra.Command{
-		Use:   "consent yes|no",
-		Short: "Answer the forced metrics yes/no (host only; there is no default)",
-		Args:  cobra.ExactArgs(1),
+		Use:               "consent yes|no",
+		Short:             "Answer the forced metrics yes/no (host only; there is no default)",
+		Args:              cobra.ExactArgs(1),
+		ValidArgsFunction: cobra.FixedCompletions([]string{"yes", "no"}, cobra.ShellCompDirectiveNoFileComp),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			var choice api.MetricsConsentRequestChoice
-			switch strings.ToLower(args[0]) {
-			case "yes":
-				choice = api.MetricsConsentRequestChoiceYes
-			case "no":
-				choice = api.MetricsConsentRequestChoiceNo
-			default:
-				return fmt.Errorf("consent must be exactly yes or no, got %q", args[0])
-			}
-			c, done, err := clientFor(cmd)
-			if err != nil {
-				return err
-			}
-			defer done()
-			r, err := c.API().SetMetricsConsentWithResponse(cmd.Context(), api.MetricsConsentRequest{Choice: choice})
-			if err != nil {
-				return err
-			}
-			if err := opclient.Check(r.StatusCode(), r.Body); err != nil {
-				return err
-			}
-			cliui.Success(cmd.OutOrStdout(), "Metrics consent set to %q.", string(choice))
-			return nil
+			return setMetricsConsent(cmd, args[0])
 		},
 	}
+}
+
+// setMetricsConsent sends the yes/no answer to the operator; shared by
+// `goose metrics consent` and `goose config metrics`.
+func setMetricsConsent(cmd *cobra.Command, answer string) error {
+	var choice api.MetricsConsentRequestChoice
+	switch strings.ToLower(answer) {
+	case "yes":
+		choice = api.MetricsConsentRequestChoiceYes
+	case "no":
+		choice = api.MetricsConsentRequestChoiceNo
+	default:
+		return fmt.Errorf("consent must be exactly yes or no, got %q", answer)
+	}
+	c, done, err := clientFor(cmd)
+	if err != nil {
+		return err
+	}
+	defer done()
+	r, err := c.API().SetMetricsConsentWithResponse(cmd.Context(), api.MetricsConsentRequest{Choice: choice})
+	if err != nil {
+		return err
+	}
+	if err := opclient.Check(r.StatusCode(), r.Body); err != nil {
+		return err
+	}
+	cliui.Success(cmd.OutOrStdout(), "Metrics consent set to %q.", string(choice))
+	return nil
 }
 
 func newMetricsCatalogCommand() *cobra.Command {

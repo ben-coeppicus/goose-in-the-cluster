@@ -17,7 +17,7 @@ func TestConfigSetTokenStoresInKeychain(t *testing.T) {
 	t.Setenv("GOOSE_KEYCHAIN", "file")
 
 	root := NewRootCommand()
-	root.SetArgs([]string{"config", "set-token", "hetzner"})
+	root.SetArgs([]string{"config", "set-token", "hetzner", "--no-validate"})
 	root.SetIn(strings.NewReader("my-secret-token\n"))
 	var out bytes.Buffer
 	root.SetOut(&out)

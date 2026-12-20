@@ -230,7 +230,7 @@ live here (FR-95).* Depends on: M1, M3. Parallelizable with M2.
 - [x] `session` — create (done), join, end, list, status.
 - [x] `doctor` — readiness & troubleshooting (with M1).
 - [x] `content` — point at repos, list modules, validate, manage sources.
-- [ ] `config` — path/list/get/set (done), set-token (done); polish.
+- [x] `config` — path/list/get/set (done), set-token (done); polish.
 - [x] `operator` — deploy / inspect / undeploy (with M1).
 - [x] `metrics` — opt-in consent & status.
 
@@ -272,7 +272,7 @@ nothing (Hetzner engine exists). Parallelizable with M1–M4.
 - [ ] Deepen variable hardening per module (relaxed/standard/hardened) across providers (FR-80).
 - [ ] Harden kubeadm clusters appropriately at higher levels (audit, pod security, restrictive access).
 - [ ] Provide region/size catalogs and indicative cost estimates per provider.
-- [ ] Validate provider tokens and give clear setup guidance.
+- [x] Validate provider tokens and give clear setup guidance.
 - [ ] Exercise real provisioning end-to-end per provider (opt-in, funded).
 
 ---
