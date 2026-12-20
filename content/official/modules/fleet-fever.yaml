@@ -171,6 +171,7 @@ objectives:
       params:
         namespace: "featherworks"
         name: "telemetry-ingest"
+        requireObservedFailure: "true"
     hints:
       - "kubectl get pods -n featherworks — what is the ingest's last state?"
       - "It is OOMKilled. A restart alone will not hold; the limit is too low."
@@ -212,6 +213,7 @@ objectives:
       params:
         namespace: "featherworks"
         name: "telemetry-ingest"
+        requireObservedFailure: "true"
     hints:
       - "The surge is scheduled. Scale out, add an HPA, or throttle the generator."
       - "kubectl scale deployment/telemetry-ingest -n featherworks --replicas=3, or apply an HPA."

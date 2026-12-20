@@ -447,3 +447,43 @@ func TestRecentTerminationIsNotStable(t *testing.T) {
 		t.Fatalf("a pod killed 41s ago is still crash-looping: %+v", out)
 	}
 }
+
+// "Restore" and "survive" objectives are meaningless until something has gone
+// wrong: a healthy workload at staging time must not pre-verify them.
+func TestObservedFailureGateHoldsAHealthyWorkloadBack(t *testing.T) {
+	healthy := runningFor("ti-ok", "telemetry-ingest", time.Hour, 0)
+	healthy.Namespace = "featherworks"
+	e, st, runID := newVerifier(t, rolloutDeploy(1, 1, 1, 1, 1, 1), healthy)
+	ctx := context.Background()
+	chk := module.Check{Kind: "deploymentHealthy", Params: map[string]string{"namespace": "featherworks", "name": "telemetry-ingest", "requireObservedFailure": "true"}}
+	addObjective(t, st, runID, "restore", "monitoring", 1, chk)
+
+	if _, err := e.VerifyRun(ctx, runID, nil); err != nil {
+		t.Fatal(err)
+	}
+	if o, _ := st.Q.GetObjective(ctx, "restore"); o.State == "verified" {
+		t.Fatal("a never-broken workload must not verify a restore objective")
+	}
+
+	// It breaks (scaled to zero) ...
+	var d appsv1.Deployment
+	_ = e.client.Get(ctx, client.ObjectKey{Namespace: "featherworks", Name: "telemetry-ingest"}, &d)
+	zero := int32(0)
+	d.Spec.Replicas = &zero
+	d.Status.ReadyReplicas, d.Status.UpdatedReplicas, d.Status.Replicas = 0, 0, 0
+	if err := e.client.Update(ctx, &d); err != nil {
+		t.Fatal(err)
+	}
+	_, _ = e.VerifyRun(ctx, runID, nil)
+	// ... and is then fixed.
+	one := int32(1)
+	d.Spec.Replicas = &one
+	d.Status.ReadyReplicas, d.Status.UpdatedReplicas, d.Status.Replicas = 1, 1, 1
+	if err := e.client.Update(ctx, &d); err != nil {
+		t.Fatal(err)
+	}
+	_, _ = e.VerifyRun(ctx, runID, nil)
+	if o, _ := st.Q.GetObjective(ctx, "restore"); o.State != "verified" {
+		t.Fatalf("after a failure was observed and fixed it must verify, state=%s", o.State)
+	}
+}

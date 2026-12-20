@@ -7,6 +7,7 @@ package verifier
 import (
 	"context"
 	"math"
+	"strings"
 	"time"
 
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -40,6 +41,13 @@ type Result struct {
 	Total       int
 }
 
+const (
+	// gateParam, set on a check's params, holds a health objective back until
+	// the verifier has observed the target unhealthy at least once.
+	gateParam             = "requireObservedFailure"
+	observedFailureMarker = "observedFailure"
+)
+
 // VerifyRun evaluates all monitoring objectives for a run, updating progress
 // and scoring. It returns whether every monitoring objective is verified.
 func (e *Engine) VerifyRun(ctx context.Context, runID string, weights map[string]float64) (Result, error) {
@@ -64,6 +72,20 @@ func (e *Engine) VerifyRun(ctx context.Context, runID string, weights map[string
 		_ = jsonx.Unmarshal(o.CheckSpec, &check)
 		out := e.evaluate(ctx, check)
 		progress, verified, evidence := out.Progress, out.Verified, out.Evidence
+		if check.Params[gateParam] == "true" {
+			// A restore/survive objective only counts once the verifier has
+			// watched the target fail: a healthy world at staging time is not
+			// a victory. The sighting is persisted in the objective's evidence.
+			seen := strings.Contains(o.Evidence, observedFailureMarker)
+			switch {
+			case !out.Verified && !seen:
+				_ = e.st.Q.UpdateObjectiveState(ctx, storegen.UpdateObjectiveStateParams{
+					State: o.State, Progress: o.Progress, VerifiedAt: o.VerifiedAt, Evidence: observedFailureMarker, ID: o.ID,
+				})
+			case out.Verified && !seen:
+				verified, progress = false, 0
+			}
+		}
 		if verified {
 			res.Verified++
 			verifiedWeight += o.Weight
