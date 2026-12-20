@@ -11,6 +11,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
@@ -43,14 +44,7 @@ func (e *Engine) evaluate(ctx context.Context, check module.Check) Outcome {
 	case "deploymentHealthy":
 		return e.deploymentHealthy(ctx, nn)
 	case "podRunning":
-		var pod corev1.Pod
-		if err := e.client.Get(ctx, nn, &pod); err != nil {
-			return gap(0, "pod %s not found", name)
-		}
-		if pod.Status.Phase == corev1.PodRunning && podReady(pod) {
-			return pass("pod %s running and ready", name)
-		}
-		return gap(25, "pod %s is not running and ready", name)
+		return e.podRunning(ctx, nn)
 	case "cronjobSuspended":
 		var cj batchv1.CronJob
 		if err := e.client.Get(ctx, nn, &cj); err != nil {
@@ -144,6 +138,28 @@ func (e *Engine) resourceLimitsSet(ctx context.Context, nn types.NamespacedName)
 		}
 	}
 	return pass("deployment %s has resource limits", nn.Name)
+}
+
+// podRunning passes when the named pod — or, since Deployment pods have
+// generated names, any pod labelled app=<name> — is Running and Ready.
+func (e *Engine) podRunning(ctx context.Context, nn types.NamespacedName) Outcome {
+	var pod corev1.Pod
+	if err := e.client.Get(ctx, nn, &pod); err == nil {
+		if pod.Status.Phase == corev1.PodRunning && podReady(pod) {
+			return pass("pod %s running and ready", nn.Name)
+		}
+		return gap(25, "pod %s is not running and ready", nn.Name)
+	}
+	var list corev1.PodList
+	if err := e.client.List(ctx, &list, client.InNamespace(nn.Namespace), client.MatchingLabels{"app": nn.Name}); err != nil || len(list.Items) == 0 {
+		return gap(0, "pod %s not found", nn.Name)
+	}
+	for _, p := range list.Items {
+		if p.Status.Phase == corev1.PodRunning && podReady(p) {
+			return pass("pod %s running and ready", p.Name)
+		}
+	}
+	return gap(25, "no pod of %s is running and ready yet", nn.Name)
 }
 
 func podReady(p corev1.Pod) bool {

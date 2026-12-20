@@ -201,3 +201,31 @@ func TestSettleNamesWhatSlipped(t *testing.T) {
 		t.Error("declaration earned progress")
 	}
 }
+
+func labelledPod(name, app string, running bool) *corev1.Pod {
+	p := &corev1.Pod{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "onboarding", Labels: map[string]string{"app": app}}}
+	if running {
+		p.Status.Phase = corev1.PodRunning
+		p.Status.Conditions = []corev1.PodCondition{{Type: corev1.PodReady, Status: corev1.ConditionTrue}}
+	} else {
+		p.Status.Phase = corev1.PodPending
+	}
+	return p
+}
+
+// Real Deployment pods have generated names; the module's check names the workload.
+func TestPodRunningFindsGeneratedPodNameByAppLabel(t *testing.T) {
+	e, _, _ := newVerifier(t, labelledPod("hello-goose-7d9f-abcde", "hello-goose", false), labelledPod("hello-goose-7d9f-fghij", "hello-goose", true))
+	out := e.evaluate(context.Background(), module.Check{Kind: "podRunning", Params: map[string]string{"namespace": "onboarding", "name": "hello-goose"}})
+	if !out.Verified {
+		t.Fatalf("a Running+Ready pod of the workload should pass: %+v", out)
+	}
+}
+
+func TestPodRunningFailsWhileOnlyCrashLoopingPodsExist(t *testing.T) {
+	e, _, _ := newVerifier(t, labelledPod("hello-goose-7d9f-abcde", "hello-goose", false))
+	out := e.evaluate(context.Background(), module.Check{Kind: "podRunning", Params: map[string]string{"namespace": "onboarding", "name": "hello-goose"}})
+	if out.Verified {
+		t.Fatalf("a pending pod must not pass: %+v", out)
+	}
+}
