@@ -1,0 +1,59 @@
+package hetzner
+
+import "fmt"
+
+// podCIDR is the Flannel pod network; kubeadm init must match it.
+const podCIDR = "10.244.0.0/16"
+
+// waitScript blocks until cloud-init has finished and kubeadm is installed.
+const waitScript = `set -eu
+cloud-init status --wait || true
+until command -v kubeadm >/dev/null 2>&1; do sleep 5; done
+until command -v kubectl >/dev/null 2>&1; do sleep 5; done
+`
+
+// initScript bootstraps the control plane. advertiseAddr is the node's private
+// IP, used as both the advertise address and the internal control-plane
+// endpoint so workers join over the private network. The exported kubeconfig
+// is rewritten to the public IP separately. Hardened clusters enable audit.
+func initScript(advertiseAddr, hardening string) string {
+	audit := ""
+	auditFlag := ""
+	if hardening == "hardened" {
+		audit = `cat > /etc/kubernetes/audit-policy.yaml <<'EOF'
+apiVersion: audit.k8s.io/v1
+kind: Policy
+rules:
+  - level: Metadata
+EOF
+`
+		auditFlag = "  --audit-policy-file=/etc/kubernetes/audit-policy.yaml \\\n  --audit-log-path=/var/log/kubernetes/audit.log \\\n"
+	}
+	return fmt.Sprintf(`set -eux
+%s
+kubeadm init \
+  --pod-network-cidr=%s \
+  --apiserver-advertise-address=%s \
+  --control-plane-endpoint=%s:6443 \
+  --upload-certs \
+%s  --cri-socket=unix:///run/containerd/containerd.sock
+mkdir -p /root/.kube
+cp /etc/kubernetes/admin.conf /root/.kube/config
+kubectl --kubeconfig=/etc/kubernetes/admin.conf apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+kubectl --kubeconfig=/etc/kubernetes/admin.conf wait --for=condition=Ready node --all --timeout=300s
+`, audit, podCIDR, advertiseAddr, advertiseAddr, auditFlag)
+}
+
+// joinCommandScript prints a fresh worker join command (token + CA hash).
+const joinCommandScript = `set -eu
+kubeadm token create --print-join-command
+`
+
+// kubeconfigScript reads the admin kubeconfig and rewrites the internal
+// control-plane endpoint to the public host (one %s verb, filled via
+// pulumi.Sprintf) so the player can reach the API from outside.
+func kubeconfigScript(privateIP string) string {
+	return fmt.Sprintf(`set -eu
+sed 's#https://%s:6443#https://%%s:6443#' /etc/kubernetes/admin.conf
+`, privateIP)
+}

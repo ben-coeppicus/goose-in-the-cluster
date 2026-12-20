@@ -1,0 +1,138 @@
+package hetzner
+
+import (
+	"strings"
+	"sync"
+	"testing"
+
+	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/provision"
+)
+
+// mocks records registered resource types and supplies the outputs the program
+// reads back (server public IPs, command stdout) so it runs without any cloud.
+type mocks struct {
+	mu    sync.Mutex
+	types []string
+}
+
+func (m *mocks) NewResource(args pulumi.MockResourceArgs) (string, resource.PropertyMap, error) {
+	m.mu.Lock()
+	m.types = append(m.types, args.TypeToken)
+	m.mu.Unlock()
+	out := args.Inputs.Copy()
+	switch args.TypeToken {
+	case "hcloud:index/server:Server":
+		out["ipv4Address"] = resource.NewStringProperty("203.0.113.10")
+	case "command:remote:Command":
+		out["stdout"] = resource.NewStringProperty("kubeadm join 10.0.1.10:6443 --token x --discovery-token-ca-cert-hash sha256:y")
+	}
+	return args.Name + "-id", out, nil
+}
+
+func (m *mocks) Call(args pulumi.MockCallArgs) (resource.PropertyMap, error) {
+	return args.Args, nil
+}
+
+func (m *mocks) count(token string) int {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	n := 0
+	for _, t := range m.types {
+		if t == token {
+			n++
+		}
+	}
+	return n
+}
+
+func runProgram(t *testing.T, spec provision.Spec) *mocks {
+	t.Helper()
+	m := &mocks{}
+	creds := provision.Credentials{Token: "t", SSHPublicKey: "ssh-ed25519 AAAA test", SSHPrivateKey: "pem"}
+	err := pulumi.RunErr(func(ctx *pulumi.Context) error {
+		return buildCluster(ctx, spec, creds)
+	}, pulumi.WithMocks("goose", "test", m))
+	if err != nil {
+		t.Fatalf("program: %v", err)
+	}
+	return m
+}
+
+func TestBuildClusterThreeNodes(t *testing.T) {
+	m := runProgram(t, provision.Spec{JobID: "test", Provider: "hetzner", NodeCount: 3, Hardening: "standard", Name: "goose"})
+	if got := m.count("hcloud:index/server:Server"); got != 3 {
+		t.Fatalf("servers = %d, want 3", got)
+	}
+	if got := m.count("hcloud:index/network:Network"); got != 1 {
+		t.Fatalf("networks = %d, want 1", got)
+	}
+	if got := m.count("hcloud:index/firewall:Firewall"); got != 1 {
+		t.Fatalf("firewalls = %d, want 1", got)
+	}
+	if got := m.count("hcloud:index/sshKey:SshKey"); got != 1 {
+		t.Fatalf("ssh keys = %d, want 1", got)
+	}
+	// wait + init + joincmd + 2 worker joins + kubeconfig = 6
+	if got := m.count("command:remote:Command"); got != 6 {
+		t.Fatalf("remote commands = %d, want 6", got)
+	}
+}
+
+func TestBuildClusterSingleNode(t *testing.T) {
+	m := runProgram(t, provision.Spec{JobID: "solo", Provider: "hetzner", NodeCount: 1, Name: "goose"})
+	if got := m.count("hcloud:index/server:Server"); got != 1 {
+		t.Fatalf("servers = %d, want 1", got)
+	}
+	// wait + init + joincmd + kubeconfig = 4 (no worker joins)
+	if got := m.count("command:remote:Command"); got != 4 {
+		t.Fatalf("remote commands = %d, want 4", got)
+	}
+}
+
+func TestHardeningRules(t *testing.T) {
+	relaxed := hardeningRules("relaxed", "")
+	if len(relaxed) < 4 {
+		t.Fatalf("relaxed rules = %d", len(relaxed))
+	}
+	hardened := hardeningRules("hardened", "198.51.100.7")
+	// hardened adds a NodePort rule and restricts sources to the player CIDR.
+	if len(hardened) != len(relaxed)+1 {
+		t.Fatalf("hardened rules = %d, relaxed = %d", len(hardened), len(relaxed))
+	}
+}
+
+func TestCIDR(t *testing.T) {
+	if cidr("198.51.100.7") != "198.51.100.7/32" {
+		t.Fatalf("ipv4 cidr wrong")
+	}
+	if cidr("10.0.0.0/16") != "10.0.0.0/16" {
+		t.Fatalf("existing cidr should pass through")
+	}
+	if cidr("2001:db8::1") != "2001:db8::1/128" {
+		t.Fatalf("ipv6 cidr wrong")
+	}
+}
+
+func TestEstimateCost(t *testing.T) {
+	p := Provider{}
+	got := p.EstimateCost(provision.Spec{NodeCount: 3, Size: "cx33"})
+	if !strings.Contains(got, "3 × cx33") {
+		t.Fatalf("estimate = %q", got)
+	}
+}
+
+func TestNewSSHKey(t *testing.T) {
+	pub, priv, err := provision.NewSSHKey()
+	if err != nil {
+		t.Fatalf("new ssh key: %v", err)
+	}
+	if !strings.HasPrefix(pub, "ssh-ed25519 ") {
+		t.Fatalf("public key = %q", pub)
+	}
+	if !strings.Contains(priv, "PRIVATE KEY") {
+		t.Fatalf("private key not PEM")
+	}
+}

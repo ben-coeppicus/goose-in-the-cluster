@@ -12,6 +12,7 @@ import (
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/localstore"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
 )
@@ -62,3 +63,15 @@ func SeedSession(t *testing.T, st *store.Store, joinCode, hostKey string) storeg
 
 // NewBus builds an event bus over the store.
 func NewBus(st *store.Store) *events.Bus { return events.NewBus(st) }
+
+// NewLocalStore opens an in-memory player-side local store with migrations
+// applied and registers cleanup.
+func NewLocalStore(t *testing.T) *localstore.Store {
+	t.Helper()
+	st, err := localstore.Open(context.Background(), ":memory:")
+	if err != nil {
+		t.Fatalf("open local store: %v", err)
+	}
+	t.Cleanup(func() { _ = st.Close() })
+	return st
+}

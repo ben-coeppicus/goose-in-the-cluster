@@ -19,6 +19,7 @@ func newConfigCommand() *cobra.Command {
 		newConfigSetCommand(),
 		newConfigListCommand(),
 		newConfigPathCommand(),
+		newConfigSetTokenCommand(),
 	)
 	return cmd
 }

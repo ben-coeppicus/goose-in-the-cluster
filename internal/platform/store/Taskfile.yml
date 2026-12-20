@@ -11,4 +11,4 @@ tasks:
     desc: Fail if committed sqlc code drifted (run after generate)
     dir: ../../..
     cmds:
-      - git diff --exit-code -- internal/platform/store/storegen
+      - git diff --exit-code -- internal/platform/store/storegen internal/platform/localstore/localgen
