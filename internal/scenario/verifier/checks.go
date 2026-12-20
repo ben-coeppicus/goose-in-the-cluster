@@ -93,6 +93,18 @@ func (e *Engine) deploymentHealthy(ctx context.Context, nn types.NamespacedName)
 	if desired == 0 {
 		return gap(0, "deployment %s is scaled to 0: nothing is serving", nn.Name)
 	}
+	// A real Deployment carries a generation: its status must have caught up
+	// and the rollout must be complete, or "ready" may just be the old pods
+	// still serving behind a stuck update (fixtures without one skip this).
+	if d.Generation > 0 {
+		if d.Status.ObservedGeneration < d.Generation {
+			return gap(0, "deployment %s: the latest change has not been rolled out yet", nn.Name)
+		}
+		if d.Status.UpdatedReplicas < desired || d.Status.Replicas > desired {
+			return gap(float64(d.Status.UpdatedReplicas)/float64(desired)*100,
+				"deployment %s is mid-rollout (%d/%d updated, %d pods total)", nn.Name, d.Status.UpdatedReplicas, desired, d.Status.Replicas)
+		}
+	}
 	if d.Status.ReadyReplicas >= desired {
 		if stable, total := e.stablePods(ctx, d); total > 0 && stable < int(desired) {
 			// Ready between crashes is not healthy: the restarts must have stopped.

@@ -390,3 +390,46 @@ func TestSecretNotRotatedWhileDataIsStillTheStagedValue(t *testing.T) {
 		t.Fatalf("unchanged leaked data is not rotated: %+v", out)
 	}
 }
+
+func rolloutDeploy(gen, observed int64, desired, ready, updated, total int32) *appsv1.Deployment {
+	return &appsv1.Deployment{
+		ObjectMeta: metav1.ObjectMeta{Name: "telemetry-ingest", Namespace: "featherworks", Generation: gen},
+		Spec:       appsv1.DeploymentSpec{Replicas: &desired, Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"app": "telemetry-ingest"}}},
+		Status:     appsv1.DeploymentStatus{ObservedGeneration: observed, ReadyReplicas: ready, UpdatedReplicas: updated, Replicas: total},
+	}
+}
+
+func ingestCheck() module.Check {
+	return module.Check{Kind: "deploymentHealthy", Params: map[string]string{"namespace": "featherworks", "name": "telemetry-ingest"}}
+}
+
+// A stuck rolling update keeps the old pod serving while the new (sabotaged)
+// pod never becomes ready. Old-and-ready must not read as healthy.
+func TestStuckRolloutIsNotHealthy(t *testing.T) {
+	old := runningFor("ti-old", "telemetry-ingest", time.Hour, 0)
+	old.Namespace = "featherworks"
+	// desired 1, 1 ready (the OLD pod), but 0 pods are on the new template and a surge pod exists.
+	e, _, _ := newVerifier(t, rolloutDeploy(2, 2, 1, 1, 0, 2), old)
+	out := e.evaluate(context.Background(), ingestCheck())
+	if out.Verified {
+		t.Fatalf("a rollout that has not completed must not verify: %+v", out)
+	}
+}
+
+func TestCompletedRolloutIsHealthy(t *testing.T) {
+	p := runningFor("ti-new", "telemetry-ingest", time.Hour, 0)
+	p.Namespace = "featherworks"
+	e, _, _ := newVerifier(t, rolloutDeploy(2, 2, 1, 1, 1, 1), p)
+	if out := e.evaluate(context.Background(), ingestCheck()); !out.Verified {
+		t.Fatalf("complete rollout with a stable ready pod must verify: %+v", out)
+	}
+}
+
+func TestSpecChangeNotYetObservedIsNotHealthy(t *testing.T) {
+	p := runningFor("ti-old", "telemetry-ingest", time.Hour, 0)
+	p.Namespace = "featherworks"
+	e, _, _ := newVerifier(t, rolloutDeploy(3, 2, 1, 1, 1, 1), p)
+	if out := e.evaluate(context.Background(), ingestCheck()); out.Verified {
+		t.Fatalf("generation 3 not yet observed (status is stale) must not verify: %+v", out)
+	}
+}
