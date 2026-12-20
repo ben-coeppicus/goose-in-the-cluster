@@ -15,6 +15,7 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
 	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
 
@@ -110,6 +111,17 @@ func (e *Engine) secretRotated(ctx context.Context, nn types.NamespacedName) Out
 	if err := e.client.Get(ctx, nn, &s); err != nil {
 		return gap(0, "secret %s not found", nn.Name)
 	}
+	// A real rotation changes the data. Compare against the fingerprint taken
+	// when the secret was staged (the leak annotation may linger afterwards).
+	if staged := s.Annotations[cluster.OriginalHashAnnotation]; staged != "" {
+		if cluster.Fingerprint(secretData(s)) != staged {
+			return pass("secret %s rotated (its data changed)", nn.Name)
+		}
+		if s.Annotations["goose.dev/leaked"] == "true" {
+			return gap(0, "secret %s is still the leaked credential", nn.Name)
+		}
+		return gap(0, "secret %s has not been rotated", nn.Name)
+	}
 	if s.Annotations["goose.dev/leaked"] == "true" {
 		return gap(0, "secret %s is still the leaked credential", nn.Name)
 	}
@@ -117,6 +129,19 @@ func (e *Engine) secretRotated(ctx context.Context, nn types.NamespacedName) Out
 		return pass("secret %s rotated", nn.Name)
 	}
 	return gap(0, "secret %s has not been rotated", nn.Name)
+}
+
+// secretData is the Secret's data as the API server stores it: data plus any
+// stringData not yet folded in (a fake cluster keeps them apart).
+func secretData(s corev1.Secret) map[string][]byte {
+	out := make(map[string][]byte, len(s.Data)+len(s.StringData))
+	for k, v := range s.Data {
+		out[k] = v
+	}
+	for k, v := range s.StringData {
+		out[k] = []byte(v)
+	}
+	return out
 }
 
 func (e *Engine) rbacTightened(ctx context.Context, nn types.NamespacedName) Outcome {

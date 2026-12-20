@@ -63,6 +63,9 @@ func (s *Service) applyManifest(ctx context.Context, mf module.Manifest) error {
 	}
 	labels := map[string]string{cluster.ManagedByLabel: "game"}
 	obj.SetLabels(labels)
+	if mf.Kind == "Secret" {
+		stampSecretFingerprint(obj, mf.Spec)
+	}
 	if topLevelBody[mf.Kind] {
 		for k, v := range mf.Spec {
 			obj.Object[k] = v
@@ -98,4 +101,21 @@ func (s *Service) apply(ctx context.Context, obj *unstructured.Unstructured) err
 	}
 	obj.SetResourceVersion(existing.GetResourceVersion())
 	return s.client.Update(ctx, obj)
+}
+
+// stampSecretFingerprint annotates a staged Secret with the fingerprint of its
+// original data, so the verifier can tell a real rotation (the data changed)
+// from an untouched leaked credential.
+func stampSecretFingerprint(obj *unstructured.Unstructured, spec map[string]any) {
+	sd, _ := spec["stringData"].(map[string]any)
+	data := make(map[string]string, len(sd))
+	for k, v := range sd {
+		data[k] = fmt.Sprint(v)
+	}
+	ann := obj.GetAnnotations()
+	if ann == nil {
+		ann = map[string]string{}
+	}
+	ann[cluster.OriginalHashAnnotation] = cluster.FingerprintStrings(data)
+	obj.SetAnnotations(ann)
 }

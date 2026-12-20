@@ -15,6 +15,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/scoring"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
@@ -352,5 +353,40 @@ func TestLimitsInsideTheWindowVerify(t *testing.T) {
 	// Without bounds the old behaviour holds: any limits count.
 	if out := e.evaluate(context.Background(), limitsCheck("", "")); !out.Verified {
 		t.Fatalf("unbounded check should accept set limits: %+v", out)
+	}
+}
+
+func stagedSecret(staged map[string]string, current map[string][]byte, annotations map[string]string) *corev1.Secret {
+	if annotations == nil {
+		annotations = map[string]string{}
+	}
+	annotations[cluster.OriginalHashAnnotation] = cluster.FingerprintStrings(staged)
+	return &corev1.Secret{
+		ObjectMeta: metav1.ObjectMeta{Name: "records-db", Namespace: ns, Annotations: annotations},
+		Data:       current,
+	}
+}
+
+func rotationCheck() module.Check {
+	return module.Check{Kind: "secretRotated", Params: map[string]string{"namespace": ns, "name": "records-db"}}
+}
+
+// A real player rotates by changing the data (patch/replace); no annotation needed.
+func TestSecretRotatedWhenItsDataChangedFromTheStagedValue(t *testing.T) {
+	staged := map[string]string{"DB_PASSWORD": "honkart-was-here-2am"}
+	s := stagedSecret(staged, map[string][]byte{"DB_PASSWORD": []byte("n3w-Str0ng-Value-xyz")}, map[string]string{"goose.dev/leaked": "true"})
+	e, _, _ := newVerifier(t, s)
+	if out := e.evaluate(context.Background(), rotationCheck()); !out.Verified {
+		t.Fatalf("changed data must count as rotated even while the leak annotation lingers: %+v", out)
+	}
+}
+
+func TestSecretNotRotatedWhileDataIsStillTheStagedValue(t *testing.T) {
+	staged := map[string]string{"DB_PASSWORD": "honkart-was-here-2am"}
+	s := stagedSecret(staged, map[string][]byte{"DB_PASSWORD": []byte("honkart-was-here-2am")}, map[string]string{"goose.dev/leaked": "true"})
+	e, _, _ := newVerifier(t, s)
+	out := e.evaluate(context.Background(), rotationCheck())
+	if out.Verified || len(out.Gaps) == 0 || !strings.Contains(out.Gaps[0], "leaked") {
+		t.Fatalf("unchanged leaked data is not rotated: %+v", out)
 	}
 }

@@ -12,6 +12,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/testutil"
 	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
@@ -95,5 +96,23 @@ func TestApplyManifestKeepsTopLevelBodyForDataAndRBACKinds(t *testing.T) {
 	_ = c.Get(ctx, client.ObjectKey{Namespace: "n", Name: "r"}, &r)
 	if len(r.Rules) != 1 || r.Rules[0].Verbs[0] != "get" {
 		t.Fatalf("role rules lost: %+v", r)
+	}
+}
+
+func TestStagedSecretCarriesTheFingerprintOfItsOriginalData(t *testing.T) {
+	svc, c := fullSvc(t)
+	ctx := context.Background()
+	sd := map[string]any{"DB_USER": "records", "DB_PASSWORD": "honkart-was-here-2am"}
+	if err := svc.applyManifest(ctx, module.Manifest{APIVersion: "v1", Kind: "Secret", Name: "records-db", Namespace: "n",
+		Spec: map[string]any{"type": "Opaque", "stringData": sd}}); err != nil {
+		t.Fatal(err)
+	}
+	var s corev1.Secret
+	if err := c.Get(ctx, client.ObjectKey{Namespace: "n", Name: "records-db"}, &s); err != nil {
+		t.Fatal(err)
+	}
+	want := cluster.FingerprintStrings(map[string]string{"DB_USER": "records", "DB_PASSWORD": "honkart-was-here-2am"})
+	if got := s.Annotations[cluster.OriginalHashAnnotation]; got != want {
+		t.Fatalf("annotation %q, want %q", got, want)
 	}
 }
