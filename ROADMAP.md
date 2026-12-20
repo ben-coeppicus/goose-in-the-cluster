@@ -216,8 +216,8 @@ Depends on: M1. Parallelizable with M2/M4.
 - [x] Daemon lifecycle: start on join, stop on end; graceful shutdown.
 
 ### Optional OIDC identity (FR-83)
-- [ ] Client-side OIDC login flow (web + CLI) when the operator is OIDC-configured.
-- [ ] Map OIDC identity to the local profile / per-player cluster identity.
+- [x] Client-side OIDC login flow (web + CLI) when the operator is OIDC-configured.
+- [x] Map OIDC identity to the local profile / per-player cluster identity.
 
 ---
 

@@ -101,6 +101,13 @@ func (s *Sessions) joinAt(ctx context.Context, url string, req JoinRequest) (joi
 	if err != nil {
 		return joinOutcome{}, wrapOpErr(err)
 	}
+	return s.completeJoin(ctx, url, tr, name, req.ProvisionJobID)
+}
+
+// completeJoin stores the issued token in the keychain, records the session
+// locally and fetches role-scoped cluster credentials. Shared by the join-code
+// and OIDC login flows.
+func (s *Sessions) completeJoin(ctx context.Context, url string, tr api.TokenResponse, name, provisionJobID string) (joinOutcome, error) {
 	authed, err := opclient.NewClient(url, opclient.StaticToken(tr.Token))
 	if err != nil {
 		return joinOutcome{}, err
@@ -111,7 +118,7 @@ func (s *Sessions) joinAt(ctx context.Context, url string, req JoinRequest) (joi
 	}
 	info := SessionInfo{
 		SessionID: sess.Id, OperatorURL: url, DisplayName: name,
-		ProvisionJobID: req.ProvisionJobID, OperatorVersion: sess.OperatorVersion,
+		ProvisionJobID: provisionJobID, OperatorVersion: sess.OperatorVersion,
 		IsHost: tr.Principal == api.PrincipalHost,
 	}
 	if tr.Player != nil {

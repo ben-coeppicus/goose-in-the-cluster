@@ -184,7 +184,9 @@ type fakeOperator struct {
 	*httptest.Server
 	mu       sync.Mutex
 	requests []string
-	bodies   map[string]string
+	// lastRedirect is the redirect_uri of the latest OIDC login request.
+	lastRedirect string
+	bodies       map[string]string
 }
 
 func newFakeOperator(t *testing.T, routes map[string]any) *fakeOperator {
@@ -197,6 +199,9 @@ func newFakeOperator(t *testing.T, routes map[string]any) *fakeOperator {
 		f.mu.Lock()
 		f.requests = append(f.requests, key)
 		f.bodies[key] = body.String()
+		if ru := r.URL.Query().Get("redirect_uri"); ru != "" && strings.HasSuffix(r.URL.Path, "/oidc/login") {
+			f.lastRedirect = ru
+		}
 		f.mu.Unlock()
 		resp, ok := routes[key]
 		if !ok {

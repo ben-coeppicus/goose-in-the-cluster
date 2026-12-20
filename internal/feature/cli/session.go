@@ -10,6 +10,7 @@ func newSessionCommand() *cobra.Command {
 	cmd.AddCommand(
 		newSessionCreateCommand(),
 		newSessionJoinCommand(),
+		newSessionLoginCommand(),
 		newSessionEndCommand(),
 		newSessionListCommand(),
 		newSessionStatusCommand(),

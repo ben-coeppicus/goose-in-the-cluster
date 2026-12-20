@@ -2,6 +2,7 @@ package apiserver
 
 import (
 	"net/http"
+	"net/url"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/httpx"
@@ -88,11 +89,33 @@ func (s *Server) OidcCallback(w http.ResponseWriter, r *http.Request, params api
 	httpx.Respond(w, http.StatusOK, resp, err)
 }
 
-// redirectURL derives the OIDC callback URL from the request.
+// redirectURL derives the OIDC callback URL from the request. Native clients
+// (goose CLI/daemon) may pass redirect_uri=<loopback URL> on both login and
+// callback so the identity provider returns to their localhost listener; only
+// http loopback targets are honored, anything else falls back to the
+// operator's own callback.
 func redirectURL(r *http.Request) string {
+	if u := loopbackRedirect(r.URL.Query().Get("redirect_uri")); u != "" {
+		return u
+	}
 	scheme := "http"
 	if r.TLS != nil || r.Header.Get("X-Forwarded-Proto") == "https" {
 		scheme = "https"
 	}
 	return scheme + "://" + r.Host + "/api/v1/auth/oidc/callback"
+}
+
+func loopbackRedirect(raw string) string {
+	if raw == "" {
+		return ""
+	}
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme != "http" || u.User != nil || u.Fragment != "" {
+		return ""
+	}
+	switch u.Hostname() {
+	case "127.0.0.1", "localhost", "::1":
+		return u.String()
+	}
+	return ""
 }
