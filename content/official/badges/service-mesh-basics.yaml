@@ -1,0 +1,6 @@
+kind: Badge
+id: "service-mesh-basics"
+title: "Service Mesh Basics"
+concept: "Service mesh basics"
+domain: "networking"
+description: "You understand what a mesh adds — mTLS, retries, telemetry — and why a sidecar proxy is both a feature and a new place for things to break."

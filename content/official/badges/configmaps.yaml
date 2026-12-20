@@ -1,0 +1,6 @@
+kind: Badge
+id: "configmaps"
+title: "ConfigMaps"
+concept: "ConfigMaps"
+domain: "workloads"
+description: "You can externalize config, mount it or env it, and find the drift between what the ConfigMap says and what the app actually read."

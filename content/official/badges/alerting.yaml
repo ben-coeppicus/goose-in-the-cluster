@@ -1,0 +1,6 @@
+kind: Badge
+id: "alerting"
+title: "Alerting"
+concept: "Alerting"
+domain: "observability"
+description: "You can wire a signal to a page, and you know that an alert nobody can act on is just noise with a pager attached."

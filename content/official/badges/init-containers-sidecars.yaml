@@ -1,0 +1,6 @@
+kind: Badge
+id: "init-containers-sidecars"
+title: "Init Containers & Sidecars"
+concept: "Init containers & sidecars"
+domain: "workloads"
+description: "You know what runs before the app starts and what runs beside it, and why an init container stuck in a loop is the app's problem too."

@@ -1,0 +1,6 @@
+kind: Badge
+id: "helm-templating"
+title: "Helm & Templating"
+concept: "Helm & templating"
+domain: "ci-cd"
+description: "You can template a chart, override values per environment, and debug the one indentation error that turned a release into a YAML crime scene."

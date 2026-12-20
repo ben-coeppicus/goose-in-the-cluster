@@ -31,11 +31,34 @@ const (
 const (
 	KeyLogLevel  = "log.level"
 	KeyLogFormat = "log.format"
+
+	KeyServerAddr = "server.addr"
+
+	KeyDBPath = "db.path"
+
+	KeySessionName            = "session.name"
+	KeySessionClusterPath     = "session.clusterPath"
+	KeySessionHardening       = "session.hardening"
+	KeySessionLanguage        = "session.language"
+	KeySessionAllowSpectators = "session.allowSpectators"
+	KeySessionRulesMode       = "session.rulesMode"
+
+	KeyOIDCIssuer      = "oidc.issuer"
+	KeyOIDCClientID    = "oidc.clientId"
+	KeyOIDCRedirectURL = "oidc.redirectUrl"
+
+	KeyMetricsCollector = "metrics.collector"
+	KeyMetricsEndpoint  = "metrics.endpoint"
 )
 
 // Config is the root configuration of goose.
 type Config struct {
-	Log LogConfig `mapstructure:"log"`
+	Log     LogConfig     `mapstructure:"log"`
+	Server  ServerConfig  `mapstructure:"server"`
+	DB      DBConfig      `mapstructure:"db"`
+	Session SessionConfig `mapstructure:"session"`
+	OIDC    OIDCConfig    `mapstructure:"oidc"`
+	Metrics MetricsConfig `mapstructure:"metrics"`
 }
 
 // LogConfig controls the Charm logger (internal/platform/log).
@@ -44,9 +67,54 @@ type LogConfig struct {
 	Format string `mapstructure:"format"`
 }
 
+// ServerConfig controls the operator's HTTP listener (API + embedded web).
+type ServerConfig struct {
+	Addr string `mapstructure:"addr"`
+}
+
+// DBConfig controls the operator's SQLite persistence.
+type DBConfig struct {
+	Path string `mapstructure:"path"`
+}
+
+// SessionConfig seeds the session singleton the operator boots (FR-75).
+type SessionConfig struct {
+	Name            string `mapstructure:"name"`
+	ClusterPath     string `mapstructure:"clusterPath"`
+	Hardening       string `mapstructure:"hardening"`
+	Language        string `mapstructure:"language"`
+	AllowSpectators bool   `mapstructure:"allowSpectators"`
+	RulesMode       string `mapstructure:"rulesMode"`
+}
+
+// OIDCConfig is the optional OIDC provider (FR-83). Empty Issuer = local mode.
+// The client secret is a secret and comes from the environment, not the file.
+type OIDCConfig struct {
+	Issuer      string `mapstructure:"issuer"`
+	ClientID    string `mapstructure:"clientId"`
+	RedirectURL string `mapstructure:"redirectUrl"`
+}
+
+// MetricsConfig is the pluggable anonymous-metrics destination (FR-52).
+type MetricsConfig struct {
+	Collector string `mapstructure:"collector"`
+	Endpoint  string `mapstructure:"endpoint"`
+}
+
+// IdentityMode reports local-bound vs OIDC identity (FR-83).
+func (c Config) IdentityMode() string {
+	if c.OIDC.Issuer != "" {
+		return "oidc"
+	}
+	return "local"
+}
+
 var (
-	validLevels  = []string{"debug", "info", "warn", "error"}
-	validFormats = []string{"json", "text", "logfmt"}
+	validLevels       = []string{"debug", "info", "warn", "error"}
+	validFormats      = []string{"json", "text", "logfmt"}
+	validClusterPaths = []string{"byo", "provisioned"}
+	validHardening    = []string{"relaxed", "standard", "hardened"}
+	validRulesModes   = []string{"coop", "race"}
 )
 
 // Validate checks the configuration values.
@@ -56,6 +124,15 @@ func (c Config) Validate() error {
 	}
 	if !slices.Contains(validFormats, c.Log.Format) {
 		return fmt.Errorf("invalid %s %q (want one of %s)", KeyLogFormat, c.Log.Format, strings.Join(validFormats, ", "))
+	}
+	if !slices.Contains(validClusterPaths, c.Session.ClusterPath) {
+		return fmt.Errorf("invalid %s %q (want one of %s)", KeySessionClusterPath, c.Session.ClusterPath, strings.Join(validClusterPaths, ", "))
+	}
+	if !slices.Contains(validHardening, c.Session.Hardening) {
+		return fmt.Errorf("invalid %s %q (want one of %s)", KeySessionHardening, c.Session.Hardening, strings.Join(validHardening, ", "))
+	}
+	if !slices.Contains(validRulesModes, c.Session.RulesMode) {
+		return fmt.Errorf("invalid %s %q (want one of %s)", KeySessionRulesMode, c.Session.RulesMode, strings.Join(validRulesModes, ", "))
 	}
 	return nil
 }
@@ -92,19 +169,38 @@ func newViper(flags *pflag.FlagSet) (*viper.Viper, error) {
 	v := viper.New()
 	v.SetDefault(KeyLogLevel, "info")
 	v.SetDefault(KeyLogFormat, "json")
+	v.SetDefault(KeyServerAddr, ":8080")
+	v.SetDefault(KeyDBPath, "/var/lib/goose/goose.db")
+	v.SetDefault(KeySessionName, "GOOSE table")
+	v.SetDefault(KeySessionClusterPath, "byo")
+	v.SetDefault(KeySessionHardening, "standard")
+	v.SetDefault(KeySessionLanguage, "en")
+	v.SetDefault(KeySessionAllowSpectators, true)
+	v.SetDefault(KeySessionRulesMode, "coop")
+	v.SetDefault(KeyOIDCIssuer, "")
+	v.SetDefault(KeyOIDCClientID, "")
+	v.SetDefault(KeyOIDCRedirectURL, "")
+	v.SetDefault(KeyMetricsCollector, "noop")
+	v.SetDefault(KeyMetricsEndpoint, "")
 	v.SetEnvPrefix(EnvPrefix)
 	v.SetEnvKeyReplacer(strings.NewReplacer(".", "_"))
 	v.AutomaticEnv()
 	v.SetConfigFile(path)
 	v.SetConfigType("yaml")
 	if flags != nil {
-		if f := flags.Lookup("log-level"); f != nil {
-			if err := v.BindPFlag(KeyLogLevel, f); err != nil {
-				return nil, err
+		bind := func(key, flag string) error {
+			if f := flags.Lookup(flag); f != nil {
+				return v.BindPFlag(key, f)
 			}
+			return nil
 		}
-		if f := flags.Lookup("log-format"); f != nil {
-			if err := v.BindPFlag(KeyLogFormat, f); err != nil {
+		for _, b := range []struct{ key, flag string }{
+			{KeyLogLevel, "log-level"},
+			{KeyLogFormat, "log-format"},
+			{KeyServerAddr, "server-addr"},
+			{KeyDBPath, "db-path"},
+		} {
+			if err := bind(b.key, b.flag); err != nil {
 				return nil, err
 			}
 		}
@@ -146,7 +242,14 @@ func Load(flags *pflag.FlagSet) (*Config, error) {
 
 // Keys returns the known configuration keys in stable order.
 func Keys() []string {
-	return []string{KeyLogLevel, KeyLogFormat}
+	return []string{
+		KeyLogLevel, KeyLogFormat,
+		KeyServerAddr, KeyDBPath,
+		KeySessionName, KeySessionClusterPath, KeySessionHardening,
+		KeySessionLanguage, KeySessionAllowSpectators, KeySessionRulesMode,
+		KeyOIDCIssuer, KeyOIDCClientID, KeyOIDCRedirectURL,
+		KeyMetricsCollector, KeyMetricsEndpoint,
+	}
 }
 
 // validateKey reports whether key is a known configuration key.
@@ -170,6 +273,18 @@ func validateValue(key, value string) error {
 	case KeyLogFormat:
 		if !slices.Contains(validFormats, value) {
 			return fmt.Errorf("invalid %s %q (want one of %s)", key, value, strings.Join(validFormats, ", "))
+		}
+	case KeySessionClusterPath:
+		if !slices.Contains(validClusterPaths, value) {
+			return fmt.Errorf("invalid %s %q (want one of %s)", key, value, strings.Join(validClusterPaths, ", "))
+		}
+	case KeySessionHardening:
+		if !slices.Contains(validHardening, value) {
+			return fmt.Errorf("invalid %s %q (want one of %s)", key, value, strings.Join(validHardening, ", "))
+		}
+	case KeySessionRulesMode:
+		if !slices.Contains(validRulesModes, value) {
+			return fmt.Errorf("invalid %s %q (want one of %s)", key, value, strings.Join(validRulesModes, ", "))
 		}
 	}
 	return nil

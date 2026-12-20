@@ -1,0 +1,6 @@
+kind: Badge
+id: "network-segmentation"
+title: "Network Segmentation"
+concept: "Network segmentation"
+domain: "security"
+description: "You can draw a boundary around sensitive workloads and enforce it, so that 'reachable' is a decision and not an accident."

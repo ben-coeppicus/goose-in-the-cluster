@@ -1,0 +1,6 @@
+kind: Badge
+id: "kustomize-overlays"
+title: "Kustomize & Overlays"
+concept: "Kustomize & overlays"
+domain: "ci-cd"
+description: "You can build a base and patch it per environment with overlays, and you know why a strategic merge patch is not the same as a copy-paste."

@@ -1,0 +1,6 @@
+kind: Badge
+id: "scheduling-affinity-taints"
+title: "Scheduling (Affinity, Taints/Tolerations)"
+concept: "Scheduling (affinity, taints/tolerations)"
+domain: "architecture"
+description: "You can steer pods onto the right nodes with affinity and taints, and you can read a Pending pod's events to learn why nobody will seat it."

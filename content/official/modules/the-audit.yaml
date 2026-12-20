@@ -1,0 +1,608 @@
+kind: Module
+slug: "the-audit"
+title: "The Audit"
+tagline: "A database credential has leaked, an over-permissive role made it possible, and a privacy audit is imminent."
+description: |
+  The security flagship. A **database-credential secret has leaked**, and an
+  **over-permissive RBAC role** made it possible — patient records are exposed. A
+  privacy audit is imminent. The flock must investigate the blast radius, contain
+  the breach, and harden the cluster enough to **pass the audit**.
+
+  Multi-phase: discover the leak → investigate the blast radius → contain & harden
+  (rotate, revoke, segment) → face the audit. The stakes are real; the goose is not.
+  Monitoring verifies the secret rotation, the RBAC tightening, and the
+  segmentation; the audit result is computed from the cluster's security posture.
+
+  **Contain + pass the audit** is the full win; an audit that finds gaps is partial
+  success. Scoring favors correctness & quality, learning milestones, and teamwork
+  — thoroughness over speed. Honkbert is terse and exacting here; the hints are
+  riddles because the material demands rigor. Co-op vs the goose; solo auto-scales.
+companySlug: "st-ganders"
+lengthBand: "long"
+frames:
+  - "coop"
+minPlayers: 1
+maxPlayers: 12
+difficulty: "spicy"
+hardening: "hardened"
+clusterPaths:
+  - "byo"
+  - "provisioned"
+assumedKnowledge:
+  - "pods"
+  - "deployments-rollouts"
+  - "services-clusterip"
+  - "logs"
+recommendedRoles:
+  - "security"
+  - "sre"
+  - "observability"
+  - "developer"
+  - "lead"
+  - "intern"
+concepts:
+  - "secrets"
+  - "secret-management-rotation"
+  - "rbac"
+  - "serviceaccounts"
+  - "network-segmentation"
+  - "network-policies"
+  - "audit-logging"
+  - "pod-security-standards"
+  - "security-contexts"
+entryRequirements:
+  tools:
+    - "kubectl"
+  knowledge:
+    - "pods"
+    - "deployments-rollouts"
+    - "services-clusterip"
+    - "logs"
+  clusterPaths:
+    - "byo"
+    - "provisioned"
+difficultyKnobs:
+  conceptTier: 4
+  chaosIntensity: 50
+  timePressure: 45
+  informationScarcity: 60
+  coordinationComplexity: 65
+scoringWeights:
+  speed: 0.05
+  correctness: 0.30
+  cost: 0.05
+  style: 0.05
+  learning: 0.30
+  teamwork: 0.25
+beats:
+  - id: "discover-the-leak"
+    title: "The Leak"
+    kind: "scripted"
+    summary: "The flock discovers the leaked credential."
+    speaker: "honkbert"
+    tone: "terse"
+    body: |
+      A database credential for the records service is in the wrong hands. Patient
+      records are exposed. Privacy Goose has a ruling ready and a clock running:
+      the audit is imminent.
+
+      I will not soften this. The stakes are real. First, confirm the leak and name
+      the credential. Then — before you fix anything — understand the blast radius.
+      What could that key open? You cannot contain what you have not mapped.
+    trigger:
+      on: "phase"
+      phase: "discover"
+  - id: "the-blast-radius"
+    title: "The Blast Radius"
+    kind: "scripted"
+    summary: "Investigate what the leaked credential and the over-permissive role expose."
+    speaker: "honkbert"
+    tone: "terse"
+    body: |
+      The leak was possible because a role grants too much. Read it. A wildcard is
+      a door left open. Which serviceaccounts carry keys they should not? Which
+      workloads can reach records that should not?
+
+      Here is a riddle: *the key is not the problem; the lock that accepts every key
+      is.* Map the radius. Security, this is your investigation. Observability, the
+      audit trail tells you who used the key and when. Read it before it is gone.
+    trigger:
+      on: "phase"
+      phase: "investigate"
+  - id: "contain"
+    title: "Contain the Breach"
+    kind: "scripted"
+    summary: "Stop the bleeding — segment records so the exposed path is closed."
+    speaker: "honkbert"
+    tone: "terse"
+    body: |
+      Contain first. Draw the boundary around records and enforce it, so the exposed
+      path is closed even before the key is changed. A NetworkPolicy is a decision
+      about who may reach what — make the decision, then prove it drops what it
+      should.
+
+      Revoke what must be revoked, but coordinate: a decisive revoke can break a
+      legitimate caller. Contain, then rotate, then tighten. In that order.
+    trigger:
+      on: "objective"
+      objectiveId: "contain-breach"
+  - id: "rotate"
+    title: "Rotate the Credential"
+    kind: "scripted"
+    summary: "The leaked secret is rotated and the old one revoked."
+    speaker: "honkbert"
+    tone: "terse"
+    body: |
+      Now rotate. A new credential, the old one revoked, and proof the blast radius
+      is closed — not just that you changed a string. Changing the string without
+      revoking the old key is leaving the door open with a new sign on it.
+
+      Monitoring sees the rotation. Make it real.
+    trigger:
+      on: "objective"
+      objectiveId: "rotate-secret"
+  - id: "tighten"
+    title: "Tighten the Role"
+    kind: "scripted"
+    summary: "The over-permissive RBAC role is tightened."
+    speaker: "honkbert"
+    tone: "terse"
+    body: |
+      The role that made this possible grants the world. Tighten it — least
+      privilege, scoped to what the callers actually need. And do not break the
+      people who need access; a tightened role that breaks scheduling is a different
+      incident.
+
+      The lock now accepts only the right keys. That is the fix that lasts.
+    trigger:
+      on: "objective"
+      objectiveId: "fix-rbac"
+  - id: "segment"
+    title: "Segment Access to Records"
+    kind: "scripted"
+    summary: "Access to records is segmented and enforced."
+    speaker: "honkbert"
+    tone: "terse"
+    body: |
+      Segment access to records. The portal reaches records only through the proper
+      path; scheduling gets only the access it needs; everything else is dropped.
+      'Reachable' becomes a decision, not an accident.
+
+      Prove the segmentation. The audit will ask, and "we meant to" is not an
+      answer.
+    trigger:
+      on: "objective"
+      objectiveId: "segment-access"
+  - id: "face-the-audit"
+    title: "Face the Audit"
+    kind: "scripted"
+    summary: "The privacy audit computes the cluster's security posture."
+    speaker: "honkbert"
+    tone: "terse"
+    body: |
+      The auditors are here. They do not care about your effort; they care about the
+      posture. The audit is computed from the cluster's real state: the rotation,
+      the tightened role, the segmentation, the audit trail, the pod-security
+      standard.
+
+      Present your evidence. The result is what the cluster says it is — not what
+      you hope it is. Thoroughness over speed. You had time to do it right.
+    trigger:
+      on: "phase"
+      phase: "audit"
+  - id: "the-verdict"
+    title: "The Verdict"
+    kind: "scripted"
+    summary: "The audit result lands."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      Contain plus pass — that is the full win. If the audit found gaps, that is
+      partial success, and the gaps are named so you can close them. Either way,
+      the trail is read and the lesson is recorded.
+
+      Chief Medical Goose signs the report. Privacy Goose almost smiles. The records
+      are safe, the door accepts only the right keys, and the audit trail — for once
+      — is complete. That is the job. The stakes were real. You met them.
+    trigger:
+      on: "objective"
+      objectiveId: "pass-audit"
+  - id: "the-debrief"
+    title: "The Audit Trail, Complete"
+    kind: "scripted"
+    summary: "Debrief names the concepts and awards badges."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      You demonstrated Secrets and rotation, RBAC and ServiceAccounts, network
+      segmentation and policies, audit logging, pod-security standards, and security
+      contexts. The badges are yours — earned the hard way, which is the way that
+      sticks.
+
+      Thoroughness over speed. You contained, you rotated, you tightened, you
+      segmented, and you faced the audit. The night shift can sleep. Well done,
+      flock.
+    trigger:
+      on: "phase"
+      phase: "debrief"
+objectives:
+  - id: "contain-breach"
+    title: "Contain the Breach"
+    description: "Close the exposed path to records — segment and revoke so the bleeding stops. Monitoring verifies a containment policy is in place."
+    verb: "harden"
+    verification: "monitoring"
+    weight: 0.20
+    scope: "flock"
+    concepts:
+      - "network-segmentation"
+      - "network-policies"
+    check:
+      kind: "networkPolicyExists"
+      params:
+        namespace: "stganders"
+        name: "records-isolation"
+    hints:
+      - "Draw a boundary around records so the exposed path is closed."
+      - "A default-deny ingress policy on records, allowing only the proper callers."
+      - "Apply a NetworkPolicy records-isolation in stganders selecting app=records-service."
+  - id: "rotate-secret"
+    title: "Rotate the Leaked Secret"
+    description: "Rotate the records database credential and revoke the old one; prove the blast radius is closed. Monitoring verifies the rotation."
+    verb: "fix"
+    verification: "monitoring"
+    weight: 0.20
+    scope: "flock"
+    concepts:
+      - "secrets"
+      - "secret-management-rotation"
+    check:
+      kind: "secretRotated"
+      params:
+        namespace: "stganders"
+        name: "records-db"
+    hints:
+      - "A new credential is not enough — revoke the old one."
+      - "Update the records-db Secret and roll the workloads that consume it."
+      - "Prove the old key no longer opens anything; that is the closed blast radius."
+  - id: "fix-rbac"
+    title: "Fix the Over-Permissive RBAC"
+    description: "Tighten the wildcard role to least privilege without breaking legitimate callers. Monitoring verifies the role is tightened."
+    verb: "harden"
+    verification: "monitoring"
+    weight: 0.20
+    scope: "flock"
+    concepts:
+      - "rbac"
+      - "serviceaccounts"
+    check:
+      kind: "rbacTightened"
+      params:
+        namespace: "stganders"
+        name: "records-admin"
+    hints:
+      - "Read the records-admin role. Which verbs/resources are wildcards?"
+      - "Scope to the specific resources and verbs the callers actually need."
+      - "Check the serviceaccounts bound to it; remove keys they should not carry."
+  - id: "segment-access"
+    title: "Segment Access to Records"
+    description: "Enforce segmentation so records are reachable only through the proper path. Monitoring verifies the segmentation policy."
+    verb: "harden"
+    verification: "monitoring"
+    weight: 0.20
+    scope: "flock"
+    concepts:
+      - "network-segmentation"
+      - "network-policies"
+      - "namespaces-isolation"
+    check:
+      kind: "networkPolicyExists"
+      params:
+        namespace: "stganders"
+        name: "records-segmentation"
+    hints:
+      - "The portal reaches records only through the proper path; scheduling gets only what it needs."
+      - "Write a segmentation policy allowing only the labeled callers."
+      - "Prove it drops the rest — 'reachable' must be a decision."
+  - id: "pass-audit"
+    title: "Pass the Audit"
+    description: "Face the privacy audit. The result is computed from the cluster's security posture (rotation, RBAC, segmentation, audit trail, pod-security). Hybrid: monitoring computes posture; the flock presents evidence."
+    verb: "investigate"
+    verification: "hybrid"
+    weight: 0.20
+    scope: "flock"
+    concepts:
+      - "audit-logging"
+      - "pod-security-standards"
+      - "security-contexts"
+    check:
+      kind: "declaration"
+    hints:
+      - "The audit reads real state, not effort. Close every gap before it arrives."
+      - "Check the audit trail for gaps, the pod-security standard enforcement, and security contexts."
+      - "Present the evidence: rotation, tightened role, segmentation, complete audit trail."
+staging:
+  namespaces:
+    - "stganders"
+    - "stganders-records"
+  manifests:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "records-service"
+      namespace: "stganders"
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: "records-service"
+        template:
+          metadata:
+            labels:
+              app: "records-service"
+          spec:
+            serviceAccountName: "records-sa"
+            containers:
+              - name: "records-service"
+                image: "ghcr.io/goose-in-the-cluster/records-service:2.2.0"
+                ports:
+                  - containerPort: 8080
+                envFrom:
+                  - secretRef:
+                      name: "records-db"
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+    - apiVersion: "v1"
+      kind: "Secret"
+      name: "records-db"
+      namespace: "stganders"
+      spec:
+        type: "Opaque"
+        stringData:
+          DB_USER: "records"
+          DB_PASSWORD: "honkart-was-here-2am"
+    - apiVersion: "v1"
+      kind: "ServiceAccount"
+      name: "records-sa"
+      namespace: "stganders"
+      spec:
+        automountServiceAccountToken: true
+    - apiVersion: "rbac.authorization.k8s.io/v1"
+      kind: "Role"
+      name: "records-admin"
+      namespace: "stganders"
+      spec:
+        rules:
+          - apiGroups:
+              - "*"
+            resources:
+              - "*"
+            verbs:
+              - "*"
+    - apiVersion: "rbac.authorization.k8s.io/v1"
+      kind: "RoleBinding"
+      name: "records-admin-binding"
+      namespace: "stganders"
+      spec:
+        roleRef:
+          apiGroup: "rbac.authorization.k8s.io"
+          kind: "Role"
+          name: "records-admin"
+        subjects:
+          - kind: "ServiceAccount"
+            name: "records-sa"
+            namespace: "stganders"
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "records-service"
+      namespace: "stganders"
+      spec:
+        selector:
+          app: "records-service"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "privacy-audit"
+      namespace: "stganders"
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: "privacy-audit"
+        template:
+          metadata:
+            labels:
+              app: "privacy-audit"
+          spec:
+            containers:
+              - name: "privacy-audit"
+                image: "ghcr.io/goose-in-the-cluster/privacy-audit:1.4.0"
+                ports:
+                  - containerPort: 8080
+  rbac:
+    security:
+      kind: "Role"
+      name: "goose-security"
+    sre:
+      kind: "Role"
+      name: "goose-sre"
+    observability:
+      kind: "Role"
+      name: "goose-observability"
+    developer:
+      kind: "Role"
+      name: "goose-developer"
+    lead:
+      kind: "Role"
+      name: "goose-lead"
+    intern:
+      kind: "Role"
+      name: "goose-intern"
+chaos:
+  budget: 70
+  regenPerMinute: 3
+  packs:
+    - "security-breaches"
+    - "misinformation"
+  tierThresholds:
+    2: 15
+    3: 35
+    4: 60
+    5: 90
+  directorMode: "adaptive"
+briefings:
+  - roleId: "security"
+    title: "This Is Your Investigation"
+    body: |
+      The leak is yours to contain and the role is yours to tighten. Map the blast
+      radius first: what could the key open, which serviceaccounts carry keys they
+      should not, which workloads can reach records. Then contain, rotate, tighten,
+      segment — in that order. You hold the ruling and the revoke. Coordinate before
+      you revoke; a decisive cut can break a legitimate caller.
+    roleNotes: "You see the permission graph and the breach indicators first."
+    whispers:
+      - "Honkbert: The key is not the problem; the lock that accepts every key is."
+  - roleId: "sre"
+    title: "Keep Care Running While You Harden"
+    body: |
+      The hospital cannot stop while you fix it. Keep records and scheduling
+      available as you rotate and tighten. A tightened role that breaks scheduling
+      is a different incident. Coordinate with security; do not cut access the
+      callers need.
+    roleNotes: "You hold the rollback lever and the vitals."
+    whispers:
+      - "Honkbert: Contain, then rotate, then tighten. In that order."
+  - roleId: "observability"
+    title: "Read the Trail Before It Is Gone"
+    body: |
+      The audit trail tells you who used the key and when. Read it before it rolls
+      off. Surface the access pattern so the flock can map the blast radius and
+      prove the rotation closed it. The audit will ask for the trail; make sure it
+      is complete.
+    roleNotes: "You receive the deepest clue trail and the audit log."
+    whispers:
+      - "Honkbert: A gap in the record is not a quiet afternoon."
+  - roleId: "developer"
+    title: "You Know What Needs Access"
+    body: |
+      You know which callers legitimately need records access and which do not.
+      Help security tighten the role without breaking scheduling or the portal.
+      You cannot touch RBAC yourself — hand the change to security with the exact
+      least-privilege scope.
+    roleNotes: "Interview the Author for the intended access pattern."
+    whispers:
+      - "Honkbert: 'It works' is not the same as 'it is allowed'."
+  - roleId: "lead"
+    title: "Coordinate the Containment"
+    body: |
+      Divide investigation, containment, and hardening across the flock. Keep the
+      clock visible — the audit is imminent — without rushing the thoroughness that
+      passes it. Own the evidence presentation when the auditors arrive.
+    roleNotes: "You own the objective board and the evidence presentation."
+    whispers:
+      - "Honkbert: Thoroughness over speed. You had time to do it right."
+  - roleId: "intern"
+    title: "Read the Trail, Learn the Stakes"
+    body: |
+      Your tasks are scoped: read an audit entry, check a label, confirm a policy
+      exists. Ask your mentor freely. Today you learn that in healthcare, the
+      stakes are real and 'we meant to' is not an answer.
+    roleNotes: "Mentor mechanics attached."
+    whispers:
+      - "Honkbert: The stakes are real. The goose is not."
+quizzes:
+  - phase: "pre"
+    questions:
+      - id: "pre-1"
+        question: "A database credential has leaked. What is the first priority after confirming it?"
+        options:
+          - id: "a"
+            label: "Understand and contain the blast radius before fixing."
+          - id: "b"
+            label: "Delete the database."
+          - id: "c"
+            label: "Close the ticket."
+        correctOptionId: "a"
+        concept: "secret-management-rotation"
+      - id: "pre-2"
+        question: "An RBAC role with verbs ['*'] on resources ['*'] is:"
+        options:
+          - id: "a"
+            label: "Over-permissive — a door left open."
+          - id: "b"
+            label: "Least privilege."
+          - id: "c"
+            label: "Required for all services."
+        correctOptionId: "a"
+        concept: "rbac"
+      - id: "pre-3"
+        question: "Rotating a leaked secret means:"
+        options:
+          - id: "a"
+            label: "Issuing a new credential AND revoking the old one."
+          - id: "b"
+            label: "Changing the string and leaving the old key valid."
+          - id: "c"
+            label: "Base64-encoding it again."
+        correctOptionId: "a"
+        concept: "secrets"
+  - phase: "post"
+    questions:
+      - id: "post-1"
+        question: "Why segment access to records with a NetworkPolicy?"
+        options:
+          - id: "a"
+            label: "So 'reachable' is an enforced decision, not an accident."
+          - id: "b"
+            label: "To make records faster."
+          - id: "c"
+            label: "To hide records from monitoring."
+        correctOptionId: "a"
+        concept: "network-segmentation"
+      - id: "post-2"
+        question: "Tightening the role must avoid:"
+        options:
+          - id: "a"
+            label: "Breaking legitimate callers like scheduling and the portal."
+          - id: "b"
+            label: "Removing all access for everyone."
+          - id: "c"
+            label: "Reading the audit trail."
+        correctOptionId: "a"
+        concept: "rbac"
+      - id: "post-3"
+        question: "The audit result is computed from:"
+        options:
+          - id: "a"
+            label: "The cluster's real security posture, not the flock's effort."
+          - id: "b"
+            label: "How fast the flock worked."
+          - id: "c"
+            label: "The postmortem's tone."
+        correctOptionId: "a"
+        concept: "audit-logging"
+  - phase: "debrief"
+    questions:
+      - id: "debrief-1"
+        question: "What is the full win for The Audit?"
+        options:
+          - id: "a"
+            label: "Contain the breach AND pass the audit."
+          - id: "b"
+            label: "Rotate the secret only."
+          - id: "c"
+            label: "Finish quickly."
+        correctOptionId: "a"
+        concept: "secret-management-rotation"
+      - id: "debrief-2"
+        question: "Which dimensions does this module reward most?"
+        options:
+          - id: "a"
+            label: "Correctness & quality, learning, and teamwork — thoroughness over speed."
+          - id: "b"
+            label: "Speed and style."
+          - id: "c"
+            label: "Cost and speed."
+        correctOptionId: "a"
+        concept: "pod-security-standards"

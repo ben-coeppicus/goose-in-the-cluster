@@ -5,11 +5,25 @@ linters:
     - misspell
     - revive
     - unconvert
+  settings:
+    revive:
+      rules:
+        # The api handlers are thin adapters implementing the generated
+        # ServerInterface; each is documented by the OpenAPI spec, so individual
+        # doc comments would be noise.
+        - name: exported
+          disabled: true
   exclusions:
     rules:
       - path: _test\.go
         linters:
           - errcheck
+          - revive
+      # Anonymous struct fields must match the generated API types, which use
+      # Id/RunId (not ID/RunID). Renaming would break the type match.
+      - path: internal/feature/(dashboards|learning|runs)/
+        text: "var-naming"
+        linters:
           - revive
 
 formatters:

@@ -1,0 +1,6 @@
+kind: Badge
+id: "resource-requests-limits"
+title: "Resource Requests & Limits"
+concept: "Resource requests & limits"
+domain: "workloads"
+description: "You can right-size requests and limits, read an OOMKilled for what it is, and tell the difference between starving a pod and letting it eat the node."

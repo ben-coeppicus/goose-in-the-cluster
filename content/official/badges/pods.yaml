@@ -1,0 +1,6 @@
+kind: Badge
+id: "pods"
+title: "Pods"
+concept: "Pods"
+domain: "workloads"
+description: "You can find a pod, read its phase and restart count, and explain why 'Running' and 'Ready' are not the same word."

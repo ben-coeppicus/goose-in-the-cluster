@@ -1,0 +1,105 @@
+kind: Company
+slug: "honkart"
+name: "Honkart"
+industry: "E-commerce / retail"
+domain: "workloads"
+difficultyOrder: 2
+tagline: "An online megastore where flash sales melt the checkout and merchandising blames platform."
+fiction: |
+  Honkart sells everything, which is to say it sells the *idea* of everything,
+  fulfilled by four microservices and a prayer. The storefront is glossy, the
+  cart is optimistic, and checkout — checkout is the one that keeps dying.
+
+  The org chart is a blame diagram. Merchandising runs flash sales without
+  telling platform, then files tickets titled "checkout is down AGAIN" with the
+  urgency of someone who has never read a runbook. Platform Goose, the SRE lead,
+  keeps a status page that is technically accurate and emotionally passive-
+  aggressive. The postmortem template has a field for "root cause" that everyone
+  fills with "the night shift" and nobody investigates.
+
+  Every night around 2am, checkout goes down. It recovers by morning, so the
+  day shift never sees it, so it never gets fixed. This is the arrangement
+  everyone has quietly agreed to, until the flock is tasked to find the goose
+  causing the outages at night — and make it stop.
+
+  The trail leads to a nightly CronJob that was supposed to tidy up and has been
+  tampered with. The tampering is the work of **Honkifer**, the trickster, who
+  was not trying to hurt anyone — a prank, or a misguided attempt to automate a
+  tedious nightly task, spiraled beyond what he understood. The mystery resolves
+  with a fix and a little empathy. **Honkbert**, the guide, narrates it all:
+  warm and clear at first, terse and cryptic as the night goes wrong, taunting
+  at peak chaos — but never, ever lying.
+cast:
+  - id: "honkbert"
+    name: "Honkbert"
+    role: "Guide goose & narrator"
+    personality: "Warm and patient when the cluster is calm; terse, cryptic, and wry as chaos rises; taunting at the peak. Never states anything false."
+    appearance: "A friendly grey goose with a lanyard and a clipboard he does not need."
+  - id: "honkifer"
+    name: "Honkifer"
+    role: "Night-shift automation enthusiast (the trickster)"
+    personality: "Mischievous, not malicious. Pranks and misdirection that escalate past his understanding. A little lovable; beatable; sympathetic once revealed."
+    appearance: "A scruffy goose with a hoodie and a cron expression taped to his wing."
+  - id: "platform-goose"
+    name: "Platform Goose"
+    role: "SRE lead"
+    personality: "Tired, precise, allergic to blame. Owns the status page and the rollback lever."
+    appearance: "A greying goose with a pager that has not stopped buzzing since Tuesday."
+  - id: "merchandising-goose"
+    name: "Merchandising Goose"
+    role: "Business / flash-sale owner"
+    personality: "Runs sales without telling platform; files urgent tickets; blames platform by reflex."
+    appearance: "A glossy goose with a lanyard full of conference badges and a megaphone."
+  - id: "checkout-goose"
+    name: "Checkout Goose"
+    role: "Checkout developer"
+    personality: "Knows the nightly job's intended behavior; defensive about the service that keeps dying."
+    appearance: "A nervous goose clutching a laptop with a 'works on my machine' sticker."
+  - id: "payments-goose"
+    name: "Payments Goose"
+    role: "Payments developer"
+    personality: "Cautious, compliance-minded, insists every change is reviewed. Often right, rarely thanked."
+    appearance: "A goose in a tiny blazer with a compliance checklist for a tail feather."
+applications:
+  - slug: "storefront"
+    name: "storefront"
+    architecture: "Frontend microservice"
+    description: "The glossy face of Honkart. Serves the catalog and the flash-sale banners merchandising schedules without warning."
+  - slug: "cart"
+    name: "cart"
+    architecture: "Cart microservice"
+    description: "Holds optimistic baskets. Depends on service discovery that occasionally discovers nothing."
+  - slug: "checkout"
+    name: "checkout"
+    architecture: "Checkout microservice"
+    description: "The one that keeps dying. Converts carts to orders; the nightly outage's victim and the module's patient zero."
+  - slug: "payments"
+    name: "payments"
+    architecture: "Payments microservice"
+    description: "Takes the money. Guarded by NetworkPolicies and a developer who reviews everything."
+problemCatalog:
+  - id: "night-outage"
+    title: "The Night Outage"
+    summary: "A tampered nightly CronJob knocks out checkout at 2am, every night. The flagship mystery."
+    chaosLayer: "workload"
+    severity: "high"
+  - id: "selector-mismatch"
+    title: "Service Selector Mismatch"
+    summary: "Checkout's Service selects no pods; traffic goes nowhere while the pods look healthy."
+    chaosLayer: "workload"
+    severity: "medium"
+  - id: "ingress-misroute"
+    title: "Ingress Misroute"
+    summary: "The storefront 404s because the ingress routes the wrong path to the wrong service."
+    chaosLayer: "infrastructure"
+    severity: "medium"
+  - id: "dns-failure"
+    title: "DNS Resolution Failure"
+    summary: "Services cannot resolve each other by name; the cart discovers nothing."
+    chaosLayer: "infrastructure"
+    severity: "medium"
+  - id: "flash-sale-spike"
+    title: "Flash-Sale Traffic Spike"
+    summary: "An unannounced flash sale overwhelms checkout; HPA and limits are the difference between melting and breathing."
+    chaosLayer: "workload"
+    severity: "high"

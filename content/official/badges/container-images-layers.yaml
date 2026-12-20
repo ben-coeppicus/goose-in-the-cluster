@@ -1,0 +1,6 @@
+kind: Badge
+id: "container-images-layers"
+title: "Container Images & Layers"
+concept: "Container images & layers"
+domain: "workloads"
+description: "You can read an image like a layered pastry: what each layer adds, why a fat image slows a rollout, and why the tag is a promise, not a guarantee."

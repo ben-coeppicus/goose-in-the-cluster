@@ -1,0 +1,6 @@
+kind: Badge
+id: "metrics"
+title: "Metrics & Resource Usage"
+concept: "Metrics & resource usage"
+domain: "observability"
+description: "You can read CPU and memory over time, spot a spike before it becomes an outage, and know the difference between a trend and a panic."

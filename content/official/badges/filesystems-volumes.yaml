@@ -1,0 +1,6 @@
+kind: Badge
+id: "filesystems-volumes"
+title: "Filesystems & Volume Basics"
+concept: "Filesystems & volume basics"
+domain: "storage"
+description: "You know what survives a pod restart and what does not, and why writing to the container filesystem is a postmortem waiting to happen."

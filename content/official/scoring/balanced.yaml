@@ -1,0 +1,14 @@
+kind: ScoringVariant
+slug: "balanced"
+title: "Balanced"
+description: "The default weighting: all six dimensions matter, with a slight lean toward correctness and learning. The fair table for a mixed flock."
+frames:
+  - "coop"
+  - "mastery"
+weights:
+  speed: 0.15
+  correctness: 0.20
+  cost: 0.15
+  style: 0.15
+  learning: 0.20
+  teamwork: 0.15

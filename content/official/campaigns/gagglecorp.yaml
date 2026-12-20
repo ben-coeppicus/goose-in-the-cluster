@@ -1,0 +1,54 @@
+kind: Campaign
+slug: "gagglecorp"
+title: "The GaggleCorp Incident"
+tagline: "Four days, one honking roof, and a saga the flock will tell afterwards."
+description: |
+  The capstone campaign: one continuous saga across four days at GaggleCorp, the
+  conglomerate built for the finale. Each day is a module; each ends on a
+  cliffhanger. The cluster resets between days, but the story remembers — narrative
+  scars are restaged each morning, and the recurring cast carries the plot forward.
+
+  Day 1 onboards the flock and stabilizes the baseline (co-op). Day 2 is a delivery
+  push under pressure (race / scored). Day 3 turns inward — someone is leaking from
+  inside, and the flock hunts the saboteur while hardening (hidden saboteur). Day 4
+  is the grand incident: everything fails at once, cascading across divisions, and
+  the finale and aftermath close the saga (co-op + scored finale).
+
+  This is the coverage guarantee — the arc exercises the full launch curriculum and
+  all five frames. Adaptive difficulty keeps it challenging but fair for the group.
+capstone: true
+recurringCast:
+  - "honkbert"
+  - "honkifer"
+  - "platform-goose"
+  - "foreman-goose"
+  - "privacy-goose"
+  - "retail-goose"
+  - "logistics-goose"
+  - "media-goose"
+  - "finance-goose"
+chapterList:
+  - id: "day-1-welcome"
+    moduleSlug: "fleet-fever"
+    title: "Day 1 — Welcome to GaggleCorp"
+    summary: "Foundations, workloads, the lay of the land. The flock onboards and stabilizes the baseline across divisions. Co-op."
+    dayIndex: 1
+    frame: "coop"
+  - id: "day-2-ship-it"
+    moduleSlug: "the-night-outage"
+    title: "Day 2 — Ship It"
+    summary: "Delivery, networking, configuration. Ship changes across divisions under pressure, racing and scored."
+    dayIndex: 2
+    frame: "race"
+  - id: "day-3-lock-it-down"
+    moduleSlug: "the-audit"
+    title: "Day 3 — Lock It Down"
+    summary: "Security, observability, hardening. Someone is leaking from inside; the flock hunts the saboteur while hardening. Hidden saboteur."
+    dayIndex: 3
+    frame: "saboteur"
+  - id: "day-4-grand-incident"
+    moduleSlug: "gagglecorp-capstone"
+    title: "Day 4 — The Grand Incident"
+    summary: "A cascading multi-system outage; the finale and aftermath. The flock uses everything it has learned. Co-op + scored finale."
+    dayIndex: 4
+    frame: "coop"

@@ -1,0 +1,6 @@
+kind: Badge
+id: "port-forwarding-debugging"
+title: "Port-Forwarding & Debugging"
+concept: "Port-forwarding & debugging"
+domain: "networking"
+description: "You can tunnel straight to a pod to test it in isolation, and you know when port-forward is a diagnostic and when it is a crutch."

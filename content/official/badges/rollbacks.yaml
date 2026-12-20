@@ -1,0 +1,6 @@
+kind: Badge
+id: "rollbacks"
+title: "Rollbacks"
+concept: "Rollbacks"
+domain: "workloads"
+description: "You know when to stop debugging and roll back, and you can do it before the status page updates itself."

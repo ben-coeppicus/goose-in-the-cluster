@@ -1,0 +1,31 @@
+kind: Skin
+slug: "night-outage-featherworks"
+title: "The Night Outage — Featherworks Edition"
+description: "The same nightly mystery, restaged on the factory floor. The rogue CronJob is a firmware job gone wrong, checkout becomes the telemetry ingest, and the 2am outage goes dark on the dashboard instead of the storefront. Same trail, same sympathetic reveal, different lanyard."
+moduleSlugs:
+  - "the-night-outage"
+companySlug: "featherworks"
+narrative:
+  act1-the-alert: |
+    The factory dashboard goes dark at 2am. Telemetry-ingest is down, the line is
+    flying blind, and Foreman Goose has already written "just a restart" on the
+    whiteboard. It is not just a restart. It happens every night, and the day
+    shift never sees it. Stabilize the ingest — then find out why the night keeps
+    taking it down.
+  act2-the-investigation: |
+    Follow the 2am pattern through the ingest's logs, the event stream, and the
+    OTA job history. Firmware Goose swears the updater is innocent. The trail
+    leads to a nightly CronJob that was supposed to roll firmware and has been
+    tampered with. Sift the signal from the noise — Telemetry Goose has flagged
+    more than one error that does not fit.
+  the-sympathetic-reveal: |
+    It was Honkifer. He was trying to automate the tedious nightly firmware roll
+    so Firmware Goose could sleep — a kindness that spiraled past what he
+    understood. Nobody was trying to hurt the line. The flock stops the outage and
+    learns why it happened, not just who. Foreman Goose erases "just a restart"
+    and writes "ask the night shift" instead.
+  the-postmortem: |
+    The postmortem template has a field for "root cause". For once, somebody fills
+    it in honestly: a well-meaning automation, an unreviewed change, and a schedule
+    nobody watched. The concepts demonstrated are named, the badges are awarded,
+    and the whiteboard finally tells the truth.

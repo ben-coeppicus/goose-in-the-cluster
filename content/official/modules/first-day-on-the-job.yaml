@@ -1,0 +1,414 @@
+kind: Module
+slug: "first-day-on-the-job"
+title: "First Day on the Job"
+tagline: "Your first day. One pod is crash-looping, and Honkbert has a friendly wing on your shoulder."
+description: |
+  The cold open. A brand-new goose is dropped into a small, survivable incident:
+  a single pod is crash-looping, and **Honkbert walks you through it** — heavily
+  guided, step by step, no tutorial wall, just a friendly wing on your shoulder.
+
+  The goal is to feel the core loop: **read reality, diagnose, act, verify.** You
+  read the pod's logs and events, find the cause, fix it, and watch it go healthy.
+  Every objective is verified from real cluster state; Honkbert narrates each step.
+
+  This is the gentlest on-ramp to the badge map. Solo is the default; a flock can
+  share the first day. No saboteur, no hard fail — success is guaranteed for anyone
+  who follows along. It is always open, never gated.
+companySlug: ""
+lengthBand: "short"
+frames:
+  - "coop"
+minPlayers: 1
+maxPlayers: 12
+difficulty: "gentle"
+hardening: "relaxed"
+clusterPaths:
+  - "byo"
+  - "provisioned"
+assumedKnowledge: []
+recommendedRoles:
+  - "intern"
+  - "sre"
+  - "developer"
+concepts:
+  - "pods"
+  - "logs"
+  - "events"
+  - "deployments-rollouts"
+  - "configmaps"
+entryRequirements:
+  tools:
+    - "kubectl"
+  knowledge: []
+  clusterPaths:
+    - "byo"
+    - "provisioned"
+difficultyKnobs:
+  conceptTier: 1
+  chaosIntensity: 10
+  timePressure: 0
+  informationScarcity: 5
+  coordinationComplexity: 5
+scoringWeights:
+  speed: 0.10
+  correctness: 0.30
+  cost: 0.05
+  style: 0.10
+  learning: 0.35
+  teamwork: 0.10
+beats:
+  - id: "welcome"
+    title: "Welcome to the Flock"
+    kind: "scripted"
+    summary: "Honkbert greets the new goose on their first day."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      First day! Good. Nobody expects you to know anything yet — that is the whole
+      point of a first day. I'm Honkbert. I'll be right here.
+
+      Somewhere in this cluster, one pod is crash-looping. That means it starts,
+      falls over, and tries again, over and over, like a goose walking into a glass
+      door. Your job is to find out why. We'll do it together, one step at a time.
+      No rush. There is no clock on your first day.
+    trigger:
+      on: "phase"
+      phase: "open"
+  - id: "read-the-vitals"
+    title: "Read the Vitals"
+    kind: "scripted"
+    summary: "Honkbert guides the first kubectl command."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      First, let's look at reality. Run:
+
+      ```
+      kubectl get pods -n onboarding
+      ```
+
+      See the pod that says `CrashLoopBackOff`, and the number in the RESTARTS
+      column climbing? That's our patient. `Running` and `Ready` are not the same
+      word, and `CrashLoopBackOff` is the cluster's way of saying "I keep trying,
+      and it keeps not working." Let's find out what it's trying to do.
+    trigger:
+      on: "phase"
+      phase: "open"
+  - id: "read-logs-events"
+    title: "Logs and Events"
+    kind: "scripted"
+    summary: "Honkbert guides reading logs and events."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      Two places tell the truth. The **logs** tell you what the app said before it
+      fell over:
+
+      ```
+      kubectl logs -n onboarding hello-goose-<pod-suffix> --previous
+      ```
+
+      The **events** tell you what the cluster saw:
+
+      ```
+      kubectl describe pod -n onboarding hello-goose-<pod-suffix>
+      ```
+
+      Read the last few log lines before the crash. The app is telling you exactly
+      what went wrong — it's being very honest for something that keeps dying.
+    trigger:
+      on: "phase"
+      phase: "triage"
+  - id: "find-the-cause"
+    title: "There It Is"
+    kind: "scripted"
+    summary: "The diagnosis lands: a bad config value."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      There. See it? The app is reading a command from a ConfigMap, and the value
+      is wrong — a typo in the startup argument. It's not a mystery; it's a wrong
+      string. That's most of debugging, honestly: finding the one wrong string.
+
+      You just did the loop: read reality, find the cause. Now let's act.
+    trigger:
+      on: "objective"
+      objectiveId: "diagnose"
+  - id: "apply-the-fix"
+    title: "Apply the Fix"
+    kind: "scripted"
+    summary: "Honkbert guides the fix."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      Fix the value in the ConfigMap, then let the Deployment roll it out:
+
+      ```
+      kubectl edit configmap hello-config -n onboarding
+      kubectl rollout restart deployment/hello-goose -n onboarding
+      ```
+
+      A clean fix changes the cause, not the symptom. You're not restarting it
+      harder — you're making it right. Watch the rollout:
+
+      ```
+      kubectl rollout status deployment/hello-goose -n onboarding
+      ```
+    trigger:
+      on: "phase"
+      phase: "fix"
+  - id: "watch-it-heal"
+    title: "Watch It Heal"
+    kind: "scripted"
+    summary: "The pod goes healthy; verification confirms it."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      Look at that. `Running`. `Ready`. Restarts stopped climbing. The glass door
+      is open now.
+
+      You read reality, you diagnosed, you acted, and you verified. That's the
+      whole job, really. Everything else is just more of this, with higher stakes
+      and worse coffee.
+    trigger:
+      on: "objective"
+      objectiveId: "confirm"
+  - id: "well-done"
+    title: "First Day, Done"
+    kind: "scripted"
+    summary: "Honkbert congratulates and names the badges."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      First day, done. You've earned your first badges: **Pods**, **Logs**,
+      **Events**, and the diagnose-fix loop itself. Not bad for someone who didn't
+      know anything this morning.
+
+      When you're ready, the catalog has more. Featherworks is gentle. Honkart has
+      a mystery. St. Gander's has an audit. But that's for another day. Today, you
+      fixed a pod. Welcome to the flock.
+    trigger:
+      on: "phase"
+      phase: "debrief"
+objectives:
+  - id: "diagnose"
+    title: "Diagnose the Crash Loop"
+    description: "Locate the crash-looping pod and read its logs and events to find the cause. Verified by monitoring: the pod is located and its crash state observed."
+    verb: "investigate"
+    verification: "monitoring"
+    weight: 0.30
+    scope: "flock"
+    concepts:
+      - "pods"
+      - "logs"
+      - "events"
+    check:
+      kind: "podRunning"
+      params:
+        namespace: "onboarding"
+        name: "hello-goose"
+    hints:
+      - "Start with kubectl get pods -n onboarding. Which pod is not Ready?"
+      - "Read the previous logs and the pod's events. What does the app say right before it crashes?"
+      - "The app reads a startup argument from the hello-config ConfigMap. One value is wrong."
+  - id: "fix"
+    title: "Apply the Fix"
+    description: "Correct the bad config value and roll it out so the Deployment reconciles healthy."
+    verb: "fix"
+    verification: "monitoring"
+    weight: 0.40
+    scope: "flock"
+    concepts:
+      - "configmaps"
+      - "deployments-rollouts"
+    check:
+      kind: "deploymentHealthy"
+      params:
+        namespace: "onboarding"
+        name: "hello-goose"
+    hints:
+      - "Fix the value in the ConfigMap, not the pod."
+      - "After editing the ConfigMap, restart the rollout so the pods pick up the change."
+      - "kubectl edit configmap hello-config -n onboarding, then kubectl rollout restart deployment/hello-goose -n onboarding."
+  - id: "confirm"
+    title: "Confirm the Pod Is Running"
+    description: "Verify from real cluster state that the pod is Running and Ready and the restarts have stopped."
+    verb: "investigate"
+    verification: "monitoring"
+    weight: 0.30
+    scope: "flock"
+    concepts:
+      - "pods"
+      - "probes"
+    check:
+      kind: "podRunning"
+      params:
+        namespace: "onboarding"
+        name: "hello-goose"
+    hints:
+      - "kubectl get pods -n onboarding — is it Running and Ready?"
+      - "Check the RESTARTS column has stopped climbing."
+      - "kubectl rollout status deployment/hello-goose -n onboarding should report success."
+staging:
+  namespaces:
+    - "onboarding"
+  manifests:
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "hello-config"
+      namespace: "onboarding"
+      spec:
+        data:
+          STARTUP_ARG: "--greet=wrld"
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "hello-goose"
+      namespace: "onboarding"
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: "hello-goose"
+        template:
+          metadata:
+            labels:
+              app: "hello-goose"
+          spec:
+            containers:
+              - name: "hello-goose"
+                image: "ghcr.io/goose-in-the-cluster/hello-goose:1.0.0"
+                args:
+                  - "$(STARTUP_ARG)"
+                envFrom:
+                  - configMapRef:
+                      name: "hello-config"
+                resources:
+                  requests:
+                    cpu: "50m"
+                    memory: "32Mi"
+                  limits:
+                    cpu: "100m"
+                    memory: "64Mi"
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "hello-goose"
+      namespace: "onboarding"
+      spec:
+        selector:
+          app: "hello-goose"
+        ports:
+          - port: 80
+            targetPort: 8080
+  rbac:
+    intern:
+      kind: "Role"
+      name: "goose-intern"
+    sre:
+      kind: "Role"
+      name: "goose-sre"
+    developer:
+      kind: "Role"
+      name: "goose-developer"
+chaos:
+  budget: 20
+  regenPerMinute: 1
+  packs:
+    - "workload-mischief"
+  tierThresholds:
+    2: 10
+  directorMode: "adaptive"
+briefings:
+  - roleId: "intern"
+    title: "Your First Day"
+    body: |
+      You're the intern, and that's the best seat in the house today. One pod is
+      crash-looping in the `onboarding` namespace. Honkbert will walk you through
+      it. Your job is to read the logs and events, find the wrong config value,
+      and fix it. Ask for help whenever you want — it's a scored mechanic here,
+      not a weakness.
+    roleNotes: "Mentor mechanics are attached. Use Mentor Ping freely."
+    whispers:
+      - "Honkbert: No rush. There's no clock on your first day."
+  - roleId: "sre"
+    title: "Show the New Goose the Loop"
+    body: |
+      You're the SRE. The incident is trivial — a bad config value crash-looping
+      one pod — but the point today is the loop: read reality, diagnose, act,
+      verify. If there's an intern at the table, let them drive and mentor them.
+      Explaining it earns you both teamwork credit.
+    roleNotes: "Mentoring the intern is a scored teamwork objective."
+    whispers:
+      - "Honkbert: Let them hold the kubectl. You hold the patience."
+quizzes:
+  - phase: "pre"
+    questions:
+      - id: "pre-1"
+        question: "A pod shows CrashLoopBackOff. What does that mean?"
+        options:
+          - id: "a"
+            label: "The pod starts, crashes, and is restarted repeatedly."
+          - id: "b"
+            label: "The pod is running perfectly."
+          - id: "c"
+            label: "The pod has been deleted."
+        correctOptionId: "a"
+        concept: "pods"
+      - id: "pre-2"
+        question: "Which two places tell you why a pod is crashing?"
+        options:
+          - id: "a"
+            label: "The pod's logs and the cluster's events."
+          - id: "b"
+            label: "The status page and the merchandising channel."
+          - id: "c"
+            label: "The ingress and the load balancer."
+        correctOptionId: "a"
+        concept: "logs"
+  - phase: "post"
+    questions:
+      - id: "post-1"
+        question: "The crash was caused by a wrong startup argument. Where was that value set?"
+        options:
+          - id: "a"
+            label: "In a ConfigMap the app reads."
+          - id: "b"
+            label: "In the ingress route."
+          - id: "c"
+            label: "In the node's kernel."
+        correctOptionId: "a"
+        concept: "configmaps"
+      - id: "post-2"
+        question: "After fixing the ConfigMap, how do the pods pick up the change?"
+        options:
+          - id: "a"
+            label: "Roll out / restart the Deployment so new pods read the corrected config."
+          - id: "b"
+            label: "They pick it up automatically with no action, ever."
+          - id: "c"
+            label: "Delete the namespace."
+        correctOptionId: "a"
+        concept: "deployments-rollouts"
+  - phase: "debrief"
+    questions:
+      - id: "debrief-1"
+        question: "What is the core loop you just practiced?"
+        options:
+          - id: "a"
+            label: "Read reality, diagnose, act, verify."
+          - id: "b"
+            label: "Guess, restart, blame, repeat."
+          - id: "c"
+            label: "Escalate, wait, close the ticket."
+        correctOptionId: "a"
+        concept: "pods"
+      - id: "debrief-2"
+        question: "Why is a clean fix better than restarting harder?"
+        options:
+          - id: "a"
+            label: "It changes the cause, so the problem does not come back."
+          - id: "b"
+            label: "It is faster to type."
+          - id: "c"
+            label: "It hides the symptom from the status page."
+        correctOptionId: "a"
+        concept: "deployments-rollouts"

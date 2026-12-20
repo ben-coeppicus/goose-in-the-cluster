@@ -1,0 +1,6 @@
+kind: Badge
+id: "registries-pulling"
+title: "Registries & Pulling"
+concept: "Registries & pulling"
+domain: "workloads"
+description: "You know where images live, how a pull succeeds or fails, and why ImagePullBackOff is usually a typo, a tag, or a credential — not a mystery."

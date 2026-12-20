@@ -1,0 +1,31 @@
+kind: Skin
+slug: "night-outage-st-ganders"
+title: "The Night Outage — St. Gander's Edition"
+description: "The nightly mystery restaged in a hospital after dark. The rogue CronJob is a records-reconciliation job, the outage threatens patient-record availability, and the stakes are real even though the goose is not. The same trail, the same sympathetic reveal, with a privacy audit breathing down the flock's neck."
+moduleSlugs:
+  - "the-night-outage"
+companySlug: "st-ganders"
+narrative:
+  act1-the-alert: |
+    Records-service goes down at 2am, and the night shift is flying blind on
+    patient records. Night-shift Goose saw it happen and wrote it down. Privacy
+    Goose wants to know whether this is an outage or an incident in disguise.
+    Stabilize records first — then rule out the breach, because at St. Gander's
+    you do not get to assume it is nothing.
+  act2-the-investigation: |
+    Trace the 2am pattern through the records logs, the audit trail, and the job
+    history. The trail leads to a nightly reconciliation CronJob that has been
+    tampered with. Privacy Goose insists the flock rule out a security cause out
+    loud — it is not one, but ruling it out is part of the evidence, and the audit
+    will ask.
+  the-sympathetic-reveal: |
+    It was Honkifer. He was trying to automate the tedious nightly reconciliation
+    so the night shift could rest — a misguided kindness that spiraled past what he
+    understood. No records were exposed; the outage was availability, not a breach.
+    The flock stops it and learns why. Chief Medical Goose signs the postmortem
+    with something almost like a smile.
+  the-postmortem: |
+    The postmortem names the root cause honestly: a well-meaning automation, an
+    unreviewed change, and a schedule nobody watched. Privacy Goose confirms the
+    blast radius was availability only. The concepts are named, the badges are
+    awarded, and the audit trail — for once — is complete.

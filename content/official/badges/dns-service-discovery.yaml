@@ -1,0 +1,6 @@
+kind: Badge
+id: "dns-service-discovery"
+title: "DNS & Service Discovery"
+concept: "DNS & service discovery"
+domain: "networking"
+description: "You can resolve a service by name, read a DNS failure for what it is, and know that 'it works on my machine' is not a network policy."

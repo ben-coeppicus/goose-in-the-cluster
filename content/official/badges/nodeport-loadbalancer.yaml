@@ -1,0 +1,6 @@
+kind: Badge
+id: "nodeport-loadbalancer"
+title: "NodePort & LoadBalancer"
+concept: "NodePort & LoadBalancer"
+domain: "networking"
+description: "You know the ways traffic gets in from outside, and the trade-offs between a port on every node and a load balancer with a bill."

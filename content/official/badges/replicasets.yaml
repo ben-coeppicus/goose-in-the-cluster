@@ -1,0 +1,6 @@
+kind: Badge
+id: "replicasets"
+title: "ReplicaSets"
+concept: "ReplicaSets"
+domain: "workloads"
+description: "You understand the middle manager between a Deployment and its pods, and why a stale ReplicaSet is history, not a bug."

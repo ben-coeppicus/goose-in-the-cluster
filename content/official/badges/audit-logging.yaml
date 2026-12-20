@@ -1,0 +1,6 @@
+kind: Badge
+id: "audit-logging"
+title: "Audit Logging"
+concept: "Audit logging"
+domain: "security"
+description: "You can read the audit trail, find who did what and when, and tell a gap in the record from a quiet afternoon."

@@ -1,0 +1,6 @@
+kind: Badge
+id: "deployments-rollouts"
+title: "Deployments & Rollouts"
+concept: "Deployments & rollouts"
+domain: "workloads"
+description: "You can ship a change through a Deployment, watch a rollout progress, and tell a healthy surge from a stuck one."

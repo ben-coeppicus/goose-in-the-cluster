@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS content_campaigns;
+DROP TABLE IF EXISTS content_skins;
+DROP TABLE IF EXISTS content_scoring_variants;
+DROP TABLE IF EXISTS content_chaos_packs;
+DROP TABLE IF EXISTS content_badges;
+DROP TABLE IF EXISTS content_roles;
+DROP TABLE IF EXISTS content_companies;
+DROP TABLE IF EXISTS content_modules;
+DROP TABLE IF EXISTS content_sources;

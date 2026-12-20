@@ -1,0 +1,6 @@
+kind: Badge
+id: "probes"
+title: "Probes (Liveness/Readiness/Startup)"
+concept: "Probes (liveness/readiness/startup)"
+domain: "observability"
+description: "You can tune the three probes, and you know that a misconfigured liveness probe will murder a perfectly healthy pod on a schedule."

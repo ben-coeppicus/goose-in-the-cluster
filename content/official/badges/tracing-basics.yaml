@@ -1,0 +1,6 @@
+kind: Badge
+id: "tracing-basics"
+title: "Tracing Basics"
+concept: "Tracing basics"
+domain: "observability"
+description: "You can follow one request across services, read a span, and find the hop where the latency — or the lie — actually lives."

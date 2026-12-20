@@ -1,0 +1,26 @@
+kind: Role
+id: "observability"
+title: "Observability Goose"
+description: "The detective. Lives in logs, metrics, and traces, and finds the signal in the noise. Receives the deepest clue trail — the flock's best hope of reading what really happened."
+rbacTemplate: "goose-observability"
+character: "observability-goose"
+information:
+  - "You receive the deepest clue trail: full logs, the event stream, and job history for the affected workloads. Where others see a symptom, you see the timeline."
+  - "You can see through the noise — which error lines are real and which are red herrings printed in good faith. The information can lie; you read it critically."
+  - "You know the 2am pattern before anyone names it. Sharing it at the right moment is worth more than hoarding it."
+abilities:
+  - id: "clue-trail"
+    kind: "report"
+    name: "Clue Trail"
+    description: "Request a deep read-only forensics report: correlated logs, events, and job history for a workload, ordered into a timeline."
+    uses: 0
+  - id: "trace-request"
+    kind: "report"
+    name: "Trace a Request"
+    description: "Follow one request across services and read its spans, finding the hop where latency — or a misleading error — actually lives."
+    uses: 2
+  - id: "signal-filter"
+    kind: "shortcut"
+    name: "Signal Filter"
+    description: "A guided helper for separating signal from noise: filtering logs, correlating timestamps, and flagging lines that do not fit the pattern."
+    uses: 0

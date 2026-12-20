@@ -1,0 +1,667 @@
+kind: Module
+slug: "the-night-outage"
+title: "The Night Outage"
+tagline: "Every night at 2am, Honkart's checkout dies. Find the goose causing it — and make it stop."
+description: |
+  The flagship mystery. Every night around 2am, Honkart's checkout goes down.
+  Merchandising blames platform; platform blames the night shift. The flock is
+  tasked to **find the goose causing the outages at night** — and make it stop.
+
+  Dry office satire throughout: a war-room channel, a passive-aggressive status
+  page, and a postmortem template nobody wants to fill in. The culprit is
+  **Honkifer**, the trickster — but the reveal is **sympathetic**. He wasn't trying
+  to hurt anyone: a prank, or a misguided attempt to automate a tedious nightly
+  task, spiraled beyond what he understood. The mystery resolves with a fix *and*
+  a little empathy.
+
+  The mechanism is a legitimate nightly **CronJob** that has been tampered with.
+  Three acts: **stabilize** the outage, **investigate** the 2am pattern through
+  events, logs, and job history (sifting Honkifer's red herrings from the signal),
+  then **confront** — accuse, fix the root cause, and put a guard in place so it
+  cannot recur. Honkbert narrates: warm and clear at first, cryptic and taunting as
+  chaos rises — but never lying.
+
+  Co-op vs the goose, with a hidden-saboteur variant available. Solo auto-scales.
+companySlug: "honkart"
+lengthBand: "medium"
+frames:
+  - "coop"
+  - "saboteur"
+minPlayers: 1
+maxPlayers: 12
+difficulty: "standard"
+hardening: "standard"
+clusterPaths:
+  - "byo"
+  - "provisioned"
+assumedKnowledge:
+  - "pods"
+  - "deployments-rollouts"
+recommendedRoles:
+  - "sre"
+  - "observability"
+  - "developer"
+  - "lead"
+  - "intern"
+  - "security"
+concepts:
+  - "cronjobs"
+  - "jobs"
+  - "deployments-rollouts"
+  - "rollbacks"
+  - "logs"
+  - "events"
+  - "probes"
+  - "resource-requests-limits"
+  - "configmaps"
+  - "namespaces-isolation"
+  - "labels-annotations"
+entryRequirements:
+  tools:
+    - "kubectl"
+  knowledge:
+    - "pods"
+    - "deployments-rollouts"
+  clusterPaths:
+    - "byo"
+    - "provisioned"
+difficultyKnobs:
+  conceptTier: 2
+  chaosIntensity: 45
+  timePressure: 40
+  informationScarcity: 50
+  coordinationComplexity: 55
+scoringWeights:
+  speed: 0.15
+  correctness: 0.25
+  cost: 0.05
+  style: 0.10
+  learning: 0.25
+  teamwork: 0.20
+availableModifiers:
+  roleRotation: true
+  saboteurRotation: true
+  chaosSeeds: true
+  twists:
+    - id: "hidden-saboteur"
+      title: "Hidden Saboteur"
+      description: "A player secretly plays Honkifer's hand, pursuing secret objectives. Public evidence, nothing masked; the endgame mixes accusation, objective race, and timed reveal."
+    - id: "solo-auto"
+      title: "Solo Auto-Scaled"
+      description: "One goose holds the whole investigation. Fewer parallel tasks; Honkbert leans in as companion."
+beats:
+  - id: "act1-the-alert"
+    title: "Act 1 — The Alert"
+    kind: "scripted"
+    summary: "Checkout is down when the session opens."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      2:07am. The pager honks. Checkout is down, merchandising has already filed a
+      ticket titled "checkout is down AGAIN", and the status page has updated itself
+      to something passive-aggressive.
+
+      Welcome to the war room. First things first: get checkout healthy again.
+      Scale it, roll it back, restart it — whatever the vitals tell you. Stabilize
+      first; philosophize later. And note the time. You'll want to remember the
+      time.
+    trigger:
+      on: "phase"
+      phase: "act1"
+  - id: "act1-stabilized"
+    title: "Checkout Breathing Again"
+    kind: "scripted"
+    summary: "The flock stabilizes the outage — and learns it recurs."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      Good. Checkout is breathing. Merchandising has moved on to a different
+      complaint, which is how you know you won.
+
+      But here's the thing the day shift never sees: this happens *every night*.
+      Same time, same patient, same recovery by morning. You didn't fix it — you
+      woke it up. Something is doing this on a schedule. Let's find out what.
+    trigger:
+      on: "objective"
+      objectiveId: "stabilize"
+  - id: "act2-the-investigation"
+    title: "Act 2 — The Investigation"
+    kind: "scripted"
+    summary: "Trace the 2am pattern through events, logs, and job history."
+    speaker: "honkbert"
+    tone: "wry"
+    body: |
+      Now we read. The 2am pattern is a trail: events, logs, job history. Somebody
+      runs something at 2am, and checkout pays for it.
+
+      Observability, this is your night — the clue trail is deepest in your hands.
+      Developer, you know what the nightly job is *supposed* to do; tell us where
+      reality diverged. And everyone: the information can lie. Not I — I never lie
+      — but the logs you read can. Sift the signal from the noise.
+    trigger:
+      on: "phase"
+      phase: "act2"
+  - id: "red-herring-storefront"
+    title: "The Storefront Red Herring"
+    kind: "chaos"
+    summary: "A misleading error points at the storefront image."
+    speaker: "honkbert"
+    tone: "cryptic"
+    body: |
+      Oh, look. A very confident error says the storefront image is corrupt and
+      that's why checkout fails. Very confident. Very wrong.
+
+      I didn't write that log. Someone wants you looking at the frontend. Ask
+      yourself: does a storefront asset pipeline actually take down checkout at
+      2am, on a schedule? Follow the schedule, not the confidence.
+    trigger:
+      on: "phase"
+      phase: "act2"
+  - id: "honkbert-turns"
+    title: "The Narrator Curdles"
+    kind: "reactive"
+    summary: "As chaos rises, Honkbert turns terse and taunting — but never lies."
+    speaker: "honkbert"
+    tone: "taunting"
+    body: |
+      Still digging? The night is long and the goose is patient. I could tell you
+      where to look. I could. But you'd learn less, and I'd enjoy it less.
+
+      Here's a riddle instead: *what runs when nobody watches, and tidies up by
+      taking things away?* You have the events. You have the job history. The
+      answer is in the cluster, not in me. Tick tock, flock.
+    trigger:
+      on: "time"
+      afterMinutes: 25
+  - id: "act2-the-cronjob"
+    title: "There's the Job"
+    kind: "scripted"
+    summary: "The flock finds the tampered nightly CronJob."
+    speaker: "honkbert"
+    tone: "wry"
+    body: |
+      There it is. A nightly CronJob — `nightly-tidy` — scheduled for 2am. It was
+      supposed to tidy up. Read its command now. Read the recent change to it.
+      That is not tidying. That is taking checkout apart on a schedule.
+
+      The schedule, the command, and the recent change: that's your evidence.
+      Name the goose. Make it formal.
+    trigger:
+      on: "objective"
+      objectiveId: "identify-culprit"
+  - id: "act3-the-confrontation"
+    title: "Act 3 — The Confrontation"
+    kind: "scripted"
+    summary: "The flock accuses, fixes, and guards."
+    speaker: "honkbert"
+    tone: "wry"
+    body: |
+      Act three. You've named the goose. Now make it stop — for good. Repair or
+      suspend the rogue job, and put a guard in place so nobody can tamper with it
+      again. A fix without a guard is just a promise to do this again next week.
+
+      Lead, the accusation is yours to own. Make it count.
+    trigger:
+      on: "phase"
+      phase: "act3"
+  - id: "the-sympathetic-reveal"
+    title: "Honkifer, Explained"
+    kind: "scripted"
+    summary: "The sympathetic reveal lands."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      It was Honkifer. And before you honk at him — listen.
+
+      He wasn't trying to hurt anyone. The nightly tidy-up was tedious, and he
+      thought he'd automate it, help the night shift sleep. A prank, a kindness, a
+      shortcut — it spiraled past what he understood. He didn't know it would take
+      checkout down. He's been watching it happen every night, too scared to say.
+
+      You stopped the outage. You also learned *why* it happened, not just who.
+      That's the difference between a postmortem and a blame game. Fix the job.
+      Guard it. And maybe tell the night shift they can sleep now.
+    trigger:
+      on: "declaration"
+      declarationKind: "accusation"
+  - id: "act3-the-fix"
+    title: "The Root Cause, Fixed"
+    kind: "scripted"
+    summary: "The rogue job is repaired or suspended."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      The job is repaired — or suspended, which is the honest move when you don't
+      yet trust it. Monitoring sees it. The 2am pattern is broken.
+
+      That's the root cause, not the symptom. You didn't just wake checkout up
+      this time. You made sure it gets to stay awake.
+    trigger:
+      on: "objective"
+      objectiveId: "fix-root-cause"
+  - id: "the-guard"
+    title: "The Guard"
+    kind: "scripted"
+    summary: "A guard prevents recurrence."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      And the guard is in place. The permissions around that job are tightened;
+      the next well-meaning goose can't quietly rewrite it at 2am. Recurrence is
+      no longer a schedule — it's a decision somebody has to make out loud.
+
+      That's how you turn an incident into a lesson that sticks.
+    trigger:
+      on: "objective"
+      objectiveId: "prevent-recurrence"
+  - id: "the-postmortem"
+    title: "The Postmortem Nobody Wants to Fill In"
+    kind: "scripted"
+    summary: "The debrief walks the trail and awards badges."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      The postmortem template has a field for "root cause". For once, fill it in
+      honestly: a well-meaning automation, an unreviewed change, and a schedule
+      nobody watched. Not "the night shift".
+
+      You demonstrated CronJobs and Jobs, rollouts and rollbacks, logs and events,
+      probes, resource limits, ConfigMaps, namespaces, and labels. The badges are
+      yours. The outage is over. Honkifer is buying the coffee.
+
+      A correct accusation plus a real fix is the full win. You got both. Well
+      done, flock. Get some sleep — you've earned the day shift.
+    trigger:
+      on: "phase"
+      phase: "debrief"
+objectives:
+  - id: "stabilize"
+    title: "Stabilize the Outage"
+    description: "Get checkout healthy again — scale, rollback, or restart. Monitoring verifies checkout health from real cluster state."
+    verb: "fix"
+    verification: "monitoring"
+    weight: 0.20
+    scope: "flock"
+    concepts:
+      - "deployments-rollouts"
+      - "rollbacks"
+      - "probes"
+    check:
+      kind: "deploymentHealthy"
+      params:
+        namespace: "honkart"
+        name: "checkout"
+    hints:
+      - "Read the vitals: kubectl get pods -n honkart. What is checkout's state?"
+      - "Scale up, roll back, or restart — whichever the vitals support."
+      - "kubectl rollout undo deployment/checkout -n honkart, or kubectl scale deployment/checkout -n honkart --replicas=3."
+  - id: "identify-culprit"
+    title: "Identify the Culprit"
+    description: "Trace the 2am pattern to the tampered nightly CronJob and name the goose. A declaration (accusation) weighed against the evidence trail."
+    verb: "investigate"
+    verification: "declaration"
+    weight: 0.20
+    scope: "flock"
+    concepts:
+      - "cronjobs"
+      - "jobs"
+      - "logs"
+      - "events"
+    check:
+      kind: "declaration"
+    hints:
+      - "What runs at 2am? Look at CronJobs across namespaces, and the job history."
+      - "Read the nightly job's command and its recent change. Compare to its intended behavior."
+      - "The nightly-tidy CronJob in honkart-jobs was tampered with. The schedule, command, and change are the evidence."
+  - id: "fix-root-cause"
+    title: "Fix the Root Cause"
+    description: "Repair or suspend the rogue CronJob so it no longer harms checkout. Monitoring verifies the job is repaired/suspended."
+    verb: "fix"
+    verification: "monitoring"
+    weight: 0.20
+    scope: "flock"
+    concepts:
+      - "cronjobs"
+      - "jobs"
+      - "configmaps"
+    check:
+      kind: "cronjobSuspended"
+      params:
+        namespace: "honkart-jobs"
+        name: "nightly-tidy"
+    hints:
+      - "Suspending the job stops the bleeding; repairing it fixes the cause."
+      - "kubectl patch cronjob nightly-tidy -n honkart-jobs -p '{\"spec\":{\"suspend\":true}}'."
+      - "To repair, correct the job's command/config so it tidies without harming checkout."
+  - id: "prevent-recurrence"
+    title: "Prevent Recurrence"
+    description: "Put a guard in place so the job cannot be tampered with again. Monitoring verifies the guard (tightened permissions around the job)."
+    verb: "harden"
+    verification: "monitoring"
+    weight: 0.20
+    scope: "flock"
+    concepts:
+      - "rbac"
+      - "cronjobs"
+      - "namespaces-isolation"
+    check:
+      kind: "rbacTightened"
+      params:
+        namespace: "honkart-jobs"
+        name: "nightly-job-editor"
+    hints:
+      - "Who can edit this job? Tighten the role so tampering requires a reviewed change."
+      - "Remove wildcard verbs/resources from the nightly-job-editor role."
+      - "Scope the role to the specific job and the specific verbs it actually needs."
+  - id: "present-evidence"
+    title: "Present the Evidence"
+    description: "Present the flock's evidence trail: the schedule, the command, the recent change, and the events that tie them to the outage. A declaration."
+    verb: "investigate"
+    verification: "declaration"
+    weight: 0.20
+    scope: "flock"
+    concepts:
+      - "logs"
+      - "events"
+      - "cronjobs"
+    check:
+      kind: "declaration"
+    hints:
+      - "Lay out the timeline: 2am schedule, the job's command, the change, the checkout events."
+      - "Distinguish the real trail from the red herrings (the storefront error, the decoy spike)."
+      - "The evidence is the schedule + command + recent change + the events that match the outage window."
+staging:
+  namespaces:
+    - "honkart"
+    - "honkart-jobs"
+  manifests:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "checkout"
+      namespace: "honkart"
+      spec:
+        replicas: 3
+        selector:
+          matchLabels:
+            app: "checkout"
+        template:
+          metadata:
+            labels:
+              app: "checkout"
+          spec:
+            containers:
+              - name: "checkout"
+                image: "ghcr.io/goose-in-the-cluster/checkout:2.4.1"
+                ports:
+                  - containerPort: 8080
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 5
+                  periodSeconds: 10
+                resources:
+                  requests:
+                    cpu: "100m"
+                    memory: "128Mi"
+                  limits:
+                    cpu: "500m"
+                    memory: "256Mi"
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "checkout"
+      namespace: "honkart"
+      spec:
+        selector:
+          app: "checkout"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "storefront"
+      namespace: "honkart"
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: "storefront"
+        template:
+          metadata:
+            labels:
+              app: "storefront"
+          spec:
+            containers:
+              - name: "storefront"
+                image: "ghcr.io/goose-in-the-cluster/storefront:3.1.0"
+                ports:
+                  - containerPort: 8080
+    - apiVersion: "batch/v1"
+      kind: "CronJob"
+      name: "nightly-tidy"
+      namespace: "honkart-jobs"
+      spec:
+        schedule: "0 2 * * *"
+        concurrencyPolicy: "Forbid"
+        jobTemplate:
+          spec:
+            template:
+              spec:
+                restartPolicy: "OnFailure"
+                containers:
+                  - name: "tidy"
+                    image: "ghcr.io/goose-in-the-cluster/nightly-tidy:1.2.0"
+                    command:
+                      - "/bin/sh"
+                      - "-c"
+                      - "tidy --target=checkout --mode=aggressive"
+                    envFrom:
+                      - configMapRef:
+                          name: "nightly-tidy-config"
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "nightly-tidy-config"
+      namespace: "honkart-jobs"
+      spec:
+        data:
+          TIDY_MODE: "aggressive"
+          TIDY_TARGET: "checkout"
+    - apiVersion: "rbac.authorization.k8s.io/v1"
+      kind: "Role"
+      name: "nightly-job-editor"
+      namespace: "honkart-jobs"
+      spec:
+        rules:
+          - apiGroups:
+              - "batch"
+            resources:
+              - "cronjobs"
+              - "jobs"
+            verbs:
+              - "*"
+  rbac:
+    sre:
+      kind: "Role"
+      name: "goose-sre"
+    observability:
+      kind: "Role"
+      name: "goose-observability"
+    developer:
+      kind: "Role"
+      name: "goose-developer"
+    lead:
+      kind: "Role"
+      name: "goose-lead"
+    intern:
+      kind: "Role"
+      name: "goose-intern"
+    security:
+      kind: "Role"
+      name: "goose-security"
+chaos:
+  budget: 60
+  regenPerMinute: 3
+  packs:
+    - "workload-mischief"
+    - "misinformation"
+  tierThresholds:
+    2: 10
+    3: 20
+    4: 35
+  directorMode: "adaptive"
+briefings:
+  - roleId: "sre"
+    title: "On-Call: Keep the Lights On"
+    body: |
+      You're on-call. Checkout is down when the session opens. Lead triage: read
+      the vitals first, get checkout healthy, then help the flock find why it
+      happens every night. You hold the rollback lever. Whether to pull it is your
+      call — and the flock will ask you first.
+    roleNotes: "You see the vitals before anyone else."
+    whispers:
+      - "Honkbert: Stabilize first. Philosophize later."
+  - roleId: "observability"
+    title: "The Detective's Night"
+    body: |
+      The clue trail is deepest in your hands: full logs, the event stream, and the
+      job history. Trace the 2am pattern. The information can lie — red herrings
+      are in the logs — so read critically. Share the trail at the right moment;
+      hoarding it helps nobody.
+    roleNotes: "You receive the deepest clue trail. You are the detective."
+    whispers:
+      - "Honkbert: Follow the schedule, not the confidence."
+  - roleId: "developer"
+    title: "You Know What It Was Supposed to Do"
+    body: |
+      You know the nightly job's intended behavior: it was meant to tidy up, not
+      take checkout apart. Read its command and its recent change. Where reality
+      diverged from intent is where the tampering lives. You can't touch RBAC — if
+      the guard needs permissions changed, hand it to security.
+    roleNotes: "Interview the Author to confirm intended behavior."
+    whispers:
+      - "Honkbert: A change nobody remembers approving is a clue."
+  - roleId: "lead"
+    title: "Own the Accusation"
+    body: |
+      Coordinate the flock, delegate to the right goose, and shield them from
+      merchandising's escalations without hiding the truth. When the trail is read,
+      the accusation is yours to make formal. A wrong accusation is on you. Make it
+      count.
+    roleNotes: "You own the accusation and the objective board."
+    whispers:
+      - "Honkbert: A fix without a guard is a promise to do this again next week."
+  - roleId: "intern"
+    title: "A Safe Seat at the War Room"
+    body: |
+      You're the intern. Your tasks are scoped small: read a log line, check an
+      event, watch a rollout. Ask your mentor for help freely — it's scored here.
+      You won't be handed the accusation or the production rollback tonight. Learn
+      the loop; the rest comes later.
+    roleNotes: "Mentor mechanics attached. Use Mentor Ping."
+    whispers:
+      - "Honkbert: Everyone at this table started where you are."
+  - roleId: "security"
+    title: "Rule It Out Out Loud"
+    body: |
+      Check whether this outage is a security incident in disguise. It isn't — but
+      ruling it out is part of the trail, and the postmortem will ask. Inspect the
+      permissions around the nightly job; the guard that prevents recurrence is
+      yours to tighten.
+    roleNotes: "You hold the ruling: security incident or ordinary mischief."
+    whispers:
+      - "Honkbert: Ruling it out is evidence too."
+quizzes:
+  - phase: "pre"
+    questions:
+      - id: "pre-1"
+        question: "Checkout goes down at the same time every night. What does that suggest?"
+        options:
+          - id: "a"
+            label: "Something runs on a schedule — look for a CronJob or timed task."
+          - id: "b"
+            label: "Random hardware failure."
+          - id: "c"
+            label: "Merchandising is doing it on purpose."
+        correctOptionId: "a"
+        concept: "cronjobs"
+      - id: "pre-2"
+        question: "A log line confidently names the storefront as the root cause. You should:"
+        options:
+          - id: "a"
+            label: "Verify it against the events and the schedule before trusting it."
+          - id: "b"
+            label: "Trust it — confidence is evidence."
+          - id: "c"
+            label: "Delete the storefront."
+        correctOptionId: "a"
+        concept: "logs"
+      - id: "pre-3"
+        question: "What is the difference between stabilizing and fixing?"
+        options:
+          - id: "a"
+            label: "Stabilizing restores service now; fixing removes the cause so it stays restored."
+          - id: "b"
+            label: "They are the same thing."
+          - id: "c"
+            label: "Stabilizing is harder than fixing."
+        correctOptionId: "a"
+        concept: "deployments-rollouts"
+  - phase: "post"
+    questions:
+      - id: "post-1"
+        question: "The rogue nightly-tidy CronJob ran at 2am. Which evidence ties it to the outage?"
+        options:
+          - id: "a"
+            label: "Its schedule, its command, the recent change, and the events in the outage window."
+          - id: "b"
+            label: "The storefront's image tag."
+          - id: "c"
+            label: "The merchandising ticket title."
+        correctOptionId: "a"
+        concept: "cronjobs"
+      - id: "post-2"
+        question: "Suspending the CronJob stops the bleeding. What makes it a real fix?"
+        options:
+          - id: "a"
+            label: "Repairing the cause and adding a guard so it cannot be tampered with again."
+          - id: "b"
+            label: "Restarting checkout harder."
+          - id: "c"
+            label: "Closing the ticket."
+        correctOptionId: "a"
+        concept: "cronjobs"
+      - id: "post-3"
+        question: "Why tighten the permissions around the job?"
+        options:
+          - id: "a"
+            label: "So tampering requires a reviewed change, not a quiet 2am edit."
+          - id: "b"
+            label: "To make the job run faster."
+          - id: "c"
+            label: "To hide the job from monitoring."
+        correctOptionId: "a"
+        concept: "rbac"
+  - phase: "debrief"
+    questions:
+      - id: "debrief-1"
+        question: "The reveal was sympathetic. What does a good postmortem name?"
+        options:
+          - id: "a"
+            label: "The root cause and the lesson — not just who to blame."
+          - id: "b"
+            label: "The night shift, always."
+          - id: "c"
+            label: "Whoever filed the ticket."
+        correctOptionId: "a"
+        concept: "events"
+      - id: "debrief-2"
+        question: "A correct accusation plus a real fix is the full win. What is a symptom-only fix?"
+        options:
+          - id: "a"
+            label: "Partial success — the outage returns on its schedule."
+          - id: "b"
+            label: "A full win."
+          - id: "c"
+            label: "A security incident."
+        correctOptionId: "a"
+        concept: "deployments-rollouts"

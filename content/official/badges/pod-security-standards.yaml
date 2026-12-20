@@ -1,0 +1,6 @@
+kind: Badge
+id: "pod-security-standards"
+title: "Pod Security Standards"
+concept: "Pod security standards"
+domain: "security"
+description: "You can apply the privileged/baseline/restricted levels, and you can explain which one your namespace is actually enforcing versus merely aspiring to."

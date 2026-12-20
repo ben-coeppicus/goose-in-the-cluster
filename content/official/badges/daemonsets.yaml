@@ -1,0 +1,6 @@
+kind: Badge
+id: "daemonsets"
+title: "DaemonSets"
+concept: "DaemonSets"
+domain: "workloads"
+description: "You know why one pod per node is the right shape for agents and log shippers, and what happens when a node joins the party."

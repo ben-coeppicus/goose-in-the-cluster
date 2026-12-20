@@ -1,0 +1,6 @@
+kind: Badge
+id: "ephemeral-debug-containers"
+title: "Ephemeral Debug Containers"
+concept: "Ephemeral debug containers"
+domain: "observability"
+description: "You can attach a debug container to a running pod to inspect it without restarting, and you know when to reach for it instead of a rebuild."

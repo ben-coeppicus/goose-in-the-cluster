@@ -1,0 +1,105 @@
+kind: Company
+slug: "st-ganders"
+name: "St. Gander's Medical Center"
+industry: "Healthcare"
+domain: "security"
+difficultyOrder: 3
+tagline: "A hospital network balancing patient care, privacy, and an audit trail that never sleeps. The stakes are real; the goose is not."
+fiction: |
+  St. Gander's is a hospital network where the stakes are real and the goose is
+  not. Patient records move through segmented services with strict boundaries,
+  because the alternative is a privacy incident with a body count of trust. The
+  audit trail never sleeps. Neither, apparently, does the person who leaked the
+  database credentials.
+
+  The architecture is segmented services: records-service, scheduling,
+  privacy-audit, and the patient portal, each behind boundaries that are supposed
+  to be enforced and not merely aspirational. Chief Medical Goose leads with the
+  calm of someone who has signed too many incident reports. Privacy Goose owns
+  compliance and has a ruling for everything. Records Goose wrote the service and
+  is quietly horrified. Night-shift Goose keeps it running while the day shift
+  sleeps, and the Intern Goose is learning that in healthcare, "it works" is not
+  the same as "it is allowed."
+
+  The teaching here is security and DevSecOps, and it is the hardest of the three.
+  A database-credential secret has leaked, and an over-permissive RBAC role made
+  it possible — patient records are exposed, and a privacy audit is imminent. The
+  flock must investigate the blast radius, contain the breach, rotate the secret,
+  tighten the role, segment access, and pass the audit. **Honkbert** is terse and
+  exacting here; the hints are riddles because the material demands rigor.
+  **Honkifer** is rumored to be involved, but the breach is real and the trail is
+  evidence, not mischief — the flock must prove what happened, not guess.
+cast:
+  - id: "chief-medical-goose"
+    name: "Chief Medical Goose"
+    role: "Leadership"
+    personality: "Calm, decisive, has signed too many incident reports. Wants containment, not blame."
+    appearance: "A dignified goose with a stethoscope and reading glasses on a chain."
+  - id: "privacy-goose"
+    name: "Privacy Goose"
+    role: "Security / compliance"
+    personality: "Owns compliance; has a ruling for everything. Allergic to 'we'll fix it later'."
+    appearance: "A goose with a redacted-document pattern on her wings and a very firm handshake."
+  - id: "records-goose"
+    name: "Records Goose"
+    role: "Records developer"
+    personality: "Wrote the records service; quietly horrified by the leak. Meticulous, defensive, helpful."
+    appearance: "A goose clutching a laptop with a 'HIPAA' sticker and a thousand-yard stare."
+  - id: "night-shift-goose"
+    name: "Night-shift Goose"
+    role: "Ops"
+    personality: "Keeps it running while the day shift sleeps. Sees the anomalies first and writes them down."
+    appearance: "A goose with a thermos of coffee and dark circles under both eyes."
+  - id: "intern-goose"
+    name: "Intern Goose"
+    role: "Newcomer"
+    personality: "Learning that in healthcare, 'it works' is not the same as 'it is allowed'."
+    appearance: "A small goose with a brand-new badge and a laminated cheat sheet."
+  - id: "honkbert"
+    name: "Honkbert"
+    role: "Guide goose & narrator"
+    personality: "Terse and exacting at St. Gander's; hints are riddles because the material demands rigor. Never lies."
+    appearance: "A friendly grey goose with a lanyard and a clipboard he does not need."
+applications:
+  - slug: "records-service"
+    name: "records-service"
+    architecture: "Segmented service"
+    description: "Patient records. The crown jewels, behind boundaries that must be enforced. The leaked credential's target."
+  - slug: "scheduling"
+    name: "scheduling"
+    architecture: "Segmented service"
+    description: "Appointments. Needs records access, but only the access it needs."
+  - slug: "privacy-audit"
+    name: "privacy-audit"
+    architecture: "Audit & compliance service"
+    description: "Audit and compliance. Reads the trail and computes the posture the audit will judge."
+  - slug: "patient-portal"
+    name: "patient-portal"
+    architecture: "Frontend"
+    description: "The patient-facing frontend. Must reach records only through the proper, segmented path."
+problemCatalog:
+  - id: "leaked-secret"
+    title: "A Leaked Database Credential"
+    summary: "The records database secret has leaked; patient records are exposed. Rotate it and prove the blast radius is closed."
+    chaosLayer: "security"
+    severity: "high"
+  - id: "overpermissive-rbac"
+    title: "An Over-Permissive RBAC Role"
+    summary: "A wildcard role made the leak possible; tighten it without breaking legitimate callers."
+    chaosLayer: "security"
+    severity: "high"
+  - id: "missing-segmentation"
+    title: "Missing Network Segmentation"
+    summary: "Records are reachable from where they should not be; draw and enforce the boundary."
+    chaosLayer: "security"
+    severity: "high"
+  - id: "audit-gaps"
+    title: "Audit Logging Gaps"
+    summary: "The audit trail has gaps; find who did what and when, and close the holes before the auditors do."
+    chaosLayer: "security"
+    severity: "medium"
+  - id: "privileged-pod"
+    title: "A Pod-Security-Standard Violation"
+    summary: "A privileged pod violates the namespace's pod-security standard; contain it and enforce the level."
+    chaosLayer: "security"
+    severity: "medium"

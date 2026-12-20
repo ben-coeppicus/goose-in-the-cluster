@@ -1,0 +1,69 @@
+kind: ChaosPack
+slug: "infrastructure-chaos"
+title: "Infrastructure Chaos"
+description: "Node pressure, resource exhaustion, DNS trouble, network chaos. The plumbing honks back, and the symptoms land far from the cause."
+layers:
+  - "infrastructure"
+incidents:
+  - id: "dns-trouble-checkout"
+    title: "DNS Trouble for Checkout"
+    summary: "Checkout can no longer resolve its dependencies by name. The pods are healthy; the network is not."
+    layer: "infrastructure"
+    cost: 15
+    minTier: 2
+    severity: "high"
+    effect:
+      kind: "dnsTrouble"
+      params:
+        namespace: "honkart"
+        name: "checkout"
+  - id: "node-pressure-eviction"
+    title: "Node Pressure Eviction"
+    summary: "Resource pressure evicts pods from a node. The scheduler's events explain who got seated and who did not."
+    layer: "infrastructure"
+    cost: 12
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "scaleDown"
+      params:
+        namespace: "gagglecorp"
+        name: "retail-core"
+        replicas: "1"
+  - id: "resource-exhaustion"
+    title: "Resource Exhaustion"
+    summary: "The ingest is starved until it cannot run. Right-sizing is the fix; over-provisioning is the trap."
+    layer: "infrastructure"
+    cost: 18
+    minTier: 2
+    severity: "high"
+    effect:
+      kind: "scaleDown"
+      params:
+        namespace: "featherworks"
+        name: "telemetry-ingest"
+        replicas: "0"
+  - id: "cross-division-dns"
+    title: "Cross-Division DNS Failure"
+    summary: "Divisions cannot resolve each other. The shared roof leaks in four places at once."
+    layer: "infrastructure"
+    cost: 15
+    minTier: 3
+    severity: "high"
+    effect:
+      kind: "dnsTrouble"
+      params:
+        namespace: "gagglecorp"
+        name: "logistics-api"
+  - id: "records-network-chaos"
+    title: "Records Network Chaos"
+    summary: "Network trouble around the records service. Reachability becomes a question, not a guarantee."
+    layer: "infrastructure"
+    cost: 12
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "dnsTrouble"
+      params:
+        namespace: "stganders"
+        name: "records-service"

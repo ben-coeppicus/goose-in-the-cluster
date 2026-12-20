@@ -1,0 +1,6 @@
+kind: Badge
+id: "services-clusterip"
+title: "Services (ClusterIP)"
+concept: "Services (ClusterIP)"
+domain: "networking"
+description: "You can give a set of pods a stable name and IP, and explain why a Service is a promise that outlives any single pod."

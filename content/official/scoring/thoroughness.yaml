@@ -1,0 +1,14 @@
+kind: ScoringVariant
+slug: "thoroughness"
+title: "Thoroughness"
+description: "For the security flagship and the scored-mastery table: clean fixes, demonstrated concepts, and a flock that lifts each other. Speed is nearly irrelevant; doing it right is everything."
+frames:
+  - "coop"
+  - "mastery"
+weights:
+  speed: 0.05
+  correctness: 0.30
+  cost: 0.10
+  style: 0.05
+  learning: 0.30
+  teamwork: 0.20

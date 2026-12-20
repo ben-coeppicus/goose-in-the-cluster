@@ -1,0 +1,6 @@
+kind: Badge
+id: "processes-signals"
+title: "Processes & Signals"
+concept: "Processes & signals (PID 1, SIGTERM)"
+domain: "workloads"
+description: "You understand PID 1, why SIGTERM is a polite request to leave, and why a process that ignores it gets shown the door with SIGKILL."

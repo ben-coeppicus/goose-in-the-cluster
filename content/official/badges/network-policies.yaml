@@ -1,0 +1,6 @@
+kind: Badge
+id: "network-policies"
+title: "Network Policies"
+concept: "Network policies"
+domain: "networking"
+description: "You can write a policy that lets the right traffic through and quietly drops the rest, and you can prove which one is doing the dropping."

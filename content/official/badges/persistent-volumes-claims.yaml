@@ -1,0 +1,6 @@
+kind: Badge
+id: "persistent-volumes-claims"
+title: "PersistentVolumes & Claims"
+concept: "PersistentVolumes & claims"
+domain: "storage"
+description: "You can bind a claim to a volume, read a Pending PVC, and explain why the data outlives the pod that asked for it."

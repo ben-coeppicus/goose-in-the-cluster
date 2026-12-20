@@ -1,0 +1,6 @@
+kind: Badge
+id: "rbac"
+title: "RBAC (Roles & Bindings)"
+concept: "RBAC (roles & bindings)"
+domain: "security"
+description: "You can read a Role and its binding, spot the wildcard that grants the world, and tighten permissions without breaking the people who need them."

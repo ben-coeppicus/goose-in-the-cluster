@@ -1,0 +1,6 @@
+kind: Badge
+id: "cronjobs"
+title: "CronJobs"
+concept: "CronJobs"
+domain: "workloads"
+description: "You can read a schedule, spot a job that overlaps itself, and find the one nightly CronJob that has been up to no good."

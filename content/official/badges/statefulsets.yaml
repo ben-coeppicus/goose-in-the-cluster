@@ -1,0 +1,6 @@
+kind: Badge
+id: "statefulsets"
+title: "StatefulSets"
+concept: "StatefulSets"
+domain: "workloads"
+description: "You understand stable identities, ordered rollout, and why a database wants a StatefulSet and not a Deployment with feelings."

@@ -47,6 +47,9 @@ jobs:
       - name: Generated code must be committed (no drift)
         run: task api:check
 
+      - name: DB codegen must be committed (no drift)
+        run: task db:check
+
   go:
     name: Go
     runs-on: ubuntu-latest

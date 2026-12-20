@@ -1,0 +1,6 @@
+kind: Badge
+id: "namespaces-isolation"
+title: "Namespaces & Isolation"
+concept: "Namespaces & isolation"
+domain: "architecture"
+description: "You can scope work, names, and permissions to a namespace, and you know that a namespace is a boundary, not a security guarantee by itself."

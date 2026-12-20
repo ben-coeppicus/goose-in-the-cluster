@@ -1,0 +1,6 @@
+kind: Badge
+id: "endpoints-selectors"
+title: "Endpoints & Selectors"
+concept: "Endpoints & selectors"
+domain: "networking"
+description: "You understand that a Service is only as good as its selector, and you can find the empty endpoints list that means no traffic is going anywhere."

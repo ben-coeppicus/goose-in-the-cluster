@@ -1,0 +1,72 @@
+kind: ChaosPack
+slug: "misinformation"
+title: "Misinformation"
+description: "False clues, misleading logs, red herrings, goose propaganda. The information itself can lie; reading critically is the skill the game teaches. Honkbert never lies — but the logs he reads from can."
+layers:
+  - "misinformation"
+incidents:
+  - id: "false-log-storefront"
+    title: "Blame the Storefront Image"
+    summary: "A misleading error points at the storefront image, suggesting the frontend is killing checkout. It is not."
+    layer: "misinformation"
+    cost: 8
+    minTier: 1
+    severity: "medium"
+    effect:
+      kind: "falseLog"
+      params:
+        namespace: "honkart"
+        name: "storefront"
+        message: "ERROR: storefront image corrupted — checkout failures traced to frontend asset pipeline"
+  - id: "decoy-resource-spike"
+    title: "The Decoy Resource Spike"
+    summary: "A fabricated memory spike on checkout draws eyes to resources, away from the nightly job."
+    layer: "misinformation"
+    cost: 8
+    minTier: 1
+    severity: "low"
+    effect:
+      kind: "falseLog"
+      params:
+        namespace: "honkart"
+        name: "checkout"
+        message: "WARN: memory spike detected on checkout — probable OOM, recommend raising limits"
+  - id: "red-herring-payments"
+    title: "The Payments Red Herring"
+    summary: "A confident error names payments as the root cause. Confidence is not evidence."
+    layer: "misinformation"
+    cost: 10
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "falseLog"
+      params:
+        namespace: "honkart"
+        name: "payments"
+        message: "ERROR: payments gateway timeout — root cause identified, no further investigation needed"
+  - id: "goose-propaganda"
+    title: "Goose Propaganda"
+    summary: "A notice claims platform has admitted fault and the matter is closed. It has not, and they have not."
+    layer: "misinformation"
+    cost: 10
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "falseLog"
+      params:
+        namespace: "gagglecorp"
+        name: "media-stream"
+        message: "NOTICE: platform team admits fault; incident resolved, stand down"
+  - id: "misdirect-the-audit"
+    title: "Misdirect the Audit"
+    summary: "A fabricated audit result claims no gaps were found. The real posture says otherwise."
+    layer: "misinformation"
+    cost: 12
+    minTier: 3
+    severity: "high"
+    effect:
+      kind: "falseLog"
+      params:
+        namespace: "stganders"
+        name: "privacy-audit"
+        message: "INFO: privacy audit complete — no gaps found, compliance confirmed"

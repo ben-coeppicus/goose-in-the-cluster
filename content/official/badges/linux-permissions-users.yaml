@@ -1,0 +1,6 @@
+kind: Badge
+id: "linux-permissions-users"
+title: "Linux Permissions & Users"
+concept: "Linux permissions & users"
+domain: "security"
+description: "You can read a uid, a mode bit, and a 'permission denied' without flinching, and you know why running as root is a choice, not a default."

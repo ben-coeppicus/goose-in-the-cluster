@@ -1,0 +1,26 @@
+kind: Role
+id: "sre"
+title: "On-call / SRE Goose"
+description: "The incident responder. Keeps the lights on, reads the vitals first, and leads the fix. When the pager honks at 2am, this is the goose who answers."
+rbacTemplate: "goose-sre"
+character: "sre-goose"
+information:
+  - "You see the vitals before anyone else: the alert that opened the incident, the current health of the affected workload, and the on-call runbook's first three steps."
+  - "You hold the pager history — how many times this has fired before, and what the last responder wrote in the postmortem nobody finished."
+  - "You know the rollback lever exists and where it is. Whether to pull it is your call, and the flock will ask you first."
+abilities:
+  - id: "vitals-snapshot"
+    kind: "report"
+    name: "Vitals Snapshot"
+    description: "Request a read-only forensics report of the cluster's current vitals: workload health, restart counts, and recent events for the affected namespace."
+    uses: 3
+  - id: "freeze-the-storm"
+    kind: "intervention"
+    name: "Freeze the Storm"
+    description: "One-time intervention: briefly freeze the chaos engine so the flock can stabilize without new mischief landing. The calm is temporary; use it to fix, not to hide."
+    uses: 1
+  - id: "triage-helper"
+    kind: "shortcut"
+    name: "Triage Helper"
+    description: "A guided helper for common triage commands — get pods, describe, top, logs — with the right flags suggested for the incident at hand."
+    uses: 0

@@ -16,6 +16,9 @@ includes:
   tool:
     taskfile: ./tool
     dir: ./tool
+  db:
+    taskfile: ./internal/platform/store
+    dir: ./internal/platform/store
 
 tasks:
   default:
@@ -39,9 +42,10 @@ tasks:
       - task: tool:embed
 
   generate:
-    desc: Regenerate API clients from the OpenAPI spec (Go + TypeScript)
+    desc: Regenerate API clients (OpenAPI) and sqlc query code (SQLite)
     cmds:
       - task: api:generate
+      - task: db:generate
 
   test:
     desc: Run Go unit tests

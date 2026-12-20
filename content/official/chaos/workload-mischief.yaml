@@ -1,0 +1,80 @@
+kind: ChaosPack
+slug: "workload-mischief"
+title: "Workload Mischief"
+description: "The goose's bread and butter: crashed pods, bad configs, broken deployments, failing rollouts. Honest, visible trouble the flock can read and fix."
+layers:
+  - "workload"
+incidents:
+  - id: "scale-down-checkout"
+    title: "Scale Checkout to Zero"
+    summary: "The goose scales the checkout Deployment to zero. The pods vanish; the Service selects nothing."
+    layer: "workload"
+    cost: 15
+    minTier: 1
+    severity: "high"
+    effect:
+      kind: "scaleDown"
+      params:
+        namespace: "honkart"
+        name: "checkout"
+        replicas: "0"
+  - id: "delete-a-pod"
+    title: "Delete a Pod"
+    summary: "A pod is deleted mid-flight. The ReplicaSet replaces it, but the restart count tells the story."
+    layer: "workload"
+    cost: 8
+    minTier: 1
+    severity: "low"
+    effect:
+      kind: "deletePod"
+      params:
+        namespace: "honkart"
+        name: "checkout"
+  - id: "bad-config-ingest"
+    title: "Poison the Ingest Config"
+    summary: "A wrong config value crash-loops telemetry-ingest. The logs name the value; the events name the restart."
+    layer: "workload"
+    cost: 10
+    minTier: 1
+    severity: "medium"
+    effect:
+      kind: "badConfig"
+      params:
+        namespace: "featherworks"
+        name: "telemetry-ingest"
+  - id: "break-the-rollout"
+    title: "Break a Rollout"
+    summary: "A bad image or config stalls a rollout mid-surge. Half the pods are new and wrong."
+    layer: "workload"
+    cost: 12
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "badConfig"
+      params:
+        namespace: "honkart"
+        name: "cart"
+  - id: "murderous-probe"
+    title: "The Murderous Probe"
+    summary: "A liveness probe is tuned to kill healthy pods on a schedule. The pods look fine until they are not."
+    layer: "workload"
+    cost: 10
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "badConfig"
+      params:
+        namespace: "featherworks"
+        name: "fleet-registry"
+  - id: "crash-loop-storefront"
+    title: "Crash-Loop the Storefront"
+    summary: "The storefront is knocked into a crash loop. A visible symptom — and a convenient red herring."
+    layer: "workload"
+    cost: 8
+    minTier: 1
+    severity: "low"
+    effect:
+      kind: "deletePod"
+      params:
+        namespace: "honkart"
+        name: "storefront"

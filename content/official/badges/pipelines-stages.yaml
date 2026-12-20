@@ -1,0 +1,6 @@
+kind: Badge
+id: "pipelines-stages"
+title: "Pipelines & Stages"
+concept: "Pipelines & stages"
+domain: "ci-cd"
+description: "You understand build, test, and deploy as stages with gates, and you can find the stage that shipped the thing nobody asked for."

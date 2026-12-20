@@ -1,0 +1,6 @@
+kind: Badge
+id: "logs"
+title: "Logs & Reading Them"
+concept: "Logs & reading them"
+domain: "observability"
+description: "You can read a log line in context, follow a crash to its first error, and tell a real signal from a red herring printed in good faith."

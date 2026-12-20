@@ -1,0 +1,6 @@
+kind: Badge
+id: "resource-quotas-limit-ranges"
+title: "Resource Quotas & Limit Ranges"
+concept: "Resource quotas & limit ranges"
+domain: "architecture"
+description: "You can cap a namespace's appetite and default its requests, so one enthusiastic team cannot eat the whole cluster."

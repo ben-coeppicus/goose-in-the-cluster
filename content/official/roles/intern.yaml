@@ -1,0 +1,26 @@
+kind: Role
+id: "intern"
+title: "Intern Goose"
+description: "The newcomer. A safe seat for beginners: simpler tasks, mentor mechanics attached, and no hard fail. The natural default for a first day — everyone starts here."
+rbacTemplate: "goose-intern"
+character: "intern-goose"
+information:
+  - "You get the plain-language version of what is happening, without the jargon. Honkbert leans in as your companion and explains each step."
+  - "You have a mentor on call. Asking for help is not a weakness here — it is a scored mechanic that rewards both you and the mentor."
+  - "Your tasks are scoped small and survivable. You will not be handed the accusation or the production rollback on day one."
+abilities:
+  - id: "mentor-ping"
+    kind: "favor"
+    name: "Mentor Ping"
+    description: "Ask a mentor for a guided hint or a demonstration. Mentor mechanics reward both sides; explaining it back earns badge progress."
+    uses: 0
+  - id: "fresh-eyes"
+    kind: "report"
+    name: "Fresh Eyes"
+    description: "Request a plain-language summary of the current situation — what is broken, what has been tried, and what the flock thinks is happening."
+    uses: 1
+  - id: "starter-helper"
+    kind: "shortcut"
+    name: "Starter Helper"
+    description: "A guided helper for beginner tasks: the exact kubectl command to run next, with what to look for in the output."
+    uses: 0

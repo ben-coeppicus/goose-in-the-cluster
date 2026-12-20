@@ -1,0 +1,6 @@
+kind: Badge
+id: "labels-annotations"
+title: "Labels & Annotations"
+concept: "Labels & annotations"
+domain: "architecture"
+description: "You can label and annotate for selection and metadata, and you can find the one mismatched label that made a Service select nothing."

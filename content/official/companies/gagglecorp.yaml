@@ -1,0 +1,113 @@
+kind: Company
+slug: "gagglecorp"
+name: "GaggleCorp"
+industry: "Conglomerate (retail, logistics, media, finance)"
+domain: "networking"
+difficultyOrder: 4
+tagline: "A sprawling conglomerate under one honking roof — large enough to exercise every concept and every frame."
+fiction: |
+  GaggleCorp is not one of the three standalone companies. It is the event that
+  brings the whole curriculum together: a sprawling conglomerate with retail,
+  logistics, media, and finance divisions under one honking roof. Each division
+  runs its own workloads, its own politics, and its own idea of what "shared
+  infrastructure" means. The roof leaks in four places at once.
+
+  This is the capstone — a four-day saga, one continuous story, each day ending
+  on a cliffhanger. The cluster resets between days; the story remembers. The
+  narrative scars are restaged each morning: yesterday's outage is referenced,
+  the new cluster is built to reflect its consequences, but no live state carries
+  over. The fiction remembers even when the cluster forgets.
+
+  **Day 1 — Welcome to GaggleCorp.** The flock onboards into the conglomerate and
+  stabilizes the baseline across divisions. Foundations, workloads, the lay of
+  the land. Co-op.
+
+  **Day 2 — Ship It.** A delivery push: ship changes across divisions under
+  pressure, racing and scored. Delivery, networking, configuration.
+
+  **Day 3 — Lock It Down.** Someone is leaking from inside. The flock hunts the
+  saboteur while hardening. Security, observability, hardening. Hidden saboteur.
+
+  **Day 4 — The Grand Incident.** Everything fails at once, cascading across
+  divisions. The flock uses everything it has learned; the finale and aftermath
+  close the saga. Co-op plus a scored finale.
+
+  **Honkbert** narrates all four days, his voice scaling with the chaos — warm on
+  the first morning, taunting by the grand incident, never lying. **Honkifer** is
+  at the center of the saga: mischief on day one, a shadow on day three, and a
+  reckoning on day four. The capstone is the coverage guarantee — it exercises
+  every concept and every frame, and it is the story players tell afterwards.
+cast:
+  - id: "honkbert"
+    name: "Honkbert"
+    role: "Guide goose & narrator"
+    personality: "Scales with the saga: warm on day one, cryptic by day three, taunting at the grand incident. Never states anything false."
+    appearance: "A friendly grey goose with a lanyard and a clipboard he does not need."
+  - id: "honkifer"
+    name: "Honkifer"
+    role: "The chaos goose (center of the saga)"
+    personality: "Mischief on day one, a shadow on day three, a reckoning on day four. Mischievous, not malicious; beatable and a little lovable."
+    appearance: "A scruffy goose with a hoodie and a cron expression taped to his wing."
+  - id: "retail-goose"
+    name: "Retail Goose"
+    role: "Retail division lead"
+    personality: "Flash-sale reflexes; blames shared infrastructure. Honkart's cousin, spiritually."
+    appearance: "A glossy goose with a price gun and a megaphone."
+  - id: "logistics-goose"
+    name: "Logistics Goose"
+    role: "Logistics division lead"
+    personality: "Everything is a routing problem. Counts packages in his sleep."
+    appearance: "A goose with a clipboard manifest and a barcode scanner on a strap."
+  - id: "media-goose"
+    name: "Media Goose"
+    role: "Media division lead"
+    personality: "Streams everything, including the incident. Believes latency is a personal insult."
+    appearance: "A goose with headphones and a ring light clipped to her collar."
+  - id: "finance-goose"
+    name: "Finance Goose"
+    role: "Finance division lead"
+    personality: "Reconciles everything; trusts nothing that is not audited. The last to panic, the first to demand a postmortem."
+    appearance: "A goose in a tiny waistcoat with a ledger under one wing."
+applications:
+  - slug: "retail-core"
+    name: "retail-core"
+    architecture: "Retail division microservices"
+    description: "The retail division's storefront and checkout. Flash-sale prone; the baseline to stabilize on day one."
+  - slug: "logistics-api"
+    name: "logistics-api"
+    architecture: "Logistics division API + workers"
+    description: "Fleet tracking and routing. The day-two delivery push ships changes here under pressure."
+  - slug: "media-stream"
+    name: "media-stream"
+    architecture: "Media division streaming service"
+    description: "Streams content to the flock. Latency-sensitive; a canary goes wrong here on day two."
+  - slug: "finance-ledger"
+    name: "finance-ledger"
+    architecture: "Finance division stateful service"
+    description: "The ledger. Stateful, audited, and the last thing to fail in the grand incident — until it does."
+problemCatalog:
+  - id: "cascading-outage"
+    title: "The Grand Incident — Cascading Multi-System Outage"
+    summary: "Everything fails at once, cascading across divisions. The day-four finale; the flock uses everything it has learned."
+    chaosLayer: "infrastructure"
+    severity: "high"
+  - id: "cross-division-dns"
+    title: "Cross-Division DNS & Routing Failure"
+    summary: "Divisions cannot resolve or reach each other; the shared roof leaks in four places."
+    chaosLayer: "infrastructure"
+    severity: "medium"
+  - id: "insider-leak"
+    title: "The Insider Leak"
+    summary: "Someone is leaking from inside on day three; the flock hunts the saboteur through public evidence."
+    chaosLayer: "security"
+    severity: "high"
+  - id: "delivery-race"
+    title: "The Delivery Push"
+    summary: "Ship changes across divisions under pressure on day two; racing and scored, full contact."
+    chaosLayer: "workload"
+    severity: "medium"
+  - id: "misinformation-campaign"
+    title: "The Misinformation Campaign"
+    summary: "False clues and goose propaganda muddy the trail; reading critically is the skill that survives it."
+    chaosLayer: "misinformation"
+    severity: "medium"

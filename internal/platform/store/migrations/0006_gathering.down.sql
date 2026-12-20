@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS staging_tokens;
+DROP TABLE IF EXISTS staging_jobs;
+DROP TABLE IF EXISTS campaign_state;
+DROP TABLE IF EXISTS penalties;
+DROP TABLE IF EXISTS flags;
+DROP TABLE IF EXISTS honks;

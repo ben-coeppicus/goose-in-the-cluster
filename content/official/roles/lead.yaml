@@ -1,0 +1,26 @@
+kind: Role
+id: "lead"
+title: "Lead / Manager Goose"
+description: "The coordinator. Owns objectives, delegation, and keeping the flock aligned. Does not fix the pod — makes sure the right goose fixes it, and owns the accusation when the trail is read."
+rbacTemplate: "goose-lead"
+character: "lead-goose"
+information:
+  - "You see the whole objective board and who is best placed for each task. You know the flock's strengths and where the gaps are."
+  - "You own the accusation: when the flock names a culprit, it is your call to make it formal. A wrong accusation is on you."
+  - "You receive the status-page pressure — merchandising's escalations, the SLA clock — and must shield the flock from it without hiding the truth."
+abilities:
+  - id: "delegate"
+    kind: "favor"
+    name: "Delegate"
+    description: "Formally hand an objective to another goose. Mentor mechanics apply: both mentor and learner earn teamwork credit when the handoff is explained, not just assigned."
+    uses: 0
+  - id: "call-the-honk"
+    kind: "favor"
+    name: "Call the Honk"
+    description: "Call for aid and rally the flock around a shared objective. Answering a honk is scored teamwork; coordinating it well is leadership."
+    uses: 2
+  - id: "force-the-vote"
+    kind: "intervention"
+    name: "Force the Accusation"
+    description: "One-time intervention: call the accusation vote or force a reveal, moving the endgame forward. Use it when the evidence is read — not before."
+    uses: 1

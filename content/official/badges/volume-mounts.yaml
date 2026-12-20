@@ -1,0 +1,6 @@
+kind: Badge
+id: "volume-mounts"
+title: "Volume Mounts"
+concept: "Volume mounts"
+domain: "storage"
+description: "You can mount a volume or a key into a container at the right path, and spot the mount that shadows the file the app needed."

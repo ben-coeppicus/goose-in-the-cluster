@@ -1,0 +1,6 @@
+kind: Badge
+id: "events"
+title: "Events"
+concept: "Events"
+domain: "observability"
+description: "You can read the cluster's own diary — scheduling, pulls, probes, evictions — and find the event that explains what the logs only hint at."

@@ -1,0 +1,67 @@
+kind: ChaosPack
+slug: "security-breaches"
+title: "Security Breaches"
+description: "Leaked secrets, over-permissive roles, suspicious images. Incidents to catch and contain — the goose's mischief with a blast radius."
+layers:
+  - "security"
+incidents:
+  - id: "leak-the-db-secret"
+    title: "Leak the Database Secret"
+    summary: "The records database credential is exposed. Patient records are reachable; the clock starts now."
+    layer: "security"
+    cost: 25
+    minTier: 2
+    severity: "high"
+    effect:
+      kind: "leakSecret"
+      params:
+        namespace: "stganders"
+        name: "records-db"
+  - id: "overpermissive-role"
+    title: "Grant an Over-Permissive Role"
+    summary: "A wildcard role appears, granting the world. It is the door the leak walks through."
+    layer: "security"
+    cost: 20
+    minTier: 2
+    severity: "high"
+    effect:
+      kind: "overpermissiveRBAC"
+      params:
+        namespace: "stganders"
+        name: "records-admin"
+  - id: "suspicious-image"
+    title: "Swap in a Suspicious Image"
+    summary: "An unscanned image is rolled into the records service. The supply chain is now a question."
+    layer: "security"
+    cost: 15
+    minTier: 3
+    severity: "medium"
+    effect:
+      kind: "badConfig"
+      params:
+        namespace: "stganders"
+        name: "records-service"
+  - id: "token-misuse"
+    title: "ServiceAccount Token Misuse"
+    summary: "A division serviceaccount carries a key it should not. Lateral movement is one misconfigured policy away."
+    layer: "security"
+    cost: 20
+    minTier: 3
+    severity: "high"
+    effect:
+      kind: "overpermissiveRBAC"
+      params:
+        namespace: "gagglecorp"
+        name: "division-admin"
+  - id: "privileged-pod"
+    title: "Run a Privileged Pod"
+    summary: "A privileged pod violates the namespace's pod-security standard. Contain it and enforce the level."
+    layer: "security"
+    cost: 15
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "badConfig"
+      params:
+        namespace: "stganders"
+        name: "privacy-audit"

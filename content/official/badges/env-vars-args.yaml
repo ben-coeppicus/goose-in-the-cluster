@@ -1,0 +1,6 @@
+kind: Badge
+id: "env-vars-args"
+title: "Environment Variables & Args"
+concept: "Environment variables & args"
+domain: "workloads"
+description: "You can wire config through env and args, spot the one wrong value that crash-loops a service, and resist the urge to hardcode it."

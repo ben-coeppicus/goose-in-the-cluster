@@ -1,0 +1,6 @@
+kind: Badge
+id: "security-contexts"
+title: "Security Contexts"
+concept: "Security contexts"
+domain: "security"
+description: "You can set the user, group, and capabilities a container runs with, and you know why 'privileged: true' is a confession, not a setting."

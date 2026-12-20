@@ -1,0 +1,6 @@
+kind: Badge
+id: "gitops-sync-drift"
+title: "GitOps Sync & Drift"
+concept: "GitOps sync & drift"
+domain: "ci-cd"
+description: "You can sync a cluster from Git, spot drift between declared and live state, and reconcile it without starting a blame war."

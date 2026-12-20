@@ -1,0 +1,26 @@
+kind: Role
+id: "release"
+title: "Release / CI Goose"
+description: "The quartermaster. Owns pipelines, releases, and GitOps flows. Knows what shipped and from where — and can freeze the line when a bad release is marching toward production."
+rbacTemplate: "goose-release"
+character: "release-goose"
+information:
+  - "You hold the release ledger: what version is live, what is staged, and which pipeline run produced it. A version nobody remembers shipping is a clue."
+  - "You can see drift between declared state in Git and live state in the cluster — the gap where untracked changes hide."
+  - "You know the delivery gates and which one was skipped. 'It passed CI' and 'it was tested' are different sentences."
+abilities:
+  - id: "pipeline-report"
+    kind: "report"
+    name: "Pipeline Report"
+    description: "Request a read-only report of pipeline and release history: stages, gates, artifacts, and the run that produced the live version."
+    uses: 2
+  - id: "freeze-releases"
+    kind: "intervention"
+    name: "Freeze the Line"
+    description: "One-time intervention: halt all rollouts briefly so a bad release stops marching. Buys time to investigate; does not fix what already shipped."
+    uses: 1
+  - id: "gitops-helper"
+    kind: "shortcut"
+    name: "GitOps Sync Helper"
+    description: "A guided helper for syncing from Git and reconciling drift — diff declared versus live, and apply the declared state safely."
+    uses: 0

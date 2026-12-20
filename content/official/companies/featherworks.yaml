@@ -1,0 +1,103 @@
+kind: Company
+slug: "featherworks"
+name: "Featherworks"
+industry: "IoT / manufacturing"
+domain: "workloads"
+difficultyOrder: 1
+tagline: "A smart-device maker where the fleet never sleeps and the factory floor runs on duct tape and good intentions."
+fiction: |
+  Featherworks makes smart devices — kettles that honk, badges that track
+  footsteps, a toaster with opinions. The fleet never sleeps, which means the
+  telemetry never stops, which means someone has to keep the line moving while
+  the data floods in.
+
+  The architecture is a modular monolith core plus a handful of worker services:
+  a gentle place to learn workloads and resources. The factory floor runs on duct
+  tape and good intentions. Foreman Goose keeps the line moving with a
+  whiteboard and a firm belief that most outages are "just a restart." Firmware
+  Goose ships OTA updates on a schedule that occasionally overlaps itself.
+  Telemetry Goose watches the numbers and has learned that a dashboard going
+  dark is usually memory, not malice.
+
+  The teaching here is honest and physical: a worker gets OOMKilled because its
+  limits are too low, a flood arrives on a schedule, and the fix is to right-size
+  and absorb — not to over-provision and call it done. **Honkbert** stays warm
+  and clear; Featherworks is the gentle end of the progression. **Honkifer** is
+  around, but here his mischief is workload trouble, not a whodunit — a bad
+  config, a probe that murders healthy pods, a generator that floods the ingest.
+  The Intern Goose has a safe seat and a mentor, because everyone at Featherworks
+  remembers their first day on the line.
+cast:
+  - id: "foreman-goose"
+    name: "Foreman Goose"
+    role: "Ops lead"
+    personality: "Pragmatic, whiteboard-driven, believes most outages are 'just a restart'. Often right."
+    appearance: "A sturdy goose in a hi-vis vest with a marker behind one ear."
+  - id: "firmware-goose"
+    name: "Firmware Goose"
+    role: "OTA developer"
+    personality: "Ships firmware on a schedule that sometimes overlaps itself; defensive about the updater."
+    appearance: "A goose with solder-burnt wingtips and a USB cable for a belt."
+  - id: "telemetry-goose"
+    name: "Telemetry Goose"
+    role: "Data / observability"
+    personality: "Watches the numbers; knows a dark dashboard is usually memory, not malice."
+    appearance: "A goose surrounded by small blinking devices, all honking softly."
+  - id: "intern-goose"
+    name: "Intern Goose"
+    role: "Newcomer"
+    personality: "Eager, careful, has a mentor and a safe seat. Everyone here remembers their first day."
+    appearance: "A small goose with an oversized hi-vis vest and a brand-new lanyard."
+  - id: "honkbert"
+    name: "Honkbert"
+    role: "Guide goose & narrator"
+    personality: "Warm and clear at Featherworks; the gentle end of the progression. Hints are direct and helpful."
+    appearance: "A friendly grey goose with a lanyard and a clipboard he does not need."
+  - id: "honkifer"
+    name: "Honkifer"
+    role: "The chaos goose"
+    personality: "Here his mischief is workload trouble — bad configs, murderous probes, flooded ingest — not a whodunit."
+    appearance: "A scruffy goose with a hoodie and a cron expression taped to his wing."
+applications:
+  - slug: "fleet-registry"
+    name: "fleet-registry"
+    architecture: "Modular monolith core"
+    description: "Device registry and management API. The steady heart of the fleet."
+  - slug: "telemetry-ingest"
+    name: "telemetry-ingest"
+    architecture: "Worker service (scheduled generator)"
+    description: "Ingests device telemetry. Flooded on a schedule; OOMKilled when its memory limits are too low. Fleet Fever's patient zero."
+  - slug: "ota-updater"
+    name: "ota-updater"
+    architecture: "Job / CronJob"
+    description: "Rolls out firmware updates. Occasionally overlaps itself or runs too long."
+  - slug: "factory-dashboard"
+    name: "factory-dashboard"
+    architecture: "Frontend"
+    description: "The manufacturing floor view. Goes dark when the ingest goes down."
+problemCatalog:
+  - id: "ingest-oom"
+    title: "OOMKilled Ingest Under a Telemetry Flood"
+    summary: "telemetry-ingest is OOMKilled repeatedly during a scheduled surge; the dashboard goes dark. Right-size, don't over-provision."
+    chaosLayer: "workload"
+    severity: "high"
+  - id: "crash-loop-config"
+    title: "Crash-Looping Ingest From a Bad Config"
+    summary: "A wrong config value crash-loops telemetry-ingest; read the logs and events to find it."
+    chaosLayer: "workload"
+    severity: "medium"
+  - id: "ota-overlap"
+    title: "OTA CronJob Overlaps / Runs Too Long"
+    summary: "The firmware updater overlaps itself; concurrency policy is the lesson."
+    chaosLayer: "workload"
+    severity: "medium"
+  - id: "pending-pods"
+    title: "Pending Pods — Insufficient Resources"
+    summary: "Wrong requests leave pods Pending; the scheduler's events explain why nobody will seat them."
+    chaosLayer: "infrastructure"
+    severity: "medium"
+  - id: "probe-misconfig"
+    title: "A Misconfigured Probe Kills Healthy Pods"
+    summary: "A liveness probe murders perfectly healthy pods on a schedule; tune it, don't delete it."
+    chaosLayer: "workload"
+    severity: "low"

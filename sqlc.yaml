@@ -1,0 +1,12 @@
+version: "2"
+sql:
+  - engine: "sqlite"
+    schema: "internal/platform/store/migrations/*.up.sql"
+    queries: "internal/platform/store/queries/*.sql"
+    gen:
+      go:
+        package: "storegen"
+        out: "internal/platform/store/storegen"
+        emit_interface: true
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true

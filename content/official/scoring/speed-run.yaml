@@ -1,0 +1,14 @@
+kind: ScoringVariant
+slug: "speed-run"
+title: "Speed Run"
+description: "For the race frame: objectives met and incidents contained quickly. Correctness still counts — a fast wrong fix is just a fast mistake."
+frames:
+  - "race"
+  - "parallel"
+weights:
+  speed: 0.40
+  correctness: 0.20
+  cost: 0.10
+  style: 0.05
+  learning: 0.10
+  teamwork: 0.15

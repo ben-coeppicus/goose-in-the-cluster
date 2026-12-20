@@ -1,0 +1,6 @@
+kind: Badge
+id: "image-scanning-supply-chain"
+title: "Image Scanning & Supply Chain"
+concept: "Image scanning & supply chain"
+domain: "security"
+description: "You can scan an image, read a CVE for what it is, and trace where a base image came from before you trust it with patient data."

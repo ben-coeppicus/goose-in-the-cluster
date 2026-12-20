@@ -1,0 +1,6 @@
+kind: Badge
+id: "storageclasses"
+title: "StorageClasses"
+concept: "StorageClasses"
+domain: "storage"
+description: "You understand dynamic provisioning, reclaim policies, and why the StorageClass decides whether your data is fast, cheap, or gone."

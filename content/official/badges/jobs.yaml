@@ -1,0 +1,6 @@
+kind: Badge
+id: "jobs"
+title: "Jobs"
+concept: "Jobs"
+domain: "workloads"
+description: "You can run a task to completion, read its backoff, and tell a finished Job from one that is quietly failing forever."

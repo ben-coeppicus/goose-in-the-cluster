@@ -1,0 +1,26 @@
+kind: Role
+id: "developer"
+title: "Developer Goose"
+description: "The builder. Owns deployments, configs, and shipping what the mission needs. Knows what the code was supposed to do — which is how tampering gets spotted."
+rbacTemplate: "goose-developer"
+character: "developer-goose"
+information:
+  - "You know the intended behavior of the workloads in play: what the nightly job is meant to do, what a healthy config looks like, and which values are load-bearing."
+  - "You can read the recent change history — what shipped, when, and who approved it. A change nobody remembers approving is a clue."
+  - "You cannot touch RBAC or secrets. If the fix needs permissions changed, you must hand it to the security goose."
+abilities:
+  - id: "interview-the-author"
+    kind: "favor"
+    name: "Interview the Author"
+    description: "Pull a record from the workload's author NPC: the intended behavior of a service or job, in plain language. Useful for spotting where reality diverged from intent."
+    uses: 2
+  - id: "change-record"
+    kind: "report"
+    name: "Change Record"
+    description: "Request a read-only report of recent changes to a workload: rollout history, image tags, and config revisions."
+    uses: 2
+  - id: "rollback-helper"
+    kind: "shortcut"
+    name: "Rollout & Rollback Helper"
+    description: "A guided helper for rollout status, undo, and image updates — the safe path back to a known-good version."
+    uses: 0

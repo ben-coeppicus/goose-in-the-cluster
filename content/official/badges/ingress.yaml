@@ -1,0 +1,6 @@
+kind: Badge
+id: "ingress"
+title: "Ingress"
+concept: "Ingress"
+domain: "networking"
+description: "You can route hostnames and paths to services, and debug the 404 that is really a misroute wearing a costume."

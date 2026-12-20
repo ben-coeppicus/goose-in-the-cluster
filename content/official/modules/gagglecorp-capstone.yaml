@@ -1,0 +1,882 @@
+kind: Module
+slug: "gagglecorp-capstone"
+title: "The GaggleCorp Incident"
+tagline: "Four days, one honking roof, and a grand incident that takes everything down at once."
+description: |
+  The capstone. GaggleCorp is a sprawling conglomerate — retail, logistics, media,
+  and finance divisions under one honking roof. This is one continuous saga across
+  four days, each ending on a cliffhanger. The cluster resets between days; the
+  story remembers. Narrative scars are restaged each morning: yesterday's outage is
+  referenced, the new cluster is built to reflect its consequences, but no live
+  state carries over.
+
+  - **Day 1 — Welcome to GaggleCorp.** Foundations, workloads, the lay of the land.
+    The flock onboards and stabilizes the baseline across divisions. Co-op.
+  - **Day 2 — Ship It.** Delivery, networking, configuration. Ship changes across
+    divisions under pressure, racing and scored.
+  - **Day 3 — Lock It Down.** Someone is leaking from inside. The flock hunts the
+    saboteur while hardening. Security, observability, hardening. Hidden saboteur.
+  - **Day 4 — The Grand Incident.** Everything fails at once, cascading across
+    divisions. The flock uses everything it has learned; the finale and aftermath
+    close the saga. Co-op + scored finale.
+
+  This is the **coverage guarantee**: it exercises all ~56 concepts and all five
+  frames. Scoring spans the six dimensions, weighted per day; the finale tallies
+  the saga. Adaptive difficulty keeps it challenging but fair for the group.
+  Flock-scale (5–12) is the design target; the adaptive director and auto-scaling
+  keep it playable for a smaller or less experienced group.
+companySlug: "gagglecorp"
+campaignSlug: "gagglecorp"
+lengthBand: "capstone"
+frames:
+  - "coop"
+  - "race"
+  - "saboteur"
+  - "mastery"
+  - "parallel"
+minPlayers: 5
+maxPlayers: 12
+difficulty: "spicy"
+hardening: "standard"
+clusterPaths:
+  - "byo"
+  - "provisioned"
+assumedKnowledge:
+  - "pods"
+  - "deployments-rollouts"
+  - "services-clusterip"
+  - "logs"
+  - "rbac"
+recommendedRoles:
+  - "sre"
+  - "developer"
+  - "security"
+  - "observability"
+  - "network"
+  - "release"
+  - "lead"
+  - "intern"
+concepts:
+  - "container-images-layers"
+  - "registries-pulling"
+  - "processes-signals"
+  - "resource-requests-limits"
+  - "env-vars-args"
+  - "filesystems-volumes"
+  - "linux-permissions-users"
+  - "pods"
+  - "replicasets"
+  - "deployments-rollouts"
+  - "rollbacks"
+  - "statefulsets"
+  - "daemonsets"
+  - "jobs"
+  - "cronjobs"
+  - "init-containers-sidecars"
+  - "services-clusterip"
+  - "nodeport-loadbalancer"
+  - "ingress"
+  - "dns-service-discovery"
+  - "network-policies"
+  - "endpoints-selectors"
+  - "port-forwarding-debugging"
+  - "service-mesh-basics"
+  - "configmaps"
+  - "secrets"
+  - "persistent-volumes-claims"
+  - "storageclasses"
+  - "volume-mounts"
+  - "downward-api"
+  - "logs"
+  - "events"
+  - "metrics"
+  - "probes"
+  - "tracing-basics"
+  - "alerting"
+  - "ephemeral-debug-containers"
+  - "rbac"
+  - "serviceaccounts"
+  - "security-contexts"
+  - "pod-security-standards"
+  - "secret-management-rotation"
+  - "image-scanning-supply-chain"
+  - "network-segmentation"
+  - "audit-logging"
+  - "pipelines-stages"
+  - "declarative-manifests"
+  - "gitops-sync-drift"
+  - "progressive-delivery"
+  - "helm-templating"
+  - "kustomize-overlays"
+  - "namespaces-isolation"
+  - "labels-annotations"
+  - "resource-quotas-limit-ranges"
+  - "scheduling-affinity-taints"
+  - "autoscaling-hpa"
+entryRequirements:
+  tools:
+    - "kubectl"
+    - "helm"
+    - "git"
+  knowledge:
+    - "pods"
+    - "deployments-rollouts"
+    - "services-clusterip"
+    - "logs"
+    - "rbac"
+  clusterPaths:
+    - "byo"
+    - "provisioned"
+difficultyKnobs:
+  conceptTier: 5
+  chaosIntensity: 70
+  timePressure: 60
+  informationScarcity: 60
+  coordinationComplexity: 80
+scoringWeights:
+  speed: 0.15
+  correctness: 0.20
+  cost: 0.10
+  style: 0.10
+  learning: 0.25
+  teamwork: 0.20
+availableModifiers:
+  roleRotation: true
+  saboteurRotation: true
+  chaosSeeds: true
+  twists:
+    - id: "adaptive"
+      title: "Adaptive Difficulty"
+      description: "The director scales to the group's level — challenging but fair. The coverage guarantee holds at every level."
+    - id: "full-contact"
+      title: "Full-Contact Race"
+      description: "Day 2 runs full contact: interference is legal, trails are investigable, and scoring reflects who did what."
+beats:
+  - id: "day1-welcome"
+    title: "Day 1 — Welcome to GaggleCorp"
+    kind: "scripted"
+    summary: "The flock onboards into the conglomerate."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      Welcome to GaggleCorp. Four divisions, one roof, and a shared infrastructure
+      that each division believes belongs to someone else. Retail, logistics,
+      media, finance. The roof leaks in four places, and today you learn where.
+
+      Day one is foundations. Stabilize the baseline across divisions. Read the lay
+      of the land: namespaces, labels, the workloads, the vitals. I'm warm today.
+      Enjoy it. The week has plans.
+    trigger:
+      on: "phase"
+      phase: "day1"
+  - id: "day1-baseline"
+    title: "The Baseline Holds"
+    kind: "scripted"
+    summary: "The flock stabilizes the baseline."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      The baseline holds. Retail is up, the divisions can see each other, and the
+      roof is — for now — not leaking. You've learned the lay of the land.
+
+      But as you close out day one, a notice scrolls across the media stream: a
+      delivery push is scheduled for tomorrow. Everything ships at once. Someone
+      signed off on it. Nobody remembers who. Sleep well, flock. Tomorrow you race.
+    trigger:
+      on: "objective"
+      objectiveId: "day1-baseline"
+  - id: "day2-ship-it"
+    title: "Day 2 — Ship It"
+    kind: "scripted"
+    summary: "The delivery push begins; racing and scored."
+    speaker: "honkbert"
+    tone: "wry"
+    body: |
+      Ship it. Everything ships today — changes across every division, under
+      pressure, racing and scored. This is full contact: interference is legal, the
+      trails are investigable, and the score reflects who did what.
+
+      Pipelines, rollouts, canaries, ingress, DNS, config. The roof is busy. Move
+      fast, but a fast wrong fix is just a fast mistake. I'm less warm today. The
+      clock is louder than I am.
+    trigger:
+      on: "phase"
+      phase: "day2"
+  - id: "day2-the-race"
+    title: "The Race"
+    kind: "scripted"
+    summary: "Divisions ship under pressure; a canary goes wrong."
+    speaker: "honkbert"
+    tone: "cryptic"
+    body: |
+      A canary went wrong in media. Half the stream is new and honking differently.
+      Roll it back or push forward — your call, but the score is watching. Logistics
+      shipped a config that drifts from Git. Retail is melting under a flash sale
+      nobody announced.
+
+      Here's a riddle: *what ships fastest is not always what ships best.* The trail
+      is public. Read it. And as you close day two — a whisper from finance: something
+      is leaking from inside. Tomorrow, you hunt.
+    trigger:
+      on: "phase"
+      phase: "day2"
+  - id: "day3-lock-it-down"
+    title: "Day 3 — Lock It Down"
+    kind: "scripted"
+    summary: "The flock hunts the saboteur while hardening."
+    speaker: "honkbert"
+    tone: "terse"
+    body: |
+      Someone is leaking from inside. The flock hunts the saboteur while hardening
+      the divisions. Public evidence, secret objectives — nothing is masked. Every
+      action is visible in the monitoring, as it is for everyone. The saboteur hides
+      in plain sight, behind plausible chaos.
+
+      Deduction is interpretation: read the public evidence, spot the pattern behind
+      the noise, argue it out. I will not lie to you. I will also not hand you the
+      answer. Harden as you hunt. The audit trail is your friend; the propaganda is
+      not.
+    trigger:
+      on: "phase"
+      phase: "day3"
+  - id: "day3-the-shadow"
+    title: "The Shadow"
+    kind: "scripted"
+    summary: "The saboteur's pattern emerges."
+    speaker: "honkbert"
+    tone: "taunting"
+    body: |
+      There — a pattern behind the noise. The leak is not random; it has a shape,
+      and shapes have authors. Name the goose. Make it formal. But harden first, or
+      the accusation is just a guess with confidence.
+
+      And as day three closes, the lights flicker across all four divisions at once.
+      Finance's ledger stutters. Tomorrow, everything fails. Tomorrow is the grand
+      incident. Rest, flock. You will need it.
+    trigger:
+      on: "objective"
+      objectiveId: "day3-hunt"
+  - id: "day4-grand-incident"
+    title: "Day 4 — The Grand Incident"
+    kind: "scripted"
+    summary: "Everything fails at once, cascading across divisions."
+    speaker: "honkbert"
+    tone: "taunting"
+    body: |
+      Everything fails at once. Retail melts, logistics loses its routes, media
+      goes dark, and the ledger — the ledger stutters and stops. Cascading across
+      divisions, one honking roof coming down.
+
+      This is the grand incident. Use everything you have learned. I am part of the
+      storm now — taunting, cryptic, leaning into the mayhem. But I never lie. The
+      cluster tells the truth. Read it. Stabilize, trace, fix, and close the saga.
+      The finale tallies the week. Make it count.
+    trigger:
+      on: "phase"
+      phase: "day4"
+  - id: "day4-the-cascade"
+    title: "The Cascade"
+    kind: "chaos"
+    summary: "Multi-system chaos lands across the divisions."
+    speaker: "honkbert"
+    tone: "taunting"
+    body: |
+      DNS fails cross-division. A node pressures out. A secret leaks. A false log
+      names the wrong cause, very confidently. The goose is spending its whole
+      budget, and the roof is coming down in four places at once.
+
+      Triage. What is the root, and what is the cascade? Fix the root and the
+      cascade quiets. Chase the symptoms and you'll be here until next week. The
+      trail is public. Read it. Tick tock, flock.
+    trigger:
+      on: "phase"
+      phase: "day4"
+  - id: "honkbert-peak"
+    title: "The Narrator at Peak Chaos"
+    kind: "reactive"
+    summary: "At peak chaos Honkbert is chaotic and taunting — but never false."
+    speaker: "honkbert"
+    tone: "taunting"
+    body: |
+      Oh, the roof is coming down and you're still reading logs? Adorable. I could
+      help. I could. But the storm is more fun with an audience.
+
+      A riddle, then, since I'm feeling generous and cruel: *the last thing to fail
+      is the first thing to fix.* You know which division that is. You have the
+      traces. You have the events. The answer is in the cluster, not in me. Honk
+      louder, flock. The week is almost over.
+    trigger:
+      on: "time"
+      afterMinutes: 240
+  - id: "the-finale"
+    title: "The Finale"
+    kind: "scripted"
+    summary: "The flock closes the grand incident; the saga tallies."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      The ledger reconciles. The cascade quiets. The roof holds. You used everything
+      — every concept, every frame, every verb — and you closed the grand incident.
+
+      The finale tallies the saga: six dimensions, four days, one flock. The
+      standings are what they are. But the story is what you'll tell afterwards, and
+      that story is good. Honkifer is revealed, and — as always — a little lovable,
+      a little sympathetic, beatable. The week had plans. You had better ones.
+    trigger:
+      on: "objective"
+      objectiveId: "finale-aftermath"
+  - id: "the-aftermath"
+    title: "The Aftermath"
+    kind: "scripted"
+    summary: "The saga closes; badges and standings recorded."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      The aftermath. The cluster will reset; the story remembers. Your badges are
+      recorded — the whole map, earned across four days. Your career advances. The
+      standings are set.
+
+      You onboarded, you shipped, you hunted, you hardened, and you closed the grand
+      incident. That is the coverage guarantee, and you are the proof. Welcome to
+      the flock, properly this time. Chief Goose is a rung you can see from here.
+      Well done. Get some sleep — you've earned the whole weekend.
+    trigger:
+      on: "phase"
+      phase: "debrief"
+objectives:
+  - id: "day1-baseline"
+    title: "Day 1 — Stabilize the Baseline"
+    description: "Onboard and stabilize the baseline across divisions. Monitoring verifies the retail core is healthy."
+    verb: "fix"
+    verification: "monitoring"
+    weight: 0.15
+    scope: "flock"
+    concepts:
+      - "pods"
+      - "deployments-rollouts"
+      - "namespaces-isolation"
+      - "labels-annotations"
+    check:
+      kind: "deploymentHealthy"
+      params:
+        namespace: "gagglecorp-retail"
+        name: "retail-core"
+    hints:
+      - "Read the lay of the land: namespaces, labels, workloads, vitals."
+      - "Stabilize retail-core first; it is the baseline the other divisions lean on."
+      - "kubectl get pods -A; find what is not Ready and fix the cause."
+  - id: "day2-ship"
+    title: "Day 2 — Ship the Delivery Push"
+    description: "Ship changes across divisions under pressure. Monitoring verifies the logistics API rolls out healthy."
+    verb: "build"
+    verification: "monitoring"
+    weight: 0.15
+    scope: "flock"
+    concepts:
+      - "deployments-rollouts"
+      - "progressive-delivery"
+      - "pipelines-stages"
+      - "declarative-manifests"
+    check:
+      kind: "deploymentHealthy"
+      params:
+        namespace: "gagglecorp-logistics"
+        name: "logistics-api"
+    hints:
+      - "Ship via the pipeline; watch the rollout and the canary signals."
+      - "A fast wrong fix is a fast mistake — verify before you push forward."
+      - "Roll back the bad canary in media; reconcile the drifted config in logistics."
+  - id: "day2-network"
+    title: "Day 2 — Wire the Divisions"
+    description: "Get traffic flowing across divisions: services, ingress, DNS, boundaries. Monitoring verifies the division boundary policy."
+    verb: "build"
+    verification: "monitoring"
+    weight: 0.10
+    scope: "flock"
+    concepts:
+      - "services-clusterip"
+      - "ingress"
+      - "dns-service-discovery"
+      - "network-policies"
+    check:
+      kind: "networkPolicyExists"
+      params:
+        namespace: "gagglecorp"
+        name: "division-boundaries"
+    hints:
+      - "Check selectors and endpoints; a Service that selects nothing sends traffic nowhere."
+      - "Resolve cross-division DNS; fix the ingress misroute."
+      - "Apply division-boundaries so the shared roof has walls where it needs them."
+  - id: "day3-hunt"
+    title: "Day 3 — Hunt the Saboteur"
+    description: "Read the public evidence, spot the pattern behind the noise, and name the insider. A declaration (accusation) weighed against the trail."
+    verb: "investigate"
+    verification: "declaration"
+    weight: 0.15
+    scope: "flock"
+    concepts:
+      - "audit-logging"
+      - "rbac"
+      - "logs"
+      - "events"
+    check:
+      kind: "declaration"
+    hints:
+      - "Nothing is masked. Read the monitoring; the saboteur's moves look like ordinary chaos."
+      - "The audit trail and the access pattern have a shape. Shapes have authors."
+      - "Argue it out in table talk; the accusation is weighed against the evidence."
+  - id: "day3-harden"
+    title: "Day 3 — Harden the Divisions"
+    description: "Tighten the over-permissive division role and harden secrets and pod security while you hunt. Monitoring verifies the role is tightened."
+    verb: "harden"
+    verification: "monitoring"
+    weight: 0.15
+    scope: "flock"
+    concepts:
+      - "rbac"
+      - "serviceaccounts"
+      - "secrets"
+      - "pod-security-standards"
+    check:
+      kind: "rbacTightened"
+      params:
+        namespace: "gagglecorp"
+        name: "division-admin"
+    hints:
+      - "The division-admin role grants the world. Scope it to least privilege."
+      - "Rotate any leaked credential; revoke the old key."
+      - "Enforce the pod-security standard; contain the privileged pod."
+  - id: "day4-stabilize"
+    title: "Day 4 — Stabilize the Grand Incident"
+    description: "Everything fails at once. Stabilize the cascade, starting with the last thing to fail. Monitoring verifies the finance ledger is healthy."
+    verb: "fix"
+    verification: "monitoring"
+    weight: 0.15
+    scope: "flock"
+    concepts:
+      - "statefulsets"
+      - "rollbacks"
+      - "probes"
+      - "resource-requests-limits"
+    check:
+      kind: "deploymentHealthy"
+      params:
+        namespace: "gagglecorp-finance"
+        name: "finance-ledger"
+    hints:
+      - "The last thing to fail is the first thing to fix — the ledger."
+      - "Stabilize the root and the cascade quiets; chasing symptoms takes all week."
+      - "Roll back, right-size, and tune the probes; keep the ledger reconciling."
+  - id: "day4-root-cause"
+    title: "Day 4 — Trace the Root Cause"
+    description: "Trace the cascade to its root across divisions. Hybrid: monitoring traces the signals; the flock declares the root cause."
+    verb: "investigate"
+    verification: "hybrid"
+    weight: 0.10
+    scope: "flock"
+    concepts:
+      - "tracing-basics"
+      - "metrics"
+      - "events"
+      - "gitops-sync-drift"
+    check:
+      kind: "declaration"
+    hints:
+      - "Follow one request across divisions; read the spans and the metrics."
+      - "Distinguish the root from the cascade and the red herrings."
+      - "Reconcile the drift from Git; the root is where declared and live diverged."
+  - id: "finale-aftermath"
+    title: "The Finale & Aftermath"
+    description: "Close the saga: present the evidence, tally the six dimensions across four days, and record the aftermath. A declaration."
+    verb: "investigate"
+    verification: "declaration"
+    weight: 0.05
+    scope: "flock"
+    concepts:
+      - "namespaces-isolation"
+      - "alerting"
+      - "scheduling-affinity-taints"
+    check:
+      kind: "declaration"
+    hints:
+      - "Present the trail: root cause, the fix, the guard, the lessons."
+      - "The finale tallies the saga across six dimensions and four days."
+      - "The cluster resets; the story remembers. Record the aftermath."
+staging:
+  namespaces:
+    - "gagglecorp"
+    - "gagglecorp-retail"
+    - "gagglecorp-logistics"
+    - "gagglecorp-media"
+    - "gagglecorp-finance"
+  manifests:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "retail-core"
+      namespace: "gagglecorp-retail"
+      spec:
+        replicas: 3
+        selector:
+          matchLabels:
+            app: "retail-core"
+        template:
+          metadata:
+            labels:
+              app: "retail-core"
+              division: "retail"
+          spec:
+            containers:
+              - name: "retail-core"
+                image: "ghcr.io/goose-in-the-cluster/retail-core:4.0.0"
+                ports:
+                  - containerPort: 8080
+                resources:
+                  requests:
+                    cpu: "100m"
+                    memory: "128Mi"
+                  limits:
+                    cpu: "500m"
+                    memory: "256Mi"
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "logistics-api"
+      namespace: "gagglecorp-logistics"
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: "logistics-api"
+        template:
+          metadata:
+            labels:
+              app: "logistics-api"
+              division: "logistics"
+          spec:
+            containers:
+              - name: "logistics-api"
+                image: "ghcr.io/goose-in-the-cluster/logistics-api:2.3.0"
+                ports:
+                  - containerPort: 8080
+    - apiVersion: "apps/v1"
+      kind: "StatefulSet"
+      name: "finance-ledger"
+      namespace: "gagglecorp-finance"
+      spec:
+        serviceName: "finance-ledger"
+        replicas: 2
+        selector:
+          matchLabels:
+            app: "finance-ledger"
+        template:
+          metadata:
+            labels:
+              app: "finance-ledger"
+              division: "finance"
+          spec:
+            containers:
+              - name: "finance-ledger"
+                image: "ghcr.io/goose-in-the-cluster/finance-ledger:1.9.0"
+                ports:
+                  - containerPort: 8080
+                volumeMounts:
+                  - name: "ledger-data"
+                    mountPath: "/var/lib/ledger"
+        volumeClaimTemplates:
+          - metadata:
+              name: "ledger-data"
+            spec:
+              accessModes:
+                - "ReadWriteOnce"
+              resources:
+                requests:
+                  storage: "1Gi"
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "media-stream"
+      namespace: "gagglecorp-media"
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: "media-stream"
+        template:
+          metadata:
+            labels:
+              app: "media-stream"
+              division: "media"
+          spec:
+            containers:
+              - name: "media-stream"
+                image: "ghcr.io/goose-in-the-cluster/media-stream:3.2.0"
+                ports:
+                  - containerPort: 8080
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "media-stream"
+      namespace: "gagglecorp-media"
+      spec:
+        selector:
+          app: "media-stream"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "apps/v1"
+      kind: "DaemonSet"
+      name: "log-shipper"
+      namespace: "gagglecorp"
+      spec:
+        selector:
+          matchLabels:
+            app: "log-shipper"
+        template:
+          metadata:
+            labels:
+              app: "log-shipper"
+          spec:
+            containers:
+              - name: "log-shipper"
+                image: "ghcr.io/goose-in-the-cluster/log-shipper:1.1.0"
+    - apiVersion: "batch/v1"
+      kind: "CronJob"
+      name: "nightly-reconcile"
+      namespace: "gagglecorp"
+      spec:
+        schedule: "0 2 * * *"
+        concurrencyPolicy: "Forbid"
+        jobTemplate:
+          spec:
+            template:
+              spec:
+                restartPolicy: "OnFailure"
+                containers:
+                  - name: "reconcile"
+                    image: "ghcr.io/goose-in-the-cluster/nightly-reconcile:1.0.0"
+                    command:
+                      - "/bin/sh"
+                      - "-c"
+                      - "reconcile --divisions=all"
+    - apiVersion: "rbac.authorization.k8s.io/v1"
+      kind: "Role"
+      name: "division-admin"
+      namespace: "gagglecorp"
+      spec:
+        rules:
+          - apiGroups:
+              - "*"
+            resources:
+              - "*"
+            verbs:
+              - "*"
+  rbac:
+    sre:
+      kind: "Role"
+      name: "goose-sre"
+    developer:
+      kind: "Role"
+      name: "goose-developer"
+    security:
+      kind: "Role"
+      name: "goose-security"
+    observability:
+      kind: "Role"
+      name: "goose-observability"
+    network:
+      kind: "Role"
+      name: "goose-network"
+    release:
+      kind: "Role"
+      name: "goose-release"
+    lead:
+      kind: "Role"
+      name: "goose-lead"
+    intern:
+      kind: "Role"
+      name: "goose-intern"
+chaos:
+  budget: 120
+  regenPerMinute: 5
+  packs:
+    - "workload-mischief"
+    - "infrastructure-chaos"
+    - "security-breaches"
+    - "misinformation"
+  tierThresholds:
+    2: 30
+    3: 90
+    4: 180
+    5: 300
+  directorMode: "adaptive"
+briefings:
+  - roleId: "sre"
+    title: "Keep the Roof Up"
+    body: |
+      Four days, one roof. You keep the lights on across divisions. Day one
+      stabilize the baseline; day four triage the grand incident. Read the vitals
+      first, fix the root not the cascade, and hold the rollback lever. The week
+      leans on you.
+    roleNotes: "You see the vitals first across all divisions."
+    whispers:
+      - "Honkbert: The last thing to fail is the first thing to fix."
+  - roleId: "developer"
+    title: "Ship What the Mission Needs"
+    body: |
+      Day two is yours: ship changes across divisions under pressure. Pipelines,
+      rollouts, canaries, config. A fast wrong fix is a fast mistake. You know the
+      intended behavior; spot where reality diverged. You cannot touch RBAC — hand
+      hardening to security.
+    roleNotes: "Interview the Author for intended behavior."
+    whispers:
+      - "Honkbert: What ships fastest is not always what ships best."
+  - roleId: "security"
+    title: "Hunt and Harden"
+    body: |
+      Day three is yours: someone is leaking from inside. Hunt the saboteur through
+      public evidence while hardening the divisions. Tighten division-admin, rotate
+      leaked credentials, enforce pod security. You hold the ruling and the revoke.
+      Coordinate before you cut.
+    roleNotes: "You see the permission graph and breach indicators first."
+    whispers:
+      - "Honkbert: The trail is public. The propaganda is not your friend."
+  - roleId: "observability"
+    title: "The Signal in the Storm"
+    body: |
+      The clue trail is deepest in your hands across all four days. Trace the
+      cascade, read the audit trail, surface the pattern behind the noise. The
+      information can lie; read it critically. Share at the right moment.
+    roleNotes: "You receive the deepest clue trail and the traces."
+    whispers:
+      - "Honkbert: Shapes have authors."
+  - roleId: "network"
+    title: "The Shared Roof Has Walls"
+    body: |
+      Divisions must reach each other — and only where they should. Services,
+      ingress, DNS, boundaries. Day two wire the divisions; day four fix the
+      cross-division DNS failure. A Service that selects nothing sends traffic
+      nowhere. Find the empty endpoints.
+    roleNotes: "You see the traffic map and DNS clues first."
+    whispers:
+      - "Honkbert: 'Reachable' must be a decision."
+  - roleId: "release"
+    title: "The Delivery Push"
+    body: |
+      Day two is a delivery push: ship across divisions, racing and scored. Own the
+      pipelines and the GitOps flows. Spot drift between declared and live state.
+      Freeze the line when a bad release marches. The trail is public and
+      investigable.
+    roleNotes: "You hold the release ledger and the drift report."
+    whispers:
+      - "Honkbert: 'It passed CI' and 'it was tested' are different sentences."
+  - roleId: "lead"
+    title: "Keep the Flock Aligned"
+    body: |
+      Four days, eight seats, one saga. Coordinate, delegate, keep the flock aligned
+      across the frames. Own the accusation on day three and the evidence
+      presentation at the finale. Shield the flock from the pressure without hiding
+      the truth. The standings are yours to tally.
+    roleNotes: "You own the objective board, the accusation, and the finale tally."
+    whispers:
+      - "Honkbert: The story is what you'll tell afterwards."
+  - roleId: "intern"
+    title: "A Safe Seat in the Saga"
+    body: |
+      The capstone is big, but your seat is safe. Your tasks are scoped small each
+      day; your mentor is on call. Ask freely — it's scored. By day four you'll have
+      seen the whole map. Everyone at this table started where you are.
+    roleNotes: "Mentor mechanics attached. Adaptive objectives match your level."
+    whispers:
+      - "Honkbert: Chief Goose is a rung you can see from here."
+quizzes:
+  - phase: "pre"
+    questions:
+      - id: "pre-1"
+        question: "The capstone spans four days and all five frames. What is its role in the catalog?"
+        options:
+          - id: "a"
+            label: "The coverage guarantee — it exercises every concept and every frame."
+          - id: "b"
+            label: "A gentle warm-up."
+          - id: "c"
+            label: "A solo-only tutorial."
+        correctOptionId: "a"
+        concept: "namespaces-isolation"
+      - id: "pre-2"
+        question: "Between days, the cluster resets. What carries over?"
+        options:
+          - id: "a"
+            label: "Story, career, narrative scars, and scores — not live cluster state."
+          - id: "b"
+            label: "The exact live cluster state."
+          - id: "c"
+            label: "Nothing at all."
+        correctOptionId: "a"
+        concept: "gitops-sync-drift"
+      - id: "pre-3"
+        question: "In the hidden-saboteur frame, the saboteur's moves are:"
+        options:
+          - id: "a"
+            label: "Public and visible in monitoring, hidden behind plausible chaos."
+          - id: "b"
+            label: "Masked from the monitoring."
+          - id: "c"
+            label: "Invisible to everyone."
+        correctOptionId: "a"
+        concept: "audit-logging"
+  - phase: "post"
+    questions:
+      - id: "post-1"
+        question: "In a cascading multi-system outage, the best strategy is to:"
+        options:
+          - id: "a"
+            label: "Find and fix the root; the cascade quiets."
+          - id: "b"
+            label: "Chase every symptom in parallel."
+          - id: "c"
+            label: "Restart everything at once."
+        correctOptionId: "a"
+        concept: "tracing-basics"
+      - id: "post-2"
+        question: "Day 2 is full-contact race. Interference with rivals is:"
+        options:
+          - id: "a"
+            label: "Legal, scored, and investigable — a move with a paper trail."
+          - id: "b"
+            label: "Anonymous griefing."
+          - id: "c"
+            label: "Forbidden."
+        correctOptionId: "a"
+        concept: "pipelines-stages"
+      - id: "post-3"
+        question: "The finance ledger is a StatefulSet because:"
+        options:
+          - id: "a"
+            label: "It needs stable identity and persistent data that outlives the pod."
+          - id: "b"
+            label: "It is stateless."
+          - id: "c"
+            label: "It runs one pod per node."
+        correctOptionId: "a"
+        concept: "statefulsets"
+  - phase: "debrief"
+    questions:
+      - id: "debrief-1"
+        question: "The finale tallies the saga across:"
+        options:
+          - id: "a"
+            label: "Six dimensions, weighted per day, across four days."
+          - id: "b"
+            label: "Speed only."
+          - id: "c"
+            label: "Who shouted loudest."
+        correctOptionId: "a"
+        concept: "alerting"
+      - id: "debrief-2"
+        question: "What persists after the capstone?"
+        options:
+          - id: "a"
+            label: "Mastery badges, career, scores, and the story — the cluster resets."
+          - id: "b"
+            label: "The live cluster state forever."
+          - id: "c"
+            label: "Nothing; it is all forgotten."
+        correctOptionId: "a"
+        concept: "scheduling-affinity-taints"

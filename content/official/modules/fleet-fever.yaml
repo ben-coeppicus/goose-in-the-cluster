@@ -1,0 +1,434 @@
+kind: Module
+slug: "fleet-fever"
+title: "Fleet Fever"
+tagline: "The telemetry flood is coming, the ingest keeps getting OOMKilled, and the factory dashboard is dark."
+description: |
+  A scheduled telemetry surge floods **telemetry-ingest**, whose memory limits are
+  too low — it is **OOMKilled** repeatedly and the factory dashboard goes dark.
+  The flock must right-size resources and absorb the flood.
+
+  Short and honest: alert (ingest down) → diagnose the OOM → fix limits / scale →
+  stabilize through the surge. The teaching is physical and real — a worker dies
+  because its limits are too low, a flood arrives on a schedule, and the fix is to
+  right-size and absorb, not to over-provision and call it done.
+
+  Scoring favors **correctness & quality** and **cost efficiency** (right-sizing,
+  not over-provisioning), with speed secondary. Co-op vs the goose; solo
+  auto-scales. No saboteur.
+companySlug: "featherworks"
+lengthBand: "short"
+frames:
+  - "coop"
+minPlayers: 1
+maxPlayers: 12
+difficulty: "standard"
+hardening: "relaxed"
+clusterPaths:
+  - "byo"
+  - "provisioned"
+assumedKnowledge:
+  - "pods"
+  - "deployments-rollouts"
+recommendedRoles:
+  - "sre"
+  - "developer"
+  - "observability"
+  - "intern"
+concepts:
+  - "resource-requests-limits"
+  - "autoscaling-hpa"
+  - "probes"
+  - "metrics"
+  - "deployments-rollouts"
+  - "pods"
+entryRequirements:
+  tools:
+    - "kubectl"
+  knowledge:
+    - "pods"
+    - "deployments-rollouts"
+  clusterPaths:
+    - "byo"
+    - "provisioned"
+difficultyKnobs:
+  conceptTier: 2
+  chaosIntensity: 30
+  timePressure: 35
+  informationScarcity: 25
+  coordinationComplexity: 25
+scoringWeights:
+  speed: 0.15
+  correctness: 0.30
+  cost: 0.25
+  style: 0.05
+  learning: 0.15
+  teamwork: 0.10
+beats:
+  - id: "the-alert"
+    title: "The Dashboard Goes Dark"
+    kind: "scripted"
+    summary: "telemetry-ingest is down; the factory floor is flying blind."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      The factory dashboard just went dark, and Foreman Goose has already written
+      "just a restart" on the whiteboard. It is not just a restart.
+
+      telemetry-ingest is down. The devices are still honking their telemetry into
+      the void. Get the ingest back up first — then find out why it keeps falling
+      over. Look at *how* it dies, not just that it died. The manner of death is
+      the clue.
+    trigger:
+      on: "phase"
+      phase: "alert"
+  - id: "diagnose-the-oom"
+    title: "OOMKilled"
+    kind: "scripted"
+    summary: "The flock reads the OOM and the flood schedule."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      There. `OOMKilled`. The kernel took the ingest out back because it ate past
+      its memory limit. Read the last state:
+
+      ```
+      kubectl describe pod -n featherworks -l app=telemetry-ingest
+      ```
+
+      Last State: Terminated, Reason: OOMKilled. And look at the limit — 64Mi for a
+      service that ingests the whole fleet's telemetry. That's not a bug in the
+      app; that's a budget that's too small. And there's a surge coming on a
+      schedule. You'll want to size for the flood, not the calm.
+    trigger:
+      on: "phase"
+      phase: "diagnose"
+  - id: "right-size"
+    title: "Right-Size, Don't Over-Provision"
+    kind: "scripted"
+    summary: "The flock sets sensible requests and limits."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      Now the craft. Raise the memory limit so the ingest can breathe — but don't
+      just throw 8Gi at it and call it done. Over-provisioning is its own failure:
+      you starve the rest of the floor and call it a fix.
+
+      Read the metrics. What does the ingest actually use under load? Size the
+      request to what it needs and the limit to what it peaks at, with headroom.
+      That's right-sizing. The score notices the difference.
+    trigger:
+      on: "objective"
+      objectiveId: "right-size"
+  - id: "survive-the-flood"
+    title: "Through the Surge"
+    kind: "scripted"
+    summary: "The ingest stays healthy through the telemetry flood."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      Here comes the flood. Watch the ingest breathe through it — scale out if you
+      need to, or let the HPA do it, or throttle the generator. The win is staying
+      healthy *through* the surge, not just surviving the calm.
+
+      Look at that. Dashboard's back. The line is moving. Foreman Goose is erasing
+      "just a restart" and writing "right-sized" instead. That's the whole lesson,
+      and it's a good one.
+    trigger:
+      on: "objective"
+      objectiveId: "survive-flood"
+  - id: "the-debrief"
+    title: "The Line Is Moving"
+    kind: "scripted"
+    summary: "Debrief names the concepts and awards badges."
+    speaker: "honkbert"
+    tone: "warm"
+    body: |
+      Ingest healthy through the flood — that's the win. You demonstrated resource
+      requests and limits, OOM behavior, autoscaling, probes, metrics, and rollouts.
+      The badges are yours.
+
+      And you did it without over-provisioning, which means the rest of the floor
+      still has room to run. That's cost efficiency, and it's the difference
+      between a fix and a bigger problem later. Well done. The kettle honks in your
+      honor.
+    trigger:
+      on: "phase"
+      phase: "debrief"
+objectives:
+  - id: "restore-ingest"
+    title: "Restore the Ingest"
+    description: "Get telemetry-ingest running again so the dashboard comes back. Monitoring verifies ingest health."
+    verb: "fix"
+    verification: "monitoring"
+    weight: 0.35
+    scope: "flock"
+    concepts:
+      - "pods"
+      - "deployments-rollouts"
+      - "resource-requests-limits"
+    check:
+      kind: "deploymentHealthy"
+      params:
+        namespace: "featherworks"
+        name: "telemetry-ingest"
+    hints:
+      - "kubectl get pods -n featherworks — what is the ingest's last state?"
+      - "It is OOMKilled. A restart alone will not hold; the limit is too low."
+      - "Restore it, then move quickly to right-sizing before the next surge."
+  - id: "right-size"
+    title: "Right-Size the Resources"
+    description: "Set sensible memory requests and limits sized to real usage under load — not over-provisioned. Monitoring verifies resource fit."
+    verb: "build"
+    verification: "monitoring"
+    weight: 0.35
+    scope: "flock"
+    concepts:
+      - "resource-requests-limits"
+      - "metrics"
+    check:
+      kind: "resourceLimitsSet"
+      params:
+        namespace: "featherworks"
+        name: "telemetry-ingest"
+    hints:
+      - "Read the metrics: what does the ingest use under load?"
+      - "Size the request to need and the limit to peak plus headroom."
+      - "kubectl set resources deployment/telemetry-ingest -n featherworks --requests=memory=256Mi --limits=memory=512Mi (tune to the real numbers)."
+  - id: "survive-flood"
+    title: "Survive the Flood"
+    description: "Keep the ingest healthy through the telemetry surge — scale and/or throttle the generator. Monitoring verifies ingest health through the flood."
+    verb: "harden"
+    verification: "monitoring"
+    weight: 0.30
+    scope: "flock"
+    concepts:
+      - "autoscaling-hpa"
+      - "probes"
+      - "metrics"
+    check:
+      kind: "deploymentHealthy"
+      params:
+        namespace: "featherworks"
+        name: "telemetry-ingest"
+    hints:
+      - "The surge is scheduled. Scale out, add an HPA, or throttle the generator."
+      - "kubectl scale deployment/telemetry-ingest -n featherworks --replicas=3, or apply an HPA."
+      - "Watch the ingest stay Ready through the peak; that is the win."
+staging:
+  namespaces:
+    - "featherworks"
+  manifests:
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "telemetry-ingest"
+      namespace: "featherworks"
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: "telemetry-ingest"
+        template:
+          metadata:
+            labels:
+              app: "telemetry-ingest"
+          spec:
+            containers:
+              - name: "telemetry-ingest"
+                image: "ghcr.io/goose-in-the-cluster/telemetry-ingest:1.3.0"
+                ports:
+                  - containerPort: 8080
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 5
+                  periodSeconds: 10
+                resources:
+                  requests:
+                    cpu: "100m"
+                    memory: "32Mi"
+                  limits:
+                    cpu: "250m"
+                    memory: "64Mi"
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "telemetry-ingest"
+      namespace: "featherworks"
+      spec:
+        selector:
+          app: "telemetry-ingest"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "fleet-registry"
+      namespace: "featherworks"
+      spec:
+        replicas: 2
+        selector:
+          matchLabels:
+            app: "fleet-registry"
+        template:
+          metadata:
+            labels:
+              app: "fleet-registry"
+          spec:
+            containers:
+              - name: "fleet-registry"
+                image: "ghcr.io/goose-in-the-cluster/fleet-registry:2.0.1"
+                ports:
+                  - containerPort: 8080
+    - apiVersion: "batch/v1"
+      kind: "CronJob"
+      name: "telemetry-generator"
+      namespace: "featherworks"
+      spec:
+        schedule: "*/5 * * * *"
+        concurrencyPolicy: "Forbid"
+        jobTemplate:
+          spec:
+            template:
+              spec:
+                restartPolicy: "OnFailure"
+                containers:
+                  - name: "generator"
+                    image: "ghcr.io/goose-in-the-cluster/telemetry-generator:1.0.0"
+                    command:
+                      - "/bin/sh"
+                      - "-c"
+                      - "generate --rate=flood --target=telemetry-ingest"
+  rbac:
+    sre:
+      kind: "Role"
+      name: "goose-sre"
+    developer:
+      kind: "Role"
+      name: "goose-developer"
+    observability:
+      kind: "Role"
+      name: "goose-observability"
+    intern:
+      kind: "Role"
+      name: "goose-intern"
+chaos:
+  budget: 40
+  regenPerMinute: 2
+  packs:
+    - "workload-mischief"
+    - "infrastructure-chaos"
+  tierThresholds:
+    2: 8
+    3: 18
+  directorMode: "adaptive"
+briefings:
+  - roleId: "sre"
+    title: "Keep the Line Moving"
+    body: |
+      The ingest is down and the floor is blind. Restore it, then lead the
+      right-sizing. Read the vitals and the OOM; the manner of death is the clue.
+      Don't let the flock over-provision — that's a fix that starves the rest of
+      the floor.
+    roleNotes: "You see the vitals first."
+    whispers:
+      - "Honkbert: Size for the flood, not the calm."
+  - roleId: "developer"
+    title: "You Know What It Needs"
+    body: |
+      You know the ingest's real appetite under load. Read the metrics and size the
+      requests and limits to what it actually uses, with headroom for the surge.
+      Right-sizing is the craft here; throwing memory at it is the trap.
+    roleNotes: "Interview the Author for the ingest's intended load."
+    whispers:
+      - "Honkbert: Over-provisioning is its own failure."
+  - roleId: "observability"
+    title: "Read the Numbers"
+    body: |
+      The metrics tell you what the ingest uses under load and when the surge hits.
+      Surface the real numbers so the flock sizes to reality, not to fear. Watch
+      the ingest breathe through the peak.
+    roleNotes: "You receive the metrics and the surge schedule."
+    whispers:
+      - "Honkbert: A trend is not a panic."
+  - roleId: "intern"
+    title: "Watch the OOM"
+    body: |
+      Your task is small and clear: find the ingest's last state and read the
+      reason. OOMKilled. Tell the flock what you see. Ask your mentor for help
+      freely — it's scored here.
+    roleNotes: "Mentor mechanics attached."
+    whispers:
+      - "Honkbert: The manner of death is the clue."
+quizzes:
+  - phase: "pre"
+    questions:
+      - id: "pre-1"
+        question: "A pod's last state is Terminated with reason OOMKilled. What happened?"
+        options:
+          - id: "a"
+            label: "It used more memory than its limit and the kernel killed it."
+          - id: "b"
+            label: "It was deleted by a user."
+          - id: "c"
+            label: "It failed its readiness probe."
+        correctOptionId: "a"
+        concept: "resource-requests-limits"
+      - id: "pre-2"
+        question: "The ingest is OOMKilled during a scheduled surge. The best fix is to:"
+        options:
+          - id: "a"
+            label: "Right-size memory to real usage under load, with headroom for the surge."
+          - id: "b"
+            label: "Set the limit to 8Gi and stop thinking about it."
+          - id: "c"
+            label: "Delete the telemetry generator."
+        correctOptionId: "a"
+        concept: "resource-requests-limits"
+  - phase: "post"
+    questions:
+      - id: "post-1"
+        question: "Why is over-provisioning a poor fix?"
+        options:
+          - id: "a"
+            label: "It starves other workloads and wastes resources — a bigger problem later."
+          - id: "b"
+            label: "It is always the correct fix."
+          - id: "c"
+            label: "It makes the pod run slower."
+        correctOptionId: "a"
+        concept: "resource-requests-limits"
+      - id: "post-2"
+        question: "Keeping the ingest healthy through the surge can be done by:"
+        options:
+          - id: "a"
+            label: "Scaling out, adding an HPA, or throttling the generator."
+          - id: "b"
+            label: "Restarting it harder."
+          - id: "c"
+            label: "Removing the readiness probe."
+        correctOptionId: "a"
+        concept: "autoscaling-hpa"
+  - phase: "debrief"
+    questions:
+      - id: "debrief-1"
+        question: "What is the win condition for Fleet Fever?"
+        options:
+          - id: "a"
+            label: "Ingest healthy through the flood, right-sized — not limping along."
+          - id: "b"
+            label: "The dashboard looks nice."
+          - id: "c"
+            label: "The generator is deleted."
+        correctOptionId: "a"
+        concept: "metrics"
+      - id: "debrief-2"
+        question: "Which two dimensions does this module reward most?"
+        options:
+          - id: "a"
+            label: "Correctness & quality and cost efficiency."
+          - id: "b"
+            label: "Speed and style."
+          - id: "c"
+            label: "Teamwork and speed."
+        correctOptionId: "a"
+        concept: "resource-requests-limits"

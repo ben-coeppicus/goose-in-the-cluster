@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS chaos_alerts;
+DROP TABLE IF EXISTS trail_entries;
+DROP TABLE IF EXISTS events;

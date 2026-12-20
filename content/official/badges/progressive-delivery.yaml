@@ -1,0 +1,6 @@
+kind: Badge
+id: "progressive-delivery"
+title: "Progressive Delivery"
+concept: "Progressive delivery (canary/blue-green)"
+domain: "ci-cd"
+description: "You can ship to a canary, watch the signals, and roll back before the whole flock finds out the new version honks differently."

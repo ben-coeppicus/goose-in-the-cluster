@@ -1,0 +1,26 @@
+kind: Role
+id: "network"
+title: "Network Goose"
+description: "The plumber. Owns services, ingress, DNS, and traffic flow. When traffic goes nowhere, this is the goose who finds the empty endpoints list and the selector that selects nothing."
+rbacTemplate: "goose-network"
+character: "network-goose"
+information:
+  - "You see the traffic map: services, their selectors, endpoints, and ingress routes. You can spot the mismatch that sends checkout's traffic into the void."
+  - "You receive DNS and resolution clues first — which names resolve, which do not, and where a policy is quietly dropping packets."
+  - "You know the difference between 'the service is down' and 'the service is fine but nothing can reach it'. The flock will conflate them; you will not."
+abilities:
+  - id: "traffic-map"
+    kind: "report"
+    name: "Traffic Map"
+    description: "Request a read-only report of the service/endpoint/DNS topology for a namespace, highlighting selectors with no matching pods."
+    uses: 2
+  - id: "dns-check"
+    kind: "shortcut"
+    name: "DNS & Discovery Helper"
+    description: "A guided helper for DNS resolution and service-discovery debugging — resolve a name, inspect endpoints, and test reachability."
+    uses: 0
+  - id: "emergency-reroute"
+    kind: "intervention"
+    name: "Emergency Reroute"
+    description: "One-time intervention: reroute traffic around a broken path to restore service quickly. A bandaid with a paper trail — follow it with a real fix."
+    uses: 1

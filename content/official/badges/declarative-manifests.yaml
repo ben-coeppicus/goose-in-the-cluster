@@ -1,0 +1,6 @@
+kind: Badge
+id: "declarative-manifests"
+title: "Declarative Manifests"
+concept: "Declarative manifests"
+domain: "ci-cd"
+description: "You can describe the desired state and let the cluster reconcile it, and you know why 'kubectl edit' in production is a story you tell at parties."

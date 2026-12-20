@@ -1,0 +1,26 @@
+kind: Role
+id: "security"
+title: "Security Goose"
+description: "The guardian. Owns RBAC, secrets, and policies, and catches breaches. The only goose who can tighten permissions — and the one who decides whether an outage is really an incident in disguise."
+rbacTemplate: "goose-security"
+character: "security-goose"
+information:
+  - "You can see the permission graph: which roles grant what, which bindings are over-permissive, and which serviceaccounts are carrying keys they should not."
+  - "You receive the breach indicators first — a leaked credential, an anomalous access pattern — before the rest of the flock sees the symptom."
+  - "You hold the ruling: whether this is a security incident or ordinary mischief. Ruling it out loud is part of the trail, even when the answer is no."
+abilities:
+  - id: "rbac-audit"
+    kind: "report"
+    name: "RBAC Audit"
+    description: "Request a read-only forensics report of roles, bindings, and serviceaccounts in a namespace, flagging wildcards and over-permissive grants."
+    uses: 3
+  - id: "revoke-access"
+    kind: "intervention"
+    name: "Revoke Access"
+    description: "One-time intervention: immediately revoke a suspicious credential or binding to contain a breach. Decisive, but it may break a legitimate caller — coordinate first."
+    uses: 1
+  - id: "breach-ruling"
+    kind: "favor"
+    name: "Breach Ruling"
+    description: "Consult the privacy office to rule an incident in or out as a security matter. The ruling is recorded and weighs on the evidence trail."
+    uses: 2
