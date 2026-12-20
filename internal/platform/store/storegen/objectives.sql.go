@@ -15,7 +15,7 @@ INSERT INTO objectives (
     weight, scope, assignee_player_id, assigned_role_ids, concepts, secret,
     check_spec
 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-RETURNING id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec
+RETURNING id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec, ref
 `
 
 type CreateObjectiveParams struct {
@@ -73,12 +73,13 @@ func (q *Queries) CreateObjective(ctx context.Context, arg CreateObjectiveParams
 		&i.VerifiedAt,
 		&i.Evidence,
 		&i.CheckSpec,
+		&i.Ref,
 	)
 	return i, err
 }
 
 const getObjective = `-- name: GetObjective :one
-SELECT id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec FROM objectives WHERE id = ?
+SELECT id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec, ref FROM objectives WHERE id = ?
 `
 
 func (q *Queries) GetObjective(ctx context.Context, id string) (Objective, error) {
@@ -102,12 +103,51 @@ func (q *Queries) GetObjective(ctx context.Context, id string) (Objective, error
 		&i.VerifiedAt,
 		&i.Evidence,
 		&i.CheckSpec,
+		&i.Ref,
+	)
+	return i, err
+}
+
+const getObjectiveByRef = `-- name: GetObjectiveByRef :one
+SELECT id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec, ref FROM objectives WHERE run_id = ? AND (ref = ? OR id = ?) LIMIT 1
+`
+
+type GetObjectiveByRefParams struct {
+	RunID string
+	Ref   string
+	ID    string
+}
+
+// Resolves an authored (module) objective id within one run: the stored id is
+// run-scoped, ref keeps the module's own id.
+func (q *Queries) GetObjectiveByRef(ctx context.Context, arg GetObjectiveByRefParams) (Objective, error) {
+	row := q.db.QueryRowContext(ctx, getObjectiveByRef, arg.RunID, arg.Ref, arg.ID)
+	var i Objective
+	err := row.Scan(
+		&i.ID,
+		&i.RunID,
+		&i.Title,
+		&i.Description,
+		&i.Verb,
+		&i.Verification,
+		&i.State,
+		&i.Progress,
+		&i.Weight,
+		&i.Scope,
+		&i.AssigneePlayerID,
+		&i.AssignedRoleIds,
+		&i.Concepts,
+		&i.Secret,
+		&i.VerifiedAt,
+		&i.Evidence,
+		&i.CheckSpec,
+		&i.Ref,
 	)
 	return i, err
 }
 
 const listActiveMonitoringObjectives = `-- name: ListActiveMonitoringObjectives :many
-SELECT o.id, o.run_id, o.title, o.description, o.verb, o.verification, o.state, o.progress, o.weight, o.scope, o.assignee_player_id, o.assigned_role_ids, o.concepts, o.secret, o.verified_at, o.evidence, o.check_spec FROM objectives o
+SELECT o.id, o.run_id, o.title, o.description, o.verb, o.verification, o.state, o.progress, o.weight, o.scope, o.assignee_player_id, o.assigned_role_ids, o.concepts, o.secret, o.verified_at, o.evidence, o.check_spec, o.ref FROM objectives o
 JOIN runs r ON r.id = o.run_id
 WHERE o.verification IN ('monitoring', 'hybrid')
   AND o.state IN ('pending', 'active')
@@ -142,6 +182,7 @@ func (q *Queries) ListActiveMonitoringObjectives(ctx context.Context) ([]Objecti
 			&i.VerifiedAt,
 			&i.Evidence,
 			&i.CheckSpec,
+			&i.Ref,
 		); err != nil {
 			return nil, err
 		}
@@ -157,7 +198,7 @@ func (q *Queries) ListActiveMonitoringObjectives(ctx context.Context) ([]Objecti
 }
 
 const listObjectivesByRun = `-- name: ListObjectivesByRun :many
-SELECT id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec FROM objectives WHERE run_id = ? ORDER BY id
+SELECT id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec, ref FROM objectives WHERE run_id = ? ORDER BY id
 `
 
 func (q *Queries) ListObjectivesByRun(ctx context.Context, runID string) ([]Objective, error) {
@@ -187,6 +228,7 @@ func (q *Queries) ListObjectivesByRun(ctx context.Context, runID string) ([]Obje
 			&i.VerifiedAt,
 			&i.Evidence,
 			&i.CheckSpec,
+			&i.Ref,
 		); err != nil {
 			return nil, err
 		}
@@ -202,7 +244,7 @@ func (q *Queries) ListObjectivesByRun(ctx context.Context, runID string) ([]Obje
 }
 
 const listSecretObjectivesByPlayer = `-- name: ListSecretObjectivesByPlayer :many
-SELECT id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec FROM objectives
+SELECT id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec, ref FROM objectives
 WHERE run_id = ? AND assignee_player_id = ? AND secret = 1
 ORDER BY id
 `
@@ -239,6 +281,7 @@ func (q *Queries) ListSecretObjectivesByPlayer(ctx context.Context, arg ListSecr
 			&i.VerifiedAt,
 			&i.Evidence,
 			&i.CheckSpec,
+			&i.Ref,
 		); err != nil {
 			return nil, err
 		}
@@ -254,7 +297,7 @@ func (q *Queries) ListSecretObjectivesByPlayer(ctx context.Context, arg ListSecr
 }
 
 const listVisibleObjectivesByRun = `-- name: ListVisibleObjectivesByRun :many
-SELECT id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec FROM objectives
+SELECT id, run_id, title, description, verb, verification, state, progress, weight, scope, assignee_player_id, assigned_role_ids, concepts, secret, verified_at, evidence, check_spec, ref FROM objectives
 WHERE run_id = ? AND secret = 0
 ORDER BY id
 `
@@ -286,6 +329,7 @@ func (q *Queries) ListVisibleObjectivesByRun(ctx context.Context, runID string) 
 			&i.VerifiedAt,
 			&i.Evidence,
 			&i.CheckSpec,
+			&i.Ref,
 		); err != nil {
 			return nil, err
 		}
@@ -300,6 +344,20 @@ func (q *Queries) ListVisibleObjectivesByRun(ctx context.Context, runID string) 
 	return items, nil
 }
 
+const setObjectiveAssignee = `-- name: SetObjectiveAssignee :exec
+UPDATE objectives SET assignee_player_id = ? WHERE id = ?
+`
+
+type SetObjectiveAssigneeParams struct {
+	AssigneePlayerID *string
+	ID               string
+}
+
+func (q *Queries) SetObjectiveAssignee(ctx context.Context, arg SetObjectiveAssigneeParams) error {
+	_, err := q.db.ExecContext(ctx, setObjectiveAssignee, arg.AssigneePlayerID, arg.ID)
+	return err
+}
+
 const setObjectiveProgress = `-- name: SetObjectiveProgress :exec
 UPDATE objectives SET progress = ? WHERE id = ?
 `
@@ -311,6 +369,20 @@ type SetObjectiveProgressParams struct {
 
 func (q *Queries) SetObjectiveProgress(ctx context.Context, arg SetObjectiveProgressParams) error {
 	_, err := q.db.ExecContext(ctx, setObjectiveProgress, arg.Progress, arg.ID)
+	return err
+}
+
+const setObjectiveRef = `-- name: SetObjectiveRef :exec
+UPDATE objectives SET ref = ? WHERE id = ?
+`
+
+type SetObjectiveRefParams struct {
+	Ref string
+	ID  string
+}
+
+func (q *Queries) SetObjectiveRef(ctx context.Context, arg SetObjectiveRefParams) error {
+	_, err := q.db.ExecContext(ctx, setObjectiveRef, arg.Ref, arg.ID)
 	return err
 }
 

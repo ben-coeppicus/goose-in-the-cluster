@@ -1639,6 +1639,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/session/flags/{flagId}/ruling": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rule on an interference flag (host)
+         * @description Accidents are not crimes (rule 6): an accident ruling clears the flag with
+         *     no penalty, a grief ruling applies a teamwork penalty and, once a flock
+         *     accrues repeated grief, shifts the session toward race rules.
+         */
+        post: operations["adjudicateFlag"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/session/host": {
         parameters: {
             query?: never;
@@ -4203,6 +4225,12 @@ export interface components {
             playerId?: components["schemas"]["ULID"];
             trailSeq?: number;
             detail?: string;
+            /**
+             * @description Host adjudication (rule 6); absent while the flag is unreviewed.
+             * @enum {string}
+             */
+            ruling?: "accident" | "grief";
+            rulingNote?: string;
             /** Format: date-time */
             at: string;
         };
@@ -5151,6 +5179,16 @@ export interface components {
             /** Format: date-time */
             expiresAt: string;
         };
+        /**
+         * @description Host adjudication of an interference flag. An accident (a cascading side
+         *     effect of an honest fix) is never penalized; grief draws a teamwork penalty
+         *     and, when repeated, shifts the session toward race rules.
+         */
+        FlagRulingRequest: {
+            /** @enum {string} */
+            ruling: "accident" | "grief";
+            note?: string;
+        };
     };
     responses: {
         /** @description The request is malformed or fails validation. */
@@ -5298,6 +5336,8 @@ export interface components {
         IdempotencyKey: string;
         /** @description ETag from a previous read; matching returns 304. */
         IfNoneMatch: string;
+        /** @description ULID of the interference flag. */
+        FlagId: components["schemas"]["ULID"];
     };
     requestBodies: never;
     headers: never;
@@ -8106,6 +8146,38 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    adjudicateFlag: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the interference flag. */
+                flagId: components["parameters"]["FlagId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlagRulingRequest"];
+            };
+        };
+        responses: {
+            /** @description The flag with its ruling. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Flag"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             500: components["responses"]["InternalError"];
         };
     };

@@ -308,6 +308,7 @@ type Objective struct {
 	VerifiedAt       *string
 	Evidence         string
 	CheckSpec        string
+	Ref              string
 }
 
 type OidcState struct {

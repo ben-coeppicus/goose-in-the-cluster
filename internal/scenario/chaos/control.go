@@ -23,10 +23,14 @@ func (e *Engine) Tune(ctx context.Context, runID string, tier, budget *int, mode
 	var ds DirectorState
 	_ = jsonx.Unmarshal(run.DirectorState, &ds)
 	if tier != nil {
-		cs.Tier = *tier
+		cs.Tier = clampTier(*tier)
+		ds.TierOverride = cs.Tier // the director honors the host until released
 	}
 	if budget != nil {
 		ds.Budget = *budget
+		if ds.Budget > ds.MaxBudget {
+			ds.MaxBudget = ds.Budget
+		}
 		cs.BudgetRemaining = percent(ds.Budget, ds.MaxBudget)
 	}
 	if mode != nil {

@@ -36,6 +36,11 @@ type Module struct {
 	Briefings  []Briefing  `yaml:"briefings,omitempty" json:"briefings,omitempty"`
 	Quizzes    []Quiz      `yaml:"quizzes,omitempty" json:"quizzes,omitempty"`
 
+	// Endgame lists the hidden-saboteur resolution mechanisms this module
+	// combines (FR-27): "vote" (accusation), "race" (the saboteur's objective
+	// race) and "reveal" (timed reveal + scoring). Empty means all three.
+	Endgame []string `yaml:"endgame,omitempty" json:"endgame,omitempty"`
+
 	// UnlockGate, when set, locks the module behind a gentle gate (FR-74).
 	UnlockGate string `yaml:"unlockGate,omitempty" json:"unlockGate,omitempty"`
 }
@@ -96,7 +101,9 @@ type Beat struct {
 
 // Trigger decides when a scripted beat fires.
 type Trigger struct {
-	// On is the trigger kind: phase | objective | declaration | time | manual.
+	// On is the trigger kind: phase | objective | declaration | time | manual |
+	// defeat (the finale, fired when the goose is beaten) | aftermath (fired after
+	// the finale, FR-21).
 	On string `yaml:"on" json:"on"`
 	// Phase fires when the run enters this phase (On=phase).
 	Phase string `yaml:"phase,omitempty" json:"phase,omitempty"`

@@ -25,17 +25,6 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
 
-// DirectorState is the engine's private chaos bookkeeping (runs.director_state).
-type DirectorState struct {
-	Budget      int       `json:"budget"`
-	MaxBudget   int       `json:"maxBudget"`
-	LastFireAt  time.Time `json:"lastFireAt"`
-	FiredCount  int       `json:"firedCount"`
-	Defeated    bool      `json:"defeated"`
-	FrozenUntil time.Time `json:"frozenUntil"`
-	LastTier    int       `json:"lastTier"`
-}
-
 // Engine drives chaos for live runs.
 type Engine struct {
 	client client.Client
@@ -60,7 +49,7 @@ func (e *Engine) Init(ctx context.Context, runID string, m module.Module) error 
 	if mode == "" {
 		mode = "adaptive"
 	}
-	ds := DirectorState{Budget: budget, MaxBudget: budget, LastTier: 1}
+	ds := DirectorState{Budget: budget, MaxBudget: budget, LastTier: 1, LastRegenAt: time.Now().UTC()}
 	cs := api.ChaosState{Tier: 1, BudgetRemaining: 100, DirectorMode: api.ChaosStateDirectorMode(mode)}
 	return apperr.Wrap(e.st.Q.SetRunChaos(ctx, storegen.SetRunChaosParams{
 		Chaos: jsonx.ToString(cs), DirectorState: jsonx.ToString(ds), ID: runID,
@@ -68,6 +57,8 @@ func (e *Engine) Init(ctx context.Context, runID string, m module.Module) error 
 }
 
 // Tick advances budget regen, escalation, and (adaptive) incident selection.
+// performance (0..1) is the verified fraction of monitored objectives: the
+// director pushes a cruising flock and eases off a struggling one (FR-20).
 func (e *Engine) Tick(ctx context.Context, run storegen.Run, m module.Module, performance float64) error {
 	var ds DirectorState
 	if err := jsonx.Unmarshal(run.DirectorState, &ds); err != nil {
@@ -85,30 +76,11 @@ func (e *Engine) Tick(ctx context.Context, run storegen.Run, m module.Module, pe
 		return nil // intervention: chaos frozen briefly
 	}
 
-	// Budget regen.
-	regen := m.Chaos.RegenPerMinute
-	if regen <= 0 {
-		regen = 5
-	}
-	if now.Sub(ds.LastFireAt) >= time.Minute {
-		ds.Budget += regen
-		if ds.Budget > ds.MaxBudget {
-			ds.Budget = ds.MaxBudget
-		}
-	}
+	regenBudget(&ds, now, m.Chaos.RegenPerMinute)
 
-	// Escalation tier by elapsed minutes.
-	started := timex.Parse(run.StartedAt)
-	elapsed := int(now.Sub(started).Minutes())
-	tier := 1
-	for t, threshold := range m.Chaos.TierThresholds {
-		if elapsed >= threshold && t > tier {
-			tier = t
-		}
-	}
-	if tier > 5 {
-		tier = 5
-	}
+	elapsed := now.Sub(timex.Parse(run.StartedAt))
+	base := timeTier(m.Chaos.TierThresholds, int(elapsed.Minutes()))
+	tier := effectiveTier(base, performance, elapsed, ds.TierOverride)
 	if tier != cs.Tier {
 		cs.Tier = tier
 		_, _ = e.bus.Publish(ctx, events.Input{
@@ -116,14 +88,15 @@ func (e *Engine) Tick(ctx context.Context, run storegen.Run, m module.Module, pe
 			Payload: api.ChaosTierPayload{Tier: tier, BudgetRemaining: percent(ds.Budget, ds.MaxBudget)},
 		})
 	}
+	ds.LastTier = tier
 
-	// Adaptive director: ease off when the flock is drowning (low performance),
-	// strike when they are coasting. Manual mode leaves firing to the host.
 	if cs.DirectorMode == api.ChaosStateDirectorModeAdaptive {
-		interval := fireInterval(tier, performance)
-		if now.Sub(ds.LastFireAt) >= interval {
-			incident, ok := e.pickIncident(ctx, m, cs.Tier, ds.Budget)
-			if ok {
+		perf := performance
+		if elapsed < warmup {
+			perf = neutralPerformance
+		}
+		if now.Sub(ds.LastFireAt) >= fireInterval(tier, perf, intensityOf(run)) {
+			if incident, ok := e.pickIncident(ctx, run, m, tier, ds); ok {
 				if err := e.fire(ctx, run.ID, incident, &ds); err == nil {
 					ds.LastFireAt = now
 				}
@@ -174,6 +147,11 @@ func (e *Engine) fire(ctx context.Context, runID string, in pkgchaos.Incident, d
 	}
 	ds.Budget -= in.Cost
 	ds.FiredCount++
+	ds.FiredIDs = append(ds.FiredIDs, in.ID)
+	if ds.LayerCounts == nil {
+		ds.LayerCounts = map[string]int{}
+	}
+	ds.LayerCounts[in.Layer]++
 	severity := in.Severity
 	if severity == "" {
 		severity = "medium"

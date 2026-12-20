@@ -260,6 +260,8 @@ paths:
     $ref: 'paths/flocks.yaml#/~1honks~1{honkId}~1answer'
   /session/flags:
     $ref: 'paths/flocks.yaml#/~1session~1flags'
+  /session/flags/{flagId}/ruling:
+    $ref: 'paths/flocks.yaml#/~1session~1flags~1{flagId}~1ruling'
   /session/host:
     $ref: 'paths/session.yaml#/~1session~1host'
   /session/join-code/rotate:

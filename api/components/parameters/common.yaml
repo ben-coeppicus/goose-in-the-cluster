@@ -100,6 +100,14 @@ FlockId:
   schema:
     $ref: ../schemas/common.yaml#/ULID
 
+FlagId:
+  name: flagId
+  in: path
+  required: true
+  description: ULID of the interference flag.
+  schema:
+    $ref: ../schemas/common.yaml#/ULID
+
 HonkId:
   name: honkId
   in: path

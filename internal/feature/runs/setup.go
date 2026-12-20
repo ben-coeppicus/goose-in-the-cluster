@@ -4,39 +4,21 @@ import (
 	"context"
 	"time"
 
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/dbx"
-
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/abilities"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/httpx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
 	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
 
-func (s *Service) initObjectives(ctx context.Context, runID string, m module.Module) error {
-	for _, o := range m.Objectives {
-		scope := o.Scope
-		if scope == "" {
-			scope = "flock"
-		}
-		if _, err := s.st.Q.CreateObjective(ctx, storegen.CreateObjectiveParams{
-			ID: o.ID, RunID: runID, Title: o.Title, Description: o.Description,
-			Verb: o.Verb, Verification: o.Verification, State: "pending", Progress: 0,
-			Weight: o.Weight, Scope: scope, AssignedRoleIds: jsonx.ToString(o.RoleIDs),
-			Concepts: jsonx.ToString(o.Concepts), Secret: dbx.BoolInt[int64](o.Secret),
-			CheckSpec: jsonx.ToString(o.Check),
-		}); err != nil {
-			return apperr.Wrap(err)
-		}
-	}
-	return nil
-}
-
-func (s *Service) seedPlayers(ctx context.Context, runID, flockID, hostPlayerID string, m module.Module, solo bool) error {
+// seedPlayers seats the flock (or the lone host) in the run, assigns the
+// module's recommended roles to unassigned geese, and returns the seats with
+// each goose's career level for the objective planner.
+func (s *Service) seedPlayers(ctx context.Context, runID, flockID, hostPlayerID string, m module.Module, solo bool) ([]seat, error) {
 	members, err := s.st.Q.ListPlayersByFlock(ctx, &flockID)
 	if err != nil {
-		return apperr.Wrap(err)
+		return nil, apperr.Wrap(err)
 	}
 	if solo && hostPlayerID != "" {
 		members = nil
@@ -45,6 +27,7 @@ func (s *Service) seedPlayers(ctx context.Context, runID, flockID, hostPlayerID 
 		}
 	}
 	roles := m.RecommendedRoles
+	seats := make([]seat, 0, len(members))
 	for i, pl := range members {
 		role := pl.Role
 		if len(roles) > 0 && (role == "intern" || role == "") {
@@ -54,10 +37,12 @@ func (s *Service) seedPlayers(ctx context.Context, runID, flockID, hostPlayerID 
 		if err := s.st.Q.AddRunPlayer(ctx, storegen.AddRunPlayerParams{
 			RunID: runID, PlayerID: pl.ID, Role: role,
 		}); err != nil {
-			return apperr.Wrap(err)
+			return nil, apperr.Wrap(err)
 		}
+		_ = abilities.GrantForRole(ctx, s.st, s.content, pl.ID, role) // each seat's role abilities, fresh uses per run
+		seats = append(seats, seat{PlayerID: pl.ID, Role: role, Level: levelOf(pl.GooseRank, role)})
 	}
-	return nil
+	return seats, nil
 }
 
 func (s *Service) resolveFlock(ctx context.Context, flockID *string) (string, error) {

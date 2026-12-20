@@ -80,6 +80,7 @@ type Querier interface {
 	GetContentSource(ctx context.Context, id string) (ContentSource, error)
 	GetDeclaration(ctx context.Context, id string) (Declaration, error)
 	GetEvent(ctx context.Context, id string) (Event, error)
+	GetFlag(ctx context.Context, id string) (Flag, error)
 	GetFlock(ctx context.Context, id string) (Flock, error)
 	GetHonk(ctx context.Context, id string) (Honk, error)
 	GetIdempotencyKey(ctx context.Context, key string) (IdempotencyKey, error)
@@ -91,6 +92,9 @@ type Querier interface {
 	GetModule(ctx context.Context, slug string) (ContentModule, error)
 	GetOIDCState(ctx context.Context, state string) (OidcState, error)
 	GetObjective(ctx context.Context, id string) (Objective, error)
+	// Resolves an authored (module) objective id within one run: the stored id is
+	// run-scoped, ref keeps the module's own id.
+	GetObjectiveByRef(ctx context.Context, arg GetObjectiveByRefParams) (Objective, error)
 	GetPlayer(ctx context.Context, id string) (Player, error)
 	GetPlayerByOIDCSub(ctx context.Context, oidcSub *string) (Player, error)
 	GetQuizAnswers(ctx context.Context, arg GetQuizAnswersParams) (QuizAnswer, error)
@@ -130,6 +134,7 @@ type Querier interface {
 	ListFeedback(ctx context.Context, runID string) ([]Feedback, error)
 	ListFeedbackByPlayer(ctx context.Context, playerID *string) ([]Feedback, error)
 	ListFlags(ctx context.Context) ([]Flag, error)
+	ListFlagsByFlock(ctx context.Context, flockID *string) ([]Flag, error)
 	ListFlocks(ctx context.Context) ([]Flock, error)
 	ListHints(ctx context.Context, runID string) ([]Hint, error)
 	ListHintsByPlayer(ctx context.Context, arg ListHintsByPlayerParams) ([]Hint, error)
@@ -173,6 +178,7 @@ type Querier interface {
 	NextTrailSeq(ctx context.Context, runID string) (int64, error)
 	ResolveRoleRequest(ctx context.Context, arg ResolveRoleRequestParams) error
 	RevealBeat(ctx context.Context, arg RevealBeatParams) error
+	RevokeAbilityGrants(ctx context.Context, playerID string) error
 	RevokePlayerTokens(ctx context.Context, playerID *string) error
 	RevokeToken(ctx context.Context, tokenHash string) error
 	RotateJoinCode(ctx context.Context, arg RotateJoinCodeParams) error
@@ -184,7 +190,9 @@ type Querier interface {
 	SetMetricsDestination(ctx context.Context, arg SetMetricsDestinationParams) error
 	SetMetricsSampling(ctx context.Context, samplingRate float64) error
 	SetMetricsSessionRef(ctx context.Context, sessionRef string) error
+	SetObjectiveAssignee(ctx context.Context, arg SetObjectiveAssigneeParams) error
 	SetObjectiveProgress(ctx context.Context, arg SetObjectiveProgressParams) error
+	SetObjectiveRef(ctx context.Context, arg SetObjectiveRefParams) error
 	SetPlayerAppearance(ctx context.Context, arg SetPlayerAppearanceParams) error
 	SetPlayerCareer(ctx context.Context, arg SetPlayerCareerParams) error
 	SetPlayerConnection(ctx context.Context, arg SetPlayerConnectionParams) error

@@ -386,25 +386,25 @@ Parallelizable with M6–M8.
 
 > For each item: compare current behavior to the cited design, then complete it.
 
-- [ ] Adaptive narrator: voice & hint directness scale with difficulty/chaos; cryptic/taunting at peak but **never false** (FR-59/65).
-- [ ] Misinformation layer depth: false clues, misleading logs, red herrings, goose propaganda (FR-19).
-- [ ] Goose defeat by counterplay → narrative shifts to finale & aftermath (FR-21).
-- [ ] Chaos economy fidelity: budget, escalation tiers, adaptive director reads performance (FR-20).
-- [ ] Co-op gathering ruleset: shared-fate objectives, the honk, mutual-aid scoring, accident-vs-grief adjudication (modes.md).
-- [ ] Full-contact races: interference scoring + investigable trail unmasking (FR-28).
-- [ ] Hidden-saboteur endgame mix: accusation vote, objective race, timed reveal + scoring (FR-27).
-- [ ] The Audit: audit result computed from the cluster's security posture.
-- [ ] Capstone: 4-day mechanics, cliffhangers, snapshot/resume, narrative scars restaged, adaptive difficulty, all frames across days (FR-107).
-- [ ] Solo auto-scaling depth: fewer parallel tasks, same story/verbs/ending quality (FR-25).
-- [ ] Adaptive personal objectives for mixed-level tables (FR-24).
-- [ ] Role abilities: interventions & tool shortcuts have real effects (FR-68).
-- [ ] Asymmetric information channels: private briefings, role-only cluster clues, secret objectives, narrator whispers (FR-69).
-- [ ] Scoring signal fidelity across all six dimensions (speed/correctness/cost/style/learning/teamwork), 0–100, module-weighted (FR-30/70).
-- [ ] Learning evidence completeness: verified-play badges, comprehension checks, quizzes, retention/replay signals, instructor feedback (FR-51).
-- [ ] Replayability levers: varied chaos, role rotation, saboteur rotation, difficulty modifiers, branching paths, score chasing (FR-44).
-- [ ] Monitoring is the scoring authority; declarations alone never earn points (FR-31).
-- [ ] Every run leaves a reconstructable replay audit trail (FR-32).
-- [ ] No hard fail: scored objectives, endings reflect what happened, debrief shows what slipped (FR-34).
+- [x] Adaptive narrator: voice & hint directness scale with difficulty/chaos; cryptic/taunting at peak but **never false** (FR-59/65).
+- [x] Misinformation layer depth: false clues, misleading logs, red herrings, goose propaganda (FR-19).
+- [x] Goose defeat by counterplay → narrative shifts to finale & aftermath (FR-21).
+- [x] Chaos economy fidelity: budget, escalation tiers, adaptive director reads performance (FR-20).
+- [x] Co-op gathering ruleset: shared-fate objectives, the honk, mutual-aid scoring, accident-vs-grief adjudication (modes.md).
+- [x] Full-contact races: interference scoring + investigable trail unmasking (FR-28).
+- [x] Hidden-saboteur endgame mix: accusation vote, objective race, timed reveal + scoring (FR-27).
+- [x] The Audit: audit result computed from the cluster's security posture.
+- [ ] Capstone (partial: snapshot resume restores only the current beat; see M9 notes): 4-day mechanics, cliffhangers, snapshot/resume, narrative scars restaged, adaptive difficulty, all frames across days (FR-107).
+- [x] Solo auto-scaling depth: fewer parallel tasks, same story/verbs/ending quality (FR-25).
+- [x] Adaptive personal objectives for mixed-level tables (FR-24).
+- [x] Role abilities: interventions & tool shortcuts have real effects (FR-68).
+- [x] Asymmetric information channels: private briefings, role-only cluster clues, secret objectives, narrator whispers (FR-69).
+- [x] Scoring signal fidelity across all six dimensions (speed/correctness/cost/style/learning/teamwork), 0–100, module-weighted (FR-30/70).
+- [x] Learning evidence completeness: verified-play badges, comprehension checks, quizzes, retention/replay signals, instructor feedback (FR-51).
+- [x] Replayability levers: varied chaos, role rotation, saboteur rotation, difficulty modifiers, branching paths, score chasing (FR-44).
+- [x] Monitoring is the scoring authority; declarations alone never earn points (FR-31).
+- [x] Every run leaves a reconstructable replay audit trail (FR-32).
+- [x] No hard fail: scored objectives, endings reflect what happened, debrief shows what slipped (FR-34).
 
 ---
 

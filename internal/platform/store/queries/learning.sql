@@ -23,6 +23,9 @@ ON CONFLICT (player_id, ability_id) DO UPDATE SET
     kind = excluded.kind, name = excluded.name, description = excluded.description,
     uses_left = excluded.uses_left;
 
+-- name: RevokeAbilityGrants :exec
+DELETE FROM ability_grants WHERE player_id = ?;
+
 -- name: ListAbilityGrants :many
 SELECT * FROM ability_grants WHERE player_id = ? ORDER BY ability_id;
 

@@ -10,8 +10,6 @@ import (
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
 
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
-
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
@@ -24,8 +22,10 @@ import (
 
 // Director drives beats and narration for live runs.
 type Director struct {
-	st  *store.Store
-	bus *events.Bus
+	st     *store.Store
+	bus    *events.Bus
+	packs  PackResolver
+	defeat Defeater
 }
 
 // New builds the story director.
@@ -44,12 +44,45 @@ func (d *Director) InitBeats(ctx context.Context, runID string, m module.Module)
 	return nil
 }
 
-// Tick fires scripted beats whose triggers are met (phase/objective/time).
+// runView is a run row paired with its decoded story cursor for one tick.
+type runView struct {
+	row    storegen.Run
+	cursor Cursor
+	dirty  bool
+}
+
+// Tick drives the story for one run: the closing act once the goose is
+// beaten (FR-21), misinformation surfacing (FR-19), the scripted spine, and
+// role whispers (FR-69).
 func (d *Director) Tick(ctx context.Context, run storegen.Run, m module.Module) error {
 	if run.Paused != 0 {
 		return nil
 	}
-	beats, err := d.st.Q.ListBeatsByRun(ctx, run.ID)
+	v := &runView{row: run, cursor: ParseCursor(run.StoryCursor)}
+	closing, err := d.advanceClosingAct(ctx, v, m)
+	if err != nil {
+		return err
+	}
+	if !closing {
+		if err := d.surfaceMisinformation(ctx, v, m); err != nil {
+			return err
+		}
+	}
+	if err := d.advanceSpine(ctx, v, m, closing); err != nil {
+		return err
+	}
+	if v.dirty {
+		return d.saveCursor(ctx, run.ID, v.cursor)
+	}
+	return nil
+}
+
+// advanceSpine reveals the next scripted beat whose trigger is met, one per
+// tick, then releases any whispers the story has unlocked. Closing-act beats
+// are held out of the spine; once the goose is defeated its chaos beats are
+// skipped, since the mischief they narrate no longer happens.
+func (d *Director) advanceSpine(ctx context.Context, v *runView, m module.Module, closing bool) error {
+	beats, err := d.st.Q.ListBeatsByRun(ctx, v.row.ID)
 	if err != nil {
 		return apperr.Wrap(err)
 	}
@@ -57,25 +90,32 @@ func (d *Director) Tick(ctx context.Context, run storegen.Run, m module.Module) 
 	for _, b := range m.Beats {
 		byID[b.ID] = b
 	}
-	started := timex.Parse(run.StartedAt)
-	elapsed := int(time.Now().UTC().Sub(started).Minutes())
-	// Reveal the scripted spine in order, one beat per tick, so narration
-	// unfolds. A beat gated on an objective/time waits until its trigger met.
+	elapsed := int(time.Now().UTC().Sub(timex.Parse(v.row.StartedAt)).Minutes())
+	revealed, fired := 0, false
 	for _, row := range beats {
 		if row.RevealedAt != nil {
+			revealed++
 			continue
 		}
 		mb, ok := byID[row.ID]
-		if !ok {
+		if !ok || fired || isClosingAct(mb) || (closing && mb.Kind == "chaos") {
 			continue
 		}
-		if d.triggerMet(ctx, run, mb.Trigger, elapsed) {
-			return d.RevealBeat(ctx, run.ID, row.ID, mb)
+		if !d.triggerMet(ctx, v.row, mb.Trigger, elapsed) {
+			fired = true // hold the spine at the first beat not yet ready
+			continue
 		}
-		// The next unrevealed beat is not ready yet; hold the spine here.
-		return nil
+		if err := d.RevealBeat(ctx, v.row.ID, row.ID, mb); err != nil {
+			return err
+		}
+		revealed++
+		fired = true
 	}
-	return nil
+	return d.releaseWhispers(ctx, v, m, revealed)
+}
+
+func isClosingAct(b module.Beat) bool {
+	return b.Trigger.On == TriggerDefeat || b.Trigger.On == TriggerAftermath
 }
 
 func (d *Director) triggerMet(ctx context.Context, run storegen.Run, t module.Trigger, elapsed int) bool {
@@ -92,7 +132,8 @@ func (d *Director) triggerMet(ctx context.Context, run storegen.Run, t module.Tr
 		if t.ObjectiveID == "" {
 			return false
 		}
-		o, err := d.st.Q.GetObjective(ctx, t.ObjectiveID)
+		// Objective ids are run-scoped; the beat names the authored id (ref).
+		o, err := d.st.Q.GetObjectiveByRef(ctx, storegen.GetObjectiveByRefParams{RunID: run.ID, Ref: t.ObjectiveID, ID: t.ObjectiveID})
 		return err == nil && o.State == string(api.ObjectiveStateVerified)
 	case "time":
 		return elapsed >= t.AfterMinutes
@@ -113,7 +154,13 @@ func (d *Director) RevealBeat(ctx context.Context, runID, beatID string, mb modu
 	}); err != nil {
 		return apperr.Wrap(err)
 	}
-	line, err := d.Narrate(ctx, runID, speakerOf(mb.Speaker), mb.Body, toneForMood(mood))
+	speaker, text := speakerOf(mb.Speaker), mb.Body
+	if speaker == "honkbert" {
+		// The guide's voice sharpens with chaos (FR-59); the beat text itself
+		// is untouched, only an atmospheric aside is appended (FR-65).
+		text = Voice(text, DirectnessFor(mood, 0), beatID)
+	}
+	line, err := d.Narrate(ctx, runID, speaker, text, toneFor(mood))
 	if err != nil {
 		return err
 	}
@@ -125,24 +172,9 @@ func (d *Director) RevealBeat(ctx context.Context, runID, beatID string, mb modu
 	return nil
 }
 
-// Narrate records a narrator line and emits story.narrator.
+// Narrate records a public narrator line and emits story.narrator.
 func (d *Director) Narrate(ctx context.Context, runID, speaker, text, tone string) (api.NarratorLine, error) {
-	now := time.Now().UTC()
-	line := api.NarratorLine{
-		Id: ids.New(), Speaker: api.NarratorLineSpeaker(speaker), Text: text,
-		Tone: api.NarratorTone(tone), At: now,
-	}
-	if _, err := d.st.Q.CreateNarratorLine(ctx, storegen.CreateNarratorLineParams{
-		ID: line.Id, RunID: runID, Speaker: speaker, Text: text, Tone: tone,
-		At: now.Format(time.RFC3339),
-	}); err != nil {
-		return api.NarratorLine{}, apperr.Wrap(err)
-	}
-	_, _ = d.bus.Publish(ctx, events.Input{
-		Type: "story.narrator", RunID: runID, Actor: "system",
-		Payload: api.NarratorPayload{Line: line},
-	})
-	return line, nil
+	return d.narrate(ctx, runID, speaker, text, tone, audience{}, true)
 }
 
 // InjectBeat improvises a narrator beat (host plays the goose, FR-47).
@@ -160,33 +192,4 @@ func (d *Director) InjectBeat(ctx context.Context, runID string, req api.ManualB
 	}
 	mb := module.Beat{ID: id, Title: req.Title, Body: req.Body, Speaker: speaker}
 	return d.RevealBeat(ctx, runID, id, mb)
-}
-
-func (d *Director) projectBeat(ctx context.Context, beatID string) api.Beat {
-	row, err := d.st.Q.GetBeat(ctx, beatID)
-	if err != nil {
-		return api.Beat{Id: beatID}
-	}
-	b := api.Beat{Id: row.ID, Title: row.Title, Kind: api.BeatKind(row.Kind), Body: row.Body}
-	if row.RevealedAt != nil {
-		t := timex.Parse(*row.RevealedAt)
-		b.RevealedAt = &t
-	}
-	var choices []module.Choice
-	if jsonx.Unmarshal(row.Choices, &choices) == nil && len(choices) > 0 {
-		apiChoices := make([]api.Choice, 0, len(choices))
-		for _, c := range choices {
-			ac := api.Choice{Id: c.ID, Prompt: c.Prompt}
-			for _, o := range c.Options {
-				ac.Options = append(ac.Options, struct {
-					Description *string `json:"description,omitempty"`
-					Id          string  `json:"id"`
-					Label       string  `json:"label"`
-				}{Id: o.ID, Label: o.Label, Description: ptr.OrNil(o.Description)})
-			}
-			apiChoices = append(apiChoices, ac)
-		}
-		b.Choices = &apiChoices
-	}
-	return b
 }

@@ -9,6 +9,17 @@ RETURNING *;
 -- name: GetObjective :one
 SELECT * FROM objectives WHERE id = ?;
 
+-- name: SetObjectiveAssignee :exec
+UPDATE objectives SET assignee_player_id = ? WHERE id = ?;
+
+-- name: SetObjectiveRef :exec
+UPDATE objectives SET ref = ? WHERE id = ?;
+
+-- name: GetObjectiveByRef :one
+-- Resolves an authored (module) objective id within one run: the stored id is
+-- run-scoped, ref keeps the module's own id.
+SELECT * FROM objectives WHERE run_id = ? AND (ref = ? OR id = ?) LIMIT 1;
+
 -- name: ListObjectivesByRun :many
 SELECT * FROM objectives WHERE run_id = ? ORDER BY id;
 

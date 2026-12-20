@@ -9,6 +9,7 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/httpx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
+	scenarioStory "github.com/ben-coeppicus/goose-in-the-cluster/internal/scenario/story"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 )
 
@@ -28,7 +29,11 @@ func (s *Service) RequestHint(ctx context.Context, runID, playerID string, req a
 	} else {
 		level = s.nextHintLevel(ctx, runID, playerID, req.ObjectiveId)
 	}
-	text := s.hintText(ctx, run, req.ObjectiveId, level)
+	text, scarcity := s.hintText(ctx, run, req.ObjectiveId, level)
+	// Directness scales with chaos and difficulty (FR-59): the hint gets more
+	// oblique but its substance is never altered (FR-65).
+	dir := scenarioStory.DirectnessFor(api.NarratorMood(run.NarratorMood), scarcity)
+	text = scenarioStory.ShapeHint(text, level, dir, runID+playerID)
 	row, err := s.st.Q.CreateHint(ctx, storegen.CreateHintParams{
 		ID: ids.New(), RunID: runID, PlayerID: playerID, ObjectiveID: req.ObjectiveId,
 		Level: int64(level), Text: text, At: time.Now().UTC().Format(time.RFC3339),
@@ -88,18 +93,25 @@ func (s *Service) nextHintLevel(ctx context.Context, runID, playerID string, obj
 }
 
 // hintText prefers the module's authored objective hint for the level, falling
-// back to a generic nudge when content is unavailable.
-func (s *Service) hintText(ctx context.Context, run storegen.Run, objectiveID *string, level int) string {
-	if objectiveID != nil && s.content != nil {
-		if m, err := s.content.InternalModule(ctx, run.ModuleSlug); err == nil {
-			for _, o := range m.Objectives {
-				if o.ID == *objectiveID && level >= 1 && level <= len(o.Hints) {
-					return o.Hints[level-1]
-				}
+// back to a generic nudge when content is unavailable. It also returns the
+// module's information-scarcity knob, which scales the narrator's directness.
+func (s *Service) hintText(ctx context.Context, run storegen.Run, objectiveID *string, level int) (string, int) {
+	if s.content == nil {
+		return genericHint(level), 0
+	}
+	m, err := s.content.InternalModule(ctx, run.ModuleSlug)
+	if err != nil {
+		return genericHint(level), 0
+	}
+	scarcity := m.DifficultyKnobs.InformationScarcity
+	if objectiveID != nil {
+		for _, o := range m.Objectives {
+			if o.ID == *objectiveID && level >= 1 && level <= len(o.Hints) {
+				return o.Hints[level-1], scarcity
 			}
 		}
 	}
-	return genericHint(level)
+	return genericHint(level), scarcity
 }
 
 func genericHint(level int) string {

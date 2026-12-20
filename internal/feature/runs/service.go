@@ -12,6 +12,7 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/scoring"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/session"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/staging"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/trail"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/httpx"
@@ -35,13 +36,22 @@ type Service struct {
 	cluster *cluster.Service
 	chaos   *chaos.Engine
 	story   *story.Director
+	trail   *trail.Trail
 }
 
 // New builds the runs service.
 func New(st *store.Store, bus *events.Bus, contentSvc *content.Service, sc *scoring.Service,
 	stg *staging.Service, sess *session.Service, cl *cluster.Service, ch *chaos.Engine, dir *story.Director) *Service {
 	return &Service{st: st, bus: bus, content: contentSvc, scoring: sc, staging: stg,
-		session: sess, cluster: cl, chaos: ch, story: dir}
+		session: sess, cluster: cl, chaos: ch, story: dir,
+		trail: trail.New(st, bus, sc, nil)}
+}
+
+// WithTrail shares the operator-wide action trail (cross-flock rules and the
+// gathering's flags and mutual aid) with the run service's investigations.
+func (s *Service) WithTrail(t *trail.Trail) *Service {
+	s.trail = t
+	return s
 }
 
 // Start starts a module run (host). Consent must be answered (FR-52); one
@@ -67,7 +77,14 @@ func (s *Service) Start(ctx context.Context, req api.RunStartRequest, hostPlayer
 		return api.Run{}, apperr.Conflict(apperr.CodeRunActive, "this flock already has an active run")
 	}
 
+	chapter, err := s.resolveChapter(ctx, req)
+	if err != nil {
+		return api.Run{}, err
+	}
 	frame := m.Frames[0]
+	if chapter != nil && chapter.Chapter.Frame != "" {
+		frame = chapter.Chapter.Frame // each capstone day plays its own frame
+	}
 	if req.Frame != nil {
 		frame = string(*req.Frame)
 	}
@@ -76,7 +93,13 @@ func (s *Service) Start(ctx context.Context, req api.RunStartRequest, hostPlayer
 		hardening = string(*req.Hardening)
 	}
 	solo := req.Solo != nil && *req.Solo
+	if solo {
+		m = soloModule(m) // fewer parallel tasks and incidents; same story, verbs, ending (FR-25)
+	}
 	knobs := m.DifficultyKnobs
+	if chapter != nil && chapter.HasPerf {
+		knobs = adaptKnobs(knobs, chapter.Performance) // adaptive difficulty across days
+	}
 	if req.Difficulty != nil {
 		knobs = mergeKnobs(knobs, *req.Difficulty)
 	}
@@ -94,8 +117,12 @@ func (s *Service) Start(ctx context.Context, req api.RunStartRequest, hostPlayer
 	}
 
 	now := time.Now().UTC().Format(time.RFC3339)
+	var dayIndex *int64
+	if chapter != nil && chapter.Chapter.DayIndex > 0 {
+		dayIndex = ptr.To(int64(chapter.Chapter.DayIndex))
+	}
 	run, err := s.st.Q.CreateRun(ctx, storegen.CreateRunParams{
-		ID: ids.New(), FlockID: flockID, ModuleSlug: m.Slug, ModuleTitle: m.Title,
+		ID: ids.New(), FlockID: flockID, DayIndex: dayIndex, ModuleSlug: m.Slug, ModuleTitle: m.Title,
 		Frame: frame, Phase: "staging", StartedAt: now, Solo: dbx.BoolInt[int64](solo),
 		Settings: jsonx.ToString(settings), Chaos: "{}", DirectorState: "{}",
 		CampaignSlug: req.CampaignSlug, ChapterID: req.ChapterId, NarratorMood: "calm",
@@ -106,7 +133,7 @@ func (s *Service) Start(ctx context.Context, req api.RunStartRequest, hostPlayer
 		return api.Run{}, apperr.Wrap(err)
 	}
 
-	if err := s.initObjectives(ctx, run.ID, m); err != nil {
+	if err := s.populate(ctx, run.ID, m, frame, flockID, hostPlayerID, solo); err != nil {
 		return api.Run{}, err
 	}
 	if err := s.story.InitBeats(ctx, run.ID, m); err != nil {
@@ -115,19 +142,22 @@ func (s *Service) Start(ctx context.Context, req api.RunStartRequest, hostPlayer
 	if err := s.chaos.Init(ctx, run.ID, m); err != nil {
 		return api.Run{}, err
 	}
-	if err := s.seedPlayers(ctx, run.ID, flockID, hostPlayerID, m, solo); err != nil {
-		return api.Run{}, err
-	}
 
 	// Stage the module into the play area (preview → apply).
+	var scars []api.Scar
+	if chapter != nil {
+		scars = chapter.State.Scars
+	}
 	if len(m.Staging.Namespaces) > 0 || len(m.Staging.Manifests) > 0 {
-		preview, perr := s.staging.Preview(ctx, api.StagingPreviewRequest{ModuleSlug: m.Slug})
+		preview, perr := s.staging.Preview(ctx, api.StagingPreviewRequest{ModuleSlug: m.Slug, ScarIds: scarIDs(scars)})
 		if perr == nil {
 			if _, aerr := s.staging.Apply(ctx, api.StagingApplyRequest{ModuleSlug: m.Slug, ConfirmationToken: preview.ConfirmationToken}); aerr != nil {
 				return api.Run{}, aerr
 			}
 		}
 	}
+
+	s.restageScars(ctx, run.ID, scars)
 
 	if err := s.setPhase(ctx, run.ID, api.RunPhaseBrief); err != nil {
 		return api.Run{}, err

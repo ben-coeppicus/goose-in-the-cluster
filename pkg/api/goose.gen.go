@@ -1016,6 +1016,24 @@ func (e FlagKind) Valid() bool {
 	}
 }
 
+// Defines values for FlagRuling.
+const (
+	FlagRulingAccident FlagRuling = "accident"
+	FlagRulingGrief    FlagRuling = "grief"
+)
+
+// Valid indicates whether the value is a known member of the FlagRuling enum.
+func (e FlagRuling) Valid() bool {
+	switch e {
+	case FlagRulingAccident:
+		return true
+	case FlagRulingGrief:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FlagRaisedPayloadType.
 const (
 	FlagRaisedPayloadTypeFlagRaised FlagRaisedPayloadType = "flag.raised"
@@ -1025,6 +1043,24 @@ const (
 func (e FlagRaisedPayloadType) Valid() bool {
 	switch e {
 	case FlagRaisedPayloadTypeFlagRaised:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FlagRulingRequestRuling.
+const (
+	FlagRulingRequestRulingAccident FlagRulingRequestRuling = "accident"
+	FlagRulingRequestRulingGrief    FlagRulingRequestRuling = "grief"
+)
+
+// Valid indicates whether the value is a known member of the FlagRulingRequestRuling enum.
+func (e FlagRulingRequestRuling) Valid() bool {
+	switch e {
+	case FlagRulingRequestRulingAccident:
+		return true
+	case FlagRulingRequestRulingGrief:
 		return true
 	default:
 		return false
@@ -4170,11 +4206,18 @@ type Flag struct {
 	//
 	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
 	PlayerId *ULID `json:"playerId,omitempty"`
-	TrailSeq *int  `json:"trailSeq,omitempty"`
+
+	// Ruling Host adjudication (rule 6); absent while the flag is unreviewed.
+	Ruling     *FlagRuling `json:"ruling,omitempty"`
+	RulingNote *string     `json:"rulingNote,omitempty"`
+	TrailSeq   *int        `json:"trailSeq,omitempty"`
 }
 
 // FlagKind defines model for Flag.Kind.
 type FlagKind string
+
+// FlagRuling Host adjudication (rule 6); absent while the flag is unreviewed.
+type FlagRuling string
 
 // FlagList defines model for FlagList.
 type FlagList struct {
@@ -4191,6 +4234,17 @@ type FlagRaisedPayload struct {
 
 // FlagRaisedPayloadType defines model for FlagRaisedPayload.Type.
 type FlagRaisedPayloadType string
+
+// FlagRulingRequest Host adjudication of an interference flag. An accident (a cascading side
+// effect of an honest fix) is never penalized; grief draws a teamwork penalty
+// and, when repeated, shifts the session toward race rules.
+type FlagRulingRequest struct {
+	Note   *string                 `json:"note,omitempty"`
+	Ruling FlagRulingRequestRuling `json:"ruling"`
+}
+
+// FlagRulingRequestRuling defines model for FlagRulingRequest.Ruling.
+type FlagRulingRequestRuling string
 
 // Flock A sub-team at the table. Solo/casual sessions have one implicit default
 // flock; gatherings (12–30+) create many. Each flock owns a home territory
@@ -7196,6 +7250,12 @@ type Cursor = string
 // Fields defines model for Fields.
 type Fields = []string
 
+// FlagId ULID identifier for runtime entities (session, run, player, event, job).
+// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+//
+// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+type FlagId = ULID
+
 // FlockId ULID identifier for runtime entities (session, run, player, event, job).
 // Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
 //
@@ -7903,6 +7963,9 @@ type CastVoteJSONRequestBody = VoteRequest
 
 // UpdateSessionJSONRequestBody defines body for UpdateSession for application/json ContentType.
 type UpdateSessionJSONRequestBody = SessionPatch
+
+// AdjudicateFlagJSONRequestBody defines body for AdjudicateFlag for application/json ContentType.
+type AdjudicateFlagJSONRequestBody = FlagRulingRequest
 
 // TransferHostJSONRequestBody defines body for TransferHost for application/json ContentType.
 type TransferHostJSONRequestBody = HostTransferRequest
@@ -11519,6 +11582,28 @@ type ClientInterface interface {
 	// Corresponds with GET /session/flags (the `ListFlags` operationId).
 	ListFlags(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AdjudicateFlagWithBody Rule on an interference flag (host)
+	//
+	// Accidents are not crimes (rule 6): an accident ruling clears the flag with
+	// no penalty, a grief ruling applies a teamwork penalty and, once a flock
+	// accrues repeated grief, shifts the session toward race rules.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /session/flags/{flagId}/ruling (the `AdjudicateFlag` operationId).
+	AdjudicateFlagWithBody(ctx context.Context, flagId FlagId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdjudicateFlag Rule on an interference flag (host)
+	//
+	// Accidents are not crimes (rule 6): an accident ruling clears the flag with
+	// no penalty, a grief ruling applies a teamwork penalty and, once a flock
+	// accrues repeated grief, shifts the session toward race rules.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /session/flags/{flagId}/ruling (the `AdjudicateFlag` operationId).
+	AdjudicateFlag(ctx context.Context, flagId FlagId, body AdjudicateFlagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// TransferHostWithBody Hand the wheel to another player (host)
 	//
 	// Takes any type of body and a specified content type.
@@ -14872,6 +14957,48 @@ func (c *Client) EndSession(ctx context.Context, reqEditors ...RequestEditorFn) 
 // Corresponds with GET /session/flags (the `ListFlags` operationId).
 func (c *Client) ListFlags(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListFlagsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdjudicateFlagWithBody Rule on an interference flag (host)
+//
+// Accidents are not crimes (rule 6): an accident ruling clears the flag with
+// no penalty, a grief ruling applies a teamwork penalty and, once a flock
+// accrues repeated grief, shifts the session toward race rules.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /session/flags/{flagId}/ruling (the `AdjudicateFlag` operationId).
+func (c *Client) AdjudicateFlagWithBody(ctx context.Context, flagId FlagId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdjudicateFlagRequestWithBody(c.Server, flagId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdjudicateFlag Rule on an interference flag (host)
+//
+// Accidents are not crimes (rule 6): an accident ruling clears the flag with
+// no penalty, a grief ruling applies a teamwork penalty and, once a flock
+// accrues repeated grief, shifts the session toward race rules.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /session/flags/{flagId}/ruling (the `AdjudicateFlag` operationId).
+func (c *Client) AdjudicateFlag(ctx context.Context, flagId FlagId, body AdjudicateFlagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdjudicateFlagRequest(c.Server, flagId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -21320,6 +21447,53 @@ func NewListFlagsRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewAdjudicateFlagRequest calls the generic AdjudicateFlag builder with application/json body
+func NewAdjudicateFlagRequest(server string, flagId FlagId, body AdjudicateFlagJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAdjudicateFlagRequestWithBody(server, flagId, "application/json", bodyReader)
+}
+
+// NewAdjudicateFlagRequestWithBody constructs an http.Request for the AdjudicateFlag method, with any body, and a specified content type
+func NewAdjudicateFlagRequestWithBody(server string, flagId FlagId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "flagId", flagId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/session/flags/" + pathParam0 + "/ruling"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewTransferHostRequest calls the generic TransferHost builder with application/json body
 func NewTransferHostRequest(server string, body TransferHostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -23340,6 +23514,28 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /session/flags (the `ListFlags` operationId).
 	ListFlagsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListFlagsResponse, error)
+
+	// AdjudicateFlagWithBodyWithResponse Rule on an interference flag (host)
+	//
+	// Accidents are not crimes (rule 6): an accident ruling clears the flag with
+	// no penalty, a grief ruling applies a teamwork penalty and, once a flock
+	// accrues repeated grief, shifts the session toward race rules.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /session/flags/{flagId}/ruling (the `AdjudicateFlag` operationId).
+	AdjudicateFlagWithBodyWithResponse(ctx context.Context, flagId FlagId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdjudicateFlagResponse, error)
+
+	// AdjudicateFlagWithResponse Rule on an interference flag (host)
+	//
+	// Accidents are not crimes (rule 6): an accident ruling clears the flag with
+	// no penalty, a grief ruling applies a teamwork penalty and, once a flock
+	// accrues repeated grief, shifts the session toward race rules.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /session/flags/{flagId}/ruling (the `AdjudicateFlag` operationId).
+	AdjudicateFlagWithResponse(ctx context.Context, flagId FlagId, body AdjudicateFlagJSONRequestBody, reqEditors ...RequestEditorFn) (*AdjudicateFlagResponse, error)
 
 	// TransferHostWithBodyWithResponse Hand the wheel to another player (host)
 	//
@@ -32257,6 +32453,82 @@ func (r ListFlagsResponse) ContentType() string {
 	return ""
 }
 
+type AdjudicateFlagResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Flag
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdjudicateFlagResponse) GetJSON200() *Flag {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdjudicateFlagResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AdjudicateFlagResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AdjudicateFlagResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdjudicateFlagResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AdjudicateFlagResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AdjudicateFlagResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdjudicateFlagResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdjudicateFlagResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdjudicateFlagResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type TransferHostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -35500,6 +35772,40 @@ func (c *ClientWithResponses) ListFlagsWithResponse(ctx context.Context, reqEdit
 		return nil, err
 	}
 	return ParseListFlagsResponse(rsp)
+}
+
+// AdjudicateFlagWithBodyWithResponse Rule on an interference flag (host)
+//
+// Accidents are not crimes (rule 6): an accident ruling clears the flag with
+// no penalty, a grief ruling applies a teamwork penalty and, once a flock
+// accrues repeated grief, shifts the session toward race rules.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /session/flags/{flagId}/ruling (the `AdjudicateFlag` operationId).
+func (c *ClientWithResponses) AdjudicateFlagWithBodyWithResponse(ctx context.Context, flagId FlagId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdjudicateFlagResponse, error) {
+	rsp, err := c.AdjudicateFlagWithBody(ctx, flagId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdjudicateFlagResponse(rsp)
+}
+
+// AdjudicateFlagWithResponse Rule on an interference flag (host)
+//
+// Accidents are not crimes (rule 6): an accident ruling clears the flag with
+// no penalty, a grief ruling applies a teamwork penalty and, once a flock
+// accrues repeated grief, shifts the session toward race rules.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /session/flags/{flagId}/ruling (the `AdjudicateFlag` operationId).
+func (c *ClientWithResponses) AdjudicateFlagWithResponse(ctx context.Context, flagId FlagId, body AdjudicateFlagJSONRequestBody, reqEditors ...RequestEditorFn) (*AdjudicateFlagResponse, error) {
+	rsp, err := c.AdjudicateFlag(ctx, flagId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdjudicateFlagResponse(rsp)
 }
 
 // TransferHostWithBodyWithResponse Hand the wheel to another player (host)
@@ -42426,6 +42732,67 @@ func ParseListFlagsResponse(rsp *http.Response) (*ListFlagsResponse, error) {
 			return nil, err
 		}
 		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdjudicateFlagResponse parses an HTTP response from a AdjudicateFlagWithResponse call
+func ParseAdjudicateFlagResponse(rsp *http.Response) (*AdjudicateFlagResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdjudicateFlagResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Flag
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError

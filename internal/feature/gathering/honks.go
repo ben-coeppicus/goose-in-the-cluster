@@ -23,9 +23,11 @@ func (s *Service) CallHonk(ctx context.Context, flockID string, req api.HonkRequ
 	if req.Message != nil {
 		message = *req.Message
 	}
+	now := time.Now().UTC()
+	expires := now.Add(HonkTTL).Format(time.RFC3339)
 	row, err := s.st.Q.CreateHonk(ctx, storegen.CreateHonkParams{
 		ID: ids.New(), FlockID: flockID, Message: message, ObjectiveID: req.ObjectiveId,
-		Status: string(api.HonkStatusOpen), At: time.Now().UTC().Format(time.RFC3339),
+		Status: string(api.HonkStatusOpen), At: now.Format(time.RFC3339), ExpiresAt: &expires,
 	})
 	if err != nil {
 		return api.Honk{}, apperr.Wrap(err)
@@ -44,13 +46,10 @@ func (s *Service) ListHonks(ctx context.Context, status *api.HonkStatus) ([]api.
 	if status != nil && !status.Valid() {
 		return nil, apperr.BadRequest(apperr.CodeInvalidRequest, "unknown honk status")
 	}
-	var rows []storegen.Honk
-	var err error
-	if status != nil && *status == api.HonkStatusOpen {
-		rows, err = s.st.Q.ListOpenHonks(ctx)
-	} else {
-		rows, err = s.st.Q.ListHonks(ctx)
+	if _, err := s.ExpireHonks(ctx); err != nil {
+		return nil, err
 	}
+	rows, err := s.st.Q.ListHonks(ctx)
 	if err != nil {
 		return nil, apperr.Wrap(err)
 	}
@@ -71,6 +70,10 @@ func (s *Service) AnswerHonk(ctx context.Context, honkID string, req api.HonkAns
 	row, err := s.st.Q.GetHonk(ctx, honkID)
 	if err != nil {
 		return api.Honk{}, apperr.NotFound("honk-not-found", "no such honk")
+	}
+	if honkLapsed(row, time.Now()) {
+		_ = s.st.Q.ExpireHonk(ctx, honkID)
+		row.Status = string(api.HonkStatusExpired)
 	}
 	switch row.Status {
 	case string(api.HonkStatusAnswered):
@@ -94,6 +97,9 @@ func (s *Service) AnswerHonk(ctx context.Context, honkID string, req api.HonkAns
 		return api.Honk{}, apperr.Wrap(err)
 	}
 	h := projectHonk(updated)
+	// Answering is a scored teamwork objective: every seated member of the
+	// answering flock earns HonkAnswerPoints in their active run.
+	s.awardFlock(ctx, req.FlockId, HonkAnswerPoints)
 	_, _ = s.bus.Publish(ctx, events.Input{
 		Type: "honk.answered", Actor: "system",
 		Payload: api.HonkAnsweredPayload{Honk: h, Type: api.HonkAnsweredPayloadTypeHonkAnswered},

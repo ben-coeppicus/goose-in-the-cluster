@@ -1,0 +1,203 @@
+package verifier
+
+import (
+	"context"
+	"strings"
+	"testing"
+	"time"
+
+	appsv1 "k8s.io/api/apps/v1"
+	corev1 "k8s.io/api/core/v1"
+	networkingv1 "k8s.io/api/networking/v1"
+	rbacv1 "k8s.io/api/rbac/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/scoring"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/testutil"
+	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
+)
+
+const ns = "stganders"
+
+func newVerifier(t *testing.T, objs ...client.Object) (*Engine, *store.Store, string) {
+	t.Helper()
+	st := testutil.NewStore(t)
+	testutil.SeedSession(t, st, "JOINCODE", "hostkey")
+	ctx := context.Background()
+	now := time.Now().UTC().Format(time.RFC3339)
+	flock := ids.New()
+	if _, err := st.Q.CreateFlock(ctx, storegen.CreateFlockParams{ID: flock, Name: "f", HomeNamespaces: "[]", CreatedAt: now}); err != nil {
+		t.Fatal(err)
+	}
+	run, err := st.Q.CreateRun(ctx, storegen.CreateRunParams{
+		ID: ids.New(), FlockID: flock, ModuleSlug: "m", ModuleTitle: "M", Frame: "coop", Phase: "adventure",
+		StartedAt: now, Settings: "{}", Chaos: "{}", DirectorState: "{}", NarratorMood: "calm",
+		Modifiers: "{}", ChaosPacks: "[]", StoryCursor: "{}",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	bus := events.NewBus(st)
+	c := fake.NewClientBuilder().WithObjects(objs...).Build()
+	return New(c, st, bus, scoring.New(st, bus)), st, run.ID
+}
+
+func addObjective(t *testing.T, st *store.Store, runID, id, mode string, weight float64, check module.Check) {
+	t.Helper()
+	if _, err := st.Q.CreateObjective(context.Background(), storegen.CreateObjectiveParams{
+		ID: id, RunID: runID, Title: id, Verb: "harden", Verification: mode, State: "pending",
+		Weight: weight, Scope: "flock", AssignedRoleIds: "[]", Concepts: "[]", CheckSpec: jsonx.ToString(check),
+	}); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func secret(rotated, leaked bool) *corev1.Secret {
+	s := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "records-db", Namespace: ns, Annotations: map[string]string{}}}
+	if rotated {
+		s.Annotations["goose.dev/rotated"] = "true"
+	}
+	if leaked {
+		s.Annotations["goose.dev/leaked"] = "true"
+	}
+	return s
+}
+
+func role(wildcard bool) *rbacv1.Role {
+	verbs := []string{"get"}
+	if wildcard {
+		verbs = []string{"*"}
+	}
+	return &rbacv1.Role{
+		ObjectMeta: metav1.ObjectMeta{Name: "records-admin", Namespace: ns},
+		Rules:      []rbacv1.PolicyRule{{APIGroups: []string{""}, Resources: []string{"pods"}, Verbs: verbs}},
+	}
+}
+
+func policy(name string) *networkingv1.NetworkPolicy {
+	return &networkingv1.NetworkPolicy{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: ns}}
+}
+
+func namespace(pss string) *corev1.Namespace {
+	n := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: ns, Labels: map[string]string{}}}
+	if pss != "" {
+		n.Labels[podSecurityEnforceLabel] = pss
+	}
+	return n
+}
+
+func workload(nonRoot, privileged bool) *appsv1.Deployment {
+	t, f := true, false
+	sc := &corev1.SecurityContext{RunAsNonRoot: &f, Privileged: &privileged}
+	if nonRoot {
+		sc.RunAsNonRoot = &t
+	}
+	return &appsv1.Deployment{
+		ObjectMeta: metav1.ObjectMeta{Name: "records-service", Namespace: ns},
+		Spec: appsv1.DeploymentSpec{Template: corev1.PodTemplateSpec{Spec: corev1.PodSpec{
+			Containers: []corev1.Container{{Name: "c", SecurityContext: sc}},
+		}}},
+	}
+}
+
+var auditCheck = module.Check{Kind: "securityAudit", Params: map[string]string{
+	"namespace": ns, "secret": "records-db", "role": "records-admin",
+	"policies": "records-isolation, records-segmentation", "pss": "baseline", "workloads": "records-service",
+}}
+
+func TestSecurityAuditComputedFromPosture(t *testing.T) {
+	for _, tc := range []struct {
+		name     string
+		objs     []client.Object
+		verified bool
+		progress float64
+		gapHas   string
+	}{
+		{"fully hardened passes", []client.Object{secret(true, false), role(false), policy("records-isolation"), policy("records-segmentation"), namespace("restricted"), workload(true, false)}, true, 100, ""},
+		{"nothing fixed finds every gap", []client.Object{secret(false, true), role(true), namespace(""), workload(false, true)}, false, 0, "still the leaked credential"},
+		{"one gap is partial", []client.Object{secret(true, false), role(false), policy("records-isolation"), namespace("baseline"), workload(true, false)}, false, 83.33, "records-segmentation is missing"},
+		{"weak pss named", []client.Object{secret(true, false), role(false), policy("records-isolation"), policy("records-segmentation"), namespace("privileged"), workload(true, false)}, false, 83.33, "pod-security"},
+		{"privileged workload named", []client.Object{secret(true, false), role(false), policy("records-isolation"), policy("records-segmentation"), namespace("baseline"), workload(true, true)}, false, 83.33, "privileged"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			e, _, _ := newVerifier(t, tc.objs...)
+			out := e.evaluate(context.Background(), auditCheck)
+			if out.Verified != tc.verified {
+				t.Fatalf("verified=%v want %v (%+v)", out.Verified, tc.verified, out)
+			}
+			if out.Progress < tc.progress-0.5 || out.Progress > tc.progress+0.5 {
+				t.Errorf("progress %.2f want ~%.2f", out.Progress, tc.progress)
+			}
+			if !strings.Contains(strings.Join(out.Gaps, "|"), tc.gapHas) {
+				t.Errorf("gaps %v missing %q", out.Gaps, tc.gapHas)
+			}
+		})
+	}
+}
+
+func TestDeclarationsNeverEarnPoints(t *testing.T) {
+	e, st, runID := newVerifier(t)
+	ctx := context.Background()
+	addObjective(t, st, runID, "decl", "declaration", 1, module.Check{Kind: "declaration"})
+	addObjective(t, st, runID, "hybrid", "hybrid", 1, module.Check{Kind: "declaration"})
+	res, err := e.VerifyRun(ctx, runID, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.AllVerified || res.Verified != 0 {
+		t.Fatalf("a bare declaration verified something: %+v", res)
+	}
+	for _, id := range []string{"decl", "hybrid"} {
+		o, _ := st.Q.GetObjective(ctx, id)
+		if o.State == "verified" {
+			t.Errorf("%s verified from a declaration", id)
+		}
+	}
+}
+
+func TestVerifyRunScoresPartialProgress(t *testing.T) {
+	e, st, runID := newVerifier(t, secret(true, false), role(true))
+	ctx := context.Background()
+	addObjective(t, st, runID, "rotate", "monitoring", 1, module.Check{Kind: "secretRotated", Params: map[string]string{"namespace": ns, "name": "records-db"}})
+	addObjective(t, st, runID, "rbac", "monitoring", 1, module.Check{Kind: "rbacTightened", Params: map[string]string{"namespace": ns, "name": "records-admin"}})
+	res, _ := e.VerifyRun(ctx, runID, nil)
+	if res.Verified != 1 || res.AllVerified {
+		t.Fatalf("want 1 of 2 verified: %+v", res)
+	}
+	o, _ := st.Q.GetObjective(ctx, "rotate")
+	if o.State != "verified" || !strings.Contains(o.Evidence, "rotated") {
+		t.Errorf("verified objective must carry monitoring evidence: %+v", o)
+	}
+}
+
+func TestSettleNamesWhatSlipped(t *testing.T) {
+	e, st, runID := newVerifier(t, secret(true, false), role(true), policy("records-isolation"))
+	ctx := context.Background()
+	addObjective(t, st, runID, "rotate", "monitoring", 1, module.Check{Kind: "secretRotated", Params: map[string]string{"namespace": ns, "name": "records-db"}})
+	addObjective(t, st, runID, "rbac", "monitoring", 1, module.Check{Kind: "rbacTightened", Params: map[string]string{"namespace": ns, "name": "records-admin"}})
+	addObjective(t, st, runID, "audit", "hybrid", 1, auditCheck)
+	addObjective(t, st, runID, "decl", "declaration", 1, module.Check{Kind: "declaration"})
+	if err := e.Settle(ctx, runID); err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{"rotate": "verified", "rbac": "missed", "audit": "partial", "decl": "missed"}
+	for id, state := range want {
+		o, _ := st.Q.GetObjective(ctx, id)
+		if o.State != state {
+			t.Errorf("%s: state %s want %s", id, o.State, state)
+		}
+		if state != "verified" && !strings.Contains(o.Evidence, SlippedPrefix) {
+			t.Errorf("%s: gaps not recorded: %s", id, o.Evidence)
+		}
+	}
+	if o, _ := st.Q.GetObjective(ctx, "decl"); o.Progress != 0 {
+		t.Error("declaration earned progress")
+	}
+}

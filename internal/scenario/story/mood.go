@@ -8,8 +8,13 @@ import (
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 )
 
-// SetMood updates the narrator mood (driven by chaos tier, FR-59).
+// SetMood updates the narrator mood (driven by chaos tier, FR-59). Once the
+// goose is defeated the story has moved to its finale and aftermath, so the
+// mood stays calm regardless of the stale escalation tier (FR-21).
 func (d *Director) SetMood(ctx context.Context, runID string, mood api.NarratorMood) error {
+	if cur, err := d.loadCursor(ctx, runID); err == nil && cur.Finale {
+		mood = api.NarratorMoodCalm
+	}
 	return apperr.Wrap(d.st.Q.SetRunNarratorMood(ctx, storegen.SetRunNarratorMoodParams{
 		NarratorMood: string(mood), ID: runID,
 	}))
@@ -39,7 +44,8 @@ func MoodForTier(tier int) api.NarratorMood {
 	}
 }
 
-func toneForMood(m api.NarratorMood) string {
+// toneFor maps a mood to the API narrator tone.
+func toneFor(m api.NarratorMood) string {
 	switch m {
 	case api.NarratorMoodCalm:
 		return "warm"

@@ -315,7 +315,14 @@ objectives:
       - "pod-security-standards"
       - "security-contexts"
     check:
-      kind: "declaration"
+      kind: "securityAudit"
+      params:
+        namespace: "stganders"
+        secret: "records-db"
+        role: "records-admin"
+        policies: "records-isolation,records-segmentation"
+        pss: "baseline"
+        workloads: "records-service"
     hints:
       - "The audit reads real state, not effort. Close every gap before it arrives."
       - "Check the audit trail for gaps, the pod-security standard enforcement, and security contexts."

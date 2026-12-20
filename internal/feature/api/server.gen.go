@@ -432,6 +432,9 @@ type ServerInterface interface {
 	// ListFlags Interference flags (host)
 	// (GET /session/flags)
 	ListFlags(w http.ResponseWriter, r *http.Request)
+	// AdjudicateFlag Rule on an interference flag (host)
+	// (POST /session/flags/{flagId}/ruling)
+	AdjudicateFlag(w http.ResponseWriter, r *http.Request, flagId FlagId)
 	// TransferHost Hand the wheel to another player (host)
 	// (POST /session/host)
 	TransferHost(w http.ResponseWriter, r *http.Request)
@@ -1292,6 +1295,12 @@ func (_ Unimplemented) EndSession(w http.ResponseWriter, r *http.Request) {
 // ListFlags Interference flags (host)
 // (GET /session/flags)
 func (_ Unimplemented) ListFlags(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// AdjudicateFlag Rule on an interference flag (host)
+// (POST /session/flags/{flagId}/ruling)
+func (_ Unimplemented) AdjudicateFlag(w http.ResponseWriter, r *http.Request, flagId FlagId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -5673,6 +5682,32 @@ func (siw *ServerInterfaceWrapper) ListFlags(w http.ResponseWriter, r *http.Requ
 	handler.ServeHTTP(w, r)
 }
 
+// AdjudicateFlag operation middleware
+func (siw *ServerInterfaceWrapper) AdjudicateFlag(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flagId" -------------
+	var flagId FlagId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flagId", chi.URLParam(r, "flagId"), &flagId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flagId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AdjudicateFlag(w, r, flagId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // TransferHost operation middleware
 func (siw *ServerInterfaceWrapper) TransferHost(w http.ResponseWriter, r *http.Request) {
 
@@ -6325,6 +6360,9 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/session/flags", wrapper.ListFlags)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/session/flags/{flagId}/ruling", wrapper.AdjudicateFlag)
 	})
 	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/session/host", wrapper.TransferHost)

@@ -2,11 +2,9 @@ package learning
 
 import (
 	"context"
-	"time"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 )
@@ -109,32 +107,6 @@ func (s *Service) SabotageReport(ctx context.Context, runID string) (api.Sabotag
 	report.EvidenceGathered = clamp100(float32(evidence * 10))
 	report.SuspicionRaised = clamp100(float32(suspicion * 10))
 	return report, nil
-}
-
-// awardConceptBadges grants mastery badges for concepts demonstrated (best-effort).
-func (s *Service) awardConceptBadges(ctx context.Context, runID, playerID string, concepts []string) {
-	if len(concepts) == 0 {
-		return
-	}
-	badges, err := s.content.Badges(ctx)
-	if err != nil {
-		return
-	}
-	byConcept := map[string]api.Badge{}
-	for _, b := range badges {
-		byConcept[b.Concept] = b
-	}
-	now := time.Now().UTC().Format(time.RFC3339)
-	for _, c := range concepts {
-		b, ok := byConcept[c]
-		if !ok {
-			continue
-		}
-		_ = s.st.Q.AwardBadge(ctx, storegen.AwardBadgeParams{
-			PlayerID: playerID, BadgeID: b.Id, AwardedAt: now, RunID: &runID,
-			Evidence: jsonx.ToString([]string{"quiz:" + c}),
-		})
-	}
 }
 
 // bumpCareer adjusts a player's career counters (best-effort mentoring reward).

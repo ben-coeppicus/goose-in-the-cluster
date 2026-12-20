@@ -58,3 +58,16 @@ func (s *Server) PenalizeFlock(w http.ResponseWriter, r *http.Request, flockId a
 	p, err := s.gathering.PenalizeFlock(r.Context(), flockId, req)
 	httpx.Respond(w, http.StatusCreated, p, err)
 }
+
+func (s *Server) AdjudicateFlag(w http.ResponseWriter, r *http.Request, flagId api.FlagId) {
+	if !httpx.RequireHost(w, r) {
+		return
+	}
+	var req api.FlagRulingRequest
+	if err := httpx.BindJSON(r, &req); err != nil {
+		httpx.WriteError(w, err)
+		return
+	}
+	f, err := s.gathering.AdjudicateFlag(r.Context(), flagId, req)
+	httpx.Respond(w, http.StatusOK, f, err)
+}

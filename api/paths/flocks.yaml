@@ -353,3 +353,40 @@
         $ref: ../components/responses/common.yaml#/Forbidden
       '500':
         $ref: ../components/responses/common.yaml#/InternalError
+
+/session/flags/{flagId}/ruling:
+  post:
+    operationId: adjudicateFlag
+    summary: Rule on an interference flag (host)
+    description: |
+      Accidents are not crimes (rule 6): an accident ruling clears the flag with
+      no penalty, a grief ruling applies a teamwork penalty and, once a flock
+      accrues repeated grief, shifts the session toward race rules.
+    tags:
+      - flocks
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/FlagId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/flocks.yaml#/FlagRulingRequest
+    responses:
+      '200':
+        description: The flag with its ruling.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/Flag
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

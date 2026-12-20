@@ -167,6 +167,25 @@ func (q *Queries) GetCampaignState(ctx context.Context, campaignSlug string) (Ca
 	return i, err
 }
 
+const getFlag = `-- name: GetFlag :one
+SELECT id, kind, flock_id, player_id, trail_seq, detail, at FROM flags WHERE id = ?
+`
+
+func (q *Queries) GetFlag(ctx context.Context, id string) (Flag, error) {
+	row := q.db.QueryRowContext(ctx, getFlag, id)
+	var i Flag
+	err := row.Scan(
+		&i.ID,
+		&i.Kind,
+		&i.FlockID,
+		&i.PlayerID,
+		&i.TrailSeq,
+		&i.Detail,
+		&i.At,
+	)
+	return i, err
+}
+
 const getHonk = `-- name: GetHonk :one
 SELECT id, flock_id, message, objective_id, status, answered_by_flock_id, at, expires_at FROM honks WHERE id = ?
 `
@@ -229,6 +248,41 @@ SELECT id, kind, flock_id, player_id, trail_seq, detail, at FROM flags ORDER BY 
 
 func (q *Queries) ListFlags(ctx context.Context) ([]Flag, error) {
 	rows, err := q.db.QueryContext(ctx, listFlags)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []Flag{}
+	for rows.Next() {
+		var i Flag
+		if err := rows.Scan(
+			&i.ID,
+			&i.Kind,
+			&i.FlockID,
+			&i.PlayerID,
+			&i.TrailSeq,
+			&i.Detail,
+			&i.At,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listFlagsByFlock = `-- name: ListFlagsByFlock :many
+SELECT id, kind, flock_id, player_id, trail_seq, detail, at FROM flags WHERE flock_id = ? ORDER BY at DESC, id DESC
+`
+
+func (q *Queries) ListFlagsByFlock(ctx context.Context, flockID *string) ([]Flag, error) {
+	rows, err := q.db.QueryContext(ctx, listFlagsByFlock, flockID)
 	if err != nil {
 		return nil, err
 	}

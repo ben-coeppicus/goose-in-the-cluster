@@ -18,6 +18,7 @@ import (
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 
 	apiserver "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/api"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/trail"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/buildinfo"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/config"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
@@ -86,16 +87,35 @@ func run() error {
 		return err
 	}
 
+	handler := apiserver.NewServer(svc.apiDeps(st, bus, cfg)).Router()
+	if token := os.Getenv("GOOSE_AUDIT_TOKEN"); token != "" {
+		// The cluster's audit webhook feeds the attributed action trail (FR-28).
+		mux := http.NewServeMux()
+		mux.Handle(trail.AuditPath, svc.trail.AuditHandler(token))
+		mux.Handle("/", handler)
+		handler = mux
+	}
 	httpServer := &http.Server{
 		Addr:              cfg.Server.Addr,
-		Handler:           apiserver.NewServer(svc.apiDeps(st, bus, cfg)).Router(),
+		Handler:           handler,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 
 	// The automated goose-master + background maintenance run with the manager.
 	engine := scenario.New(st, bus, svc.content, svc.runs, svc.chaos, svc.verifier, svc.director,
-		svc.scoring, svc.cluster, 5*time.Second, lr)
+		svc.scoring, svc.cluster, 5*time.Second, lr).WithBadges(svc.learning)
 	if err := mgr.Add(engine); err != nil {
+		return err
+	}
+	// Rules that run on their own clock: the saboteur's timed reveal, the
+	// capstone's arc memory, honk expiry / shared fate / debrief settlement.
+	if err := mgr.Add(svc.runs.Reconciler()); err != nil {
+		return err
+	}
+	if err := mgr.Add(svc.campaigns); err != nil {
+		return err
+	}
+	if err := mgr.Add(svc.gathering); err != nil {
 		return err
 	}
 	if err := mgr.Add(&httpRunnable{srv: httpServer, log: lr}); err != nil {

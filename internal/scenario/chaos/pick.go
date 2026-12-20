@@ -2,26 +2,21 @@ package chaos
 
 import (
 	"context"
-	"time"
-
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
+	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 	pkgchaos "github.com/ben-coeppicus/goose-in-the-cluster/pkg/chaos"
 	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
 
-func (e *Engine) pickIncident(ctx context.Context, m module.Module, tier, budget int) (pkgchaos.Incident, bool) {
-	candidates := e.incidents(ctx, m)
-	affordable := make([]pkgchaos.Incident, 0, len(candidates))
-	for _, in := range candidates {
-		if in.Cost <= budget && (in.MinTier == 0 || tier >= in.MinTier) {
-			affordable = append(affordable, in)
-		}
+// pickIncident chooses the next adaptive incident (varied chaos, FR-44). A
+// run's chaosSeed makes the sequence reproducible; otherwise it is random.
+func (e *Engine) pickIncident(ctx context.Context, run storegen.Run, m module.Module, tier int, ds DirectorState) (pkgchaos.Incident, bool) {
+	rng := e.rng
+	if seed, ok := seedOf(run); ok {
+		rng = seededRNG(seed, ds.FiredCount)
 	}
-	if len(affordable) == 0 {
-		return pkgchaos.Incident{}, false
-	}
-	return affordable[e.rng.Intn(len(affordable))], true
+	return choose(e.incidents(ctx, m), ds, tier, rng)
 }
 
 func (e *Engine) findIncident(ctx context.Context, run storegen.Run, id string) (pkgchaos.Incident, bool) {
@@ -53,21 +48,27 @@ func (e *Engine) incidents(ctx context.Context, m module.Module) []pkgchaos.Inci
 	return out
 }
 
-func fireInterval(tier int, performance float64) time.Duration {
-	base := time.Duration(6-tier) * time.Minute // higher tier = more frequent
-	if base < time.Minute {
-		base = time.Minute
-	}
-	// Adaptive: ease off when performance is low (flock drowning).
-	if performance < 0.3 {
-		base *= 2
-	}
-	return base
-}
-
 func percent(budget, maxBudget int) int {
 	if maxBudget <= 0 {
 		return 0
 	}
 	return budget * 100 / maxBudget
+}
+
+// seedOf reads the replay chaos seed (FR-44) from the run's modifiers.
+func seedOf(run storegen.Run) (int64, bool) {
+	var mods api.ReplayModifiers
+	if jsonx.Unmarshal(run.Modifiers, &mods) != nil || mods.ChaosSeed == nil {
+		return 0, false
+	}
+	return int64(*mods.ChaosSeed), true
+}
+
+// intensityOf reads the run's chaos-intensity knob (0 = module default).
+func intensityOf(run storegen.Run) int {
+	var rs api.RunSettings
+	if jsonx.Unmarshal(run.Settings, &rs) != nil || rs.Difficulty.ChaosIntensity == nil {
+		return 0
+	}
+	return *rs.Difficulty.ChaosIntensity
 }

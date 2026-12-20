@@ -22,7 +22,15 @@ func (s *Server) ActivateAbility(w http.ResponseWriter, r *http.Request, ability
 		return
 	}
 	p := httpx.GetPrincipal(r.Context())
-	res, err := s.learning.ActivateAbility(r.Context(), p.PlayerID, abilityId)
+	// Abilities have real effects (FR-68); the learning service's inert
+	// fallback only serves servers built without the abilities engine.
+	var res api.AbilityResult
+	var err error
+	if s.abilities != nil {
+		res, err = s.abilities.Activate(r.Context(), p.PlayerID, abilityId)
+	} else {
+		res, err = s.learning.ActivateAbility(r.Context(), p.PlayerID, abilityId)
+	}
 	httpx.Respond(w, http.StatusOK, res, err)
 }
 

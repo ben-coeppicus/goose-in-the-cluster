@@ -22,7 +22,7 @@ func (s *Service) ListFlags(ctx context.Context) ([]api.Flag, error) {
 	}
 	out := make([]api.Flag, 0, len(rows))
 	for _, r := range rows {
-		out = append(out, projectFlag(r))
+		out = append(out, s.flagView(ctx, r))
 	}
 	return out, nil
 }
@@ -86,6 +86,12 @@ func (s *Service) PenalizeFlock(ctx context.Context, flockID string, req api.Pen
 		return api.Penalty{}, apperr.Wrap(err)
 	}
 	p := projectPenalty(row)
+	// The penalty is real teamwork loss: one player, or every seated flock member.
+	if req.PlayerId != nil {
+		s.awardPlayer(ctx, *req.PlayerId, -float64(req.Points))
+	} else {
+		s.awardFlock(ctx, flockID, -float64(req.Points))
+	}
 	// A host penalty is recorded as an interference flag (gathering rule 6);
 	// flag.raised is the catalog event the stage and scoring engine react to.
 	playerID := ""

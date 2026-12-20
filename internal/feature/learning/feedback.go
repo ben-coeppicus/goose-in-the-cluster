@@ -2,6 +2,7 @@ package learning
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
@@ -18,8 +19,8 @@ func (s *Service) GiveFeedback(ctx context.Context, runID, authorID string, req 
 	if _, err := s.st.Q.GetRun(ctx, runID); err != nil {
 		return api.Feedback{}, apperr.NotFound("run-not-found", "no such run")
 	}
-	if req.Text == "" {
-		return api.Feedback{}, apperr.BadRequest(apperr.CodeValidation, "feedback text is required")
+	if err := s.validateFeedback(ctx, runID, req); err != nil {
+		return api.Feedback{}, err
 	}
 	var rating *int64
 	if req.Rating != nil {
@@ -55,4 +56,28 @@ func (s *Service) ListFeedback(ctx context.Context, runID string) ([]api.Feedbac
 		out = append(out, projectFeedback(r))
 	}
 	return out, nil
+}
+
+// validateFeedback enforces FR-51 feedback invariants: text is required, a
+// rating is 1–5, and a named player must have taken part in the run.
+func (s *Service) validateFeedback(ctx context.Context, runID string, req api.FeedbackRequest) error {
+	if strings.TrimSpace(req.Text) == "" {
+		return apperr.BadRequest(apperr.CodeValidation, "feedback text is required")
+	}
+	if req.Rating != nil && (*req.Rating < 1 || *req.Rating > 5) {
+		return apperr.BadRequest(apperr.CodeValidation, "rating must be between 1 and 5")
+	}
+	if req.PlayerId != nil {
+		players, err := s.st.Q.ListRunPlayers(ctx, runID)
+		if err != nil {
+			return apperr.Wrap(err)
+		}
+		for _, rp := range players {
+			if rp.PlayerID == *req.PlayerId {
+				return nil
+			}
+		}
+		return apperr.BadRequest(apperr.CodeValidation, "that player did not take part in this run")
+	}
+	return nil
 }

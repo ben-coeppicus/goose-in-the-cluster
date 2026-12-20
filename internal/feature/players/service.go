@@ -10,9 +10,9 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/content"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
+	scenarioStory "github.com/ben-coeppicus/goose-in-the-cluster/internal/scenario/story"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
@@ -119,7 +119,9 @@ func (s *Service) DeleteMyData(ctx context.Context, playerID string) (api.DataDe
 	return api.DataDeletionResult{Deleted: true, DeletedAt: time.Now().UTC()}, nil
 }
 
-// Briefing returns the private role briefing + whispers (FR-69).
+// Briefing returns the private role briefing + whispers (FR-69). Whispers are
+// the ones the guide has already released to this role in the active run, so
+// the briefing grows as the story unfolds and never spoils what is to come.
 func (s *Service) Briefing(ctx context.Context, playerID string) (api.Briefing, error) {
 	row, err := s.st.Q.GetPlayer(ctx, playerID)
 	if err != nil {
@@ -131,7 +133,8 @@ func (s *Service) Briefing(ctx context.Context, playerID string) (api.Briefing, 
 			if m, merr := s.content.InternalModule(ctx, run.ModuleSlug); merr == nil {
 				for _, b := range m.Briefings {
 					if b.RoleID == row.Role {
-						return briefingFromModule(b), nil
+						released := scenarioStory.ParseCursor(run.StoryCursor).Whispers[row.Role]
+						return briefingFromModule(b, released), nil
 					}
 				}
 			}
@@ -149,14 +152,15 @@ func (s *Service) Briefing(ctx context.Context, playerID string) (api.Briefing, 
 	return api.Briefing{Title: role.Title, Body: body}, nil
 }
 
-func briefingFromModule(b module.Briefing) api.Briefing {
+// briefingFromModule projects a module briefing with the whispers released so far.
+func briefingFromModule(b module.Briefing, released []scenarioStory.Whisper) api.Briefing {
 	out := api.Briefing{Title: b.Title, Body: b.Body, RoleNotes: ptr.OrNil(b.RoleNotes)}
-	if len(b.Whispers) > 0 {
-		whispers := make([]api.NarratorLine, 0, len(b.Whispers))
-		for _, w := range b.Whispers {
+	if len(released) > 0 {
+		whispers := make([]api.NarratorLine, 0, len(released))
+		for _, w := range released {
 			whispers = append(whispers, api.NarratorLine{
-				Id: ids.New(), Speaker: api.NarratorLineSpeakerHonkbert, Text: w,
-				Tone: api.NarratorToneWarm, At: time.Now().UTC(),
+				Id: w.ID, Speaker: api.NarratorLineSpeakerHonkbert, Text: w.Text,
+				Tone: api.NarratorTone(w.Tone), At: w.At,
 			})
 		}
 		out.Whispers = &whispers

@@ -10,6 +10,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	contentfs "github.com/ben-coeppicus/goose-in-the-cluster/content"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/abilities"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/access"
 	apiserver "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/api"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/auth"
@@ -29,6 +30,7 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/session"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/staging"
 	storyfeature "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/story"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/trail"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/config"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store"
@@ -60,6 +62,8 @@ type services struct {
 	story      *storyfeature.Service
 	objectives *objectives.Service
 	access     *access.Service
+	abilities  *abilities.Service
+	trail      *trail.Trail
 }
 
 // wire constructs every feature service on top of the store, bus and
@@ -76,12 +80,14 @@ func wire(ctx context.Context, st *store.Store, bus *events.Bus, cfg *config.Con
 	s.staging = staging.New(k8s, st, bus, s.content)
 	s.scoring = scoring.New(st, bus)
 	s.chaos = chaosengine.New(k8s, st, bus, s.content.InternalChaosPack)
-	s.director = scenariostory.New(st, bus)
+	s.director = scenariostory.New(st, bus).WithPacks(s.content.InternalChaosPack).WithDefeater(s.chaos.Defeat)
 	s.verifier = verifier.New(k8s, st, bus, s.scoring)
 	s.runs = runs.New(st, bus, s.content, s.scoring, s.staging, s.session, s.cluster, s.chaos, s.director)
 	s.metrics = metrics.New(st, bus, collectorFor(cfg), os.Getenv("GOOSE_COLLECTOR_KEY"))
 	s.extensions = extensions.New(s.content)
-	s.gathering = gathering.New(st, bus)
+	s.gathering = gathering.New(st, bus, gathering.WithScorer(s.scoring))
+	s.trail = trail.New(st, bus, s.scoring, s.gathering)
+	s.runs.WithTrail(s.trail)
 	s.dashboards = dashboards.New(st, s.session, s.flocks, s.cluster, s.scoring)
 	s.campaigns = campaigns.New(st, bus, s.content, s.runs)
 	s.learning = learning.New(st, bus, s.content)
@@ -92,6 +98,13 @@ func wire(ctx context.Context, st *store.Store, bus *events.Bus, cfg *config.Con
 		return nil, fmt.Errorf("create kube client: %w", err)
 	}
 	s.access = access.New(kubeClient, restCfg, s.cluster, bus)
+	s.abilities = abilities.New(st, bus, s.content,
+		abilities.WithChaos(s.chaos), abilities.WithClient(k8s), abilities.WithVitals(s.cluster),
+		abilities.WithHonk(s.gathering.CallHonk),
+		abilities.WithEndgame(func(ctx context.Context, runID string) (string, error) {
+			_, saboteur, err := s.runs.ResolveEndgame(ctx, runID)
+			return saboteur, err
+		}))
 
 	if err := s.content.LoadOfficial(ctx, contentfs.Official); err != nil {
 		return nil, fmt.Errorf("load official content: %w", err)
@@ -106,7 +119,7 @@ func (s *services) apiDeps(st *store.Store, bus *events.Bus, cfg *config.Config)
 		Flocks: s.flocks, Content: s.content, Cluster: s.cluster, Staging: s.staging,
 		Runs: s.runs, Scoring: s.scoring, Metrics: s.metrics, Extensions: s.extensions,
 		Gathering: s.gathering, Dashboards: s.dashboards, Story: s.story, Objectives: s.objectives,
-		Campaigns: s.campaigns, Learning: s.learning, Access: s.access,
+		Campaigns: s.campaigns, Learning: s.learning, Access: s.access, Abilities: s.abilities,
 		OperatorURL: "http://localhost" + cfg.Server.Addr,
 	}
 }

@@ -59,7 +59,12 @@ func (s *Service) SubmitQuiz(ctx context.Context, runID, playerID string, req ap
 	correct := 0
 	concepts := []string{}
 	seen := map[string]bool{}
+	answered := map[string]bool{}
 	for _, a := range req.Answers {
+		if answered[a.QuestionId] { // a question counts once — no inflating by repeats
+			continue
+		}
+		answered[a.QuestionId] = true
 		if want, ok := correctOption[a.QuestionId]; ok && a.OptionId == want {
 			correct++
 			if c := concept[a.QuestionId]; c != "" && !seen[c] {
@@ -82,6 +87,7 @@ func (s *Service) SubmitQuiz(ctx context.Context, runID, playerID string, req ap
 		return api.QuizResult{}, apperr.Wrap(err)
 	}
 	s.awardConceptBadges(ctx, runID, playerID, concepts)
+	_, _ = s.AwardVerifiedPlayBadges(ctx, runID) // retake-safe: ensures verified-play badges exist
 	_, _ = s.bus.Publish(ctx, events.Input{
 		Type: "quiz.completed", RunID: runID, Actor: playerID,
 		Payload: map[string]any{"phase": req.Phase, "score": score, "correct": correct, "total": total},

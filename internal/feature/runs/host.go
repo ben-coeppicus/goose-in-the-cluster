@@ -8,7 +8,6 @@ import (
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 )
@@ -155,26 +154,14 @@ func (s *Service) DeleteMessage(ctx context.Context, runID, messageID string) er
 	return apperr.Wrap(s.st.Q.TombstoneMessage(ctx, messageID))
 }
 
-// RevealSaboteur triggers the timed reveal (host, FR-27): the hidden goose is
-// unmasked and the endgame scoring weighs damage vs evidence vs suspicion.
+// RevealSaboteur triggers the reveal now (host, FR-27): the endgame mix of
+// accusation vote, objective race and reveal scoring resolves immediately and
+// the hidden goose is unmasked to the table. The engine also resolves it
+// automatically when the run reaches its reckoning.
 func (s *Service) RevealSaboteur(ctx context.Context, runID string) error {
-	if _, err := s.st.Q.GetRun(ctx, runID); err != nil {
-		return apperr.NotFound("run-not-found", "no such run")
+	_, saboteur, err := s.ResolveEndgame(ctx, runID)
+	if err == nil && saboteur == "" {
+		return apperr.BadRequest(apperr.CodeInvalidRequest, "this run has no hidden saboteur")
 	}
-	objectives, err := s.st.Q.ListObjectivesByRun(ctx, runID)
-	if err != nil {
-		return apperr.Wrap(err)
-	}
-	for _, o := range objectives {
-		if o.Secret == 0 {
-			continue
-		}
-		// Reveal the secret objective to the table.
-		_, _ = s.bus.Publish(ctx, events.Input{
-			Type: "objective.verified", RunID: runID, Actor: "system",
-			Payload: api.ObjectiveVerifiedPayload{ObjectiveId: o.ID, Evidence: jsonx.Strings(o.Evidence)},
-		})
-	}
-	_, _ = s.story.Narrate(ctx, runID, "honkbert", "The hidden goose is revealed. The flock weighs what happened.", "dry")
-	return nil
+	return err
 }

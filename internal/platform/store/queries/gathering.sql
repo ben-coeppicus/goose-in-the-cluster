@@ -23,6 +23,12 @@ INSERT INTO flags (id, kind, flock_id, player_id, trail_seq, detail, at)
 VALUES (?, ?, ?, ?, ?, ?, ?)
 RETURNING *;
 
+-- name: GetFlag :one
+SELECT * FROM flags WHERE id = ?;
+
+-- name: ListFlagsByFlock :many
+SELECT * FROM flags WHERE flock_id = ? ORDER BY at DESC, id DESC;
+
 -- name: ListFlags :many
 SELECT * FROM flags ORDER BY at DESC, id DESC;
 

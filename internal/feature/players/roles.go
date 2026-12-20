@@ -4,6 +4,7 @@ import (
 	"context"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/abilities"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
 
@@ -113,23 +114,10 @@ func (s *Service) ListAbilities(ctx context.Context, playerID string) ([]api.Abi
 	return out, nil
 }
 
-// GrantAbilitiesForRole grants the role's abilities to a player.
+// GrantAbilitiesForRole grants the role's abilities to a player, withdrawing
+// the previous role's (FR-68).
 func (s *Service) GrantAbilitiesForRole(ctx context.Context, playerID, roleID string) {
-	role, err := s.content.InternalRole(ctx, roleID)
-	if err != nil {
-		return
-	}
-	for _, a := range role.Abilities {
-		var uses *int64
-		if a.Uses > 0 {
-			u := int64(a.Uses)
-			uses = &u
-		}
-		_ = s.st.Q.GrantAbility(ctx, storegen.GrantAbilityParams{
-			PlayerID: playerID, AbilityID: a.ID, Kind: a.Kind, Name: a.Name,
-			Description: a.Description, UsesLeft: uses,
-		})
-	}
+	_ = abilities.GrantForRole(ctx, s.st, s.content, playerID, roleID)
 }
 
 func (s *Service) roleAbilities(ctx context.Context, roleID string) []api.RoleAbility {

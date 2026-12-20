@@ -243,9 +243,34 @@ Flag:
       type: integer
     detail:
       type: string
+    ruling:
+      type: string
+      description: Host adjudication (rule 6); absent while the flag is unreviewed.
+      enum:
+        - accident
+        - grief
+    rulingNote:
+      type: string
     at:
       type: string
       format: date-time
+
+FlagRulingRequest:
+  type: object
+  description: |
+    Host adjudication of an interference flag. An accident (a cascading side
+    effect of an honest fix) is never penalized; grief draws a teamwork penalty
+    and, when repeated, shifts the session toward race rules.
+  required:
+    - ruling
+  properties:
+    ruling:
+      type: string
+      enum:
+        - accident
+        - grief
+    note:
+      type: string
 
 FlagList:
   type: object

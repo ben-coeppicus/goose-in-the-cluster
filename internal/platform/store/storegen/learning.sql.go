@@ -669,6 +669,15 @@ func (q *Queries) ResolveRoleRequest(ctx context.Context, arg ResolveRoleRequest
 	return err
 }
 
+const revokeAbilityGrants = `-- name: RevokeAbilityGrants :exec
+DELETE FROM ability_grants WHERE player_id = ?
+`
+
+func (q *Queries) RevokeAbilityGrants(ctx context.Context, playerID string) error {
+	_, err := q.db.ExecContext(ctx, revokeAbilityGrants, playerID)
+	return err
+}
+
 const upsertPersonalBest = `-- name: UpsertPersonalBest :exec
 INSERT INTO personal_bests (player_id, module_slug, score, achieved_at, run_id)
 VALUES (?, ?, ?, ?, ?)

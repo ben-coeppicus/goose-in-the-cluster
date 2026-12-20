@@ -8,8 +8,6 @@ import (
 	"context"
 	"time"
 
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
-
 	"github.com/go-logr/logr"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
@@ -24,7 +22,6 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/scenario/story"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/scenario/verifier"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
-	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
 
 // Engine is the goose-master tick loop. It implements manager.Runnable.
@@ -38,6 +35,7 @@ type Engine struct {
 	story    *story.Director
 	scoring  *scoring.Service
 	cluster  *cluster.Service
+	badges   BadgeAwarder
 	interval time.Duration
 	log      logr.Logger
 }
@@ -98,6 +96,9 @@ func (e *Engine) tick(ctx context.Context) error {
 		}
 		e.syncMood(ctx, run)
 		e.transition(ctx, run, m, res)
+		if _, err := e.runs.SyncTrail(ctx, run.ID); err != nil {
+			e.log.V(1).Info("trail sync", "run", run.ID, "err", err.Error())
+		}
 	}
 	return nil
 }
@@ -135,97 +136,11 @@ func (e *Engine) syncMood(ctx context.Context, run storegen.Run) {
 	}
 }
 
-// transition advances the run arc: brief→adventure→reckoning→debrief.
-func (e *Engine) transition(ctx context.Context, run storegen.Run, m module.Module, res verifier.Result) {
-	switch api.RunPhase(run.Phase) {
-	case api.RunPhaseBrief:
-		// Once the brief beat has landed, open the adventure.
-		if run.CurrentBeatID != nil {
-			e.advance(ctx, run.ID, api.RunPhaseAdventure)
-		}
-	case api.RunPhaseAdventure:
-		if res.AllVerified || e.timeBudgetElapsed(run, m) {
-			e.advance(ctx, run.ID, api.RunPhaseReckoning)
-		}
-	case api.RunPhaseReckoning:
-		e.finalize(ctx, run, m)
-		e.advance(ctx, run.ID, api.RunPhaseDebrief)
-		_, _ = e.bus.Publish(ctx, events.Input{
-			Type: "debrief.ready", RunID: run.ID, Actor: "system",
-			Payload: api.DebriefReadyPayload{RunId: run.ID},
-		})
-	}
+// BadgeAwarder grants verified-play badges for a finished run (FR-51). The
+// learning service satisfies it; an interface keeps the engine decoupled.
+type BadgeAwarder interface {
+	AwardVerifiedPlayBadges(ctx context.Context, runID string) (int, error)
 }
 
-func (e *Engine) advance(ctx context.Context, runID string, phase api.RunPhase) {
-	_ = e.st.Q.SetRunPhase(ctx, storegen.SetRunPhaseParams{Phase: string(phase), ID: runID})
-	_, _ = e.bus.Publish(ctx, events.Input{
-		Type: "run.phase", RunID: runID, Actor: "system",
-		Payload: api.RunPhasePayload{RunId: runID, Phase: phase},
-	})
-}
-
-func (e *Engine) timeBudgetElapsed(run storegen.Run, m module.Module) bool {
-	budget := m.DifficultyKnobs.TimePressure
-	if budget <= 0 {
-		return false
-	}
-	// TimePressure maps to a minutes budget (higher pressure = shorter).
-	minutes := 120 - budget
-	if minutes < 15 {
-		minutes = 15
-	}
-	started := timex.Parse(run.StartedAt)
-	return time.Now().UTC().Sub(started) >= time.Duration(minutes)*time.Minute
-}
-
-// finalize awards badges for verified concepts and records personal bests.
-func (e *Engine) finalize(ctx context.Context, run storegen.Run, _ module.Module) {
-	objectives, _ := e.st.Q.ListObjectivesByRun(ctx, run.ID)
-	players, _ := e.st.Q.ListRunPlayers(ctx, run.ID)
-	now := time.Now().UTC().Format(time.RFC3339)
-	for _, o := range objectives {
-		if o.State != string(api.ObjectiveStateVerified) {
-			continue
-		}
-		for _, concept := range jsonx.Strings(o.Concepts) {
-			for _, rp := range players {
-				_ = e.st.Q.AwardBadge(ctx, storegen.AwardBadgeParams{
-					PlayerID: rp.PlayerID, BadgeID: concept, AwardedAt: now, RunID: &run.ID, Evidence: "[]",
-				})
-			}
-		}
-	}
-	// Personal best from the flock score.
-	if sb, err := e.scoring.Scoreboard(ctx, run.ID, e.runs.Weights(ctx, run)); err == nil {
-		for _, ps := range sb.Players {
-			_ = e.st.Q.UpsertPersonalBest(ctx, storegen.UpsertPersonalBestParams{
-				PlayerID: ps.PlayerId, ModuleSlug: run.ModuleSlug, Score: float64(ps.Total),
-				AchievedAt: now, RunID: &run.ID,
-			})
-			_ = e.st.Q.AddCareerPoints(ctx, storegen.AddCareerPointsParams{
-				CareerPoints: int64(ps.Total / 10), GooseRank: rankForPoints(int(ps.Total)), ID: ps.PlayerId,
-			})
-		}
-	}
-	_ = e.st.Q.SetRunDebriefAvailable(ctx, storegen.SetRunDebriefAvailableParams{DebriefAvailable: 1, ID: run.ID})
-}
-
-func rankForPoints(total int) string {
-	switch {
-	case total >= 90:
-		return "chief-goose"
-	case total >= 75:
-		return "principal-goose"
-	case total >= 60:
-		return "staff-goose"
-	case total >= 45:
-		return "senior-goose"
-	case total >= 25:
-		return "goose"
-	case total >= 10:
-		return "gosling"
-	default:
-		return "intern-goose"
-	}
-}
+// WithBadges sets the badge awarder used when a run finishes.
+func (e *Engine) WithBadges(b BadgeAwarder) *Engine { e.badges = b; return e }

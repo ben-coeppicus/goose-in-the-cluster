@@ -75,27 +75,11 @@ func (s *Service) Trail(ctx context.Context, runID string, offset, limit int, p 
 	return api.Trail{RunId: runID, Items: items, NextCursor: httpx.SeqCursor(offset, len(rows), limit)}, nil
 }
 
-// Unmask deduces a hidden actor; a correct unmask scores (FR-28).
+// Unmask deduces a hidden actor; a correct unmask scores (FR-28). The rules
+// live in the trail package; the investigator is the calling player.
 func (s *Service) Unmask(ctx context.Context, runID string, seq int, req api.UnmaskRequest) (api.UnmaskResult, error) {
-	r, err := s.st.Q.GetTrailEntry(ctx, storegen.GetTrailEntryParams{RunID: runID, Seq: int64(seq)})
-	if err != nil {
-		return api.UnmaskResult{}, apperr.NotFound("trail-not-found", "no such trail entry")
+	if _, err := s.st.Q.GetRun(ctx, runID); err != nil {
+		return api.UnmaskResult{}, apperr.NotFound("run-not-found", "no such run")
 	}
-	correct := r.ActorPlayerID != nil && *r.ActorPlayerID == req.SuspectPlayerId
-	if correct {
-		_ = s.st.Q.UnmaskTrailEntry(ctx, storegen.UnmaskTrailEntryParams{RunID: runID, Seq: int64(seq)})
-		r.Attribution = "unmasked"
-	}
-	entry := api.TrailEntry{
-		Seq: int(r.Seq), Time: timex.Parse(r.Time), Action: r.Action,
-		Attribution: api.TrailAttribution(r.Attribution), ResourceRef: ptr.OrNil(r.ResourceRef),
-		ActorFlockId: r.ActorFlockID, ActorPlayerId: r.ActorPlayerID,
-	}
-	res := api.UnmaskResult{Correct: correct, Entry: entry}
-	if correct {
-		pts := float32(5)
-		res.PointsAwarded = &pts
-		_ = s.scoring.RecordDelta(ctx, runID, req.SuspectPlayerId, api.ScoringDimensionLearning, 2)
-	}
-	return res, nil
+	return s.trail.Unmask(ctx, runID, seq, httpx.GetPrincipal(ctx).PlayerID, req)
 }
