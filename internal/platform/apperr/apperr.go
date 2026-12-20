@@ -3,6 +3,8 @@
 // on every non-2xx response (api.md conventions).
 package apperr
 
+import "log/slog"
+
 import "fmt"
 
 // FieldDetail is a field-level validation detail.
@@ -51,6 +53,9 @@ func Wrap(err error) error {
 	if e, ok := err.(*Error); ok {
 		return e
 	}
+	// The client gets a generic 500; the operator log gets the real cause,
+	// otherwise a cluster-side failure is undiagnosable.
+	slog.Error("unhandled error", "err", err.Error())
 	return Internal("an internal error occurred")
 }
 
