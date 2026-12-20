@@ -16,7 +16,8 @@ import (
 )
 
 // applyEffect interprets the incident effect against the real cluster.
-func (e *Engine) applyEffect(ctx context.Context, eff pkgchaos.Effect) (string, error) {
+func (e *Engine) applyEffect(ctx context.Context, in pkgchaos.Incident) (string, error) {
+	eff := in.Effect
 	p := eff.Params
 	ns, name := p["namespace"], p["name"]
 	target := fmt.Sprintf("%s/%s/%s", ns, effKindResource(eff.Kind), name)
@@ -73,10 +74,10 @@ func (e *Engine) applyEffect(ctx context.Context, eff pkgchaos.Effect) (string, 
 			"apiGroups": []any{"*"}, "resources": []any{"*"}, "verbs": []any{"*"},
 		}}, "rules")
 		return target, e.client.Update(ctx, obj)
-	case "falseLog", "dnsTrouble":
-		// Misinformation/infra: recorded as an alert; the narrative layer carries
-		// the false clue. No destructive cluster mutation.
-		return target, nil
+	case "falseLog":
+		return target, e.plantFalseLog(ctx, in)
+	case "dnsTrouble":
+		return target, e.plantDNSTrouble(ctx, in)
 	default:
 		return target, nil
 	}
@@ -94,6 +95,8 @@ func effKindResource(kind string) string {
 		return "Secret"
 	case "overpermissiveRBAC":
 		return "Role"
+	case "falseLog", "dnsTrouble":
+		return "Deployment" // the workload the clue or outage points at
 	default:
 		return "Resource"
 	}

@@ -30,6 +30,7 @@ type Beat struct {
 	Body       string
 	RevealedAt *string
 	Choices    string
+	Ref        string
 }
 
 type CampaignState struct {
@@ -405,6 +406,8 @@ type Run struct {
 	ChaosPacks       string
 	StoryCursor      string
 	DebriefAvailable int64
+	PausedAt         *string
+	PausedSeconds    int64
 }
 
 type RunPlayer struct {

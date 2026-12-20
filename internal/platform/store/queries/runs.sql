@@ -67,3 +67,6 @@ SELECT * FROM run_players WHERE run_id = ?;
 
 -- name: IncrementHintsUsed :exec
 UPDATE run_players SET hints_used = hints_used + 1 WHERE run_id = ? AND player_id = ?;
+
+-- name: SetRunPauseClock :exec
+UPDATE runs SET paused = ?, paused_at = ?, paused_seconds = ? WHERE id = ?;

@@ -394,7 +394,7 @@ Parallelizable with M6–M8.
 - [x] Full-contact races: interference scoring + investigable trail unmasking (FR-28).
 - [x] Hidden-saboteur endgame mix: accusation vote, objective race, timed reveal + scoring (FR-27).
 - [x] The Audit: audit result computed from the cluster's security posture.
-- [ ] Capstone (partial: snapshot resume restores only the current beat; see M9 notes): 4-day mechanics, cliffhangers, snapshot/resume, narrative scars restaged, adaptive difficulty, all frames across days (FR-107).
+- [x] Capstone: 4-day mechanics, cliffhangers, snapshot/resume, narrative scars restaged, adaptive difficulty, all frames across days (FR-107).
 - [x] Solo auto-scaling depth: fewer parallel tasks, same story/verbs/ending quality (FR-25).
 - [x] Adaptive personal objectives for mixed-level tables (FR-24).
 - [x] Role abilities: interventions & tool shortcuts have real effects (FR-68).

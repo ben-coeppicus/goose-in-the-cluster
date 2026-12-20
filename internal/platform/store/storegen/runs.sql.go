@@ -32,7 +32,7 @@ INSERT INTO runs (
     chapter_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs,
     story_cursor
 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-RETURNING id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available
+RETURNING id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available, paused_at, paused_seconds
 `
 
 type CreateRunParams struct {
@@ -107,12 +107,14 @@ func (q *Queries) CreateRun(ctx context.Context, arg CreateRunParams) (Run, erro
 		&i.ChaosPacks,
 		&i.StoryCursor,
 		&i.DebriefAvailable,
+		&i.PausedAt,
+		&i.PausedSeconds,
 	)
 	return i, err
 }
 
 const getActiveRun = `-- name: GetActiveRun :one
-SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available FROM runs
+SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available, paused_at, paused_seconds FROM runs
 WHERE phase != 'ended'
 ORDER BY started_at DESC LIMIT 1
 `
@@ -145,12 +147,14 @@ func (q *Queries) GetActiveRun(ctx context.Context) (Run, error) {
 		&i.ChaosPacks,
 		&i.StoryCursor,
 		&i.DebriefAvailable,
+		&i.PausedAt,
+		&i.PausedSeconds,
 	)
 	return i, err
 }
 
 const getActiveRunByFlock = `-- name: GetActiveRunByFlock :one
-SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available FROM runs
+SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available, paused_at, paused_seconds FROM runs
 WHERE flock_id = ? AND phase != 'ended'
 ORDER BY started_at DESC LIMIT 1
 `
@@ -183,12 +187,14 @@ func (q *Queries) GetActiveRunByFlock(ctx context.Context, flockID string) (Run,
 		&i.ChaosPacks,
 		&i.StoryCursor,
 		&i.DebriefAvailable,
+		&i.PausedAt,
+		&i.PausedSeconds,
 	)
 	return i, err
 }
 
 const getRun = `-- name: GetRun :one
-SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available FROM runs WHERE id = ?
+SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available, paused_at, paused_seconds FROM runs WHERE id = ?
 `
 
 func (q *Queries) GetRun(ctx context.Context, id string) (Run, error) {
@@ -219,6 +225,8 @@ func (q *Queries) GetRun(ctx context.Context, id string) (Run, error) {
 		&i.ChaosPacks,
 		&i.StoryCursor,
 		&i.DebriefAvailable,
+		&i.PausedAt,
+		&i.PausedSeconds,
 	)
 	return i, err
 }
@@ -238,7 +246,7 @@ func (q *Queries) IncrementHintsUsed(ctx context.Context, arg IncrementHintsUsed
 }
 
 const listLiveRuns = `-- name: ListLiveRuns :many
-SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available FROM runs
+SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available, paused_at, paused_seconds FROM runs
 WHERE phase IN ('brief', 'adventure', 'reckoning')
 ORDER BY started_at DESC, id DESC
 `
@@ -277,6 +285,8 @@ func (q *Queries) ListLiveRuns(ctx context.Context) ([]Run, error) {
 			&i.ChaosPacks,
 			&i.StoryCursor,
 			&i.DebriefAvailable,
+			&i.PausedAt,
+			&i.PausedSeconds,
 		); err != nil {
 			return nil, err
 		}
@@ -324,7 +334,7 @@ func (q *Queries) ListRunPlayers(ctx context.Context, runID string) ([]RunPlayer
 }
 
 const listRuns = `-- name: ListRuns :many
-SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available FROM runs ORDER BY started_at DESC, id DESC
+SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available, paused_at, paused_seconds FROM runs ORDER BY started_at DESC, id DESC
 `
 
 func (q *Queries) ListRuns(ctx context.Context) ([]Run, error) {
@@ -361,6 +371,8 @@ func (q *Queries) ListRuns(ctx context.Context) ([]Run, error) {
 			&i.ChaosPacks,
 			&i.StoryCursor,
 			&i.DebriefAvailable,
+			&i.PausedAt,
+			&i.PausedSeconds,
 		); err != nil {
 			return nil, err
 		}
@@ -376,7 +388,7 @@ func (q *Queries) ListRuns(ctx context.Context) ([]Run, error) {
 }
 
 const listRunsByFlock = `-- name: ListRunsByFlock :many
-SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available FROM runs WHERE flock_id = ? ORDER BY started_at DESC, id DESC
+SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available, paused_at, paused_seconds FROM runs WHERE flock_id = ? ORDER BY started_at DESC, id DESC
 `
 
 func (q *Queries) ListRunsByFlock(ctx context.Context, flockID string) ([]Run, error) {
@@ -413,6 +425,8 @@ func (q *Queries) ListRunsByFlock(ctx context.Context, flockID string) ([]Run, e
 			&i.ChaosPacks,
 			&i.StoryCursor,
 			&i.DebriefAvailable,
+			&i.PausedAt,
+			&i.PausedSeconds,
 		); err != nil {
 			return nil, err
 		}
@@ -428,7 +442,7 @@ func (q *Queries) ListRunsByFlock(ctx context.Context, flockID string) ([]Run, e
 }
 
 const listRunsByPhase = `-- name: ListRunsByPhase :many
-SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available FROM runs WHERE phase = ? ORDER BY started_at DESC, id DESC
+SELECT id, flock_id, module_slug, module_title, frame, phase, day_index, started_at, ended_at, paused, solo, settings, chaos, director_state, campaign_slug, chapter_id, current_beat_id, narrator_mood, scoring_variant, skin, modifiers, chaos_packs, story_cursor, debrief_available, paused_at, paused_seconds FROM runs WHERE phase = ? ORDER BY started_at DESC, id DESC
 `
 
 func (q *Queries) ListRunsByPhase(ctx context.Context, phase string) ([]Run, error) {
@@ -465,6 +479,8 @@ func (q *Queries) ListRunsByPhase(ctx context.Context, phase string) ([]Run, err
 			&i.ChaosPacks,
 			&i.StoryCursor,
 			&i.DebriefAvailable,
+			&i.PausedAt,
+			&i.PausedSeconds,
 		); err != nil {
 			return nil, err
 		}
@@ -548,6 +564,27 @@ type SetRunNarratorMoodParams struct {
 
 func (q *Queries) SetRunNarratorMood(ctx context.Context, arg SetRunNarratorMoodParams) error {
 	_, err := q.db.ExecContext(ctx, setRunNarratorMood, arg.NarratorMood, arg.ID)
+	return err
+}
+
+const setRunPauseClock = `-- name: SetRunPauseClock :exec
+UPDATE runs SET paused = ?, paused_at = ?, paused_seconds = ? WHERE id = ?
+`
+
+type SetRunPauseClockParams struct {
+	Paused        int64
+	PausedAt      *string
+	PausedSeconds int64
+	ID            string
+}
+
+func (q *Queries) SetRunPauseClock(ctx context.Context, arg SetRunPauseClockParams) error {
+	_, err := q.db.ExecContext(ctx, setRunPauseClock,
+		arg.Paused,
+		arg.PausedAt,
+		arg.PausedSeconds,
+		arg.ID,
+	)
 	return err
 }
 

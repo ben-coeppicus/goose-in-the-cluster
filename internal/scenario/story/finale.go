@@ -117,14 +117,16 @@ func (d *Director) playFinale(ctx context.Context, run *runView, m module.Module
 // authored aftermath it summarizes the counterplay from real state.
 func (d *Director) playAftermath(ctx context.Context, run *runView, m module.Module) error {
 	authored := beatWith(m, TriggerAftermath)
-	var pending []module.Beat
+	var pending []storegen.Beat
+	pendingBeats := map[string]module.Beat{}
 	for _, b := range authored {
-		if row, err := d.st.Q.GetBeat(ctx, b.ID); err == nil && row.RevealedAt == nil {
-			pending = append(pending, b)
+		if row, err := d.beatByRef(ctx, run.row.ID, b.ID); err == nil && row.RevealedAt == nil {
+			pending = append(pending, row)
+			pendingBeats[row.ID] = b
 		}
 	}
 	if len(pending) > 0 {
-		if err := d.RevealBeat(ctx, run.row.ID, pending[0].ID, pending[0]); err != nil {
+		if err := d.RevealBeat(ctx, run.row.ID, pending[0].ID, pendingBeats[pending[0].ID]); err != nil {
 			return err
 		}
 		if len(pending) > 1 {
@@ -152,9 +154,18 @@ func (d *Director) playAftermath(ctx context.Context, run *runView, m module.Mod
 
 // revealIfPending reveals a beat unless it already was.
 func (d *Director) revealIfPending(ctx context.Context, runID string, b module.Beat) error {
-	row, err := d.st.Q.GetBeat(ctx, b.ID)
+	row, err := d.beatByRef(ctx, runID, b.ID)
 	if err == nil && row.RevealedAt != nil {
 		return nil
 	}
-	return d.RevealBeat(ctx, runID, b.ID, b)
+	id := b.ID
+	if err == nil {
+		id = row.ID
+	}
+	return d.RevealBeat(ctx, runID, id, b)
+}
+
+// beatByRef finds a run's beat by its authored id.
+func (d *Director) beatByRef(ctx context.Context, runID, ref string) (storegen.Beat, error) {
+	return d.st.Q.GetBeatByRef(ctx, storegen.GetBeatByRefParams{RunID: runID, Ref: ref, ID: ref})
 }

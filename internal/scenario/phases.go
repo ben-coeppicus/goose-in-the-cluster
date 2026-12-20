@@ -6,7 +6,6 @@ import (
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/scenario/verifier"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
@@ -42,6 +41,8 @@ func (e *Engine) advance(ctx context.Context, runID string, phase api.RunPhase) 
 	})
 }
 
+// timeBudgetElapsed reports whether the module's time-pressure budget is
+// spent, counting only played time (paused time is excluded).
 func (e *Engine) timeBudgetElapsed(run storegen.Run, m module.Module) bool {
 	budget := m.DifficultyKnobs.TimePressure
 	if budget <= 0 {
@@ -52,6 +53,5 @@ func (e *Engine) timeBudgetElapsed(run storegen.Run, m module.Module) bool {
 	if minutes < 15 {
 		minutes = 15
 	}
-	started := timex.Parse(run.StartedAt)
-	return time.Now().UTC().Sub(started) >= time.Duration(minutes)*time.Minute
+	return activeElapsed(run, time.Now().UTC()) >= time.Duration(minutes)*time.Minute
 }

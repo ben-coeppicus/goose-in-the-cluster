@@ -10,6 +10,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/access"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
 	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
@@ -29,6 +30,13 @@ func (s *Service) applyModule(ctx context.Context, m module.Module, namespaces [
 	for roleID, ref := range m.Staging.RBAC {
 		if err := s.applyRBAC(ctx, roleID, ref, namespaces); err != nil {
 			return fmt.Errorf("stage rbac for %s: %w", roleID, err)
+		}
+	}
+	for _, rc := range m.Staging.RoleClues {
+		if err := access.ApplyRoleClue(ctx, s.client, access.RoleClue{
+			Name: rc.ID, Namespace: rc.Namespace, RoleID: rc.Role, Data: rc.Data, ManagedBy: "game",
+		}); err != nil {
+			return fmt.Errorf("stage role clue %s: %w", rc.ID, err)
 		}
 	}
 	return nil

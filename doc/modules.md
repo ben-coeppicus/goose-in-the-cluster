@@ -94,6 +94,13 @@ declaration weighed against the evidence.
 
 Each role gets a private briefing in goose-player; some clues are role-only.
 
+Role-only cluster clues (FR-69) are declared in a module's `staging.roleClues`
+(`id`, `role`, `namespace`, `data`). Each is staged as a Secret in a play-area
+namespace plus a per-role `Role`/`RoleBinding` granting `get` on that one
+Secret (`resourceNames`) to the role's group; the generic role templates are
+unchanged. A Secret is used because every role can already read ConfigMaps.
+A chaos `falseLog` incident with a `role` param plants the same kind of clue.
+
 ### Chaos & the adaptive narrator
 
 Honkifer works on a **chaos budget** with **escalation tiers**: the longer

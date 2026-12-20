@@ -12,19 +12,37 @@ import (
 )
 
 // Pause freezes the story clock and chaos; the cluster keeps running (host).
+// The pause start is recorded so time budgets can exclude paused time.
 func (s *Service) Pause(ctx context.Context, runID string) error {
-	if _, err := s.st.Q.GetRun(ctx, runID); err != nil {
+	row, err := s.st.Q.GetRun(ctx, runID)
+	if err != nil {
 		return apperr.NotFound("run-not-found", "no such run")
 	}
-	return apperr.Wrap(s.st.Q.SetRunPaused(ctx, storegen.SetRunPausedParams{Paused: 1, ID: runID}))
+	if row.Paused != 0 {
+		return nil
+	}
+	return apperr.Wrap(s.st.Q.SetRunPauseClock(ctx, storegen.SetRunPauseClockParams{
+		Paused: 1, PausedAt: timex.Ptr(time.Now()), PausedSeconds: row.PausedSeconds, ID: runID,
+	}))
 }
 
-// Resume resumes a paused run (host).
+// Resume resumes a paused run (host), folding the pause into the run's
+// accumulated paused seconds.
 func (s *Service) Resume(ctx context.Context, runID string) error {
-	if _, err := s.st.Q.GetRun(ctx, runID); err != nil {
+	row, err := s.st.Q.GetRun(ctx, runID)
+	if err != nil {
 		return apperr.NotFound("run-not-found", "no such run")
 	}
-	return apperr.Wrap(s.st.Q.SetRunPaused(ctx, storegen.SetRunPausedParams{Paused: 0, ID: runID}))
+	if row.Paused == 0 {
+		return nil
+	}
+	total := row.PausedSeconds
+	if row.PausedAt != nil {
+		total += int64(time.Since(timex.Parse(*row.PausedAt)).Seconds())
+	}
+	return apperr.Wrap(s.st.Q.SetRunPauseClock(ctx, storegen.SetRunPauseClockParams{
+		Paused: 0, PausedAt: nil, PausedSeconds: total, ID: runID,
+	}))
 }
 
 // Advance skips a beat or jumps phase (host, FR-49).

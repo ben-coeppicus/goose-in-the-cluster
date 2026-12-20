@@ -79,9 +79,44 @@ func (e *Engine) Defeat(ctx context.Context, runID, finaleBeatID string) error {
 	return nil
 }
 
-// ContainAlert marks an incident contained (player counterplay).
+// ContainAlert marks an incident contained (player counterplay) and undoes
+// any reversible cluster artifact the incident planted (a false log, a DNS
+// policy).
 func (e *Engine) ContainAlert(ctx context.Context, alertID string) error {
+	if alert, err := e.st.Q.GetChaosAlert(ctx, alertID); err == nil {
+		if err := e.undoAlert(ctx, alert); err != nil {
+			return apperr.Wrap(err)
+		}
+	}
 	return apperr.Wrap(e.st.Q.ContainChaosAlert(ctx, storegen.ContainChaosAlertParams{
 		ContainedAt: timex.Ptr(time.Now()), ID: alertID,
 	}))
+}
+
+// Cleanup removes every artifact the run's incidents planted. It is best
+// effort and idempotent; the engine calls it when the run settles.
+func (e *Engine) Cleanup(ctx context.Context, runID string) error {
+	alerts, err := e.st.Q.ListChaosAlerts(ctx, runID)
+	if err != nil {
+		return apperr.Wrap(err)
+	}
+	var firstErr error
+	for _, a := range alerts {
+		if err := e.undoAlert(ctx, a); err != nil && firstErr == nil {
+			firstErr = err
+		}
+	}
+	return apperr.Wrap(firstErr)
+}
+
+func (e *Engine) undoAlert(ctx context.Context, a storegen.ChaosAlert) error {
+	run, err := e.st.Q.GetRun(ctx, a.RunID)
+	if err != nil {
+		return nil // the run is gone; nothing to undo against
+	}
+	in, ok := e.findIncident(ctx, run, a.IncidentID)
+	if !ok {
+		return nil
+	}
+	return e.undoPlanted(ctx, in)
 }

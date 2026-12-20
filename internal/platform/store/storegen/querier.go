@@ -72,6 +72,9 @@ type Querier interface {
 	GetActiveRunByFlock(ctx context.Context, flockID string) (Run, error)
 	GetBadge(ctx context.Context, slug string) (ContentBadge, error)
 	GetBeat(ctx context.Context, id string) (Beat, error)
+	// Resolves an authored (module) beat id within one run: the stored id is
+	// run-scoped when the plain id was already taken by another run.
+	GetBeatByRef(ctx context.Context, arg GetBeatByRefParams) (Beat, error)
 	GetCampaign(ctx context.Context, slug string) (ContentCampaign, error)
 	GetCampaignState(ctx context.Context, campaignSlug string) (CampaignState, error)
 	GetChaosAlert(ctx context.Context, id string) (ChaosAlert, error)
@@ -184,6 +187,7 @@ type Querier interface {
 	RotateJoinCode(ctx context.Context, arg RotateJoinCodeParams) error
 	SaveIdempotencyKey(ctx context.Context, arg SaveIdempotencyKeyParams) error
 	SaveMetricsBatch(ctx context.Context, arg SaveMetricsBatchParams) error
+	SetBeatRef(ctx context.Context, arg SetBeatRefParams) error
 	SetFlockActiveRun(ctx context.Context, arg SetFlockActiveRunParams) error
 	SetKV(ctx context.Context, arg SetKVParams) error
 	SetMetricsConsent(ctx context.Context, arg SetMetricsConsentParams) error
@@ -206,6 +210,7 @@ type Querier interface {
 	SetRunDebriefAvailable(ctx context.Context, arg SetRunDebriefAvailableParams) error
 	SetRunEnded(ctx context.Context, arg SetRunEndedParams) error
 	SetRunNarratorMood(ctx context.Context, arg SetRunNarratorMoodParams) error
+	SetRunPauseClock(ctx context.Context, arg SetRunPauseClockParams) error
 	SetRunPaused(ctx context.Context, arg SetRunPausedParams) error
 	SetRunPhase(ctx context.Context, arg SetRunPhaseParams) error
 	SetRunStoryCursor(ctx context.Context, arg SetRunStoryCursorParams) error

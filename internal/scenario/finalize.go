@@ -14,6 +14,11 @@ func (e *Engine) finalize(ctx context.Context, run storegen.Run, _ module.Module
 	if err := e.verifier.Settle(ctx, run.ID); err != nil {
 		e.log.V(1).Info("settle objectives", "run", run.ID, "err", err.Error())
 	}
+	if e.chaos != nil {
+		if err := e.chaos.Cleanup(ctx, run.ID); err != nil {
+			e.log.V(1).Info("chaos cleanup", "run", run.ID, "err", err.Error())
+		}
+	}
 	if e.badges != nil {
 		if _, err := e.badges.AwardVerifiedPlayBadges(ctx, run.ID); err != nil {
 			e.log.V(1).Info("award badges", "run", run.ID, "err", err.Error())

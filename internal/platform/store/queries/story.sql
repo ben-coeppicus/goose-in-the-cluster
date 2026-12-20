@@ -75,3 +75,11 @@ RETURNING *;
 
 -- name: ListVotes :many
 SELECT * FROM votes WHERE run_id = ? ORDER BY at;
+
+-- name: SetBeatRef :exec
+UPDATE beats SET ref = ? WHERE id = ?;
+
+-- name: GetBeatByRef :one
+-- Resolves an authored (module) beat id within one run: the stored id is
+-- run-scoped when the plain id was already taken by another run.
+SELECT * FROM beats WHERE run_id = ? AND (ref = ? OR id = ?) LIMIT 1;

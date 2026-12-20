@@ -4,6 +4,7 @@ import (
 	"context"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/gathering"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/dbx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
 
@@ -101,6 +102,9 @@ func (s *Service) Handoff(ctx context.Context, mentorshipID string, req api.Hand
 	}
 	s.bumpCareer(ctx, row.MentorID, rep, 1, 0, 5)
 	s.bumpCareer(ctx, row.LearnerID, 0, 0, 1, 2)
+	if cross {
+		s.recordMentoringAid(ctx, row)
+	}
 	updated, err := s.st.Q.GetMentorship(ctx, mentorshipID)
 	if err != nil {
 		return api.Mentorship{}, apperr.Wrap(err)
@@ -120,4 +124,17 @@ func (s *Service) EndMentorship(ctx context.Context, mentorshipID string) error 
 		return apperr.NotFound("mentorship-not-found", "no such mentorship")
 	}
 	return apperr.Wrap(s.st.Q.EndMentorship(ctx, mentorshipID))
+}
+
+// recordMentoringAid scores a cross-flock handoff toward the learner's flock
+// at gatherings (best-effort; scoring never blocks the handoff).
+func (s *Service) recordMentoringAid(ctx context.Context, m storegen.Mentorship) {
+	if s.aid == nil {
+		return
+	}
+	learner, err := s.st.Q.GetPlayer(ctx, m.LearnerID)
+	if err != nil || learner.FlockID == nil {
+		return
+	}
+	_, _ = s.aid.RecordAid(ctx, gathering.AidMentoring, m.MentorID, *learner.FlockID)
 }

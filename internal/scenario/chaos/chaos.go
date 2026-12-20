@@ -141,7 +141,7 @@ func (e *Engine) fire(ctx context.Context, runID string, in pkgchaos.Incident, d
 	if in.Cost > ds.Budget {
 		return apperr.Conflict("chaos-budget", "insufficient chaos budget")
 	}
-	target, err := e.applyEffect(ctx, in.Effect)
+	target, err := e.applyEffect(ctx, in)
 	if err != nil {
 		return err
 	}

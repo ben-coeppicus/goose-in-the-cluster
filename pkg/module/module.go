@@ -158,6 +158,18 @@ type Staging struct {
 	Namespaces []string           `yaml:"namespaces" json:"namespaces"`
 	Manifests  []Manifest         `yaml:"manifests,omitempty" json:"manifests,omitempty"`
 	RBAC       map[string]RBACRef `yaml:"rbac,omitempty" json:"rbac,omitempty"` // roleId -> template
+	// RoleClues are clues only one role can read from the cluster (FR-69).
+	// Each is staged as a Secret plus a Role granting `get` on just that
+	// Secret to the role's group; the generic role templates are unchanged.
+	RoleClues []RoleClue `yaml:"roleClues,omitempty" json:"roleClues,omitempty"`
+}
+
+// RoleClue declares a role-only cluster clue (FR-69).
+type RoleClue struct {
+	ID        string            `yaml:"id" json:"id"`               // names the Secret
+	Role      string            `yaml:"role" json:"role"`           // the only role that may read it
+	Namespace string            `yaml:"namespace" json:"namespace"` // a staged play-area namespace
+	Data      map[string]string `yaml:"data" json:"data"`           // the clue content
 }
 
 // Manifest is a Kubernetes object to stage, expressed as inline YAML/JSON.

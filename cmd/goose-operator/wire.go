@@ -90,8 +90,8 @@ func wire(ctx context.Context, st *store.Store, bus *events.Bus, cfg *config.Con
 	s.runs.WithTrail(s.trail)
 	s.dashboards = dashboards.New(st, s.session, s.flocks, s.cluster, s.scoring)
 	s.campaigns = campaigns.New(st, bus, s.content, s.runs)
-	s.learning = learning.New(st, bus, s.content)
-	s.story = storyfeature.New(st, bus, s.director).WithContent(s.content)
+	s.learning = learning.New(st, bus, s.content).WithAid(s.gathering)
+	s.story = storyfeature.New(st, bus, s.director).WithContent(s.content).WithAid(s.gathering)
 	s.objectives = objectives.New(st)
 	kubeClient, err := kubernetes.NewForConfig(restCfg)
 	if err != nil {

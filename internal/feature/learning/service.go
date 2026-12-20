@@ -12,6 +12,7 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/content"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/gathering"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
@@ -25,6 +26,20 @@ type Service struct {
 	st      *store.Store
 	bus     *events.Bus
 	content *content.Service
+	aid     AidRecorder
+}
+
+// AidRecorder scores cross-flock mutual aid at gatherings. The gathering
+// service satisfies it; it is injected (see WithAid) to avoid an import cycle.
+type AidRecorder interface {
+	RecordAid(ctx context.Context, kind gathering.AidKind, actorID, targetFlockID string) (float64, error)
+}
+
+// WithAid wires the gathering aid recorder so cross-flock mentoring earns
+// double teamwork points (modes.md rule 5).
+func (s *Service) WithAid(a AidRecorder) *Service {
+	s.aid = a
+	return s
 }
 
 // New builds the learning service.

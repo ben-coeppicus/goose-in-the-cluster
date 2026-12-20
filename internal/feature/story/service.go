@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/content"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/gathering"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/httpx"
@@ -23,6 +24,20 @@ type Service struct {
 	bus      *events.Bus
 	director *scenarioStory.Director
 	content  *content.Service
+	aid      AidRecorder
+}
+
+// AidRecorder scores cross-flock mutual aid at gatherings. The gathering
+// service satisfies it; it is injected (see WithAid) to keep features decoupled.
+type AidRecorder interface {
+	RecordAid(ctx context.Context, kind gathering.AidKind, actorID, targetFlockID string) (float64, error)
+}
+
+// WithAid wires the gathering aid recorder so a finding shared with a player
+// in another flock earns teamwork points (modes.md rule 5).
+func (s *Service) WithAid(a AidRecorder) *Service {
+	s.aid = a
+	return s
 }
 
 // New builds the story service.
@@ -106,6 +121,7 @@ func (s *Service) CreateDeclaration(ctx context.Context, runID, playerID string,
 		Type: "declaration.new", RunID: runID, Actor: playerID,
 		Payload: api.DeclarationPayload{Declaration: decl, Type: api.DeclarationPayloadTypeDeclarationNew},
 	})
+	s.recordSharedFinding(ctx, playerID, req)
 	// The story engine reacts; the response never claims verification.
 	line, nerr := s.director.Narrate(ctx, runID, "honkbert", declarationResponse(req.Kind), "warm")
 	if nerr == nil {
@@ -145,4 +161,17 @@ func declarationResponse(kind api.DeclarationKind) string {
 	default:
 		return "Honkbert logs your finding and tilts his head. Noted."
 	}
+}
+
+// recordSharedFinding scores a finding addressed to a player in another flock
+// as mutual aid (best-effort; scoring never blocks the declaration).
+func (s *Service) recordSharedFinding(ctx context.Context, playerID string, req api.DeclarationRequest) {
+	if s.aid == nil || req.Kind != api.DeclarationKindFinding || req.TargetPlayerId == nil {
+		return
+	}
+	target, err := s.st.Q.GetPlayer(ctx, *req.TargetPlayerId)
+	if err != nil || target.FlockID == nil {
+		return
+	}
+	_, _ = s.aid.RecordAid(ctx, gathering.AidFinding, playerID, *target.FlockID)
 }

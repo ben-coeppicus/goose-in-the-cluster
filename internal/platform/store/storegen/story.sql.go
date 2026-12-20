@@ -47,7 +47,7 @@ func (q *Queries) CastVote(ctx context.Context, arg CastVoteParams) (Vote, error
 const createBeat = `-- name: CreateBeat :one
 INSERT INTO beats (id, run_id, ord, title, kind, body, choices)
 VALUES (?, ?, ?, ?, ?, ?, ?)
-RETURNING id, run_id, ord, title, kind, body, revealed_at, choices
+RETURNING id, run_id, ord, title, kind, body, revealed_at, choices, ref
 `
 
 type CreateBeatParams struct {
@@ -80,6 +80,7 @@ func (q *Queries) CreateBeat(ctx context.Context, arg CreateBeatParams) (Beat, e
 		&i.Body,
 		&i.RevealedAt,
 		&i.Choices,
+		&i.Ref,
 	)
 	return i, err
 }
@@ -251,7 +252,7 @@ func (q *Queries) CreateNarratorLine(ctx context.Context, arg CreateNarratorLine
 }
 
 const getBeat = `-- name: GetBeat :one
-SELECT id, run_id, ord, title, kind, body, revealed_at, choices FROM beats WHERE id = ?
+SELECT id, run_id, ord, title, kind, body, revealed_at, choices, ref FROM beats WHERE id = ?
 `
 
 func (q *Queries) GetBeat(ctx context.Context, id string) (Beat, error) {
@@ -266,6 +267,36 @@ func (q *Queries) GetBeat(ctx context.Context, id string) (Beat, error) {
 		&i.Body,
 		&i.RevealedAt,
 		&i.Choices,
+		&i.Ref,
+	)
+	return i, err
+}
+
+const getBeatByRef = `-- name: GetBeatByRef :one
+SELECT id, run_id, ord, title, kind, body, revealed_at, choices, ref FROM beats WHERE run_id = ? AND (ref = ? OR id = ?) LIMIT 1
+`
+
+type GetBeatByRefParams struct {
+	RunID string
+	Ref   string
+	ID    string
+}
+
+// Resolves an authored (module) beat id within one run: the stored id is
+// run-scoped when the plain id was already taken by another run.
+func (q *Queries) GetBeatByRef(ctx context.Context, arg GetBeatByRefParams) (Beat, error) {
+	row := q.db.QueryRowContext(ctx, getBeatByRef, arg.RunID, arg.Ref, arg.ID)
+	var i Beat
+	err := row.Scan(
+		&i.ID,
+		&i.RunID,
+		&i.Ord,
+		&i.Title,
+		&i.Kind,
+		&i.Body,
+		&i.RevealedAt,
+		&i.Choices,
+		&i.Ref,
 	)
 	return i, err
 }
@@ -314,7 +345,7 @@ func (q *Queries) GetMessage(ctx context.Context, id string) (Message, error) {
 }
 
 const listBeatsByRun = `-- name: ListBeatsByRun :many
-SELECT id, run_id, ord, title, kind, body, revealed_at, choices FROM beats WHERE run_id = ? ORDER BY ord
+SELECT id, run_id, ord, title, kind, body, revealed_at, choices, ref FROM beats WHERE run_id = ? ORDER BY ord
 `
 
 func (q *Queries) ListBeatsByRun(ctx context.Context, runID string) ([]Beat, error) {
@@ -335,6 +366,7 @@ func (q *Queries) ListBeatsByRun(ctx context.Context, runID string) ([]Beat, err
 			&i.Body,
 			&i.RevealedAt,
 			&i.Choices,
+			&i.Ref,
 		); err != nil {
 			return nil, err
 		}
@@ -663,6 +695,20 @@ type RevealBeatParams struct {
 
 func (q *Queries) RevealBeat(ctx context.Context, arg RevealBeatParams) error {
 	_, err := q.db.ExecContext(ctx, revealBeat, arg.RevealedAt, arg.ID)
+	return err
+}
+
+const setBeatRef = `-- name: SetBeatRef :exec
+UPDATE beats SET ref = ? WHERE id = ?
+`
+
+type SetBeatRefParams struct {
+	Ref string
+	ID  string
+}
+
+func (q *Queries) SetBeatRef(ctx context.Context, arg SetBeatRefParams) error {
+	_, err := q.db.ExecContext(ctx, setBeatRef, arg.Ref, arg.ID)
 	return err
 }
 

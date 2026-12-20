@@ -56,6 +56,9 @@ func (s *Service) Preview(ctx context.Context, req api.StagingPreviewRequest) (a
 	for _, mf := range m.Staging.Manifests {
 		changes = append(changes, change(api.StagingChangeActionCreate, mf.Kind, mf.Name, mf.Namespace, "stage "+mf.Kind))
 	}
+	for _, rc := range m.Staging.RoleClues {
+		changes = append(changes, change(api.StagingChangeActionCreate, "Secret", rc.ID, rc.Namespace, "stage a clue only the "+rc.Role+" role can read"))
+	}
 	warnings := []string{}
 	if req.ScarIds != nil && len(*req.ScarIds) > 0 {
 		warnings = append(warnings, fmt.Sprintf("restaging %d narrative scar(s)", len(*req.ScarIds)))

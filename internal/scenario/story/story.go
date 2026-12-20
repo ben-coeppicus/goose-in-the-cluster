@@ -34,14 +34,30 @@ func New(st *store.Store, bus *events.Bus) *Director { return &Director{st: st, 
 // InitBeats materializes the module's scripted spine into beat rows.
 func (d *Director) InitBeats(ctx context.Context, runID string, m module.Module) error {
 	for i, b := range m.Beats {
+		id := b.ID
+		if _, err := d.st.Q.GetBeat(ctx, id); err == nil {
+			// Another run of this module already owns the plain id: scope it.
+			id = b.ID + "~" + runID[max(0, len(runID)-8):]
+		}
 		if _, err := d.st.Q.CreateBeat(ctx, storegen.CreateBeatParams{
-			ID: b.ID, RunID: runID, Ord: int64(i), Title: b.Title, Kind: b.Kind,
+			ID: id, RunID: runID, Ord: int64(i), Title: b.Title, Kind: b.Kind,
 			Body: b.Body, Choices: jsonx.ToString(b.Choices),
 		}); err != nil {
 			return apperr.Wrap(err)
 		}
+		if err := d.st.Q.SetBeatRef(ctx, storegen.SetBeatRefParams{Ref: b.ID, ID: id}); err != nil {
+			return apperr.Wrap(err)
+		}
 	}
 	return nil
+}
+
+// beatRef is a beat row's authored (module) id.
+func beatRef(b storegen.Beat) string {
+	if b.Ref != "" {
+		return b.Ref
+	}
+	return b.ID
 }
 
 // runView is a run row paired with its decoded story cursor for one tick.
@@ -92,16 +108,16 @@ func (d *Director) advanceSpine(ctx context.Context, v *runView, m module.Module
 	}
 	elapsed := int(time.Now().UTC().Sub(timex.Parse(v.row.StartedAt)).Minutes())
 	revealed, fired := 0, false
-	for _, row := range beats {
+	for i, row := range beats {
 		if row.RevealedAt != nil {
 			revealed++
 			continue
 		}
-		mb, ok := byID[row.ID]
+		mb, ok := byID[beatRef(row)]
 		if !ok || fired || isClosingAct(mb) || (closing && mb.Kind == "chaos") {
 			continue
 		}
-		if !d.triggerMet(ctx, v.row, mb.Trigger, elapsed) {
+		if !d.triggerMet(ctx, v.row, mb.Trigger, elapsed, float64(i+1)/float64(len(beats))) {
 			fired = true // hold the spine at the first beat not yet ready
 			continue
 		}
@@ -118,7 +134,9 @@ func isClosingAct(b module.Beat) bool {
 	return b.Trigger.On == TriggerDefeat || b.Trigger.On == TriggerAftermath
 }
 
-func (d *Director) triggerMet(ctx context.Context, run storegen.Run, t module.Trigger, elapsed int) bool {
+// triggerMet reports whether a beat's trigger holds. position is the beat's
+// place in the spine (0..1); it gates triggers on solo-folded objectives.
+func (d *Director) triggerMet(ctx context.Context, run storegen.Run, t module.Trigger, elapsed int, position float64) bool {
 	switch t.On {
 	case "phase":
 		// Narrative act names (open/act1/triage/…) label the spine; the beat
@@ -134,7 +152,13 @@ func (d *Director) triggerMet(ctx context.Context, run storegen.Run, t module.Tr
 		}
 		// Objective ids are run-scoped; the beat names the authored id (ref).
 		o, err := d.st.Q.GetObjectiveByRef(ctx, storegen.GetObjectiveByRefParams{RunID: run.ID, Ref: t.ObjectiveID, ID: t.ObjectiveID})
-		return err == nil && o.State == string(api.ObjectiveStateVerified)
+		if err != nil || o.State != string(api.ObjectiveStateVerified) {
+			return false
+		}
+		if IsFolded(o) {
+			return d.liveProgressReached(ctx, run.ID, position)
+		}
+		return true
 	case "time":
 		return elapsed >= t.AfterMinutes
 	default:
