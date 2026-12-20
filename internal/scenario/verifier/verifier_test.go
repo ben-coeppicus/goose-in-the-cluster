@@ -229,3 +229,59 @@ func TestPodRunningFailsWhileOnlyCrashLoopingPodsExist(t *testing.T) {
 		t.Fatalf("a pending pod must not pass: %+v", out)
 	}
 }
+
+// runningFor is a Running+Ready pod whose container has been up for d (after
+// restarts restarts) — what a crash-looping pod looks like between crashes
+// when d is tiny.
+func runningFor(name, app string, d time.Duration, restarts int32) *corev1.Pod {
+	p := labelledPod(name, app, true)
+	p.Status.ContainerStatuses = []corev1.ContainerStatus{{
+		Name: app, Ready: true, RestartCount: restarts,
+		State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{StartedAt: metav1.NewTime(time.Now().Add(-d))}},
+	}}
+	return p
+}
+
+func TestPodRunningRejectsAPodThatJustRestarted(t *testing.T) {
+	e, _, _ := newVerifier(t, runningFor("hello-goose-aaa", "hello-goose", time.Second, 4))
+	out := e.evaluate(context.Background(), module.Check{Kind: "podRunning", Params: map[string]string{"namespace": "onboarding", "name": "hello-goose"}})
+	if out.Verified {
+		t.Fatalf("a pod that has been up for 1s after 4 restarts is crash-looping, not healthy: %+v", out)
+	}
+}
+
+func TestPodRunningAcceptsAStablePod(t *testing.T) {
+	e, _, _ := newVerifier(t, runningFor("hello-goose-aaa", "hello-goose", 40*time.Second, 4))
+	out := e.evaluate(context.Background(), module.Check{Kind: "podRunning", Params: map[string]string{"namespace": "onboarding", "name": "hello-goose"}})
+	if !out.Verified {
+		t.Fatalf("a pod up for 40s is stable: %+v", out)
+	}
+}
+
+func TestDeploymentHealthyRejectsCrashLoopingPodsDespiteReadyStatus(t *testing.T) {
+	one := int32(1)
+	d := &appsv1.Deployment{
+		ObjectMeta: metav1.ObjectMeta{Name: "hello-goose", Namespace: "onboarding"},
+		Spec:       appsv1.DeploymentSpec{Replicas: &one, Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"app": "hello-goose"}}},
+		Status:     appsv1.DeploymentStatus{ReadyReplicas: 1, Replicas: 1},
+	}
+	e, _, _ := newVerifier(t, d, runningFor("hello-goose-aaa", "hello-goose", time.Second, 7))
+	out := e.evaluate(context.Background(), module.Check{Kind: "deploymentHealthy", Params: map[string]string{"namespace": "onboarding", "name": "hello-goose"}})
+	if out.Verified {
+		t.Fatalf("ready status between crashes must not count as healthy: %+v", out)
+	}
+}
+
+func TestDeploymentHealthyAcceptsStablePods(t *testing.T) {
+	one := int32(1)
+	d := &appsv1.Deployment{
+		ObjectMeta: metav1.ObjectMeta{Name: "hello-goose", Namespace: "onboarding"},
+		Spec:       appsv1.DeploymentSpec{Replicas: &one, Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"app": "hello-goose"}}},
+		Status:     appsv1.DeploymentStatus{ReadyReplicas: 1, Replicas: 1},
+	}
+	e, _, _ := newVerifier(t, d, runningFor("hello-goose-aaa", "hello-goose", time.Minute, 0))
+	out := e.evaluate(context.Background(), module.Check{Kind: "deploymentHealthy", Params: map[string]string{"namespace": "onboarding", "name": "hello-goose"}})
+	if !out.Verified {
+		t.Fatalf("stable pods must verify: %+v", out)
+	}
+}

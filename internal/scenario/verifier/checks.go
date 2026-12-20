@@ -3,6 +3,7 @@ package verifier
 import (
 	"context"
 	"fmt"
+	"time"
 
 	appsv1 "k8s.io/api/apps/v1"
 	batchv1 "k8s.io/api/batch/v1"
@@ -91,6 +92,12 @@ func (e *Engine) deploymentHealthy(ctx context.Context, nn types.NamespacedName)
 		return pass("deployment %s scaled to 0 (suspended)", nn.Name)
 	}
 	if d.Status.ReadyReplicas >= desired {
+		if stable, total := e.stablePods(ctx, d); total > 0 && stable < int(desired) {
+			// Ready between crashes is not healthy: the restarts must have stopped.
+			return gap(float64(stable)/float64(desired)*100,
+				"deployment %s reports %d/%d ready but only %d pods have stayed up for %s (still restarting?)",
+				nn.Name, d.Status.ReadyReplicas, desired, stable, stableFor)
+		}
 		return pass("deployment %s healthy (%d/%d ready)", nn.Name, d.Status.ReadyReplicas, desired)
 	}
 	return gap(float64(d.Status.ReadyReplicas)/float64(desired)*100,
@@ -143,23 +150,65 @@ func (e *Engine) resourceLimitsSet(ctx context.Context, nn types.NamespacedName)
 // podRunning passes when the named pod — or, since Deployment pods have
 // generated names, any pod labelled app=<name> — is Running and Ready.
 func (e *Engine) podRunning(ctx context.Context, nn types.NamespacedName) Outcome {
+	now := time.Now()
 	var pod corev1.Pod
 	if err := e.client.Get(ctx, nn, &pod); err == nil {
-		if pod.Status.Phase == corev1.PodRunning && podReady(pod) {
+		if pod.Status.Phase == corev1.PodRunning && podReady(pod) && podStable(pod, now) {
 			return pass("pod %s running and ready", nn.Name)
 		}
-		return gap(25, "pod %s is not running and ready", nn.Name)
+		return gap(25, "pod %s is not running and ready (or still restarting)", nn.Name)
 	}
 	var list corev1.PodList
 	if err := e.client.List(ctx, &list, client.InNamespace(nn.Namespace), client.MatchingLabels{"app": nn.Name}); err != nil || len(list.Items) == 0 {
 		return gap(0, "pod %s not found", nn.Name)
 	}
 	for _, p := range list.Items {
-		if p.Status.Phase == corev1.PodRunning && podReady(p) {
+		if p.Status.Phase == corev1.PodRunning && podReady(p) && podStable(p, now) {
 			return pass("pod %s running and ready", p.Name)
 		}
 	}
-	return gap(25, "no pod of %s is running and ready yet", nn.Name)
+	return gap(25, "no pod of %s has been running and ready for %s yet", nn.Name, stableFor)
+}
+
+// stableFor is how long every container must have been up before a pod counts
+// as healthy: a crash-looping pod with no readiness probe is Running+Ready for
+// a moment after each restart, and that must never read as "fixed".
+const stableFor = 10 * time.Second
+
+// podStable reports whether every container has been running for stableFor.
+// A pod with no container statuses (not yet scheduled, or a bare fixture) is
+// judged on its phase and Ready condition alone.
+func podStable(p corev1.Pod, now time.Time) bool {
+	for _, cs := range p.Status.ContainerStatuses {
+		r := cs.State.Running
+		if r == nil || now.Sub(r.StartedAt.Time) < stableFor {
+			return false
+		}
+	}
+	return true
+}
+
+// stablePods counts the deployment's live, Ready, stable pods and the live
+// pods found at all (0 when none are listed, e.g. a fake cluster).
+func (e *Engine) stablePods(ctx context.Context, d appsv1.Deployment) (stable, total int) {
+	if d.Spec.Selector == nil || len(d.Spec.Selector.MatchLabels) == 0 {
+		return 0, 0
+	}
+	var list corev1.PodList
+	if err := e.client.List(ctx, &list, client.InNamespace(d.Namespace), client.MatchingLabels(d.Spec.Selector.MatchLabels)); err != nil {
+		return 0, 0
+	}
+	now := time.Now()
+	for _, p := range list.Items {
+		if p.DeletionTimestamp != nil {
+			continue
+		}
+		total++
+		if p.Status.Phase == corev1.PodRunning && podReady(p) && podStable(p, now) {
+			stable++
+		}
+	}
+	return stable, total
 }
 
 func podReady(p corev1.Pod) bool {
