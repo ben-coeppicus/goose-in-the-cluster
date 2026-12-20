@@ -10,8 +10,11 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"os"
+	"os/signal"
 	"sync"
 	"sync/atomic"
+	"syscall"
 	"time"
 
 	"github.com/prometheus/client_golang/prometheus"
@@ -102,4 +105,23 @@ func (a *App) Run(ctx context.Context, addr string) error {
 		return err
 	}
 	return nil
+}
+
+// Main is the shared process entrypoint: it serves on :8080 (or $LISTEN_ADDR) until SIGTERM/SIGINT, watching the sabotage
+// flag meanwhile, and returns the process exit code.
+func (a *App) Main() int {
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
+	defer stop()
+	if a.Fault != nil {
+		go a.Fault.Watch(ctx)
+	}
+	addr := os.Getenv("LISTEN_ADDR")
+	if addr == "" {
+		addr = ":8080"
+	}
+	if err := a.Run(ctx, addr); err != nil {
+		a.Log.Error("server failed", "err", err.Error())
+		return 1
+	}
+	return 0
 }

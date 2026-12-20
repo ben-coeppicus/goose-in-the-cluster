@@ -1,0 +1,55 @@
+package storefront
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/appkit"
+)
+
+func call(app *appkit.App, method, path, body string) *httptest.ResponseRecorder {
+	rec := httptest.NewRecorder()
+	app.Mux().ServeHTTP(rec, httptest.NewRequest(method, path, strings.NewReader(body)))
+	return rec
+}
+
+func TestStorefrontServesPageAndCatalog(t *testing.T) {
+	app := appkit.New("storefront", Version)
+	Mount(app, "http://unused")
+	if rec := call(app, "GET", "/", ""); rec.Code != 200 || !strings.Contains(rec.Body.String(), "Honkart") {
+		t.Fatalf("page: %d %q", rec.Code, rec.Body)
+	}
+	if rec := call(app, "GET", "/api/products", ""); rec.Code != 200 || !strings.Contains(rec.Body.String(), "goose-egg") {
+		t.Fatalf("catalog: %d %q", rec.Code, rec.Body)
+	}
+}
+
+func TestStorefrontForwardsCheckout(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/orders" {
+			t.Errorf("upstream path %s", r.URL.Path)
+		}
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{"id":"o-1"}`))
+	}))
+	defer up.Close()
+	app := appkit.New("storefront", Version)
+	Mount(app, up.URL)
+	if rec := call(app, "POST", "/api/checkout", `{"sku":"goose-egg","qty":1}`); rec.Code != http.StatusCreated {
+		t.Fatalf("got %d %s", rec.Code, rec.Body)
+	}
+}
+
+// A dead checkout must not take the storefront's own readiness down (no cascade).
+func TestStorefrontHealthyWhenCheckoutDown(t *testing.T) {
+	app := appkit.New("storefront", Version)
+	Mount(app, "http://127.0.0.1:1")
+	if rec := call(app, "GET", "/healthz", ""); rec.Code != 200 {
+		t.Fatalf("healthz %d, want 200", rec.Code)
+	}
+	if rec := call(app, "POST", "/api/checkout", `{"sku":"x","qty":1}`); rec.Code != http.StatusBadGateway {
+		t.Fatalf("checkout while down: %d, want 502", rec.Code)
+	}
+}

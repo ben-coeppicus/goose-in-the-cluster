@@ -1,0 +1,52 @@
+// Package storefront is Honkart's frontend: a page, a catalog and a checkout
+// proxy. Its own health never depends on checkout (no cascading readiness).
+package storefront
+
+import (
+	"bytes"
+	"context"
+	"fmt"
+	"io"
+	"net/http"
+	"time"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/appkit"
+)
+
+// Version is the image version pinned in apps.yaml.
+const Version = "3.1.0"
+
+const catalog = `[{"sku":"goose-egg","name":"Golden Goose Egg","price":4200},{"sku":"honk-horn","name":"Honk Horn","price":1999},{"sku":"feather-duster","name":"Feather Duster","price":799}]`
+
+const page = `<!doctype html><title>Honkart</title><h1>Honkart</h1><p>Everything a goose could want. Free shipping on honks.</p>`
+
+// Mount registers the storefront routes. checkoutURL is the checkout
+// service base URL (e.g. http://checkout.honkart.svc).
+func Mount(app *appkit.App, checkoutURL string) {
+	client := &http.Client{Timeout: 2 * time.Second}
+	mux := app.Mux()
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		fmt.Fprint(w, page)
+	})
+	mux.HandleFunc("GET /api/products", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprint(w, catalog)
+	})
+	mux.HandleFunc("POST /api/checkout", func(w http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<16))
+		req, _ := http.NewRequestWithContext(context.WithoutCancel(r.Context()), http.MethodPost, checkoutURL+"/orders", bytes.NewReader(body))
+		req.Header.Set("Content-Type", "application/json")
+		resp, err := client.Do(req)
+		if err != nil {
+			app.Log.Error("checkout unreachable", "err", err.Error())
+			http.Error(w, "checkout is unavailable", http.StatusBadGateway)
+			return
+		}
+		defer resp.Body.Close()
+		w.Header().Set("Content-Type", resp.Header.Get("Content-Type"))
+		w.WriteHeader(resp.StatusCode)
+		_, _ = io.Copy(w, resp.Body)
+	})
+	app.SetReady(true)
+}

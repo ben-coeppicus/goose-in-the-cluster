@@ -394,6 +394,10 @@ staging:
                 image: "ghcr.io/ben-coeppicus/checkout:2.4.1"
                 ports:
                   - containerPort: 8080
+                envFrom:
+                  - configMapRef:
+                      name: "checkout"
+                      optional: true
                 readinessProbe:
                   httpGet:
                     path: "/healthz"
@@ -407,6 +411,13 @@ staging:
                   limits:
                     cpu: "500m"
                     memory: "256Mi"
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "checkout"
+      namespace: "honkart"
+      spec:
+        data:
+          LOG_LEVEL: "info"
     - apiVersion: "v1"
       kind: "Service"
       name: "checkout"
