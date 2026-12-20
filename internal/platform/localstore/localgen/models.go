@@ -18,14 +18,19 @@ type LocalProfile struct {
 }
 
 type LocalSession struct {
-	SessionID   string
-	Name        string
-	OperatorUrl string
-	PlayerID    string
-	Context     string
-	JoinedAt    string
-	LastSeenAt  string
-	Ended       int64
+	SessionID      string
+	Name           string
+	OperatorUrl    string
+	PlayerID       string
+	Context        string
+	JoinedAt       string
+	LastSeenAt     string
+	Ended          int64
+	KubeconfigPath string
+	ProvisionJobID string
+	LastEventID    string
+	DisplayName    string
+	IsHost         int64
 }
 
 type ProvisionJob struct {

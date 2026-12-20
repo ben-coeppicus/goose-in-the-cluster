@@ -18,8 +18,14 @@ type Querier interface {
 	GetLocalProfile(ctx context.Context) (LocalProfile, error)
 	GetLocalSession(ctx context.Context, sessionID string) (LocalSession, error)
 	GetProvisionJob(ctx context.Context, id string) (ProvisionJob, error)
+	ListActiveLocalSessions(ctx context.Context) ([]LocalSession, error)
 	ListLocalSessions(ctx context.Context) ([]LocalSession, error)
 	ListProvisionJobs(ctx context.Context) ([]ProvisionJob, error)
+	SetLocalSessionHost(ctx context.Context, arg SetLocalSessionHostParams) error
+	SetLocalSessionKubeconfig(ctx context.Context, arg SetLocalSessionKubeconfigParams) error
+	SetLocalSessionLastEvent(ctx context.Context, arg SetLocalSessionLastEventParams) error
+	SetLocalSessionOperatorURL(ctx context.Context, arg SetLocalSessionOperatorURLParams) error
+	SetLocalSessionRuntime(ctx context.Context, arg SetLocalSessionRuntimeParams) error
 	StartProvisionJob(ctx context.Context, arg StartProvisionJobParams) error
 	TouchLocalSession(ctx context.Context, arg TouchLocalSessionParams) error
 	UpdateProvisionJobProgress(ctx context.Context, arg UpdateProvisionJobProgressParams) error

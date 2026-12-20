@@ -1,106 +1,93 @@
 // Package daemon is the player-side background process (FR-5). It serves the
-// /local API section on localhost and the goose-player web app. The full
-// daemon also proxies the operator API 1:1 and keeps the player live; this
-// milestone implements the local provisioning surface it is built around.
+// /local API and the goose-player site on localhost, proxies the operator API
+// 1:1 with the player's token injected, keeps the player live over SSE,
+// auto-rejoins held seats, and persists the local-bound profile (FR-83/84).
 package daemon
 
 import (
+	"context"
+	"errors"
 	"io/fs"
+	"log/slog"
+	"net"
 	"net/http"
-
-	"github.com/go-chi/chi/v5"
+	"time"
 
 	provisionfeat "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/httpx"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/keychain"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/localstore"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/web"
-	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 )
+
+// Deps are the daemon's dependencies. Every interface is optional; absent
+// ones make the matching endpoints answer 503 not-configured.
+type Deps struct {
+	Provision   *provisionfeat.Service
+	Store       *localstore.Store
+	Keychain    *keychain.Keychain
+	Version     string
+	Deployer    OperatorDeployer
+	Readiness   ReadinessChecker
+	Tunneler    Tunneler
+	Credentials CredentialFetcher
+	Disposer    ClusterDisposer
+	Logger      *slog.Logger
+
+	// MaintenanceInterval is how often token refresh and progression merge run
+	// (default 1m; negative disables). Progression merges every 5th tick.
+	MaintenanceInterval time.Duration
+}
 
 // Server serves the local API and goose-player on localhost.
 type Server struct {
-	provision *provisionfeat.Service
-	st        *localstore.Store
-	version   string
-	player    fs.FS
-}
-
-// Deps are the daemon's dependencies.
-type Deps struct {
-	Provision *provisionfeat.Service
-	Store     *localstore.Store
-	Version   string
+	d        Deps
+	log      *slog.Logger
+	player   fs.FS
+	sessions *Sessions
+	ready    readinessCache
 }
 
 // NewServer builds the daemon server.
 func NewServer(d Deps) *Server {
-	return &Server{provision: d.Provision, st: d.Store, version: d.Version, player: web.Player()}
-}
-
-// Router builds the localhost HTTP handler: the /local section, a health
-// probe, and the goose-player static site.
-func (s *Server) Router() http.Handler {
-	r := chi.NewRouter()
-	r.Get("/healthz", func(w http.ResponseWriter, _ *http.Request) {
-		httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "ok"})
-	})
-	r.Route("/api/v1/local", func(r chi.Router) {
-		r.Get("/state", s.getState)
-		r.Post("/provision/preview", s.previewProvisioning)
-		r.Post("/provision", s.provisionCluster)
-		r.Get("/provision/jobs/{jobId}", s.getProvisionJob)
-		r.Post("/provision/jobs/{jobId}/destroy", s.destroyProvisionedCluster)
-	})
-	// goose-player static site (placeholder until `task embed`).
-	r.Handle("/*", http.FileServer(http.FS(s.player)))
-	return r
-}
-
-func (s *Server) getState(w http.ResponseWriter, r *http.Request) {
-	state := api.LocalState{Connection: api.Offline, GooseVersion: s.version}
-	// Surface the most recent known session, if any, for rejoin context.
-	if sessions, err := s.st.Q.ListLocalSessions(r.Context()); err == nil && len(sessions) > 0 {
-		sess := sessions[0]
-		if sess.Ended == 0 {
-			state.Connection = api.Reconnecting
-			state.OperatorUrl = &sess.OperatorUrl
-			sid := sess.SessionID
-			state.SessionId = &sid
-			if sess.PlayerID != "" {
-				pid := sess.PlayerID
-				state.PlayerId = &pid
-			}
-		}
+	if d.Logger == nil {
+		d.Logger = slog.Default()
 	}
-	httpx.WriteJSON(w, http.StatusOK, state)
+	s := &Server{d: d, log: d.Logger, player: web.Player()}
+	s.sessions = newSessions(d, s.log)
+	return s
 }
 
-func (s *Server) previewProvisioning(w http.ResponseWriter, r *http.Request) {
-	var req api.ProvisionPreviewRequest
-	if err := httpx.BindJSON(r, &req); err != nil {
-		httpx.WriteError(w, err)
-		return
+// Sessions exposes session management (join, active session, host helpers)
+// for the CLI.
+func (s *Server) Sessions() *Sessions { return s.sessions }
+
+// Run listens on addr and serves until ctx is cancelled, then shuts down
+// gracefully (stopping the live connection and tunnels).
+func (s *Server) Run(ctx context.Context, addr string) error {
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		return err
 	}
-	pv, err := s.provision.Preview(r.Context(), req)
-	httpx.Respond(w, http.StatusOK, pv, err)
+	return s.Serve(ctx, ln)
 }
 
-func (s *Server) provisionCluster(w http.ResponseWriter, r *http.Request) {
-	var req api.ProvisionRequest
-	if err := httpx.BindJSON(r, &req); err != nil {
-		httpx.WriteError(w, err)
-		return
+// Serve is Run on an existing listener.
+func (s *Server) Serve(ctx context.Context, ln net.Listener) error {
+	hs := &http.Server{Handler: s.Router(), ReadHeaderTimeout: 10 * time.Second}
+	s.sessions.Start(ctx)
+	errc := make(chan error, 1)
+	go func() { errc <- hs.Serve(ln) }()
+	select {
+	case err := <-errc:
+		s.sessions.Stop()
+		return err
+	case <-ctx.Done():
 	}
-	job, err := s.provision.Provision(r.Context(), req)
-	httpx.Respond(w, http.StatusAccepted, job, err)
-}
-
-func (s *Server) getProvisionJob(w http.ResponseWriter, r *http.Request) {
-	job, err := s.provision.GetJob(r.Context(), chi.URLParam(r, "jobId"))
-	httpx.Respond(w, http.StatusOK, job, err)
-}
-
-func (s *Server) destroyProvisionedCluster(w http.ResponseWriter, r *http.Request) {
-	job, err := s.provision.Destroy(r.Context(), chi.URLParam(r, "jobId"))
-	httpx.Respond(w, http.StatusAccepted, job, err)
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	s.sessions.Stop()
+	if err := hs.Shutdown(shutdownCtx); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return nil
 }

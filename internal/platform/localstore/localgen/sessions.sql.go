@@ -33,7 +33,7 @@ func (q *Queries) EndLocalSession(ctx context.Context, arg EndLocalSessionParams
 }
 
 const getLocalSession = `-- name: GetLocalSession :one
-SELECT session_id, name, operator_url, player_id, context, joined_at, last_seen_at, ended FROM local_sessions WHERE session_id = ?
+SELECT session_id, name, operator_url, player_id, context, joined_at, last_seen_at, ended, kubeconfig_path, provision_job_id, last_event_id, display_name, is_host FROM local_sessions WHERE session_id = ?
 `
 
 func (q *Queries) GetLocalSession(ctx context.Context, sessionID string) (LocalSession, error) {
@@ -48,12 +48,58 @@ func (q *Queries) GetLocalSession(ctx context.Context, sessionID string) (LocalS
 		&i.JoinedAt,
 		&i.LastSeenAt,
 		&i.Ended,
+		&i.KubeconfigPath,
+		&i.ProvisionJobID,
+		&i.LastEventID,
+		&i.DisplayName,
+		&i.IsHost,
 	)
 	return i, err
 }
 
+const listActiveLocalSessions = `-- name: ListActiveLocalSessions :many
+SELECT session_id, name, operator_url, player_id, context, joined_at, last_seen_at, ended, kubeconfig_path, provision_job_id, last_event_id, display_name, is_host FROM local_sessions WHERE ended = 0 ORDER BY last_seen_at DESC
+`
+
+func (q *Queries) ListActiveLocalSessions(ctx context.Context) ([]LocalSession, error) {
+	rows, err := q.db.QueryContext(ctx, listActiveLocalSessions)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []LocalSession{}
+	for rows.Next() {
+		var i LocalSession
+		if err := rows.Scan(
+			&i.SessionID,
+			&i.Name,
+			&i.OperatorUrl,
+			&i.PlayerID,
+			&i.Context,
+			&i.JoinedAt,
+			&i.LastSeenAt,
+			&i.Ended,
+			&i.KubeconfigPath,
+			&i.ProvisionJobID,
+			&i.LastEventID,
+			&i.DisplayName,
+			&i.IsHost,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listLocalSessions = `-- name: ListLocalSessions :many
-SELECT session_id, name, operator_url, player_id, context, joined_at, last_seen_at, ended FROM local_sessions ORDER BY last_seen_at DESC
+SELECT session_id, name, operator_url, player_id, context, joined_at, last_seen_at, ended, kubeconfig_path, provision_job_id, last_event_id, display_name, is_host FROM local_sessions ORDER BY last_seen_at DESC
 `
 
 func (q *Queries) ListLocalSessions(ctx context.Context) ([]LocalSession, error) {
@@ -74,6 +120,11 @@ func (q *Queries) ListLocalSessions(ctx context.Context) ([]LocalSession, error)
 			&i.JoinedAt,
 			&i.LastSeenAt,
 			&i.Ended,
+			&i.KubeconfigPath,
+			&i.ProvisionJobID,
+			&i.LastEventID,
+			&i.DisplayName,
+			&i.IsHost,
 		); err != nil {
 			return nil, err
 		}
@@ -86,6 +137,93 @@ func (q *Queries) ListLocalSessions(ctx context.Context) ([]LocalSession, error)
 		return nil, err
 	}
 	return items, nil
+}
+
+const setLocalSessionHost = `-- name: SetLocalSessionHost :exec
+UPDATE local_sessions SET is_host = ?, last_seen_at = ? WHERE session_id = ?
+`
+
+type SetLocalSessionHostParams struct {
+	IsHost     int64
+	LastSeenAt string
+	SessionID  string
+}
+
+func (q *Queries) SetLocalSessionHost(ctx context.Context, arg SetLocalSessionHostParams) error {
+	_, err := q.db.ExecContext(ctx, setLocalSessionHost, arg.IsHost, arg.LastSeenAt, arg.SessionID)
+	return err
+}
+
+const setLocalSessionKubeconfig = `-- name: SetLocalSessionKubeconfig :exec
+UPDATE local_sessions SET kubeconfig_path = ?, last_seen_at = ? WHERE session_id = ?
+`
+
+type SetLocalSessionKubeconfigParams struct {
+	KubeconfigPath string
+	LastSeenAt     string
+	SessionID      string
+}
+
+func (q *Queries) SetLocalSessionKubeconfig(ctx context.Context, arg SetLocalSessionKubeconfigParams) error {
+	_, err := q.db.ExecContext(ctx, setLocalSessionKubeconfig, arg.KubeconfigPath, arg.LastSeenAt, arg.SessionID)
+	return err
+}
+
+const setLocalSessionLastEvent = `-- name: SetLocalSessionLastEvent :exec
+UPDATE local_sessions SET last_event_id = ?, last_seen_at = ? WHERE session_id = ?
+`
+
+type SetLocalSessionLastEventParams struct {
+	LastEventID string
+	LastSeenAt  string
+	SessionID   string
+}
+
+func (q *Queries) SetLocalSessionLastEvent(ctx context.Context, arg SetLocalSessionLastEventParams) error {
+	_, err := q.db.ExecContext(ctx, setLocalSessionLastEvent, arg.LastEventID, arg.LastSeenAt, arg.SessionID)
+	return err
+}
+
+const setLocalSessionOperatorURL = `-- name: SetLocalSessionOperatorURL :exec
+UPDATE local_sessions SET operator_url = ?, last_seen_at = ? WHERE session_id = ?
+`
+
+type SetLocalSessionOperatorURLParams struct {
+	OperatorUrl string
+	LastSeenAt  string
+	SessionID   string
+}
+
+func (q *Queries) SetLocalSessionOperatorURL(ctx context.Context, arg SetLocalSessionOperatorURLParams) error {
+	_, err := q.db.ExecContext(ctx, setLocalSessionOperatorURL, arg.OperatorUrl, arg.LastSeenAt, arg.SessionID)
+	return err
+}
+
+const setLocalSessionRuntime = `-- name: SetLocalSessionRuntime :exec
+UPDATE local_sessions
+SET kubeconfig_path = ?, provision_job_id = ?, display_name = ?, is_host = ?, last_seen_at = ?
+WHERE session_id = ?
+`
+
+type SetLocalSessionRuntimeParams struct {
+	KubeconfigPath string
+	ProvisionJobID string
+	DisplayName    string
+	IsHost         int64
+	LastSeenAt     string
+	SessionID      string
+}
+
+func (q *Queries) SetLocalSessionRuntime(ctx context.Context, arg SetLocalSessionRuntimeParams) error {
+	_, err := q.db.ExecContext(ctx, setLocalSessionRuntime,
+		arg.KubeconfigPath,
+		arg.ProvisionJobID,
+		arg.DisplayName,
+		arg.IsHost,
+		arg.LastSeenAt,
+		arg.SessionID,
+	)
+	return err
 }
 
 const touchLocalSession = `-- name: TouchLocalSession :exec
@@ -110,7 +248,7 @@ ON CONFLICT (session_id) DO UPDATE SET
     name = excluded.name, operator_url = excluded.operator_url,
     player_id = excluded.player_id, context = excluded.context,
     last_seen_at = excluded.last_seen_at, ended = excluded.ended
-RETURNING session_id, name, operator_url, player_id, context, joined_at, last_seen_at, ended
+RETURNING session_id, name, operator_url, player_id, context, joined_at, last_seen_at, ended, kubeconfig_path, provision_job_id, last_event_id, display_name, is_host
 `
 
 type UpsertLocalSessionParams struct {
@@ -145,6 +283,11 @@ func (q *Queries) UpsertLocalSession(ctx context.Context, arg UpsertLocalSession
 		&i.JoinedAt,
 		&i.LastSeenAt,
 		&i.Ended,
+		&i.KubeconfigPath,
+		&i.ProvisionJobID,
+		&i.LastEventID,
+		&i.DisplayName,
+		&i.IsHost,
 	)
 	return i, err
 }
