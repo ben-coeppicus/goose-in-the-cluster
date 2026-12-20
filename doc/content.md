@@ -76,10 +76,10 @@ never lie. High difficulty stays fair.
 
 ## Player geese
 
-Player geese use **role-based appearance**: each role has a distinct low-poly
+Player geese use **role-based appearance**: each role has a distinct flat-vector
 look (the security goose reads as security, the intern as intern). Eight role
-variants, rendered via Threlte, with the static fallback preserving
-accessibility.
+variants, rendered as code-defined SVG cutouts (a base rig plus role accessory
+parts and palette), with the static fallback preserving accessibility.
 
 ## Tone guide
 

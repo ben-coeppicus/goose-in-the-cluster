@@ -200,7 +200,7 @@ Architecture and stack choices are recorded as the owner directs them.
   scale with session difficulty and chaos — warm and clear when calm,
   increasingly cryptic, taunting, and chaotic as pressure rises.
 - **FR-60** Player geese use role-based appearance: each role has a distinct
-  low-poly look, rendered via Threlte with the static fallback.
+  flat-vector look, rendered as code-defined SVG with the static fallback.
 - **FR-61** The launch world is three standalone companies (e-commerce /
   retail, IoT / manufacturing, healthcare), each with a full cast of named
   goose characters, an org chart, and internal politics.
@@ -340,9 +340,9 @@ Architecture and stack choices are recorded as the owner directs them.
   screens: it always shows the current point with contextual controls and
   features, and the player's role-based goose avatar.
 - **FR-109** goose-stage is a cinematic, story-forward, read-only presentation
-  showing narrative, objectives/progress, cluster vitals, the live 3D flock,
+  showing narrative, objectives/progress, cluster vitals, the live 2D flock,
   scores/leaderboard, and chaos alerts.
-- **FR-110** The 3D geese appear as the flock on stage and as the player's
+- **FR-110** The 2D geese appear as the flock on stage and as the player's
   avatar in goose-player.
 - **FR-111** Theme is light default with a dark option (daisyUI); rich
   animation with live updates.
@@ -365,9 +365,9 @@ Architecture and stack choices are recorded as the owner directs them.
 - **NFR-6 Go stack:** the full Charm v2 ecosystem (Bubble Tea, Bubbles,
   Lip Gloss, Log — all v2) for the terminal and logging; Cobra + Viper for
   the CLI and configuration.
-- **NFR-7 3D geese:** the low-poly goose models are rendered live in the web
-  apps via Threlte, with a graceful static fallback preserving the
-  low-bandwidth and accessibility requirements.
+- **NFR-7 2D geese:** the flat-vector goose rig is rendered live in the web
+  apps as code-defined SVG (CSS mood loops + GSAP), with a graceful static
+  fallback preserving the low-bandwidth and accessibility requirements.
 - **NFR-8 Official SDKs & existing libraries:** always use official SDKs and
   established Go libraries, and existing Svelte/web libraries. No custom
   implementations without a specific reason.

@@ -1,5 +1,5 @@
 # Dashboards & live presentation (FR-109, NFR-1): aggregates for the stage
-# and the host, vitals history for charts, chaos alerts, 3D flock state.
+# and the host, vitals history for charts, chaos alerts, 2D flock state.
 
 StageDashboard:
   type: object
@@ -37,7 +37,7 @@ StageDashboard:
       $ref: cluster.yaml#/Vitals
     geese:
       type: array
-      description: The live 3D flock — avatar states for Threlte.
+      description: The live 2D flock — avatar states for the SVG rig.
       items:
         $ref: '#/GooseAvatar'
     scoreboard:
@@ -224,9 +224,9 @@ GooseAvatar:
       $ref: common.yaml#/RoleId
     flockId:
       $ref: common.yaml#/ULID
-    modelAsset:
+    appearance:
       type: string
-      description: Role-based low-poly model; static fallback client-side.
+      description: Code-defined character id (role or story goose) rendered from the SVG rig; static fallback client-side.
     mood:
       $ref: common.yaml#/AvatarMood
     since:

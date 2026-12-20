@@ -23,9 +23,9 @@ PlayerSummary:
     seatHeld:
       type: boolean
       description: True while a disconnected player's seat is being held (FR-77).
-    avatarAsset:
+    appearance:
       type: string
-      description: Role-based goose model asset (FR-60).
+      description: Code-defined character id for the role's goose (FR-60).
     muted:
       type: boolean
       default: false

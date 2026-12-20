@@ -5,14 +5,14 @@ pnpm workspace with the three SvelteKit apps and their shared packages, per
 
 ## Layout
 
-| Path                    | What it is                                                                                                                |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `app/goose-player`      | Personal, guided-progression app on localhost (FR-108). SPA: `ssr = false`, static build with fallback. Port **5173**.    |
-| `app/goose-stage`       | Cinematic, read-only big-screen presentation (FR-109). SPA like player. Port **5174**.                                    |
-| `app/goose-doc`         | Docs-by-topic + marketing site (FR-94, FR-101). Fully prerendered SSG with localized URLs. Port **5175**.                 |
-| `package/ui`            | `@goose/ui` — daisyUI-based shared components (theme toggle, locale switcher) + light/dark theme logic.                   |
-| `package/motion-grafik` | `@goose/motion-grafik` — Threlte 3D geese (placeholder primitive models today, glTF/GLB later), 2D fallback, WebGL probe. |
-| `package/auth`          | `@goose/auth` — local-bound profile provider; OIDC seam for later.                                                        |
+| Path                    | What it is                                                                                                                          |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `app/goose-player`      | Personal, guided-progression app on localhost (FR-108). SPA: `ssr = false`, static build with fallback. Port **5173**.              |
+| `app/goose-stage`       | Cinematic, read-only big-screen presentation (FR-109). SPA like player. Port **5174**.                                              |
+| `app/goose-doc`         | Docs-by-topic + marketing site (FR-94, FR-101). Fully prerendered SSG with localized URLs. Port **5175**.                           |
+| `package/ui`            | `@goose/ui` — daisyUI-based shared components (theme toggle, locale switcher) + light/dark theme logic.                             |
+| `package/motion-grafik` | `@goose/motion-grafik` — code-defined 2D flat-vector geese (SVG cutout rig, CSS mood loops + GSAP), flock, static fallback.         |
+| `package/auth`          | `@goose/auth` — local-bound profile provider; OIDC seam for later.                                                                  |
 | `package/api`           | `@goose/api` — generated types + typed client (openapi-fetch) + SSE subscription for the operator API. Regenerate: `task generate`. |
 
 Shared packages export **source** (`.svelte`/`.ts`) — the apps' Vite pipelines
@@ -59,8 +59,9 @@ Community translators edit the JSON files directly (FR-98).
   `#lib` subpath imports, tsconfig extends `$app/tsconfig`. No `svelte.config.js`.
 - The Paraglide compiler fetches its inlang plugin from jsDelivr on first
   compile (cached afterwards).
-- Replace placeholder geese with real glTF models + animation clips
-  (`@threlte/extras` `useGltf`, Draco) when assets exist.
+- The geese are a code-defined SVG rig (`motion-grafik/src/lib/rig/`): parts,
+  palettes and mood clips live in TypeScript, rendered as nested SVG cutouts.
+  Add a role by adding an accessory set + palette; no binary art assets.
 - `@goose/api` is wired to the bundled OpenAPI artifact (`api/dist/openapi.yaml`):
   generated types in `src/gen/schema.ts`, `createGooseApi()` wraps them with
   openapi-fetch and an SSE subscription (`subscribeEvents`). After spec

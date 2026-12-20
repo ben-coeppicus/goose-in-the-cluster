@@ -87,8 +87,8 @@ api/
   readiness, dry-run preview → confirm-token apply (with scar restaging),
   full reset.
 - **Dashboards** — `/stage/dashboard` (one aggregate for the TV),
-  `/host/dashboard` (host overview), chaos alert feed, 3D goose avatar
-  states (`avatar.state` events drive Threlte).
+  `/host/dashboard` (host overview), chaos alert feed, 2D goose avatar
+  states (`avatar.state` events drive the SVG rig).
 - **Metrics** — forced binary consent (FR-52), typed anonymous catalog:
   27 points (16 gameplay, 7 learning, 4 setup), `/metrics/catalog`
   transparency, runtime-pluggable destination, rotating sessionRef,

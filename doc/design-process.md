@@ -256,3 +256,4 @@ changes can be traced back to the round that made them.
 | 166 | Final lock | Full design locked as Agreed across all documents, including company/module/curriculum content; design complete | 2026-12-19 |
 | 167 | Arch revision | Provisioning uses Pulumi directly in the goose CLI (Pulumi Go SDK / Automation API + Hetzner provider); no hand-rolled provisioning | 2026-12-19 |
 | 168 | Arch revision | Guiding principle: always official SDKs and existing Go/Svelte/web libraries; no custom implementations without a specific reason | 2026-12-19 |
+| 169 | Art revision | Art direction: geese are pure-flat 2D vector cutouts defined entirely in code (an SVG rig of parts, pivots, palettes and keyframe clips), rendered as nested SVG with CSS mood loops + GSAP transitions; Threlte/Three.js/glTF removed and the asset fields become code-defined appearance ids (supersedes #70; updates #84, #161, #163). Static fallback is the same rig with animation off | 2026-12-20 |

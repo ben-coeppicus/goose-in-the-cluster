@@ -3160,11 +3160,11 @@ type AuthConfig struct {
 	SessionName *string `json:"sessionName,omitempty"`
 }
 
-// AvatarMood Goose animation states for Threlte crossfades (architecture.md):
-// idle, waddle, honk, flap, panic.
+// AvatarMood Goose animation states for the SVG rig (architecture.md): idle, waddle,
+// honk, flap, panic. CSS mood loops with GSAP transitions.
 type AvatarMood string
 
-// AvatarStatePayload Drives Threlte animation crossfades on stage and player (FR-110).
+// AvatarStatePayload Drives SVG-rig mood changes on stage and player (FR-110).
 type AvatarStatePayload struct {
 	// Goose A player's goose as the flock sees it (FR-60/110).
 	Goose GooseAvatar            `json:"goose"`
@@ -3422,8 +3422,8 @@ type Career struct {
 
 // CastMember defines model for CastMember.
 type CastMember struct {
-	// AvatarAsset Path to the low-poly model / static fallback asset.
-	AvatarAsset *string `json:"avatarAsset,omitempty"`
+	// Appearance Code-defined character id for the SVG rig (role or story goose).
+	Appearance *string `json:"appearance,omitempty"`
 
 	// Id Stable content identifier (modules, companies, roles, badges).
 	//
@@ -4234,7 +4234,9 @@ type GeeseList struct {
 
 // GooseAvatar A player's goose as the flock sees it (FR-60/110).
 type GooseAvatar struct {
-	DisplayName string `json:"displayName"`
+	// Appearance Code-defined character id (role or story goose) rendered from the SVG rig; static fallback client-side.
+	Appearance  *string `json:"appearance,omitempty"`
+	DisplayName string  `json:"displayName"`
 
 	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
 	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
@@ -4243,11 +4245,8 @@ type GooseAvatar struct {
 	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
 	FlockId *ULID `json:"flockId,omitempty"`
 
-	// ModelAsset Role-based low-poly model; static fallback client-side.
-	ModelAsset *string `json:"modelAsset,omitempty"`
-
-	// Mood Goose animation states for Threlte crossfades (architecture.md):
-	// idle, waddle, honk, flap, panic.
+	// Mood Goose animation states for the SVG rig (architecture.md): idle, waddle,
+	// honk, flap, panic. CSS mood loops with GSAP transitions.
 	Mood AvatarMood `json:"mood"`
 
 	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
@@ -5449,8 +5448,8 @@ type PersonalBest struct {
 
 // Player defines model for Player.
 type Player struct {
-	// AvatarAsset Role-based goose model asset (FR-60).
-	AvatarAsset  *string       `json:"avatarAsset,omitempty"`
+	// Appearance Code-defined character id for the role's goose (FR-60).
+	Appearance   *string       `json:"appearance,omitempty"`
 	Badges       *[]BadgeAward `json:"badges,omitempty"`
 	CareerPoints int           `json:"careerPoints"`
 
@@ -5552,8 +5551,8 @@ type PlayerPatch struct {
 
 // PlayerPrivate defines model for PlayerPrivate.
 type PlayerPrivate struct {
-	// AvatarAsset Role-based goose model asset (FR-60).
-	AvatarAsset  *string       `json:"avatarAsset,omitempty"`
+	// Appearance Code-defined character id for the role's goose (FR-60).
+	Appearance   *string       `json:"appearance,omitempty"`
 	Badges       *[]BadgeAward `json:"badges,omitempty"`
 	Career       Career        `json:"career"`
 	CareerPoints int           `json:"careerPoints"`
@@ -5636,8 +5635,8 @@ type PlayerScore struct {
 
 // PlayerSummary defines model for PlayerSummary.
 type PlayerSummary struct {
-	// AvatarAsset Role-based goose model asset (FR-60).
-	AvatarAsset *string `json:"avatarAsset,omitempty"`
+	// Appearance Code-defined character id for the role's goose (FR-60).
+	Appearance *string `json:"appearance,omitempty"`
 
 	// Connection A disconnected player's seat, state, and role are held for seamless
 	// auto-rejoin (FR-77).
@@ -5982,11 +5981,8 @@ type RoleAssignRequest struct {
 type RoleDefinition struct {
 	Abilities  []RoleAbility `json:"abilities"`
 	Appearance *struct {
-		// FallbackAsset Static 2D fallback (NFR-7).
-		FallbackAsset string `json:"fallbackAsset"`
-
-		// ModelAsset glTF/GLB low-poly goose model for Threlte.
-		ModelAsset string `json:"modelAsset"`
+		// Character Code-defined character id for the SVG rig (FR-60); the static fallback is the same rig with animation off (NFR-7).
+		Character string `json:"character"`
 	} `json:"appearance,omitempty"`
 	Description *string `json:"description,omitempty"`
 
@@ -6665,7 +6661,7 @@ type StageDashboard struct {
 	Alerts      []ChaosAlert `json:"alerts"`
 	CurrentBeat *Beat        `json:"currentBeat,omitempty"`
 
-	// Geese The live 3D flock — avatar states for Threlte.
+	// Geese The live 2D flock — avatar states for the SVG rig.
 	Geese       []GooseAvatar `json:"geese"`
 	GeneratedAt time.Time     `json:"generatedAt"`
 
@@ -10386,9 +10382,9 @@ type ClientInterface interface {
 	// Corresponds with PATCH /flocks/{flockId} (the `UpdateFlock` operationId).
 	UpdateFlock(ctx context.Context, flockId FlockId, body UpdateFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFlockGeese The flock's 3D goose avatar states
+	// GetFlockGeese The flock's goose avatar states
 	//
-	// Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+	// Live moods for the SVG rig (FR-110); avatar.state events keep them fresh.
 	//
 	// Corresponds with GET /flocks/{flockId}/geese (the `GetFlockGeese` operationId).
 	GetFlockGeese(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -12294,9 +12290,9 @@ func (c *Client) UpdateFlock(ctx context.Context, flockId FlockId, body UpdateFl
 	return c.Client.Do(req)
 }
 
-// GetFlockGeese The flock's 3D goose avatar states
+// GetFlockGeese The flock's goose avatar states
 //
-// Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+// Live moods for the SVG rig (FR-110); avatar.state events keep them fresh.
 //
 // Corresponds with GET /flocks/{flockId}/geese (the `GetFlockGeese` operationId).
 func (c *Client) GetFlockGeese(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21895,9 +21891,9 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /flocks/{flockId} (the `UpdateFlock` operationId).
 	UpdateFlockWithResponse(ctx context.Context, flockId FlockId, body UpdateFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateFlockResponse, error)
 
-	// GetFlockGeeseWithResponse The flock's 3D goose avatar states
+	// GetFlockGeeseWithResponse The flock's goose avatar states
 	//
-	// Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+	// Live moods for the SVG rig (FR-110); avatar.state events keep them fresh.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -33036,9 +33032,9 @@ func (c *ClientWithResponses) UpdateFlockWithResponse(ctx context.Context, flock
 	return ParseUpdateFlockResponse(rsp)
 }
 
-// GetFlockGeeseWithResponse The flock's 3D goose avatar states
+// GetFlockGeeseWithResponse The flock's goose avatar states
 //
-// Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+// Live moods for the SVG rig (FR-110); avatar.state events keep them fresh.
 //
 // Returns a wrapper object for the known response body format(s).
 //

@@ -278,8 +278,8 @@ Principal:
 AvatarMood:
   type: string
   description: |
-    Goose animation states for Threlte crossfades (architecture.md):
-    idle, waddle, honk, flap, panic.
+    Goose animation states for the SVG rig (architecture.md): idle, waddle,
+    honk, flap, panic. CSS mood loops with GSAP transitions.
   enum:
     - idle
     - waddle

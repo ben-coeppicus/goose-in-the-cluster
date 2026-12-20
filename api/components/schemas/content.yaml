@@ -388,9 +388,9 @@ CastMember:
       description: Role in the company fiction, not a player RoleId.
     personality:
       type: string
-    avatarAsset:
+    appearance:
       type: string
-      description: Path to the low-poly model / static fallback asset.
+      description: Code-defined character id for the SVG rig (role or story goose).
 
 Application:
   type: object
@@ -478,15 +478,11 @@ RoleDefinition:
     appearance:
       type: object
       required:
-        - modelAsset
-        - fallbackAsset
+        - character
       properties:
-        modelAsset:
+        character:
           type: string
-          description: glTF/GLB low-poly goose model for Threlte.
-        fallbackAsset:
-          type: string
-          description: Static 2D fallback (NFR-7).
+          description: Code-defined character id for the SVG rig (FR-60); the static fallback is the same rig with animation off (NFR-7).
     information:
       type: array
       description: What this role sees that others don't (private briefings, clues, whispers).

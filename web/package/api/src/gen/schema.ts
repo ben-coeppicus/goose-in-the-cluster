@@ -1525,8 +1525,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * The flock's 3D goose avatar states
-         * @description Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+         * The flock's goose avatar states
+         * @description Live moods for the SVG rig (FR-110); avatar.state events keep them fresh.
          */
         get: operations["getFlockGeese"];
         put?: never;
@@ -3051,8 +3051,8 @@ export interface components {
             /** @description Role in the company fiction, not a player RoleId. */
             role: string;
             personality?: string;
-            /** @description Path to the low-poly model / static fallback asset. */
-            avatarAsset?: string;
+            /** @description Code-defined character id for the SVG rig (role or story goose). */
+            appearance?: string;
         };
         /** @description A fully working, deployable service with scheduled data generators (FR-58/103). */
         Application: {
@@ -3088,10 +3088,8 @@ export interface components {
             rbacTemplate: string;
             abilities: components["schemas"]["RoleAbility"][];
             appearance?: {
-                /** @description glTF/GLB low-poly goose model for Threlte. */
-                modelAsset: string;
-                /** @description Static 2D fallback (NFR-7). */
-                fallbackAsset: string;
+                /** @description Code-defined character id for the SVG rig (FR-60); the static fallback is the same rig with animation off (NFR-7). */
+                character: string;
             };
             /** @description What this role sees that others don't (private briefings, clues, whispers). */
             information?: string[];
@@ -3367,8 +3365,8 @@ export interface components {
             connection: components["schemas"]["ConnectionState"];
             /** @description True while a disconnected player's seat is being held (FR-77). */
             seatHeld: boolean;
-            /** @description Role-based goose model asset (FR-60). */
-            avatarAsset?: string;
+            /** @description Code-defined character id for the role's goose (FR-60). */
+            appearance?: string;
             /**
              * @description Host-muted in table talk.
              * @default false
@@ -3925,8 +3923,8 @@ export interface components {
             phase: components["schemas"]["RunPhase"];
         };
         /**
-         * @description Goose animation states for Threlte crossfades (architecture.md):
-         *     idle, waddle, honk, flap, panic.
+         * @description Goose animation states for the SVG rig (architecture.md): idle, waddle,
+         *     honk, flap, panic. CSS mood loops with GSAP transitions.
          * @enum {string}
          */
         AvatarMood: "idle" | "waddle" | "honk" | "flap" | "panic";
@@ -4448,7 +4446,7 @@ export interface components {
             /** @description Public objective tracker (secrets excluded). */
             objectives: components["schemas"]["Objective"][];
             vitals: components["schemas"]["Vitals"];
-            /** @description The live 3D flock — avatar states for Threlte. */
+            /** @description The live 2D flock — avatar states for the SVG rig. */
             geese: components["schemas"]["GooseAvatar"][];
             scoreboard: components["schemas"]["Scoreboard"];
             leaderboard?: components["schemas"]["Leaderboard"];
@@ -4522,8 +4520,8 @@ export interface components {
             displayName: string;
             role?: components["schemas"]["RoleId"];
             flockId?: components["schemas"]["ULID"];
-            /** @description Role-based low-poly model; static fallback client-side. */
-            modelAsset?: string;
+            /** @description Code-defined character id (role or story goose) rendered from the SVG rig; static fallback client-side. */
+            appearance?: string;
             mood: components["schemas"]["AvatarMood"];
             /** Format: date-time */
             since: string;
@@ -5005,7 +5003,7 @@ export interface components {
             healthy?: boolean;
             sessionPhase?: components["schemas"]["SessionPhase"];
         };
-        /** @description Drives Threlte animation crossfades on stage and player (FR-110). */
+        /** @description Drives SVG-rig mood changes on stage and player (FR-110). */
         AvatarStatePayload: {
             /**
              * @description discriminator enum property added by openapi-typescript

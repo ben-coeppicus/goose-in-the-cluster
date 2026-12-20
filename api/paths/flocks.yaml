@@ -221,8 +221,8 @@
 /flocks/{flockId}/geese:
   get:
     operationId: getFlockGeese
-    summary: The flock's 3D goose avatar states
-    description: Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+    summary: The flock's goose avatar states
+    description: Live moods for the SVG rig (FR-110); avatar.state events keep them fresh.
     tags:
       - flocks
     parameters:

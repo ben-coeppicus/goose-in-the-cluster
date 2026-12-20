@@ -20,7 +20,7 @@ Standard official choices this implies:
 - **The operator:** the official Kubernetes operator framework
   (controller-runtime / kubebuilder).
 - **Identity/OIDC, metrics, OpenAPI tooling:** established existing libraries.
-- **Web:** Svelte/SvelteKit, daisyUI, Threlte, Lucide — existing libraries.
+- **Web:** Svelte/SvelteKit, daisyUI, GSAP, Lucide — existing libraries.
 
 ## Stack decisions
 
@@ -33,27 +33,33 @@ Standard official choices this implies:
   into the binaries that serve them — per the system shape in
   core-gameplay.md.
 
-### The 3D geese — Threlte
+### The 2D geese — code-defined SVG
 
-The low-poly 3D goose models are rendered with **Threlte**, the declarative
-Three.js framework for Svelte.
+The geese are **pure-flat 2D vector cutouts**, defined entirely in code and
+rendered as nested SVG. There are no binary art assets: shapes, colors, and
+animation live in TypeScript (`web/package/motion-grafik/src/lib/rig/`).
 
-Why Threlte:
+Why code-defined SVG:
 
-- Built for Svelte — reactive, declarative 3D components that fit the
-  SvelteKit stack naturally.
-- First-class glTF/GLB pipeline: models load directly, and the Threlte glTF
-  tooling generates typed Svelte components from the models.
-- Animation clips come from the glTF files (idle, waddle, honk, flap,
-  panic) with crossfading between states — the geese react to the game.
-- Draco compression keeps the low-poly assets small; instancing renders a
-  whole gathering of geese cheaply.
-- Graceful degradation: a static 2D fallback keeps the low-bandwidth mode
-  and accessibility requirements intact when WebGL is unavailable.
+- Built for Svelte — the rig is data (parts, pivots, palettes, clips) and the
+  renderer is a Svelte component, fitting the SvelteKit stack naturally.
+- One source of truth: a part is an SVG path with a pivot; a character is a
+  palette plus swappable accessory parts (paper-doll). Adding a role or skin is
+  a code change, not an asset pipeline.
+- Animation states (idle, waddle, honk, flap, panic) are keyframe clips that
+  compile to CSS `@keyframes` — idle loops cost zero JS per frame, so a whole
+  gathering of 30+ geese is cheap. **GSAP** drives mood transitions and
+  scripted story moments.
+- No WebGL: the geese render everywhere, and the static fallback is the same
+  rig with animation off — real goose art, not a placeholder.
+- The rig is renderer-agnostic data; a canvas renderer can consume it later if
+  a benchmark ever demands it.
 
-Alternatives considered and declined: raw Three.js (more boilerplate, less
-Svelte-native), pre-rendered sprites or video (loses live interactivity),
-Rive/Lottie (2D only — the models are 3D).
+Alternatives considered and declined: Threlte/Three.js 3D (the prior direction,
+decision #70 — heavier, needs a glTF asset pipeline and WebGL, superseded by
+#169), Rive/DragonBones/Spine (editor-first authoring, not code-first),
+Lottie (baked JSON, fiddly to author in code), PixiJS (rasterizes vectors,
+overkill for pure flat).
 
 ### Go — CLI, background process, operator
 
@@ -119,10 +125,10 @@ and auth & identity**.
   accuse, hints, vitals, table talk, career & badges). Focused flow: one thing
   at a time, guided by Honkbert. The player's role-based goose avatar appears.
 - **goose-stage is a cinematic, story-forward presentation** showing the
-  narrative, objectives/progress, cluster vitals, the live 3D flock,
+  narrative, objectives/progress, cluster vitals, the live 2D flock,
   scores/leaderboard, and chaos alerts. It is read-only; host controls live in
   the goose CLI.
-- **The 3D geese** appear as the flock on stage and as the player's avatar in
+- **The 2D geese** appear as the flock on stage and as the player's avatar in
   goose-player.
 - **Theme:** light default with a dark option (daisyUI). **Rich animation**
   throughout, with live updates.
@@ -222,7 +228,7 @@ game** and use the footage to show the tool's capabilities.
 Required deliverables:
 
 1. **A full gameplay reel** — terminal + web apps together, end to end.
-2. **Per-feature clips** — chaos, deduction, scoring, the 3D geese, the TUI.
+2. **Per-feature clips** — chaos, deduction, scoring, the 2D geese, the TUI.
 3. **README GIFs** — animated captures for the README and site.
 4. **Documentation media** — in goose-doc, every feature, topic, and
    specific can carry an image or GIF for showcasing. The recordings feed

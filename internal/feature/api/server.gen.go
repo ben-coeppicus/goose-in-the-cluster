@@ -120,7 +120,7 @@ type ServerInterface interface {
 	// UpdateFlock Rename or re-territory a flock (host)
 	// (PATCH /flocks/{flockId})
 	UpdateFlock(w http.ResponseWriter, r *http.Request, flockId FlockId)
-	// GetFlockGeese The flock's 3D goose avatar states
+	// GetFlockGeese The flock's goose avatar states
 	// (GET /flocks/{flockId}/geese)
 	GetFlockGeese(w http.ResponseWriter, r *http.Request, flockId FlockId)
 	// CallHonk Call for aid — the honk (gathering rule 4)
@@ -665,7 +665,7 @@ func (_ Unimplemented) UpdateFlock(w http.ResponseWriter, r *http.Request, flock
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
-// GetFlockGeese The flock's 3D goose avatar states
+// GetFlockGeese The flock's goose avatar states
 // (GET /flocks/{flockId}/geese)
 func (_ Unimplemented) GetFlockGeese(w http.ResponseWriter, r *http.Request, flockId FlockId) {
 	w.WriteHeader(http.StatusNotImplemented)

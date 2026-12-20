@@ -113,8 +113,8 @@ If you want to know *why* something is the way it is, it's written down.
 
 ## Under the hood
 
-- **Web:** Svelte + SvelteKit, TypeScript, daisyUI, Lucide icons, and Threlte
-  for the low-poly 3D geese.
+- **Web:** Svelte + SvelteKit, TypeScript, daisyUI, Lucide icons, and a
+  code-defined 2D SVG goose rig (GSAP for animation).
 - **Go:** the Charm v2 ecosystem for the terminal, Cobra + Viper for the CLI,
   the official Kubernetes SDKs, and Pulumi for provisioning.
 - **API:** an OpenAPI-defined operator.

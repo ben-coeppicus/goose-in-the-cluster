@@ -17,15 +17,12 @@
 		"check": "svelte-check --tsconfig ./tsconfig.json"
 	},
 	"dependencies": {
-		"@threlte/core": "catalog:",
-		"@threlte/extras": "catalog:",
-		"three": "catalog:"
+		"gsap": "catalog:"
 	},
 	"peerDependencies": {
 		"svelte": "^5.0.0"
 	},
 	"devDependencies": {
-		"@types/three": "catalog:",
 		"svelte": "catalog:",
 		"svelte-check": "catalog:",
 		"typescript": "catalog:"

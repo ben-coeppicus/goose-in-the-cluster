@@ -1,12 +1,6 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { Goose, GooseFallback, GooseScene, isWebGLAvailable } from '@goose/motion-grafik';
+	import { Goose, GooseScene } from '@goose/motion-grafik';
 	import { m } from '#lib/paraglide/messages.js';
-
-	let webgl = $state(false);
-	onMount(() => {
-		webgl = isWebGLAvailable();
-	});
 </script>
 
 <svelte:head>
@@ -27,13 +21,9 @@
 	</div>
 	<div class="card bg-base-100 shadow-sm">
 		<figure class="h-64">
-			{#if webgl}
-				<GooseScene cameraPosition={[3, 2.2, 4]}>
-					<Goose />
-				</GooseScene>
-			{:else}
-				<GooseFallback />
-			{/if}
+			<GooseScene>
+				<Goose title="Your goose" />
+			</GooseScene>
 		</figure>
 		<div class="card-body">
 			<p class="text-sm opacity-70">{m.avatar_caption()}</p>

@@ -1,33 +1,37 @@
 <script lang="ts">
-	import { Canvas, T } from '@threlte/core';
 	import type { Snippet } from 'svelte';
-	import CameraAim from './CameraAim.svelte';
 
 	/**
-	 * Shared 3D stage: camera, lights, ground. Render Goose components
-	 * (or future flock/glTF content) as children.
+	 * The 2D stage: a flat sky + ground backdrop (replaces the old 3D camera,
+	 * lights and ground plane). Render Goose / Flock as children. Pure flat
+	 * fills; colors are props so apps can theme them.
 	 */
 	let {
 		children,
-		cameraPosition = [5, 3.5, 7],
-		lookAt = [0, 0.8, 0]
+		sky = '#e0f2fe',
+		ground = '#86efac',
+		groundHeight = 22
 	}: {
 		children: Snippet;
-		cameraPosition?: [number, number, number];
-		lookAt?: [number, number, number];
+		sky?: string;
+		ground?: string;
+		/** Ground strip height as a percentage of the scene. */
+		groundHeight?: number;
 	} = $props();
 </script>
 
-<div class="h-full w-full">
-	<Canvas>
-		<T.PerspectiveCamera makeDefault position={cameraPosition} fov={45} />
-		<CameraAim target={lookAt} />
-		<T.AmbientLight intensity={0.7} />
-		<T.DirectionalLight position={[5, 8, 5]} intensity={1.4} />
-		<T.Mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
-			<T.PlaneGeometry args={[40, 40]} />
-			<T.MeshStandardMaterial color="#86efac" />
-		</T.Mesh>
+<div class="relative h-full w-full overflow-hidden" style="background:{sky}">
+	<svg
+		class="pointer-events-none absolute inset-0 h-full w-full"
+		viewBox="0 0 100 100"
+		preserveAspectRatio="none"
+		aria-hidden="true"
+	>
+		<ellipse cx="20" cy="16" rx="11" ry="4" fill="#ffffff" opacity="0.7" />
+		<ellipse cx="72" cy="11" rx="15" ry="5" fill="#ffffff" opacity="0.6" />
+	</svg>
+	<div class="absolute inset-x-0 bottom-0" style="height:{groundHeight}%;background:{ground}"></div>
+	<div class="absolute inset-0">
 		{@render children()}
-	</Canvas>
+	</div>
 </div>

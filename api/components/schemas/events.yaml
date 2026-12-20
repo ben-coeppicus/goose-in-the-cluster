@@ -456,7 +456,7 @@ RunPhasePayload:
 
 AvatarStatePayload:
   type: object
-  description: Drives Threlte animation crossfades on stage and player (FR-110).
+  description: Drives SVG-rig mood changes on stage and player (FR-110).
   required:
     - type
     - goose
