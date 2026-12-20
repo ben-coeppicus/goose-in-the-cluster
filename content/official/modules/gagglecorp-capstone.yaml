@@ -561,6 +561,9 @@ staging:
       kind: "StatefulSet"
       name: "finance-ledger"
       namespace: "gagglecorp-finance"
+      forObjectives:
+        - "day4-stabilize"
+        - "day4-root-cause"
       spec:
         serviceName: "finance-ledger"
         replicas: 2

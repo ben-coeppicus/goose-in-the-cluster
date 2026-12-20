@@ -73,6 +73,13 @@ func Validate(b *Bundle) Report {
 				}
 			}
 		}
+		for _, mf := range m.Staging.Manifests {
+			for _, id := range mf.ForObjectives {
+				if !seenObj[id] {
+					errf(p, "manifest-forobjectives", "manifest "+mf.Kind+"/"+mf.Name+" forObjectives names unknown objective "+id)
+				}
+			}
+		}
 		seenBeat := map[string]bool{}
 		for _, bt := range m.Beats {
 			if bt.ID == "" {
