@@ -1,70 +1,101 @@
 package cli
 
 import (
-	"context"
 	"errors"
 	"fmt"
-	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
-	"time"
 
 	"github.com/spf13/cobra"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/daemon"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/buildinfo"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/cliui"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/config"
 )
 
-// newDaemonCommand is the hidden entry point for the player-side background
-// process (FR-5): joining a session re-execs goose as this daemon, which serves
-// the /local API and goose-player on localhost. This milestone serves the local
-// provisioning surface; the operator proxy and live sync arrive with the full
-// daemon.
+// newDaemonCommand runs the player-side background process (FR-5): the /local
+// API, the operator proxy and goose-player on localhost. `goose session join`
+// starts it detached; run it by hand to keep it in the foreground.
 func newDaemonCommand() *cobra.Command {
-	var addr string
 	cmd := &cobra.Command{
-		Use:    "daemon",
-		Short:  "Run the goose background process (serves goose-player + /local on localhost)",
-		Hidden: true,
-		Args:   cobra.NoArgs,
+		Use:   "daemon",
+		Short: "Run the goose background process (serves goose-player + /local on localhost)",
+		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			deps, err := buildProvisionDeps(cmd)
+			addr, err := daemonAddr(cmd)
 			if err != nil {
 				return err
 			}
-			defer func() { _ = deps.st.Close() }()
-
-			srv := daemon.NewServer(daemon.Deps{
-				Provision: deps.svc, Store: deps.st, Version: buildinfo.Version,
-			})
-			httpServer := &http.Server{
-				Addr:              addr,
-				Handler:           srv.Router(),
-				ReadHeaderTimeout: 10 * time.Second,
-			}
-
-			ctx, stop := signal.NotifyContext(cmd.Context(), os.Interrupt, syscall.SIGTERM)
-			defer stop()
-
-			errCh := make(chan error, 1)
-			go func() {
-				loggerFrom(cmd).Info("goose daemon listening", "addr", addr)
-				_, _ = fmt.Fprintf(cmd.OutOrStdout(), "goose-player + local API on http://%s\n", addr)
-				if err := httpServer.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-					errCh <- err
-				}
-			}()
-			select {
-			case <-ctx.Done():
-				shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-				defer cancel()
-				return httpServer.Shutdown(shutdownCtx)
-			case err := <-errCh:
-				return err
-			}
+			return withDeps(cmd, func(d *deps) error { return runDaemon(cmd, d, addr) })
 		},
 	}
-	cmd.Flags().StringVar(&addr, "addr", "127.0.0.1:7777", "localhost address the daemon binds to")
+	cmd.Flags().String("addr", "", "localhost address to bind (default: daemon.addr, 127.0.0.1:7777)")
+	cmd.AddCommand(newDaemonStatusCommand(), newDaemonStopCommand())
 	return cmd
+}
+
+// runDaemon serves until SIGINT/SIGTERM, then shuts down gracefully.
+func runDaemon(cmd *cobra.Command, d *deps, addr string) error {
+	if daemonUp(cmd.Context(), addr) {
+		return fmt.Errorf("a goose daemon is already running on %s (stop it with `goose daemon stop`)", addr)
+	}
+	if err := writePID(d.dataDir, os.Getpid()); err != nil {
+		return err
+	}
+	defer removePID(d.dataDir)
+
+	srv := daemon.NewServer(d.daemonDeps(cmd))
+	ctx, stop := signal.NotifyContext(cmd.Context(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	loggerFrom(cmd).Info("goose daemon listening", "addr", addr)
+	cliui.Success(cmd.OutOrStdout(), "goose-player + local API on http://%s", addr)
+	if err := srv.Run(ctx, addr); err != nil && !errors.Is(err, os.ErrClosed) {
+		return err
+	}
+	return nil
+}
+
+func newDaemonStatusCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:   "status",
+		Short: "Report whether the daemon is running",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			addr, err := daemonAddr(cmd)
+			if err != nil {
+				return err
+			}
+			if daemonUp(cmd.Context(), addr) {
+				cliui.Success(cmd.OutOrStdout(), "daemon is running on http://%s", addr)
+				return nil
+			}
+			cliui.Warn(cmd.OutOrStdout(), "daemon is not running (start it with `goose daemon` or join a session)")
+			return nil
+		},
+	}
+}
+
+func newDaemonStopCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:   "stop",
+		Short: "Stop the background daemon (your seat is held; it resumes on next start)",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			l, err := config.DataDir()
+			if err != nil {
+				return err
+			}
+			stopped, err := daemonCtl.stop(cmd.Context(), l)
+			if err != nil {
+				return err
+			}
+			if !stopped {
+				cliui.Muted(cmd.OutOrStdout(), "daemon was not running")
+				return nil
+			}
+			cliui.Success(cmd.OutOrStdout(), "daemon stopped")
+			return nil
+		},
+	}
 }

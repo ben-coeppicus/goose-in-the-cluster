@@ -50,36 +50,6 @@ func TestConfigSetTokenUnknownProvider(t *testing.T) {
 	}
 }
 
-func TestConfirm(t *testing.T) {
-	var out bytes.Buffer
-	ok, err := confirm(strings.NewReader("y\n"), &out, "Proceed?")
-	if err != nil || !ok {
-		t.Fatalf("confirm y = %v, %v", ok, err)
-	}
-	ok, _ = confirm(strings.NewReader("n\n"), &out, "Proceed?")
-	if ok {
-		t.Fatalf("confirm n should be false")
-	}
-	ok, _ = confirm(strings.NewReader("\n"), &out, "Proceed?")
-	if ok {
-		t.Fatalf("empty answer should default to no")
-	}
-}
-
-func TestRequestBuilders(t *testing.T) {
-	pv := previewRequest("hetzner", "nbg1", "cx33", "hardened", 5)
-	if pv.Provider != "hetzner" || pv.Region == nil || *pv.Region != "nbg1" || pv.NodeCount == nil || *pv.NodeCount != 5 {
-		t.Fatalf("preview request = %+v", pv)
-	}
-	if pv.Hardening == nil || string(*pv.Hardening) != "hardened" {
-		t.Fatalf("hardening = %v", pv.Hardening)
-	}
-	pr := provisionRequest("hetzner", "", "", "", 3, "tok")
-	if pr.ConfirmationToken != "tok" || pr.Region != nil {
-		t.Fatalf("provision request = %+v", pr)
-	}
-}
-
 func TestRootHasSessionAndDaemon(t *testing.T) {
 	root := NewRootCommand()
 	found := map[string]bool{}

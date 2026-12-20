@@ -90,42 +90,42 @@ reach it and act on it with their role.* Depends on: nothing. Parallelizable
 with M2/M5.
 
 ### Operator image & deployment
-- [ ] Build a container image for the goose-operator (pure-Go, static, small).
-- [ ] Publish the operator image to the project registry (ghcr.io) with version tags.
-- [ ] Add operator image builds to the release pipeline.
-- [ ] Author the operator's Kubernetes deploy manifests (namespace, service
+- [x] Build a container image for the goose-operator (pure-Go, static, small).
+- [x] Publish the operator image to the project registry (ghcr.io) with version tags.
+- [x] Add operator image builds to the release pipeline.
+- [x] Author the operator's Kubernetes deploy manifests (namespace, service
       account, cluster-admin binding, deployment, service, probes, resources).
-- [ ] Store/embed the deploy manifests so the CLI can apply them.
-- [ ] Implement `goose operator deploy` — apply manifests to the target cluster
+- [x] Store/embed the deploy manifests so the CLI can apply them.
+- [x] Implement `goose operator deploy` — apply manifests to the target cluster
       and wait for rollout.
-- [ ] Implement `goose operator inspect` — report deployed status, version, health.
-- [ ] Implement `goose operator undeploy` — remove the operator (BYO clusters keep running).
-- [ ] Establish the operator reachability path (port-forward / tunnel) and surface the operator URL (FR-86).
-- [ ] Wire `session create` to deploy the operator after provisioning (provision → deploy → join).
-- [ ] Support bring-your-own clusters as a first-class deploy target (FR-8/81).
+- [x] Implement `goose operator inspect` — report deployed status, version, health.
+- [x] Implement `goose operator undeploy` — remove the operator (BYO clusters keep running).
+- [x] Establish the operator reachability path (port-forward / tunnel) and surface the operator URL (FR-86).
+- [x] Wire `session create` to deploy the operator after provisioning (provision → deploy → join).
+- [x] Support bring-your-own clusters as a first-class deploy target (FR-8/81).
 
 ### Bring-your-own safety (NFR-3, mandatory)
-- [ ] Explicit disposable-cluster confirmation before touching a brought cluster (FR-9).
-- [ ] Dry-run preview of what a module will touch before anything is connected (FR-11).
-- [ ] Confirm the isolated play area boundary and full-reset behavior on BYO (FR-10/13).
+- [x] Explicit disposable-cluster confirmation before touching a brought cluster (FR-9).
+- [x] Dry-run preview of what a module will touch before anything is connected (FR-11).
+- [x] Confirm the isolated play area boundary and full-reset behavior on BYO (FR-10/13).
 
 ### Setup forced choices & settings
-- [ ] Enforce the metrics forced choice (yes/no, no default) at every operator setup (FR-52).
-- [ ] Let the owner configure the pluggable metrics destination at setup.
-- [ ] Capture session settings at create (name, language, rules mode, allow spectators).
-- [ ] Surface the join code and host key securely at session bootstrap.
+- [x] Enforce the metrics forced choice (yes/no, no default) at every operator setup (FR-52).
+- [x] Let the owner configure the pluggable metrics destination at setup.
+- [x] Capture session settings at create (name, language, rules mode, allow spectators).
+- [x] Surface the join code and host key securely at session bootstrap.
 
 ### Per-player cluster access (FR-22/67/88)
-- [ ] Deliver per-player, role-scoped cluster credentials so each player acts with their role's RBAC (mechanism open: short-lived certs/kubeconfig or OIDC-backed identity).
-- [ ] Stage the predefined per-role RBAC templates (Role/ClusterRole) the game enforces (FR-67).
-- [ ] Ensure the cluster itself enforces role permissions (not the UI) (FR-22).
-- [ ] Tie credential delivery into join and the daemon.
+- [x] Deliver per-player, role-scoped cluster credentials so each player acts with their role's RBAC (mechanism open: short-lived certs/kubeconfig or OIDC-backed identity).
+- [x] Stage the predefined per-role RBAC templates (Role/ClusterRole) the game enforces (FR-67).
+- [x] Ensure the cluster itself enforces role permissions (not the UI) (FR-22).
+- [x] Tie credential delivery into join and the daemon.
 
 ### Readiness & compatibility (FR-6/82)
-- [ ] Implement `goose doctor` readiness checks: cluster reachable, credentials & permissions work, a tool present, version compatible.
-- [ ] Serve readiness via `/local/readiness` (get + re-run).
-- [ ] Add CLI↔operator version compatibility checking.
-- [ ] Block play until required readiness checks pass.
+- [x] Implement `goose doctor` readiness checks: cluster reachable, credentials & permissions work, a tool present, version compatible.
+- [x] Serve readiness via `/local/readiness` (get + re-run).
+- [x] Add CLI↔operator version compatibility checking.
+- [x] Block play until required readiness checks pass.
 
 ---
 
@@ -186,34 +186,34 @@ goose-player, and owns local-bound identity/progression (FR-5/83/84/86).*
 Depends on: M1. Parallelizable with M2/M4.
 
 ### Proxy & live connection
-- [ ] Reverse-proxy every operator API path 1:1 to the operator (one client for goose-player).
-- [ ] Inject the player's bearer token (from the keychain) into proxied requests.
-- [ ] Subscribe to the operator SSE stream and keep the player live; support Last-Event-ID resume.
-- [ ] Track and expose connection state (connected / reconnecting / offline) via `/local/state`.
-- [ ] Handle operator reachability via port-forward/tunnel lifecycle.
+- [x] Reverse-proxy every operator API path 1:1 to the operator (one client for goose-player).
+- [x] Inject the player's bearer token (from the keychain) into proxied requests.
+- [x] Subscribe to the operator SSE stream and keep the player live; support Last-Event-ID resume.
+- [x] Track and expose connection state (connected / reconnecting / offline) via `/local/state`.
+- [x] Handle operator reachability via port-forward/tunnel lifecycle.
 
 ### Join, seats & rejoin (FR-77/85)
-- [ ] `goose session join` via session code/link.
-- [ ] Store session tokens in the OS keychain (FR-89).
-- [ ] Hold a disconnected player's seat/state/role; seamless auto-rejoin.
-- [ ] List known sessions via `/local/sessions` for rejoin.
-- [ ] Host transfer flow.
-- [ ] Join-code rotation flow.
-- [ ] Session end → operator cleanup → dispose provisioned cluster (FR-78).
+- [x] `goose session join` via session code/link.
+- [x] Store session tokens in the OS keychain (FR-89).
+- [x] Hold a disconnected player's seat/state/role; seamless auto-rejoin.
+- [x] List known sessions via `/local/sessions` for rejoin.
+- [x] Host transfer flow.
+- [x] Join-code rotation flow.
+- [x] Session end → operator cleanup → dispose provisioned cluster (FR-78).
 
 ### Local-bound profile & progression (FR-83/84/90)
-- [ ] Serve `/local/profile` get/update/delete/export.
-- [ ] Merge session progression (career/badges/personal bests) fetched from the operator into the local profile so it survives teardown.
-- [ ] Persist campaign continuity imports and run snapshots locally.
-- [ ] Full local data export (keychain tokens excluded) and user-deletable data (FR-90).
-- [ ] Keep the local profile durable across sessions in the local store.
+- [x] Serve `/local/profile` get/update/delete/export.
+- [x] Merge session progression (career/badges/personal bests) fetched from the operator into the local profile so it survives teardown.
+- [x] Persist campaign continuity imports and run snapshots locally.
+- [x] Full local data export (keychain tokens excluded) and user-deletable data (FR-90).
+- [x] Keep the local profile durable across sessions in the local store.
 
 ### Remaining /local surface
-- [ ] `/local/operator` status / deploy / undeploy (delegates to M1 deploy logic).
-- [ ] `/local/content/validate` for local content authoring.
-- [ ] `/local/readiness` (with M1 doctor).
+- [x] `/local/operator` status / deploy / undeploy (delegates to M1 deploy logic).
+- [x] `/local/content/validate` for local content authoring.
+- [x] `/local/readiness` (with M1 doctor).
 - [ ] Serve the goose-player static site on localhost.
-- [ ] Daemon lifecycle: start on join, stop on end; graceful shutdown.
+- [x] Daemon lifecycle: start on join, stop on end; graceful shutdown.
 
 ### Optional OIDC identity (FR-83)
 - [ ] Client-side OIDC login flow (web + CLI) when the operator is OIDC-configured.
@@ -227,31 +227,31 @@ Depends on: M1. Parallelizable with M2/M4.
 live here (FR-95).* Depends on: M1, M3. Parallelizable with M2.
 
 ### Command groups
-- [ ] `session` — create (done), join, end, list, status.
-- [ ] `doctor` — readiness & troubleshooting (with M1).
-- [ ] `content` — point at repos, list modules, validate, manage sources.
+- [x] `session` — create (done), join, end, list, status.
+- [x] `doctor` — readiness & troubleshooting (with M1).
+- [x] `content` — point at repos, list modules, validate, manage sources.
 - [ ] `config` — path/list/get/set (done), set-token (done); polish.
-- [ ] `operator` — deploy / inspect / undeploy (with M1).
-- [ ] `metrics` — opt-in consent & status.
+- [x] `operator` — deploy / inspect / undeploy (with M1).
+- [x] `metrics` — opt-in consent & status.
 
 ### Host controls in the CLI (FR-95)
-- [ ] Form and manage flocks (seats, roles); create/manage gatherings (many flocks).
-- [ ] Start / pause / resume / advance a run.
-- [ ] Tune chaos (tier, budget, director mode).
-- [ ] Assist a struggling flock.
-- [ ] Reset a run / the cluster.
-- [ ] Fire manual incidents and inject story beats.
-- [ ] Save a cliffhanger (capstone).
-- [ ] Mute a player; delete a table-talk message.
-- [ ] Adjudicate scores / adjust results.
-- [ ] Reveal the saboteur.
-- [ ] Transfer host; rotate join code; end session.
+- [x] Form and manage flocks (seats, roles); create/manage gatherings (many flocks).
+- [x] Start / pause / resume / advance a run.
+- [x] Tune chaos (tier, budget, director mode).
+- [x] Assist a struggling flock.
+- [x] Reset a run / the cluster.
+- [x] Fire manual incidents and inject story beats.
+- [x] Save a cliffhanger (capstone).
+- [x] Mute a player; delete a table-talk message.
+- [x] Adjudicate scores / adjust results.
+- [x] Reveal the saboteur.
+- [x] Transfer host; rotate join code; end session.
 
 ### Presentation & UX
-- [ ] Styled terminal output via the Charm v2 ecosystem (Lip Gloss), commands-only (no full TUI).
-- [ ] Render briefings/debriefs/docs in the terminal (Glamour).
-- [ ] Clear, actionable error messages and confirmation prompts for destructive actions.
-- [ ] Consistent flags/config precedence (flags > env > file > defaults).
+- [x] Styled terminal output via the Charm v2 ecosystem (Lip Gloss), commands-only (no full TUI).
+- [x] Render briefings/debriefs/docs in the terminal (Glamour).
+- [x] Clear, actionable error messages and confirmation prompts for destructive actions.
+- [x] Consistent flags/config precedence (flags > env > file > defaults).
 
 ---
 

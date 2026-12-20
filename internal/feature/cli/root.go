@@ -41,13 +41,19 @@ func NewRootCommand() *cobra.Command {
 
 	root.PersistentFlags().String("config", "", "config file (default ~/.config/goose/config.yaml)")
 	root.PersistentFlags().String("log-level", "", "log level: debug, info, warn, error (default info)")
+	root.PersistentFlags().String("session", "", "act on this local session id (default: the newest active session)")
 	root.PersistentFlags().String("log-format", "", "log format: json, text, logfmt (default json)")
 
 	root.AddCommand(
 		newVersionCommand(),
 		newConfigCommand(),
 		newSessionCommand(),
+		newDoctorCommand(),
+		newOperatorCommand(),
+		newContentCommand(),
+		newMetricsCommand(),
 		newDaemonCommand(),
+		newHostCommand(),
 	)
 	return root
 }

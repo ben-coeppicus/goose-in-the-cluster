@@ -6,6 +6,7 @@ import (
 	"github.com/spf13/cobra"
 	"gopkg.in/yaml.v3"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/cliui"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/config"
 )
 
@@ -17,6 +18,7 @@ func newConfigCommand() *cobra.Command {
 	cmd.AddCommand(
 		newConfigGetCommand(),
 		newConfigSetCommand(),
+		newConfigUnsetCommand(),
 		newConfigListCommand(),
 		newConfigPathCommand(),
 		newConfigSetTokenCommand(),
@@ -51,8 +53,23 @@ func newConfigSetCommand() *cobra.Command {
 				return err
 			}
 			loggerFrom(cmd).Debug("config updated", "key", key, "value", value)
-			_, err := fmt.Fprintf(cmd.OutOrStdout(), "%s = %s\n", key, value)
-			return err
+			cliui.Success(cmd.OutOrStdout(), "%s = %s", key, value)
+			return nil
+		},
+	}
+}
+
+func newConfigUnsetCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:   "unset KEY",
+		Short: "Remove a setting from the config file (the default applies again)",
+		Args:  cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if err := config.Unset(cmd.Flags(), args[0]); err != nil {
+				return err
+			}
+			cliui.Success(cmd.OutOrStdout(), "%s reset to its default", args[0])
+			return nil
 		},
 	}
 }
