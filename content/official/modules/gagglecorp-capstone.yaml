@@ -527,7 +527,7 @@ staging:
           spec:
             containers:
               - name: "retail-core"
-                image: "ghcr.io/goose-in-the-cluster/retail-core:4.0.0"
+                image: "ghcr.io/ben-coeppicus/retail-core:4.0.0"
                 ports:
                   - containerPort: 8080
                 resources:
@@ -554,7 +554,7 @@ staging:
           spec:
             containers:
               - name: "logistics-api"
-                image: "ghcr.io/goose-in-the-cluster/logistics-api:2.3.0"
+                image: "ghcr.io/ben-coeppicus/logistics-api:2.3.0"
                 ports:
                   - containerPort: 8080
     - apiVersion: "apps/v1"
@@ -578,7 +578,7 @@ staging:
           spec:
             containers:
               - name: "finance-ledger"
-                image: "ghcr.io/goose-in-the-cluster/finance-ledger:1.9.0"
+                image: "ghcr.io/ben-coeppicus/finance-ledger:1.9.0"
                 ports:
                   - containerPort: 8080
                 volumeMounts:
@@ -610,7 +610,7 @@ staging:
           spec:
             containers:
               - name: "media-stream"
-                image: "ghcr.io/goose-in-the-cluster/media-stream:3.2.0"
+                image: "ghcr.io/ben-coeppicus/media-stream:3.2.0"
                 ports:
                   - containerPort: 8080
     - apiVersion: "v1"
@@ -638,7 +638,7 @@ staging:
           spec:
             containers:
               - name: "log-shipper"
-                image: "ghcr.io/goose-in-the-cluster/log-shipper:1.1.0"
+                image: "ghcr.io/ben-coeppicus/log-shipper:1.1.0"
     - apiVersion: "batch/v1"
       kind: "CronJob"
       name: "nightly-reconcile"
@@ -653,7 +653,7 @@ staging:
                 restartPolicy: "OnFailure"
                 containers:
                   - name: "reconcile"
-                    image: "ghcr.io/goose-in-the-cluster/nightly-reconcile:1.0.0"
+                    image: "ghcr.io/ben-coeppicus/nightly-reconcile:1.0.0"
                     command:
                       - "/bin/sh"
                       - "-c"

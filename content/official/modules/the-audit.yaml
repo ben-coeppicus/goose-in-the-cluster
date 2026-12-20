@@ -349,7 +349,7 @@ staging:
             serviceAccountName: "records-sa"
             containers:
               - name: "records-service"
-                image: "ghcr.io/goose-in-the-cluster/records-service:2.2.0"
+                image: "ghcr.io/ben-coeppicus/records-service:2.2.0"
                 ports:
                   - containerPort: 8080
                 envFrom:
@@ -424,7 +424,7 @@ staging:
           spec:
             containers:
               - name: "privacy-audit"
-                image: "ghcr.io/goose-in-the-cluster/privacy-audit:1.4.0"
+                image: "ghcr.io/ben-coeppicus/privacy-audit:1.4.0"
                 ports:
                   - containerPort: 8080
   rbac:

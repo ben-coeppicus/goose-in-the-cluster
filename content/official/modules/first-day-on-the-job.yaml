@@ -276,7 +276,7 @@ staging:
           spec:
             containers:
               - name: "hello-goose"
-                image: "ghcr.io/goose-in-the-cluster/hello-goose:1.0.0"
+                image: "ghcr.io/ben-coeppicus/hello-goose:1.0.0"
                 args:
                   - "$(STARTUP_ARG)"
                 envFrom:

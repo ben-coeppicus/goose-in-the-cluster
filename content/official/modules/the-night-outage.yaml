@@ -391,7 +391,7 @@ staging:
           spec:
             containers:
               - name: "checkout"
-                image: "ghcr.io/goose-in-the-cluster/checkout:2.4.1"
+                image: "ghcr.io/ben-coeppicus/checkout:2.4.1"
                 ports:
                   - containerPort: 8080
                 readinessProbe:
@@ -433,7 +433,7 @@ staging:
           spec:
             containers:
               - name: "storefront"
-                image: "ghcr.io/goose-in-the-cluster/storefront:3.1.0"
+                image: "ghcr.io/ben-coeppicus/storefront:3.1.0"
                 ports:
                   - containerPort: 8080
     - apiVersion: "batch/v1"
@@ -450,7 +450,7 @@ staging:
                 restartPolicy: "OnFailure"
                 containers:
                   - name: "tidy"
-                    image: "ghcr.io/goose-in-the-cluster/nightly-tidy:1.2.0"
+                    image: "ghcr.io/ben-coeppicus/nightly-tidy:1.2.0"
                     command:
                       - "/bin/sh"
                       - "-c"

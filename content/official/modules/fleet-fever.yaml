@@ -234,7 +234,7 @@ staging:
           spec:
             containers:
               - name: "telemetry-ingest"
-                image: "ghcr.io/goose-in-the-cluster/telemetry-ingest:1.3.0"
+                image: "ghcr.io/ben-coeppicus/telemetry-ingest:1.3.0"
                 ports:
                   - containerPort: 8080
                 readinessProbe:
@@ -276,7 +276,7 @@ staging:
           spec:
             containers:
               - name: "fleet-registry"
-                image: "ghcr.io/goose-in-the-cluster/fleet-registry:2.0.1"
+                image: "ghcr.io/ben-coeppicus/fleet-registry:2.0.1"
                 ports:
                   - containerPort: 8080
     - apiVersion: "batch/v1"
@@ -293,7 +293,7 @@ staging:
                 restartPolicy: "OnFailure"
                 containers:
                   - name: "generator"
-                    image: "ghcr.io/goose-in-the-cluster/telemetry-generator:1.0.0"
+                    image: "ghcr.io/ben-coeppicus/telemetry-generator:1.0.0"
                     command:
                       - "/bin/sh"
                       - "-c"
