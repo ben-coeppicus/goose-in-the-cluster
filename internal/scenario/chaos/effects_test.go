@@ -6,10 +6,13 @@ import (
 
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
 
 	pkgchaos "github.com/ben-coeppicus/goose-in-the-cluster/pkg/chaos"
 )
@@ -107,5 +110,29 @@ func TestBadConfigMissingConfigMapIsReportedNotRestarted(t *testing.T) {
 	_ = c.Get(context.Background(), client.ObjectKeyFromObject(d), &got)
 	if got.Spec.Template.Annotations[restartedAt] != "" {
 		t.Fatal("nothing should restart when the ConfigMap is missing")
+	}
+}
+
+// The Deployment controller writes status constantly, so a full Update from a
+// listed copy can conflict. The incident must still land (patches don't).
+func TestBadConfigSurvivesUpdateConflicts(t *testing.T) {
+	cm := &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{Name: "telemetry-ingest", Namespace: "featherworks"}}
+	dep := deployUsing("ingest", []corev1.EnvFromSource{{ConfigMapRef: &corev1.ConfigMapEnvSource{LocalObjectReference: corev1.LocalObjectReference{Name: "telemetry-ingest"}}}}, nil)
+	c := fake.NewClientBuilder().WithObjects(cm, dep).WithInterceptorFuncs(interceptor.Funcs{
+		Update: func(ctx context.Context, cl client.WithWatch, obj client.Object, opts ...client.UpdateOption) error {
+			if _, isDep := obj.(*appsv1.Deployment); isDep {
+				return apierrors.NewConflict(schema.GroupResource{Group: "apps", Resource: "deployments"}, obj.GetName(), nil)
+			}
+			return cl.Update(ctx, obj, opts...)
+		},
+	}).Build()
+	e := &Engine{client: c}
+	if _, err := e.applyEffect(context.Background(), incident("badConfig", "featherworks", "telemetry-ingest")); err != nil {
+		t.Fatalf("incident must not fail on a Deployment update conflict: %v", err)
+	}
+	var got appsv1.Deployment
+	_ = c.Get(context.Background(), client.ObjectKeyFromObject(dep), &got)
+	if got.Spec.Template.Annotations[restartedAt] == "" {
+		t.Fatal("dependent was not restarted")
 	}
 }

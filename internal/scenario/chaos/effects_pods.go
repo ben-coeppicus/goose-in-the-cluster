@@ -63,11 +63,14 @@ func (e *Engine) restartDependents(ctx context.Context, ns, cmName string) error
 		if !usesConfigMap(d.Spec.Template.Spec, cmName) {
 			continue
 		}
+		// A merge patch, not an Update: the Deployment controller rewrites
+		// status constantly and a full Update from a listed copy can conflict.
+		patch := client.MergeFrom(d.DeepCopy())
 		if d.Spec.Template.Annotations == nil {
 			d.Spec.Template.Annotations = map[string]string{}
 		}
 		d.Spec.Template.Annotations[restartedAtAnnotation] = now
-		if err := e.client.Update(ctx, d); err != nil {
+		if err := e.client.Patch(ctx, d, patch); err != nil {
 			return err
 		}
 	}
