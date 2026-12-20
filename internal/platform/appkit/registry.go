@@ -63,3 +63,11 @@ func LoadRegistry(path string) ([]AppSpec, error) {
 	}
 	return doc.Apps, nil
 }
+
+// BaseImage maps an apps.yaml base family to its runtime image.
+func BaseImage(base string) string {
+	if base == "shell" {
+		return "busybox:1.37-musl"
+	}
+	return "gcr.io/distroless/static-debian12:nonroot"
+}

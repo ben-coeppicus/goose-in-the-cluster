@@ -1,0 +1,61 @@
+name: Example-app images
+
+# Builds and publishes the example-app images the launch modules deploy
+# (apps.yaml is the single list) to ghcr.io/ben-coeppicus/<app>:<version>.
+# The operator image is published by the Release workflow (GoReleaser).
+# After the first publish, set each package to Public in the GitHub UI so
+# cluster nodes can pull anonymously.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  matrix:
+    name: Read apps.yaml
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.x"
+      - id: m
+        run: echo "matrix=$(go run ./tool/appversion --matrix)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: ${{ matrix.name }}
+    needs: matrix
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.matrix.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.app
+          platforms: linux/amd64,linux/arm64
+          push: true
+          build-args: |
+            APP=${{ matrix.name }}
+            BIN=${{ matrix.bin }}
+            BASE_IMAGE=${{ matrix.base_image }}
+            VERSION=${{ matrix.version }}
+          tags: |
+            ghcr.io/ben-coeppicus/${{ matrix.name }}:${{ matrix.version }}
+            ghcr.io/ben-coeppicus/${{ matrix.name }}:latest

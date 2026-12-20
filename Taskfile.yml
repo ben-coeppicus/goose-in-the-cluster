@@ -77,11 +77,10 @@ tasks:
     vars:
       VERSION:
         sh: go run ./tool/appversion --field version {{.APP}}
-      BASE:
-        sh: go run ./tool/appversion --field base {{.APP}}
       BIN:
         sh: '[ "$(go run ./tool/appversion --field base {{.APP}})" = shell ] && go run ./tool/appversion --field bin {{.APP}} || echo app'
-      BASE_IMAGE: '{{if eq .BASE "shell"}}busybox:1.37-musl{{else}}gcr.io/distroless/static-debian12:nonroot{{end}}'
+      BASE_IMAGE:
+        sh: go run ./tool/appversion --field base_image {{.APP}}
       IMAGE: ghcr.io/ben-coeppicus/{{.APP}}
     requires:
       vars: [APP]
