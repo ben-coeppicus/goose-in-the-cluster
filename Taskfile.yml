@@ -107,7 +107,7 @@ tasks:
           for a in $(go run ./tool/appversion --list); do
             kind load docker-image ghcr.io/ben-coeppicus/$a:$(go run ./tool/appversion --field version $a) --name {{.CLUSTER | default "goose-e2e"}} || exit 1
           done
-          kind load docker-image ghcr.io/ben-coeppicus/goose-operator:dev --name {{.CLUSTER | default "goose-e2e"}}
+          [ -n "{{.SKIP_OPERATOR}}" ] || kind load docker-image ghcr.io/ben-coeppicus/goose-operator:dev --name {{.CLUSTER | default "goose-e2e"}}
 
   lint:
     desc: Lint Go code

@@ -12,3 +12,18 @@ tasks:
     dir: ..
     cmds:
       - go test -tags e2e -count=1 ./test/e2e/...
+
+  e2e:cluster:
+    desc: Real-cluster e2e of the launch modules on kind (KEEP=1 keeps the cluster; CONTEXT=... uses an existing one)
+    dir: ..
+    cmds:
+      - cmd: |
+          set -e
+          CTX="{{.CONTEXT | default "kind-goose-e2e"}}"
+          if [ -z "{{.CONTEXT}}" ]; then
+            kind get clusters | grep -qx goose-e2e || kind create cluster --name goose-e2e --config test/kind-config.yaml --wait 120s
+            task image:apps
+            task image:kind-load CLUSTER=goose-e2e SKIP_OPERATOR=1
+          fi
+          GOOSE_E2E_CONTEXT="$CTX" go test -tags e2e_cluster -count=1 -timeout 30m ./test/e2e/cluster/...
+          if [ -z "{{.CONTEXT}}" ] && [ -z "{{.KEEP}}" ]; then kind delete cluster --name goose-e2e; fi
