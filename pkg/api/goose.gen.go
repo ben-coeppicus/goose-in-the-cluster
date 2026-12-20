@@ -898,6 +898,7 @@ const (
 	EventTypePlayerLeft        EventType = "player.left"
 	EventTypePlayerMuted       EventType = "player.muted"
 	EventTypePlayerRole        EventType = "player.role"
+	EventTypePlayerUnmuted     EventType = "player.unmuted"
 	EventTypeRunPhase          EventType = "run.phase"
 	EventTypeScoreUpdate       EventType = "score.update"
 	EventTypeSessionEnded      EventType = "session.ended"
@@ -953,6 +954,8 @@ func (e EventType) Valid() bool {
 	case EventTypePlayerMuted:
 		return true
 	case EventTypePlayerRole:
+		return true
+	case EventTypePlayerUnmuted:
 		return true
 	case EventTypeRunPhase:
 		return true
@@ -2018,6 +2021,21 @@ const (
 func (e PlayerRolePayloadType) Valid() bool {
 	switch e {
 	case PlayerRolePayloadTypePlayerRole:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PlayerUnmutedPayloadType.
+const (
+	PlayerUnmutedPayloadTypePlayerUnmuted PlayerUnmutedPayloadType = "player.unmuted"
+)
+
+// Valid indicates whether the value is a known member of the PlayerUnmutedPayloadType enum.
+func (e PlayerUnmutedPayloadType) Valid() bool {
+	switch e {
+	case PlayerUnmutedPayloadTypePlayerUnmuted:
 		return true
 	default:
 		return false
@@ -5749,6 +5767,20 @@ type PlayerSummary struct {
 	SeatHeld bool `json:"seatHeld"`
 }
 
+// PlayerUnmutedPayload defines model for PlayerUnmutedPayload.
+type PlayerUnmutedPayload struct {
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId ULID                     `json:"playerId"`
+	Type     PlayerUnmutedPayloadType `json:"type"`
+}
+
+// PlayerUnmutedPayloadType defines model for PlayerUnmutedPayload.Type.
+type PlayerUnmutedPayloadType string
+
 // Principal The bearer-token principals. Player tokens act as a seated player;
 // host tokens additionally carry host controls (FR-47/49); view tokens are
 // read-only (goose-stage, spectators — FR-48/95); instructor tokens are
@@ -7361,6 +7393,21 @@ type Unauthorized = Error
 type OidcCallbackParams struct {
 	Code  string `form:"code" json:"code"`
 	State string `form:"state" json:"state"`
+
+	// RedirectUri Optional loopback redirect for native clients (goose CLI/daemon).
+	// Only `http` URLs on 127.0.0.1, localhost or ::1 are honored; anything
+	// else falls back to the operator's own callback. Pass the same value
+	// to both /auth/oidc/login and /auth/oidc/callback.
+	RedirectUri *string `form:"redirect_uri,omitempty" json:"redirect_uri,omitempty"`
+}
+
+// OidcLoginParams defines parameters for OidcLogin.
+type OidcLoginParams struct {
+	// RedirectUri Optional loopback redirect for native clients (goose CLI/daemon).
+	// Only `http` URLs on 127.0.0.1, localhost or ::1 are honored; anything
+	// else falls back to the operator's own callback. Pass the same value
+	// to both /auth/oidc/login and /auth/oidc/callback.
+	RedirectUri *string `form:"redirect_uri,omitempty" json:"redirect_uri,omitempty"`
 }
 
 // ListBadgesParams defines parameters for ListBadges.
@@ -8996,6 +9043,40 @@ func (t *Event_Payload) MergePlayerMutedPayload(v PlayerMutedPayload) error {
 	return err
 }
 
+// AsPlayerUnmutedPayload returns the union data inside the Event_Payload as a PlayerUnmutedPayload
+func (t Event_Payload) AsPlayerUnmutedPayload() (PlayerUnmutedPayload, error) {
+	var body PlayerUnmutedPayload
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlayerUnmutedPayload overwrites any union data inside the Event_Payload as the provided PlayerUnmutedPayload
+func (t *Event_Payload) FromPlayerUnmutedPayload(v PlayerUnmutedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"player.unmuted"}`))
+	t.union = b
+	return err
+}
+
+// MergePlayerUnmutedPayload performs a merge with any union data inside the Event_Payload, using the provided PlayerUnmutedPayload
+func (t *Event_Payload) MergePlayerUnmutedPayload(v PlayerUnmutedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"player.unmuted"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t Event_Payload) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -9052,6 +9133,8 @@ func (t Event_Payload) ValueByDiscriminator() (any, error) {
 		return t.AsPlayerMutedPayload()
 	case "player.role":
 		return t.AsPlayerRolePayload()
+	case "player.unmuted":
+		return t.AsPlayerUnmutedPayload()
 	case "run.phase":
 		return t.AsRunPhasePayload()
 	case "score.update":
@@ -10217,7 +10300,7 @@ type ClientInterface interface {
 	// /auth/oidc/callback.
 	//
 	// Corresponds with GET /auth/oidc/login (the `OidcLogin` operationId).
-	OidcLogin(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	OidcLogin(ctx context.Context, params *OidcLoginParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RefreshToken Rotate the presented bearer token
 	//
@@ -11812,8 +11895,8 @@ func (c *Client) OidcCallback(ctx context.Context, params *OidcCallbackParams, r
 // /auth/oidc/callback.
 //
 // Corresponds with GET /auth/oidc/login (the `OidcLogin` operationId).
-func (c *Client) OidcLogin(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOidcLoginRequest(c.Server)
+func (c *Client) OidcLogin(ctx context.Context, params *OidcLoginParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOidcLoginRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -15360,6 +15443,18 @@ func NewOidcCallbackRequest(server string, params *OidcCallbackParams) (*http.Re
 			}
 		}
 
+		if params.RedirectUri != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "redirect_uri", *params.RedirectUri, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -15375,7 +15470,7 @@ func NewOidcCallbackRequest(server string, params *OidcCallbackParams) (*http.Re
 }
 
 // NewOidcLoginRequest constructs an http.Request for the OidcLogin method
-func NewOidcLoginRequest(server string) (*http.Request, error) {
+func NewOidcLoginRequest(server string, params *OidcLoginParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -15391,6 +15486,33 @@ func NewOidcLoginRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.RedirectUri != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "redirect_uri", *params.RedirectUri, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -21970,7 +22092,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /auth/oidc/login (the `OidcLogin` operationId).
-	OidcLoginWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*OidcLoginResponse, error)
+	OidcLoginWithResponse(ctx context.Context, params *OidcLoginParams, reqEditors ...RequestEditorFn) (*OidcLoginResponse, error)
 
 	// RefreshTokenWithResponse Rotate the presented bearer token
 	//
@@ -30780,8 +30902,6 @@ func (r DeleteMessageResponse) ContentType() string {
 type MutePlayerResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *Player
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
@@ -30792,11 +30912,6 @@ type MutePlayerResponse struct {
 	JSON404 *NotFound
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *InternalError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r MutePlayerResponse) GetJSON200() *Player {
-	return r.JSON200
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
@@ -33155,8 +33270,8 @@ func (c *ClientWithResponses) OidcCallbackWithResponse(ctx context.Context, para
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /auth/oidc/login (the `OidcLogin` operationId).
-func (c *ClientWithResponses) OidcLoginWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*OidcLoginResponse, error) {
-	rsp, err := c.OidcLogin(ctx, reqEditors...)
+func (c *ClientWithResponses) OidcLoginWithResponse(ctx context.Context, params *OidcLoginParams, reqEditors ...RequestEditorFn) (*OidcLoginResponse, error) {
+	rsp, err := c.OidcLogin(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -41455,12 +41570,8 @@ func ParseMutePlayerResponse(rsp *http.Response) (*MutePlayerResponse, error) {
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Player
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest BadRequest

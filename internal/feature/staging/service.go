@@ -39,8 +39,20 @@ func New(c client.Client, st *store.Store, bus *events.Bus, contentSvc *content.
 	return &Service{client: c, st: st, bus: bus, content: contentSvc}
 }
 
+// Options tunes staging for one run. Folded holds the authored ids of
+// objectives that solo auto-scaling folded away (FR-25): manifests that exist
+// only for them are not staged.
+type Options struct {
+	Folded map[string]bool
+}
+
 // Preview computes the dry-run changes and issues a single-use confirm token.
 func (s *Service) Preview(ctx context.Context, req api.StagingPreviewRequest) (api.StagingPreview, error) {
+	return s.PreviewFor(ctx, req, Options{})
+}
+
+// PreviewFor is Preview scoped to a run's folded objectives.
+func (s *Service) PreviewFor(ctx context.Context, req api.StagingPreviewRequest, opt Options) (api.StagingPreview, error) {
 	m, err := s.content.InternalModule(ctx, req.ModuleSlug)
 	if err != nil {
 		return api.StagingPreview{}, err
@@ -53,7 +65,7 @@ func (s *Service) Preview(ctx context.Context, req api.StagingPreviewRequest) (a
 	for _, ns := range namespaces {
 		changes = append(changes, change(api.StagingChangeActionCreate, "Namespace", ns, "", "create play-area namespace"))
 	}
-	for _, mf := range m.Staging.Manifests {
+	for _, mf := range m.Staging.LiveManifests(opt.Folded) {
 		changes = append(changes, change(api.StagingChangeActionCreate, mf.Kind, mf.Name, mf.Namespace, "stage "+mf.Kind))
 	}
 	for _, rc := range m.Staging.RoleClues {
@@ -80,6 +92,11 @@ func (s *Service) Preview(ctx context.Context, req api.StagingPreviewRequest) (a
 
 // Apply echoes the confirm token and stages the module (FR-11).
 func (s *Service) Apply(ctx context.Context, req api.StagingApplyRequest) (api.StagingJob, error) {
+	return s.ApplyFor(ctx, req, Options{})
+}
+
+// ApplyFor is Apply scoped to a run's folded objectives.
+func (s *Service) ApplyFor(ctx context.Context, req api.StagingApplyRequest, opt Options) (api.StagingJob, error) {
 	tok, err := s.st.Q.GetStagingToken(ctx, req.ConfirmationToken)
 	if err != nil || tok.ModuleSlug != req.ModuleSlug {
 		return api.StagingJob{}, apperr.BadRequest(apperr.CodeConfirmRequired, "a matching preview confirmation token is required")
@@ -104,7 +121,7 @@ func (s *Service) Apply(ctx context.Context, req api.StagingApplyRequest) (api.S
 	}
 
 	namespaces := jsonx.Strings(tok.Namespaces)
-	if err := s.applyModule(ctx, m, namespaces); err != nil {
+	if err := s.applyModule(ctx, m, namespaces, opt); err != nil {
 		_ = s.st.Q.UpdateStagingJob(ctx, storegen.UpdateStagingJobParams{
 			State: "failed", Progress: 0, Error: ptr.OrNil(err.Error()),
 			FinishedAt: timex.Ptr(time.Now()), ID: job.ID,

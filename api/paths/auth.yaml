@@ -136,6 +136,18 @@
     tags:
       - auth
     security: []
+    parameters:
+      - name: redirect_uri
+        in: query
+        required: false
+        description: |
+          Optional loopback redirect for native clients (goose CLI/daemon).
+          Only `http` URLs on 127.0.0.1, localhost or ::1 are honored; anything
+          else falls back to the operator's own callback. Pass the same value
+          to both /auth/oidc/login and /auth/oidc/callback.
+        schema:
+          type: string
+          format: uri
     responses:
       '200':
         description: |
@@ -170,6 +182,17 @@
         required: true
         schema:
           type: string
+      - name: redirect_uri
+        in: query
+        required: false
+        description: |
+          Optional loopback redirect for native clients (goose CLI/daemon).
+          Only `http` URLs on 127.0.0.1, localhost or ::1 are honored; anything
+          else falls back to the operator's own callback. Pass the same value
+          to both /auth/oidc/login and /auth/oidc/callback.
+        schema:
+          type: string
+          format: uri
     responses:
       '200':
         description: |

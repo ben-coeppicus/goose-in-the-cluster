@@ -67,7 +67,7 @@ func (s *Service) ResumeFromSnapshot(ctx context.Context, req api.RunResumeReque
 	if err != nil {
 		return api.Run{}, apperr.Wrap(err)
 	}
-	if err := s.restoreEngines(ctx, run.ID, m, src, state.revealedBeats(m, src)); err != nil {
+	if err := s.restoreEngines(ctx, run.ID, m, src, state.revealedBeats(m, src), state.InjectedBeats); err != nil {
 		return api.Run{}, err
 	}
 	if err := s.restoreObjectives(ctx, run.ID, m, src.Objectives); err != nil {

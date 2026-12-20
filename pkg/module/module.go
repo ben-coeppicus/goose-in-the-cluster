@@ -180,6 +180,37 @@ type Manifest struct {
 	Namespace  string `yaml:"namespace,omitempty" json:"namespace,omitempty"`
 	// Spec is the object body (metadata/spec) as a free-form map.
 	Spec map[string]any `yaml:"spec,omitempty" json:"spec,omitempty"`
+	// ForObjectives optionally lists the objective ids this manifest exists
+	// for. When every listed objective was folded away by solo auto-scaling
+	// (FR-25), the manifest is not staged: nothing is left to fix in it. Empty
+	// means the manifest is shared and always staged.
+	ForObjectives []string `yaml:"forObjectives,omitempty" json:"forObjectives,omitempty"`
+}
+
+// LiveManifests returns the manifests to stage when the given objective ids
+// were folded away: a manifest naming objectives is dropped only when all of
+// them are folded; an unscoped manifest is always kept.
+func (s Staging) LiveManifests(folded map[string]bool) []Manifest {
+	if len(folded) == 0 {
+		return s.Manifests
+	}
+	out := make([]Manifest, 0, len(s.Manifests))
+	for _, mf := range s.Manifests {
+		if len(mf.ForObjectives) > 0 && allFolded(mf.ForObjectives, folded) {
+			continue
+		}
+		out = append(out, mf)
+	}
+	return out
+}
+
+func allFolded(ids []string, folded map[string]bool) bool {
+	for _, id := range ids {
+		if !folded[id] {
+			return false
+		}
+	}
+	return true
 }
 
 // RBACRef names the Role/ClusterRole template staged for a role (FR-22/88).

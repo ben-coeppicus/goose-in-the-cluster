@@ -29,7 +29,7 @@ type ServerInterface interface {
 	OidcCallback(w http.ResponseWriter, r *http.Request, params OidcCallbackParams)
 	// OidcLogin Start the optional OIDC login flow
 	// (GET /auth/oidc/login)
-	OidcLogin(w http.ResponseWriter, r *http.Request)
+	OidcLogin(w http.ResponseWriter, r *http.Request, params OidcLoginParams)
 	// RefreshToken Rotate the presented bearer token
 	// (POST /auth/refresh)
 	RefreshToken(w http.ResponseWriter, r *http.Request)
@@ -490,7 +490,7 @@ func (_ Unimplemented) OidcCallback(w http.ResponseWriter, r *http.Request, para
 
 // OidcLogin Start the optional OIDC login flow
 // (GET /auth/oidc/login)
-func (_ Unimplemented) OidcLogin(w http.ResponseWriter, r *http.Request) {
+func (_ Unimplemented) OidcLogin(w http.ResponseWriter, r *http.Request, params OidcLoginParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -1438,6 +1438,19 @@ func (siw *ServerInterfaceWrapper) OidcCallback(w http.ResponseWriter, r *http.R
 		return
 	}
 
+	// ------------- Optional query parameter "redirect_uri" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "redirect_uri", r.URL.Query(), &params.RedirectUri, runtime.BindQueryParameterOptions{Type: "string", Format: "uri"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "redirect_uri"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "redirect_uri", Err: err})
+		}
+		return
+	}
+
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.OidcCallback(w, r, params)
 	}))
@@ -1452,8 +1465,27 @@ func (siw *ServerInterfaceWrapper) OidcCallback(w http.ResponseWriter, r *http.R
 // OidcLogin operation middleware
 func (siw *ServerInterfaceWrapper) OidcLogin(w http.ResponseWriter, r *http.Request) {
 
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params OidcLoginParams
+
+	// ------------- Optional query parameter "redirect_uri" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "redirect_uri", r.URL.Query(), &params.RedirectUri, runtime.BindQueryParameterOptions{Type: "string", Format: "uri"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "redirect_uri"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "redirect_uri", Err: err})
+		}
+		return
+	}
+
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.OidcLogin(w, r)
+		siw.Handler.OidcLogin(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {

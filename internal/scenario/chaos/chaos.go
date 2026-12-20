@@ -11,6 +11,7 @@ import (
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/scenario/runclock"
 
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
@@ -71,14 +72,19 @@ func (e *Engine) Tick(ctx context.Context, run storegen.Run, m module.Module, pe
 	if ds.Defeated || run.Paused != 0 {
 		return nil
 	}
-	now := time.Now().UTC()
-	if now.Before(ds.FrozenUntil) {
+	wall := time.Now().UTC()
+	if wall.Before(ds.FrozenUntil) {
 		return nil // intervention: chaos frozen briefly
 	}
+	// Everything below runs on the pause-aware play clock, so time spent
+	// paused never advances tiers, refills or the fire cadence.
+	now := runclock.PlayNow(run, wall)
+	ds.LastRegenAt = clampTo(ds.LastRegenAt, now)
+	ds.LastFireAt = clampTo(ds.LastFireAt, now)
 
 	regenBudget(&ds, now, m.Chaos.RegenPerMinute)
 
-	elapsed := now.Sub(timex.Parse(run.StartedAt))
+	elapsed := runclock.ActiveElapsed(run, wall)
 	base := timeTier(m.Chaos.TierThresholds, int(elapsed.Minutes()))
 	tier := effectiveTier(base, performance, elapsed, ds.TierOverride)
 	if tier != cs.Tier {
@@ -130,7 +136,7 @@ func (e *Engine) FireManual(ctx context.Context, runID, incidentID, targetRef st
 	if err := e.fire(ctx, runID, incident, &ds); err != nil {
 		return err
 	}
-	ds.LastFireAt = time.Now().UTC()
+	ds.LastFireAt = runclock.PlayNow(run, time.Now().UTC())
 	return apperr.Wrap(e.st.Q.SetRunChaos(ctx, storegen.SetRunChaosParams{
 		Chaos: run.Chaos, DirectorState: jsonx.ToString(ds), ID: runID,
 	}))

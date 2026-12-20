@@ -167,3 +167,12 @@ func choose(cands []pkgchaos.Incident, ds DirectorState, tier int, rng *rand.Ran
 func seededRNG(seed int64, fired int) *rand.Rand {
 	return rand.New(rand.NewSource(seed*7919 + int64(fired)))
 }
+
+// clampTo keeps a stored timestamp from lying in the future of the play clock
+// (state written before the pause-aware clock existed used wall time).
+func clampTo(t, now time.Time) time.Time {
+	if t.After(now) {
+		return now
+	}
+	return t
+}

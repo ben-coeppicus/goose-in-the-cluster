@@ -16,13 +16,13 @@ import (
 )
 
 // applyModule creates namespaces, manifests and role RBAC templates.
-func (s *Service) applyModule(ctx context.Context, m module.Module, namespaces []string) error {
+func (s *Service) applyModule(ctx context.Context, m module.Module, namespaces []string, opt Options) error {
 	for _, ns := range namespaces {
 		if err := s.ensureNamespace(ctx, ns); err != nil {
 			return err
 		}
 	}
-	for _, mf := range m.Staging.Manifests {
+	for _, mf := range m.Staging.LiveManifests(opt.Folded) {
 		if err := s.applyManifest(ctx, mf); err != nil {
 			return fmt.Errorf("stage %s/%s: %w", mf.Kind, mf.Name, err)
 		}

@@ -39,6 +39,7 @@ EventType:
     - cliffhanger.saved
     - flag.raised
     - player.muted
+    - player.unmuted
 
 Event:
   type: object
@@ -98,6 +99,7 @@ Event:
         - $ref: '#/CliffhangerSavedPayload'
         - $ref: '#/FlagRaisedPayload'
         - $ref: '#/PlayerMutedPayload'
+        - $ref: '#/PlayerUnmutedPayload'
       discriminator:
         propertyName: type
         mapping:
@@ -131,6 +133,7 @@ Event:
           cliffhanger.saved: '#/CliffhangerSavedPayload'
           flag.raised: '#/FlagRaisedPayload'
           player.muted: '#/PlayerMutedPayload'
+          player.unmuted: '#/PlayerUnmutedPayload'
 
 SessionPhasePayload:
   type: object
@@ -597,3 +600,16 @@ PlayerMutedPayload:
       $ref: common.yaml#/ULID
     durationMinutes:
       type: integer
+
+PlayerUnmutedPayload:
+  type: object
+  required:
+    - type
+    - playerId
+  properties:
+    type:
+      type: string
+      enum:
+        - player.unmuted
+    playerId:
+      $ref: common.yaml#/ULID

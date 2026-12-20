@@ -15,7 +15,6 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/doctor"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/buildinfo"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/config"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/opclient"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
@@ -74,36 +73,6 @@ func (a *adapters) Status(ctx context.Context) (api.OperatorStatus, error) {
 		OperatorVersion: ptr.OrNil(st.Version), Context: ptr.OrNil(t.Context),
 	}
 	return out, nil
-}
-
-// Deploy implements daemon.OperatorDeployer (mapping the API request onto
-// deploy.Options). A byoConfirmation marks a brought cluster.
-func (a *adapters) Deploy(ctx context.Context, req api.OperatorDeployRequest) (api.OperatorDeployJob, error) {
-	t := a.target(ctx)
-	t.Context = req.Context
-	opts := deploy.Options{Version: buildinfo.Version}
-	yes := req.MetricsConsent == api.OperatorDeployRequestMetricsConsentYes
-	opts.MetricsChoice = &yes
-	if cfg, err := config.Load(a.flags.Flags()); err == nil {
-		opts.MetricsDestination = cfg.Metrics.Endpoint
-	}
-	if s := req.SessionSettings; s != nil {
-		opts.SessionName = ptr.Deref(s.Name)
-		opts.Language = ptr.Deref(s.Language)
-		if s.RulesMode != nil {
-			opts.RulesMode = string(*s.RulesMode)
-		}
-		opts.AllowSpectators = ptr.Deref(s.AllowSpectators)
-	}
-	if req.ByoConfirmation != nil {
-		t.BYO = true
-		opts.AcknowledgeDisposable = *req.ByoConfirmation
-	}
-	job := api.OperatorDeployJob{Id: ids.New(), State: api.JobStateSucceeded, Progress: 1}
-	if _, err := a.d.op.Deploy(ctx, t, opts); err != nil {
-		job.State, job.Error = api.JobStateFailed, ptr.To(err.Error())
-	}
-	return job, nil
 }
 
 // Undeploy implements daemon.OperatorDeployer.

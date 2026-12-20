@@ -1026,3 +1026,5 @@ components:
       $ref: components/schemas/events.yaml#/FlagRaisedPayload
     PlayerMutedPayload:
       $ref: components/schemas/events.yaml#/PlayerMutedPayload
+    PlayerUnmutedPayload:
+      $ref: components/schemas/events.yaml#/PlayerUnmutedPayload

@@ -212,7 +212,7 @@ Depends on: M1. Parallelizable with M2/M4.
 - [x] `/local/operator` status / deploy / undeploy (delegates to M1 deploy logic).
 - [x] `/local/content/validate` for local content authoring.
 - [x] `/local/readiness` (with M1 doctor).
-- [ ] Serve the goose-player static site on localhost.
+- [x] Serve the goose-player static site on localhost. *(Serving is implemented — the daemon's router serves the embedded player FS at `/`; until `task embed` bundles the built web app it serves a placeholder page.)*
 - [x] Daemon lifecycle: start on join, stop on end; graceful shutdown.
 
 ### Optional OIDC identity (FR-83)

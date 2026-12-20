@@ -300,7 +300,7 @@ func TestHostStoryCommands(t *testing.T) {
 	f := newHostFake(t, map[string]func(http.ResponseWriter){
 		"POST /runs/RUN1/beats":          jsonReply(201, `{"id":"B1","title":"Boom","body":"x","kind":"narration"}`),
 		"POST /runs/RUN1/assist":         jsonReply(202, `{}`),
-		"POST /runs/RUN1/mute":           jsonReply(200, `{"id":"p1","displayName":"Ana"}`),
+		"POST /runs/RUN1/mute":           jsonReply(204, ``),
 		"DELETE /runs/RUN1/messages/M1":  jsonReply(204, ``),
 		"DELETE /runs/RUN1/mute/p1":      jsonReply(204, ``),
 		"POST /runs/RUN1/cliffhanger":    jsonReply(200, hostRunJSON),
@@ -317,6 +317,9 @@ func TestHostStoryCommands(t *testing.T) {
 	run("beat", "--title", "Boom", "--body", "x", "--speaker", "honkbert")
 	run("assist", "--note", "look at logs", "--player", "p1")
 	run("mute", "p1", "--minutes", "5")
+	if out, err := runHost(t, "", "mute", "p1", "--run", "RUN1", "-y"); err != nil || !strings.Contains(out, "p1 muted") {
+		t.Fatalf("mute must print the player id on 204: %v %q", err, out)
+	}
 	run("unmute", "p1")
 	run("message", "delete", "M1")
 	run("cliffhanger", "To be continued")

@@ -6,6 +6,7 @@ import (
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/httpx"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 )
 
@@ -74,8 +75,8 @@ func (s *Server) RefreshToken(w http.ResponseWriter, r *http.Request) {
 }
 
 // OidcLogin starts the optional OIDC flow, returning the authorization URL.
-func (s *Server) OidcLogin(w http.ResponseWriter, r *http.Request) {
-	url, err := s.auth.LoginURL(r.Context(), redirectURL(r))
+func (s *Server) OidcLogin(w http.ResponseWriter, r *http.Request, params api.OidcLoginParams) {
+	url, err := s.auth.LoginURL(r.Context(), callbackURL(r, ptr.Deref(params.RedirectUri)))
 	if err != nil {
 		httpx.WriteError(w, err)
 		return
@@ -85,17 +86,22 @@ func (s *Server) OidcLogin(w http.ResponseWriter, r *http.Request) {
 
 // OidcCallback completes the OIDC login and seats the player.
 func (s *Server) OidcCallback(w http.ResponseWriter, r *http.Request, params api.OidcCallbackParams) {
-	resp, err := s.auth.Callback(r.Context(), params.Code, params.State, redirectURL(r))
+	resp, err := s.auth.Callback(r.Context(), params.Code, params.State, callbackURL(r, ptr.Deref(params.RedirectUri)))
 	httpx.Respond(w, http.StatusOK, resp, err)
 }
 
-// redirectURL derives the OIDC callback URL from the request. Native clients
-// (goose CLI/daemon) may pass redirect_uri=<loopback URL> on both login and
-// callback so the identity provider returns to their localhost listener; only
-// http loopback targets are honored, anything else falls back to the
-// operator's own callback.
+// redirectURL is callbackURL reading redirect_uri straight from the query.
 func redirectURL(r *http.Request) string {
-	if u := loopbackRedirect(r.URL.Query().Get("redirect_uri")); u != "" {
+	return callbackURL(r, r.URL.Query().Get("redirect_uri"))
+}
+
+// callbackURL derives the OIDC callback URL. Native clients (goose
+// CLI/daemon) may pass redirect_uri=<loopback URL> on both login and callback
+// so the identity provider returns to their localhost listener; only http
+// loopback targets are honored, anything else falls back to the operator's own
+// callback.
+func callbackURL(r *http.Request, redirectURI string) string {
+	if u := loopbackRedirect(redirectURI); u != "" {
 		return u
 	}
 	scheme := "http"

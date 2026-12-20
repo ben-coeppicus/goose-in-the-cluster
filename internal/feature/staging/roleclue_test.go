@@ -26,7 +26,7 @@ func TestRoleCluesStageAsPerRoleScopedSecret(t *testing.T) {
 		Namespaces: []string{"play"},
 		RoleClues:  []module.RoleClue{{ID: "trace-hint", Role: "observability", Namespace: "play", Data: map[string]string{"hint": "look at the sidecar"}}},
 	}}
-	if err := s.applyModule(ctx, m, []string{"play"}); err != nil {
+	if err := s.applyModule(ctx, m, []string{"play"}, Options{}); err != nil {
 		t.Fatal(err)
 	}
 	var secret corev1.Secret
@@ -49,7 +49,7 @@ func TestRoleCluesStageAsPerRoleScopedSecret(t *testing.T) {
 		t.Fatalf("clue must bind only the observability group: %+v", rb.Subjects)
 	}
 	// Idempotent re-staging.
-	if err := s.applyModule(ctx, m, []string{"play"}); err != nil {
+	if err := s.applyModule(ctx, m, []string{"play"}, Options{}); err != nil {
 		t.Fatalf("re-apply: %v", err)
 	}
 	// And the generic role templates are untouched: the observability template still has no secrets access.

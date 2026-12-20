@@ -47,9 +47,7 @@ func (s *Service) Reset(ctx context.Context, runID string) (api.ResetResult, err
 	}
 	m, merr := s.content.InternalModule(ctx, row.ModuleSlug)
 	if merr == nil && (len(m.Staging.Namespaces) > 0 || len(m.Staging.Manifests) > 0) {
-		if preview, perr := s.staging.Preview(ctx, api.StagingPreviewRequest{ModuleSlug: m.Slug}); perr == nil {
-			_, _ = s.staging.Apply(ctx, api.StagingApplyRequest{ModuleSlug: m.Slug, ConfirmationToken: preview.ConfirmationToken})
-		}
+		_ = s.stageForRun(ctx, runID, m, nil)
 	}
 	return res, nil
 }
@@ -140,9 +138,16 @@ func (s *Service) UnmutePlayer(ctx context.Context, runID, playerID string) erro
 	if _, err := s.st.Q.GetPlayer(ctx, playerID); err != nil {
 		return apperr.NotFound("player-not-found", "no such player")
 	}
-	return apperr.Wrap(s.st.Q.SetPlayerMuted(ctx, storegen.SetPlayerMutedParams{
+	if err := s.st.Q.SetPlayerMuted(ctx, storegen.SetPlayerMutedParams{
 		Muted: 0, MuteUntil: nil, ID: playerID,
-	}))
+	}); err != nil {
+		return apperr.Wrap(err)
+	}
+	_, _ = s.bus.Publish(ctx, events.Input{
+		Type: "player.unmuted", RunID: runID, Actor: "system",
+		Payload: api.PlayerUnmutedPayload{PlayerId: playerID},
+	})
+	return nil
 }
 
 // DeleteMessage tombstones a message: text cleared, replay keeps the fact (host).

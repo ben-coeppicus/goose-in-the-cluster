@@ -599,12 +599,8 @@
           schema:
             $ref: ../components/schemas/story.yaml#/MuteRequest
     responses:
-      '200':
-        description: Player muted.
-        content:
-          application/json:
-            schema:
-              $ref: ../components/schemas/players.yaml#/Player
+      '204':
+        description: Player muted (no body).
       '400':
         $ref: ../components/responses/common.yaml#/BadRequest
       '401':

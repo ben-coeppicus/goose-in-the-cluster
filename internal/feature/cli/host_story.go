@@ -139,13 +139,9 @@ func newHostMuteCommand() *cobra.Command {
 			if err := chk(r, err); err != nil {
 				return err
 			}
-			// The operator answers 204 although the spec documents 200 + Player;
-			// accept both so the CLI works against either.
-			name := body.PlayerId
-			if r.JSON200 != nil {
-				name = r.JSON200.DisplayName
-			}
-			return h.emit(r.JSON200, func() { cliui.Success(h.out, "%s muted", name) })
+			// The operator answers 204 (no body): print the id we muted.
+			return h.emit(map[string]any{"playerId": body.PlayerId, "muted": true},
+				func() { cliui.Success(h.out, "%s muted", body.PlayerId) })
 		})}
 	c.Flags().Int("minutes", 0, "mute duration in minutes (default: rest of the run)")
 	return c

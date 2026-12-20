@@ -3791,7 +3791,7 @@ export interface components {
             items: components["schemas"]["LocalSessionRef"][];
         };
         /** @enum {string} */
-        EventType: "session.phase" | "session.ended" | "player.joined" | "player.left" | "player.role" | "story.beat" | "story.narrator" | "chaos.incident" | "chaos.tier" | "goose.defeated" | "objective.progress" | "objective.verified" | "score.update" | "cluster.vitals" | "cluster.staging" | "table.message" | "declaration.new" | "vote.update" | "hint.available" | "debrief.ready" | "run.phase" | "avatar.state" | "honk.called" | "honk.answered" | "ability.activated" | "trail.unmasked" | "campaign.chapter" | "cliffhanger.saved" | "flag.raised" | "player.muted";
+        EventType: "session.phase" | "session.ended" | "player.joined" | "player.left" | "player.role" | "story.beat" | "story.narrator" | "chaos.incident" | "chaos.tier" | "goose.defeated" | "objective.progress" | "objective.verified" | "score.update" | "cluster.vitals" | "cluster.staging" | "table.message" | "declaration.new" | "vote.update" | "hint.available" | "debrief.ready" | "run.phase" | "avatar.state" | "honk.called" | "honk.answered" | "ability.activated" | "trail.unmasked" | "campaign.chapter" | "cliffhanger.saved" | "flag.raised" | "player.muted" | "player.unmuted";
         Event: {
             id: components["schemas"]["ULID"];
             type: components["schemas"]["EventType"];
@@ -3803,7 +3803,7 @@ export interface components {
             roleId?: components["schemas"]["RoleId"];
             /** @description Set when visibility is `player`. */
             playerId?: components["schemas"]["ULID"];
-            payload: components["schemas"]["SessionPhasePayload"] | components["schemas"]["SessionEndedPayload"] | components["schemas"]["PlayerJoinedPayload"] | components["schemas"]["PlayerLeftPayload"] | components["schemas"]["PlayerRolePayload"] | components["schemas"]["StoryBeatPayload"] | components["schemas"]["NarratorPayload"] | components["schemas"]["ChaosIncidentPayload"] | components["schemas"]["ChaosTierPayload"] | components["schemas"]["GooseDefeatedPayload"] | components["schemas"]["ObjectiveProgressPayload"] | components["schemas"]["ObjectiveVerifiedPayload"] | components["schemas"]["ScoreUpdatePayload"] | components["schemas"]["VitalsPayload"] | components["schemas"]["StagingPayload"] | components["schemas"]["TableMessagePayload"] | components["schemas"]["DeclarationPayload"] | components["schemas"]["VoteUpdatePayload"] | components["schemas"]["HintAvailablePayload"] | components["schemas"]["DebriefReadyPayload"] | components["schemas"]["RunPhasePayload"] | components["schemas"]["AvatarStatePayload"] | components["schemas"]["HonkCalledPayload"] | components["schemas"]["HonkAnsweredPayload"] | components["schemas"]["AbilityActivatedPayload"] | components["schemas"]["TrailUnmaskedPayload"] | components["schemas"]["CampaignChapterPayload"] | components["schemas"]["CliffhangerSavedPayload"] | components["schemas"]["FlagRaisedPayload"] | components["schemas"]["PlayerMutedPayload"];
+            payload: components["schemas"]["SessionPhasePayload"] | components["schemas"]["SessionEndedPayload"] | components["schemas"]["PlayerJoinedPayload"] | components["schemas"]["PlayerLeftPayload"] | components["schemas"]["PlayerRolePayload"] | components["schemas"]["StoryBeatPayload"] | components["schemas"]["NarratorPayload"] | components["schemas"]["ChaosIncidentPayload"] | components["schemas"]["ChaosTierPayload"] | components["schemas"]["GooseDefeatedPayload"] | components["schemas"]["ObjectiveProgressPayload"] | components["schemas"]["ObjectiveVerifiedPayload"] | components["schemas"]["ScoreUpdatePayload"] | components["schemas"]["VitalsPayload"] | components["schemas"]["StagingPayload"] | components["schemas"]["TableMessagePayload"] | components["schemas"]["DeclarationPayload"] | components["schemas"]["VoteUpdatePayload"] | components["schemas"]["HintAvailablePayload"] | components["schemas"]["DebriefReadyPayload"] | components["schemas"]["RunPhasePayload"] | components["schemas"]["AvatarStatePayload"] | components["schemas"]["HonkCalledPayload"] | components["schemas"]["HonkAnsweredPayload"] | components["schemas"]["AbilityActivatedPayload"] | components["schemas"]["TrailUnmaskedPayload"] | components["schemas"]["CampaignChapterPayload"] | components["schemas"]["CliffhangerSavedPayload"] | components["schemas"]["FlagRaisedPayload"] | components["schemas"]["PlayerMutedPayload"] | components["schemas"]["PlayerUnmutedPayload"];
         };
         SessionPhasePayload: {
             /**
@@ -5158,6 +5158,14 @@ export interface components {
             playerId: components["schemas"]["ULID"];
             durationMinutes?: number;
         };
+        PlayerUnmutedPayload: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "player.unmuted";
+            playerId: components["schemas"]["ULID"];
+        };
         ClusterCredentialsRequest: {
             /** @description PEM-encoded PKCS#10 certificate signing request generated on the player's machine. */
             csr: string;
@@ -5504,7 +5512,15 @@ export interface operations {
     };
     oidcLogin: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description Optional loopback redirect for native clients (goose CLI/daemon).
+                 *     Only `http` URLs on 127.0.0.1, localhost or ::1 are honored; anything
+                 *     else falls back to the operator's own callback. Pass the same value
+                 *     to both /auth/oidc/login and /auth/oidc/callback.
+                 */
+                redirect_uri?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -5539,6 +5555,13 @@ export interface operations {
             query: {
                 code: string;
                 state: string;
+                /**
+                 * @description Optional loopback redirect for native clients (goose CLI/daemon).
+                 *     Only `http` URLs on 127.0.0.1, localhost or ::1 are honored; anything
+                 *     else falls back to the operator's own callback. Pass the same value
+                 *     to both /auth/oidc/login and /auth/oidc/callback.
+                 */
+                redirect_uri?: string;
             };
             header?: never;
             path?: never;
@@ -8695,14 +8718,12 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Player muted. */
-            200: {
+            /** @description Player muted (no body). */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": components["schemas"]["Player"];
-                };
+                content?: never;
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];

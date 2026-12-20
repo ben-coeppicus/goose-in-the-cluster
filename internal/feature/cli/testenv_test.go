@@ -83,7 +83,7 @@ func (f *fakeOp) Deploy(_ context.Context, t deploy.Target, o deploy.Options) (*
 			Objects:  []kube.Object{{Kind: "Namespace", Name: "goose-system", Action: kube.ActionCreate}},
 			Boundary: "play-area namespaces only", Reset: "namespaces are deleted",
 		},
-		Status: deploy.Status{Deployed: true, Healthy: true, Version: "dev", ReadyReplicas: 1, Replicas: 1},
+		Status: deploy.Status{Deployed: true, Healthy: true, Version: "dev", ReadyReplicas: 1, Replicas: 1, URL: f.status.URL},
 	}
 	if !o.DryRun {
 		res.Applied, res.HostKey = true, f.hostKey

@@ -12,7 +12,6 @@ import (
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
@@ -199,21 +198,4 @@ func (d *Director) RevealBeat(ctx context.Context, runID, beatID string, mb modu
 // Narrate records a public narrator line and emits story.narrator.
 func (d *Director) Narrate(ctx context.Context, runID, speaker, text, tone string) (api.NarratorLine, error) {
 	return d.narrate(ctx, runID, speaker, text, tone, audience{}, true)
-}
-
-// InjectBeat improvises a narrator beat (host plays the goose, FR-47).
-func (d *Director) InjectBeat(ctx context.Context, runID string, req api.ManualBeatRequest) error {
-	id := ids.New()
-	if _, err := d.st.Q.CreateBeat(ctx, storegen.CreateBeatParams{
-		ID: id, RunID: runID, Ord: 999, Title: req.Title, Kind: "reactive",
-		Body: req.Body, Choices: "[]",
-	}); err != nil {
-		return apperr.Wrap(err)
-	}
-	speaker := "honkbert"
-	if req.Speaker != nil {
-		speaker = string(*req.Speaker)
-	}
-	mb := module.Beat{ID: id, Title: req.Title, Body: req.Body, Speaker: speaker}
-	return d.RevealBeat(ctx, runID, id, mb)
 }

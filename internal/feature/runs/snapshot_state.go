@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/scenario/story"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 	"github.com/ben-coeppicus/goose-in-the-cluster/pkg/module"
 )
@@ -20,7 +21,18 @@ const snapshotStateType = "run.snapshot.state"
 type snapshotState struct {
 	Modifiers     json.RawMessage `json:"modifiers,omitempty"`
 	RevealedBeats []string        `json:"revealedBeats,omitempty"`
+	// InjectedBeats are the host-improvised beats; they are not in the module,
+	// so their content travels with the snapshot. Older snapshots lack it.
+	InjectedBeats []injectedBeat `json:"injectedBeats,omitempty"`
 	present       bool
+}
+
+// injectedBeat is one host-injected beat as carried by a snapshot.
+type injectedBeat struct {
+	Ref      string `json:"ref"`
+	Title    string `json:"title"`
+	Body     string `json:"body"`
+	Revealed bool   `json:"revealed"`
 }
 
 // attachSnapshotState appends the state entry to the snapshot's trail.
@@ -35,7 +47,12 @@ func (s *Service) attachSnapshotState(ctx context.Context, snap *api.RunSnapshot
 	}
 	if beats, berr := s.st.Q.ListBeatsByRun(ctx, snap.Run.Id); berr == nil {
 		for _, b := range beats {
-			if b.RevealedAt != nil && b.Ref != "" { // injected beats have no authored ref
+			switch {
+			case story.IsInjectedRef(b.Ref):
+				st.InjectedBeats = append(st.InjectedBeats, injectedBeat{
+					Ref: b.Ref, Title: b.Title, Body: b.Body, Revealed: b.RevealedAt != nil,
+				})
+			case b.RevealedAt != nil && b.Ref != "":
 				st.RevealedBeats = append(st.RevealedBeats, b.Ref)
 			}
 		}

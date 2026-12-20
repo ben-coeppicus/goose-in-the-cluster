@@ -101,6 +101,12 @@ Secret (`resourceNames`) to the role's group; the generic role templates are
 unchanged. A Secret is used because every role can already read ConfigMaps.
 A chaos `falseLog` incident with a `role` param plants the same kind of clue.
 
+A staged manifest may carry an optional `forObjectives: [objective ids]`. In a
+solo run (FR-25) some objectives are folded away and born verified; a manifest
+whose listed objectives are *all* folded is not staged, so a lone goose is not
+handed broken state nobody needs to fix. Omit the field for shared resources
+(always staged); list every objective that needs the resource.
+
 ### Chaos & the adaptive narrator
 
 Honkifer works on a **chaos budget** with **escalation tiers**: the longer

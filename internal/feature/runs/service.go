@@ -149,11 +149,8 @@ func (s *Service) Start(ctx context.Context, req api.RunStartRequest, hostPlayer
 		scars = chapter.State.Scars
 	}
 	if len(m.Staging.Namespaces) > 0 || len(m.Staging.Manifests) > 0 {
-		preview, perr := s.staging.Preview(ctx, api.StagingPreviewRequest{ModuleSlug: m.Slug, ScarIds: scarIDs(scars)})
-		if perr == nil {
-			if _, aerr := s.staging.Apply(ctx, api.StagingApplyRequest{ModuleSlug: m.Slug, ConfirmationToken: preview.ConfirmationToken}); aerr != nil {
-				return api.Run{}, aerr
-			}
+		if err := s.stageForRun(ctx, run.ID, m, scarIDs(scars)); err != nil {
+			return api.Run{}, err
 		}
 	}
 
