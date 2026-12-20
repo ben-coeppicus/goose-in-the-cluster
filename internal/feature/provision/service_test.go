@@ -5,33 +5,33 @@ import (
 	"testing"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/engine"
+	_ "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/hetzner" // register provider
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/keychain"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/provision"
-	_ "github.com/ben-coeppicus/goose-in-the-cluster/internal/provision/hetzner" // register provider
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/testutil"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 )
 
 type fakeRunner struct {
-	preview    provision.Preview
-	upResult   provision.Result
+	preview    engine.Preview
+	upResult   engine.Result
 	upErr      error
 	destroyErr error
-	gotSpec    provision.Spec
-	gotCreds   provision.Credentials
+	gotSpec    engine.Spec
+	gotCreds   engine.Credentials
 }
 
-func (f *fakeRunner) Preview(_ context.Context, _ provision.Spec, _ provision.Credentials) (provision.Preview, error) {
+func (f *fakeRunner) Preview(_ context.Context, _ engine.Spec, _ engine.Credentials) (engine.Preview, error) {
 	return f.preview, nil
 }
 
-func (f *fakeRunner) Up(_ context.Context, spec provision.Spec, creds provision.Credentials, progress chan<- provision.Progress) (provision.Result, error) {
+func (f *fakeRunner) Up(_ context.Context, spec engine.Spec, creds engine.Credentials, progress chan<- engine.Progress) (engine.Result, error) {
 	f.gotSpec, f.gotCreds = spec, creds
-	progress <- provision.Progress{Stage: "vms", Percent: 45, Message: "creating servers"}
+	progress <- engine.Progress{Stage: "vms", Percent: 45, Message: "creating servers"}
 	return f.upResult, f.upErr
 }
 
-func (f *fakeRunner) Destroy(_ context.Context, spec provision.Spec, _ provision.Credentials, _ chan<- provision.Progress) error {
+func (f *fakeRunner) Destroy(_ context.Context, spec engine.Spec, _ engine.Credentials, _ chan<- engine.Progress) error {
 	f.gotSpec = spec
 	return f.destroyErr
 }
@@ -76,8 +76,8 @@ func waitForState(t *testing.T, s *Service, jobID string, want api.JobState) api
 }
 
 func TestPreviewIssuesTokenAndCost(t *testing.T) {
-	run := &fakeRunner{preview: provision.Preview{
-		Changes:       []provision.Change{{Action: "create", Resource: "urn:server", Detail: "hcloud"}},
+	run := &fakeRunner{preview: engine.Preview{
+		Changes:       []engine.Change{{Action: "create", Resource: "urn:server", Detail: "hcloud"}},
 		EstimatedCost: "≈ €16.47/month",
 	}}
 	s, kc := newService(t, run)
@@ -125,7 +125,7 @@ func TestProvisionRequiresProviderToken(t *testing.T) {
 }
 
 func TestProvisionLifecycle(t *testing.T) {
-	run := &fakeRunner{upResult: provision.Result{KubeconfigPath: "/tmp/kc.yaml", APIEndpoint: "https://1.2.3.4:6443", ClusterRef: `{"stack":"goose-x"}`}}
+	run := &fakeRunner{upResult: engine.Result{KubeconfigPath: "/tmp/kc.yaml", APIEndpoint: "https://1.2.3.4:6443", ClusterRef: `{"stack":"goose-x"}`}}
 	s, kc := newService(t, run)
 	_ = kc.Set(TokenKey("hetzner"), "secret-token")
 	token := previewToken(t, s)
@@ -170,7 +170,7 @@ func TestProvisionFailureRecorded(t *testing.T) {
 }
 
 func TestDestroyLifecycle(t *testing.T) {
-	run := &fakeRunner{upResult: provision.Result{KubeconfigPath: "/tmp/kc.yaml", ClusterRef: "{}"}}
+	run := &fakeRunner{upResult: engine.Result{KubeconfigPath: "/tmp/kc.yaml", ClusterRef: "{}"}}
 	s, kc := newService(t, run)
 	_ = kc.Set(TokenKey("hetzner"), "tok")
 	token := previewToken(t, s)

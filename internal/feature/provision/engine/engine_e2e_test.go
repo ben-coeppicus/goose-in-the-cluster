@@ -1,4 +1,4 @@
-package provision_test
+package engine_test
 
 import (
 	"context"
@@ -7,8 +7,8 @@ import (
 
 	"github.com/go-logr/logr"
 
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/provision"
-	_ "github.com/ben-coeppicus/goose-in-the-cluster/internal/provision/hetzner"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/engine"
+	_ "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/hetzner"
 )
 
 // TestEnginePreviewE2E exercises the real Pulumi engine (plugin download +
@@ -26,9 +26,9 @@ func TestEnginePreviewE2E(t *testing.T) {
 		t.Skip("set HCLOUD_TOKEN to a real Hetzner token for preview")
 	}
 	dir := t.TempDir()
-	eng := provision.NewEngine(dir+"/state", dir+"/work", dir+"/kc", "test-passphrase", logr.Discard())
-	spec := provision.Spec{JobID: "e2epreview", Provider: "hetzner", NodeCount: 2, Hardening: "standard", Name: "goose-e2e"}
-	pv, err := eng.Preview(context.Background(), spec, provision.Credentials{Token: token})
+	eng := engine.NewEngine(dir+"/state", dir+"/work", dir+"/kc", "test-passphrase", logr.Discard())
+	spec := engine.Spec{JobID: "e2epreview", Provider: "hetzner", NodeCount: 2, Hardening: "standard", Name: "goose-e2e"}
+	pv, err := eng.Preview(context.Background(), spec, engine.Credentials{Token: token})
 	if err != nil {
 		t.Fatalf("preview error: %v", err)
 	}

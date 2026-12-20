@@ -1,4 +1,4 @@
-// Package provision creates disposable play clusters on cloud infrastructure
+// Package engine creates disposable play clusters on cloud infrastructure
 // (FR-8/79/80/112). It drives the Pulumi Automation API with inline Go
 // programs — no hand-rolled provisioning. Providers are pluggable: Hetzner is
 // the first; others register the same interface.
@@ -7,7 +7,7 @@
 // secrets); credentials come from the OS keychain and never enter the request
 // body or the state in plaintext. The cluster is expendable (FR-13): destroy
 // disposes everything.
-package provision
+package engine
 
 import (
 	"crypto/ed25519"

@@ -13,12 +13,12 @@ import (
 	"github.com/spf13/cobra"
 
 	provisionfeat "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/engine"
+	_ "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/hetzner" // register the first provider
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/config"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/keychain"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/localstore"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/provision"
-	_ "github.com/ben-coeppicus/goose-in-the-cluster/internal/provision/hetzner" // register the first provider
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 )
 
@@ -50,7 +50,7 @@ func buildProvisionDeps(cmd *cobra.Command) (*provisionDeps, error) {
 			return nil, err
 		}
 	}
-	engine := provision.NewEngine(
+	engine := engine.NewEngine(
 		filepath.Join(dataDir, "pulumi"),
 		filepath.Join(dataDir, "workspaces"),
 		filepath.Join(dataDir, "kubeconfigs"),
@@ -169,8 +169,8 @@ func newConfigSetTokenCommand() *cobra.Command {
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			provider := args[0]
-			if _, ok := provision.Lookup(provider); !ok {
-				return fmt.Errorf("unknown provider %q (have %s)", provider, strings.Join(provision.Providers(), ", "))
+			if _, ok := engine.Lookup(provider); !ok {
+				return fmt.Errorf("unknown provider %q (have %s)", provider, strings.Join(engine.Providers(), ", "))
 			}
 			data, err := io.ReadAll(cmd.InOrStdin())
 			if err != nil {

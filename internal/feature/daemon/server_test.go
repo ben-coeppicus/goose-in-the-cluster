@@ -11,28 +11,28 @@ import (
 	"time"
 
 	provisionfeat "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/engine"
+	_ "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/hetzner"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/keychain"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/provision"
-	_ "github.com/ben-coeppicus/goose-in-the-cluster/internal/provision/hetzner"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/testutil"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 )
 
 type fakeRunner struct{}
 
-func (fakeRunner) Preview(_ context.Context, _ provision.Spec, _ provision.Credentials) (provision.Preview, error) {
-	return provision.Preview{
-		Changes:       []provision.Change{{Action: "create", Resource: "urn:server", Detail: "hcloud"}},
+func (fakeRunner) Preview(_ context.Context, _ engine.Spec, _ engine.Credentials) (engine.Preview, error) {
+	return engine.Preview{
+		Changes:       []engine.Change{{Action: "create", Resource: "urn:server", Detail: "hcloud"}},
 		EstimatedCost: "≈ €16.47/month",
 	}, nil
 }
 
-func (fakeRunner) Up(_ context.Context, _ provision.Spec, _ provision.Credentials, progress chan<- provision.Progress) (provision.Result, error) {
-	progress <- provision.Progress{Stage: "kubeadm", Percent: 80}
-	return provision.Result{KubeconfigPath: "/tmp/kc.yaml", APIEndpoint: "https://1.2.3.4:6443", ClusterRef: "{}"}, nil
+func (fakeRunner) Up(_ context.Context, _ engine.Spec, _ engine.Credentials, progress chan<- engine.Progress) (engine.Result, error) {
+	progress <- engine.Progress{Stage: "kubeadm", Percent: 80}
+	return engine.Result{KubeconfigPath: "/tmp/kc.yaml", APIEndpoint: "https://1.2.3.4:6443", ClusterRef: "{}"}, nil
 }
 
-func (fakeRunner) Destroy(_ context.Context, _ provision.Spec, _ provision.Credentials, _ chan<- provision.Progress) error {
+func (fakeRunner) Destroy(_ context.Context, _ engine.Spec, _ engine.Credentials, _ chan<- engine.Progress) error {
 	return nil
 }
 

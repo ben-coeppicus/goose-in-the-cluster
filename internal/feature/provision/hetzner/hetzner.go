@@ -1,7 +1,7 @@
 // Package hetzner provisions disposable play clusters on Hetzner Cloud (FR-8):
 // Ubuntu VMs bootstrapped with kubeadm (FR-80), a private network and firewall,
 // and a variable hardening level. It is the first provider; others implement
-// the same provision.Provider interface.
+// the same engine.Provider interface.
 package hetzner
 
 import (
@@ -10,27 +10,27 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/auto"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/provision"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/engine"
 )
 
 // Provider is the Hetzner Cloud provisioning provider.
 type Provider struct{}
 
-func init() { provision.Register(Provider{}) }
+func init() { engine.Register(Provider{}) }
 
 // Name is the provider key.
 func (Provider) Name() string { return "hetzner" }
 
 // Plugins lists the Pulumi provider plugins the program needs.
-func (Provider) Plugins() []provision.Plugin {
-	return []provision.Plugin{
+func (Provider) Plugins() []engine.Plugin {
+	return []engine.Plugin{
 		{Name: "hcloud", Version: "v1.45.0"},
 		{Name: "command", Version: "v1.3.0"},
 	}
 }
 
 // Program returns the inline Pulumi program for the cluster.
-func (Provider) Program(spec provision.Spec, creds provision.Credentials) pulumi.RunFunc {
+func (Provider) Program(spec engine.Spec, creds engine.Credentials) pulumi.RunFunc {
 	return func(ctx *pulumi.Context) error {
 		return buildCluster(ctx, spec, creds)
 	}
@@ -38,7 +38,7 @@ func (Provider) Program(spec provision.Spec, creds provision.Credentials) pulumi
 
 // Config sets the Hetzner API token as a stack secret. It is read from the OS
 // keychain by the caller and never sent in a request body (FR-89).
-func (Provider) Config(_ provision.Spec, creds provision.Credentials) map[string]auto.ConfigValue {
+func (Provider) Config(_ engine.Spec, creds engine.Credentials) map[string]auto.ConfigValue {
 	return map[string]auto.ConfigValue{
 		"hcloud:token": {Value: creds.Token, Secret: true},
 	}
@@ -52,7 +52,7 @@ var monthlyCost = map[string]float64{
 }
 
 // EstimateCost returns a display cost estimate for the preview.
-func (Provider) EstimateCost(spec provision.Spec) string {
+func (Provider) EstimateCost(spec engine.Spec) string {
 	nodes := spec.NodeCount
 	if nodes < 1 {
 		nodes = 1

@@ -8,7 +8,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/provision"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/engine"
 )
 
 // mocks records registered resource types and supplies the outputs the program
@@ -48,10 +48,10 @@ func (m *mocks) count(token string) int {
 	return n
 }
 
-func runProgram(t *testing.T, spec provision.Spec) *mocks {
+func runProgram(t *testing.T, spec engine.Spec) *mocks {
 	t.Helper()
 	m := &mocks{}
-	creds := provision.Credentials{Token: "t", SSHPublicKey: "ssh-ed25519 AAAA test", SSHPrivateKey: "pem"}
+	creds := engine.Credentials{Token: "t", SSHPublicKey: "ssh-ed25519 AAAA test", SSHPrivateKey: "pem"}
 	err := pulumi.RunErr(func(ctx *pulumi.Context) error {
 		return buildCluster(ctx, spec, creds)
 	}, pulumi.WithMocks("goose", "test", m))
@@ -62,7 +62,7 @@ func runProgram(t *testing.T, spec provision.Spec) *mocks {
 }
 
 func TestBuildClusterThreeNodes(t *testing.T) {
-	m := runProgram(t, provision.Spec{JobID: "test", Provider: "hetzner", NodeCount: 3, Hardening: "standard", Name: "goose"})
+	m := runProgram(t, engine.Spec{JobID: "test", Provider: "hetzner", NodeCount: 3, Hardening: "standard", Name: "goose"})
 	if got := m.count("hcloud:index/server:Server"); got != 3 {
 		t.Fatalf("servers = %d, want 3", got)
 	}
@@ -82,7 +82,7 @@ func TestBuildClusterThreeNodes(t *testing.T) {
 }
 
 func TestBuildClusterSingleNode(t *testing.T) {
-	m := runProgram(t, provision.Spec{JobID: "solo", Provider: "hetzner", NodeCount: 1, Name: "goose"})
+	m := runProgram(t, engine.Spec{JobID: "solo", Provider: "hetzner", NodeCount: 1, Name: "goose"})
 	if got := m.count("hcloud:index/server:Server"); got != 1 {
 		t.Fatalf("servers = %d, want 1", got)
 	}
@@ -118,14 +118,14 @@ func TestCIDR(t *testing.T) {
 
 func TestEstimateCost(t *testing.T) {
 	p := Provider{}
-	got := p.EstimateCost(provision.Spec{NodeCount: 3, Size: "cx33"})
+	got := p.EstimateCost(engine.Spec{NodeCount: 3, Size: "cx33"})
 	if !strings.Contains(got, "3 × cx33") {
 		t.Fatalf("estimate = %q", got)
 	}
 }
 
 func TestNewSSHKey(t *testing.T) {
-	pub, priv, err := provision.NewSSHKey()
+	pub, priv, err := engine.NewSSHKey()
 	if err != nil {
 		t.Fatalf("new ssh key: %v", err)
 	}

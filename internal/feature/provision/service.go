@@ -11,37 +11,37 @@ import (
 	"sync"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/engine"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/keychain"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/localstore"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/localstore/localgen"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/provision"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
 )
 
-// Runner is the provisioning engine boundary (implemented by provision.Engine).
+// Runner is the provisioning engine boundary (implemented by engine.Engine).
 // It is an interface so the service can be tested without real cloud calls.
 type Runner interface {
-	Preview(ctx context.Context, spec provision.Spec, creds provision.Credentials) (provision.Preview, error)
-	Up(ctx context.Context, spec provision.Spec, creds provision.Credentials, progress chan<- provision.Progress) (provision.Result, error)
-	Destroy(ctx context.Context, spec provision.Spec, creds provision.Credentials, progress chan<- provision.Progress) error
+	Preview(ctx context.Context, spec engine.Spec, creds engine.Credentials) (engine.Preview, error)
+	Up(ctx context.Context, spec engine.Spec, creds engine.Credentials, progress chan<- engine.Progress) (engine.Result, error)
+	Destroy(ctx context.Context, spec engine.Spec, creds engine.Credentials, progress chan<- engine.Progress) error
 }
 
 // Service drives provisioning jobs.
 type Service struct {
 	st     *localstore.Store
 	kc     *keychain.Keychain
-	engine Runner
+	runner Runner
 
 	mu     sync.Mutex
-	tokens map[string]provision.Spec // confirmation tokens issued by Preview
+	tokens map[string]engine.Spec // confirmation tokens issued by Preview
 }
 
 // New builds the service.
-func New(st *localstore.Store, kc *keychain.Keychain, engine Runner) *Service {
-	return &Service{st: st, kc: kc, engine: engine, tokens: map[string]provision.Spec{}}
+func New(st *localstore.Store, kc *keychain.Keychain, runner Runner) *Service {
+	return &Service{st: st, kc: kc, runner: runner, tokens: map[string]engine.Spec{}}
 }
 
 // TokenKey is the keychain key for a provider's API token.
@@ -50,7 +50,7 @@ func TokenKey(provider string) string { return "provider:" + provider }
 // Preview plans the cluster and issues a confirmation token (FR-11/79).
 func (s *Service) Preview(ctx context.Context, req api.ProvisionPreviewRequest) (api.ProvisionPreview, error) {
 	provider := string(req.Provider)
-	if _, ok := provision.Lookup(provider); !ok {
+	if _, ok := engine.Lookup(provider); !ok {
 		return api.ProvisionPreview{}, apperr.BadRequest("unknown-provider", fmt.Sprintf("no provider %q", provider))
 	}
 	spec := specFromFields(ids.New(), provider, req.Region, req.Size, req.NodeCount, req.Hardening)
@@ -62,7 +62,7 @@ func (s *Service) Preview(ctx context.Context, req api.ProvisionPreviewRequest) 
 		}
 		return api.ProvisionPreview{}, apperr.Wrap(err)
 	}
-	pv, err := s.engine.Preview(ctx, spec, provision.Credentials{Token: token})
+	pv, err := s.runner.Preview(ctx, spec, engine.Credentials{Token: token})
 	if err != nil {
 		return api.ProvisionPreview{}, apperr.Wrap(err)
 	}
@@ -92,7 +92,7 @@ func (s *Service) Preview(ctx context.Context, req api.ProvisionPreviewRequest) 
 // from a prior Preview; the provider token is read from the keychain.
 func (s *Service) Provision(ctx context.Context, req api.ProvisionRequest) (api.ProvisionJob, error) {
 	provider := string(req.Provider)
-	if _, ok := provision.Lookup(provider); !ok {
+	if _, ok := engine.Lookup(provider); !ok {
 		return api.ProvisionJob{}, apperr.BadRequest("unknown-provider", fmt.Sprintf("no provider %q", provider))
 	}
 	s.mu.Lock()
@@ -110,12 +110,12 @@ func (s *Service) Provision(ctx context.Context, req api.ProvisionRequest) (api.
 		}
 		return api.ProvisionJob{}, apperr.Wrap(err)
 	}
-	pub, priv, err := provision.NewSSHKey()
+	pub, priv, err := engine.NewSSHKey()
 	if err != nil {
 		return api.ProvisionJob{}, apperr.Wrap(err)
 	}
 	spec := specFromFields(ids.New(), provider, req.Region, req.Size, req.NodeCount, req.Hardening)
-	creds := provision.Credentials{Token: token, SSHPublicKey: pub, SSHPrivateKey: priv}
+	creds := engine.Credentials{Token: token, SSHPublicKey: pub, SSHPrivateKey: priv}
 
 	now := time.Now().UTC().Format(time.RFC3339)
 	row, err := s.st.Q.CreateProvisionJob(ctx, localgen.CreateProvisionJobParams{
@@ -156,12 +156,12 @@ func (s *Service) Destroy(ctx context.Context, jobID string) (api.ProvisionJob, 
 	if err != nil {
 		return api.ProvisionJob{}, apperr.Conflict("provider-token-missing", "provider token not available")
 	}
-	var spec provision.Spec
+	var spec engine.Spec
 	if err := jsonx.Unmarshal(row.Spec, &spec); err != nil {
 		return api.ProvisionJob{}, apperr.Wrap(err)
 	}
 	spec.JobID = row.ID
-	creds := provision.Credentials{Token: token}
+	creds := engine.Credentials{Token: token}
 	if err := s.st.Q.UpdateProvisionJobProgress(ctx, localgen.UpdateProvisionJobProgressParams{
 		State: string(api.JobStateRunning), Progress: row.Progress, Stage: "destroy", ID: row.ID,
 	}); err != nil {
@@ -173,13 +173,13 @@ func (s *Service) Destroy(ctx context.Context, jobID string) (api.ProvisionJob, 
 }
 
 // runUp provisions in the background, streaming progress into the job row.
-func (s *Service) runUp(spec provision.Spec, creds provision.Credentials) {
+func (s *Service) runUp(spec engine.Spec, creds engine.Credentials) {
 	ctx := context.Background()
 	now := time.Now().UTC().Format(time.RFC3339)
 	_ = s.st.Q.StartProvisionJob(ctx, localgen.StartProvisionJobParams{
 		State: string(api.JobStateRunning), StartedAt: &now, ID: spec.JobID,
 	})
-	progress := make(chan provision.Progress, 64)
+	progress := make(chan engine.Progress, 64)
 	done := make(chan struct{})
 	go func() {
 		for p := range progress {
@@ -189,7 +189,7 @@ func (s *Service) runUp(spec provision.Spec, creds provision.Credentials) {
 		}
 		close(done)
 	}()
-	res, err := s.engine.Up(ctx, spec, creds, progress)
+	res, err := s.runner.Up(ctx, spec, creds, progress)
 	close(progress)
 	<-done
 	finished := time.Now().UTC().Format(time.RFC3339)
@@ -207,9 +207,9 @@ func (s *Service) runUp(spec provision.Spec, creds provision.Credentials) {
 }
 
 // runDestroy disposes in the background.
-func (s *Service) runDestroy(spec provision.Spec, creds provision.Credentials) {
+func (s *Service) runDestroy(spec engine.Spec, creds engine.Credentials) {
 	ctx := context.Background()
-	progress := make(chan provision.Progress, 64)
+	progress := make(chan engine.Progress, 64)
 	done := make(chan struct{})
 	go func() {
 		for p := range progress {
@@ -219,7 +219,7 @@ func (s *Service) runDestroy(spec provision.Spec, creds provision.Credentials) {
 		}
 		close(done)
 	}()
-	err := s.engine.Destroy(ctx, spec, creds, progress)
+	err := s.runner.Destroy(ctx, spec, creds, progress)
 	close(progress)
 	<-done
 	finished := time.Now().UTC().Format(time.RFC3339)
@@ -235,8 +235,8 @@ func (s *Service) runDestroy(spec provision.Spec, creds provision.Credentials) {
 }
 
 // specFromFields builds a provider-agnostic spec, applying defaults.
-func specFromFields(jobID, provider string, region, size *string, nodeCount *int, hardening *api.HardeningLevel) provision.Spec {
-	spec := provision.Spec{JobID: jobID, Provider: provider, NodeCount: 3, Hardening: "standard"}
+func specFromFields(jobID, provider string, region, size *string, nodeCount *int, hardening *api.HardeningLevel) engine.Spec {
+	spec := engine.Spec{JobID: jobID, Provider: provider, NodeCount: 3, Hardening: "standard"}
 	if region != nil {
 		spec.Region = *region
 	}

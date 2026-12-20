@@ -8,13 +8,13 @@ import (
 	"github.com/pulumi/pulumi-hcloud/sdk/go/hcloud"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/provision"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/engine"
 )
 
 // buildCluster is the inline Pulumi program: an SSH key, a private network and
 // firewall, N Ubuntu nodes, then kubeadm orchestration over SSH (init on the
 // control plane, join on workers) and a kubeconfig rewritten to the public IP.
-func buildCluster(ctx *pulumi.Context, spec provision.Spec, creds provision.Credentials) error {
+func buildCluster(ctx *pulumi.Context, spec engine.Spec, creds engine.Credentials) error {
 	name := orDefault(spec.Name, "goose")
 	region := orDefault(spec.Region, "nbg1")
 	size := orDefault(spec.Size, "cx33")
