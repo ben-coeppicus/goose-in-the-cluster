@@ -6,7 +6,6 @@ import (
 	"strings"
 
 	corev1 "k8s.io/api/core/v1"
-	"k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
@@ -37,11 +36,7 @@ func (e *Engine) applyEffect(ctx context.Context, in pkgchaos.Incident) (string,
 		_ = unstructured.SetNestedField(obj.Object, replicas, "spec", "replicas")
 		return target, e.client.Update(ctx, obj)
 	case "deletePod":
-		pod := &corev1.Pod{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: ns}}
-		if err := e.client.Delete(ctx, pod); err != nil && !errors.IsNotFound(err) {
-			return target, err
-		}
-		return target, nil
+		return target, e.deletePodFor(ctx, ns, name)
 	case "badConfig":
 		cm := &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: ns}}
 		if err := e.client.Get(ctx, types.NamespacedName{Namespace: ns, Name: name}, cm); err != nil {
@@ -51,7 +46,10 @@ func (e *Engine) applyEffect(ctx context.Context, in pkgchaos.Incident) (string,
 			cm.Data = map[string]string{}
 		}
 		cm.Data["GOOSE_SABOTAGE"] = "true"
-		return target, e.client.Update(ctx, cm)
+		if err := e.client.Update(ctx, cm); err != nil {
+			return target, err
+		}
+		return target, e.restartDependents(ctx, ns, name)
 	case "leakSecret":
 		secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: ns}}
 		if err := e.client.Get(ctx, types.NamespacedName{Namespace: ns, Name: name}, secret); err != nil {
