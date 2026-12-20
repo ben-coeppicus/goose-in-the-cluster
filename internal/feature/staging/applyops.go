@@ -63,10 +63,24 @@ func (s *Service) applyManifest(ctx context.Context, mf module.Manifest) error {
 	}
 	labels := map[string]string{cluster.ManagedByLabel: "game"}
 	obj.SetLabels(labels)
-	for k, v := range mf.Spec {
-		obj.Object[k] = v
+	if topLevelBody[mf.Kind] {
+		for k, v := range mf.Spec {
+			obj.Object[k] = v
+		}
+	} else {
+		obj.Object["spec"] = mf.Spec
 	}
 	return s.apply(ctx, obj)
+}
+
+// topLevelBody lists the kinds whose fields live at the top level of the
+// object (data, rules, subjects, ...) rather than under `spec`. A module
+// manifest's `spec:` is the object body: for these kinds it is merged into
+// the object, for every other kind (Deployment, Service, CronJob,
+// NetworkPolicy, ...) it becomes the object's real `spec`.
+var topLevelBody = map[string]bool{
+	"ConfigMap": true, "Secret": true, "ServiceAccount": true,
+	"Role": true, "ClusterRole": true, "RoleBinding": true, "ClusterRoleBinding": true,
 }
 
 // apply stages an object idempotently: create when absent, update when present.
