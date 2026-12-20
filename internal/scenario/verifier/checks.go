@@ -9,6 +9,7 @@ import (
 	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
 	networkingv1 "k8s.io/api/networking/v1"
+	"k8s.io/apimachinery/pkg/api/resource"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
@@ -66,7 +67,7 @@ func (e *Engine) evaluate(ctx context.Context, check module.Check) Outcome {
 		}
 		return pass("networkpolicy %s in place", name)
 	case "resourceLimitsSet":
-		return e.resourceLimitsSet(ctx, nn)
+		return e.resourceLimitsSet(ctx, nn, p)
 	case "securityAudit":
 		return e.securityAudit(ctx, p)
 	default:
@@ -134,17 +135,37 @@ func (e *Engine) rbacTightened(ctx context.Context, nn types.NamespacedName) Out
 	return pass("role %s tightened (no wildcard rules)", nn.Name)
 }
 
-func (e *Engine) resourceLimitsSet(ctx context.Context, nn types.NamespacedName) Outcome {
+// resourceLimitsSet passes when every container has cpu and memory limits and,
+// when the check carries them, the memory limit sits inside [minMemory,
+// maxMemory]: big enough for real load, not over-provisioned (Fleet Fever).
+func (e *Engine) resourceLimitsSet(ctx context.Context, nn types.NamespacedName, params map[string]string) Outcome {
 	var d appsv1.Deployment
 	if err := e.client.Get(ctx, nn, &d); err != nil {
 		return gap(0, "deployment %s not found", nn.Name)
 	}
+	minMem, hasMin := parseQuantity(params["minMemory"])
+	maxMem, hasMax := parseQuantity(params["maxMemory"])
 	for _, c := range d.Spec.Template.Spec.Containers {
-		if c.Resources.Limits.Memory().IsZero() || c.Resources.Limits.Cpu().IsZero() {
+		mem := c.Resources.Limits.Memory()
+		if mem.IsZero() || c.Resources.Limits.Cpu().IsZero() {
 			return gap(50, "container %s in %s lacks cpu/memory limits", c.Name, nn.Name)
 		}
+		if hasMin && mem.Cmp(minMem) < 0 {
+			return gap(50, "container %s in %s: memory limit %s is too low for the real load (need at least %s)", c.Name, nn.Name, mem.String(), minMem.String())
+		}
+		if hasMax && mem.Cmp(maxMem) > 0 {
+			return gap(50, "container %s in %s: memory limit %s is over-provisioned (stay under %s)", c.Name, nn.Name, mem.String(), maxMem.String())
+		}
 	}
-	return pass("deployment %s has resource limits", nn.Name)
+	return pass("deployment %s has right-sized resource limits", nn.Name)
+}
+
+func parseQuantity(s string) (resource.Quantity, bool) {
+	if s == "" {
+		return resource.Quantity{}, false
+	}
+	q, err := resource.ParseQuantity(s)
+	return q, err == nil
 }
 
 // podRunning passes when the named pod — or, since Deployment pods have

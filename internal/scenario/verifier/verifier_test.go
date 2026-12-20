@@ -10,6 +10,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	networkingv1 "k8s.io/api/networking/v1"
 	rbacv1 "k8s.io/api/rbac/v1"
+	"k8s.io/apimachinery/pkg/api/resource"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
@@ -301,5 +302,55 @@ func TestDeploymentScaledToZeroIsNotHealthy(t *testing.T) {
 	}
 	if len(out.Gaps) == 0 {
 		t.Fatal("the gap should say nothing is serving")
+	}
+}
+
+func limitedDeploy(mem string) *appsv1.Deployment {
+	q := resource.MustParse(mem)
+	cpu := resource.MustParse("250m")
+	one := int32(1)
+	return &appsv1.Deployment{
+		ObjectMeta: metav1.ObjectMeta{Name: "telemetry-ingest", Namespace: "featherworks"},
+		Spec: appsv1.DeploymentSpec{Replicas: &one, Template: corev1.PodTemplateSpec{Spec: corev1.PodSpec{Containers: []corev1.Container{{
+			Name: "c", Resources: corev1.ResourceRequirements{Limits: corev1.ResourceList{corev1.ResourceMemory: q, corev1.ResourceCPU: cpu}},
+		}}}}},
+	}
+}
+
+func limitsCheck(min, max string) module.Check {
+	p := map[string]string{"namespace": "featherworks", "name": "telemetry-ingest"}
+	if min != "" {
+		p["minMemory"] = min
+	}
+	if max != "" {
+		p["maxMemory"] = max
+	}
+	return module.Check{Kind: "resourceLimitsSet", Params: p}
+}
+
+func TestResourceLimitsBelowTheRequiredMinimumDoNotVerify(t *testing.T) {
+	e, _, _ := newVerifier(t, limitedDeploy("64Mi"))
+	out := e.evaluate(context.Background(), limitsCheck("384Mi", "1Gi"))
+	if out.Verified || len(out.Gaps) == 0 || !strings.Contains(out.Gaps[0], "too low") {
+		t.Fatalf("64Mi under a 384Mi floor must not verify, with a 'too low' gap: %+v", out)
+	}
+}
+
+func TestOverProvisionedLimitsDoNotVerify(t *testing.T) {
+	e, _, _ := newVerifier(t, limitedDeploy("4Gi"))
+	out := e.evaluate(context.Background(), limitsCheck("384Mi", "1Gi"))
+	if out.Verified || len(out.Gaps) == 0 || !strings.Contains(out.Gaps[0], "over-provisioned") {
+		t.Fatalf("4Gi over a 1Gi ceiling must not verify: %+v", out)
+	}
+}
+
+func TestLimitsInsideTheWindowVerify(t *testing.T) {
+	e, _, _ := newVerifier(t, limitedDeploy("512Mi"))
+	if out := e.evaluate(context.Background(), limitsCheck("384Mi", "1Gi")); !out.Verified {
+		t.Fatalf("512Mi is inside [384Mi,1Gi]: %+v", out)
+	}
+	// Without bounds the old behaviour holds: any limits count.
+	if out := e.evaluate(context.Background(), limitsCheck("", "")); !out.Verified {
+		t.Fatalf("unbounded check should accept set limits: %+v", out)
 	}
 }

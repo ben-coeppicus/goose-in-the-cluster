@@ -190,6 +190,8 @@ objectives:
       params:
         namespace: "featherworks"
         name: "telemetry-ingest"
+        minMemory: "384Mi"
+        maxMemory: "1Gi"
     hints:
       - "Read the metrics: what does the ingest use under load?"
       - "Size the request to need and the limit to peak plus headroom."
