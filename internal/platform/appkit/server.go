@@ -1,0 +1,105 @@
+// Package appkit is the shared kit for the example apps the launch modules
+// deploy: an HTTP server with health and metrics, structured logging, and the
+// sabotage flag the chaos engine flips (see Fault).
+package appkit
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+	"net"
+	"net/http"
+	"sync"
+	"sync/atomic"
+	"time"
+
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
+)
+
+// App is one example-app process: mux, readiness, metrics and logger.
+type App struct {
+	Name    string
+	Version string
+	Log     *slog.Logger
+	// Fault, when set, makes /healthz fail while sabotage is active.
+	Fault *Fault
+
+	mux      *http.ServeMux
+	reg      *prometheus.Registry
+	ready    atomic.Bool
+	sabLogMu sync.Mutex
+	sabLoud  bool
+}
+
+// New builds an App with /healthz and /metrics registered. It is not ready
+// until SetReady(true).
+func New(name, version string) *App {
+	a := &App{Name: name, Version: version, Log: NewLogger(name), mux: http.NewServeMux(), reg: prometheus.NewRegistry()}
+	info := prometheus.NewGauge(prometheus.GaugeOpts{
+		Name:        "goose_app_info",
+		Help:        "Static app identity.",
+		ConstLabels: prometheus.Labels{"app": name, "version": version},
+	})
+	info.Set(1)
+	a.reg.MustRegister(info)
+	a.mux.HandleFunc("GET /healthz", a.healthz)
+	a.mux.Handle("GET /metrics", promhttp.HandlerFor(a.reg, promhttp.HandlerOpts{}))
+	return a
+}
+
+// Mux returns the mux apps register their routes on.
+func (a *App) Mux() *http.ServeMux { return a.mux }
+
+// Registry returns the metrics registry for app-specific collectors.
+func (a *App) Registry() *prometheus.Registry { return a.reg }
+
+// SetReady flips readiness reported by /healthz.
+func (a *App) SetReady(v bool) { a.ready.Store(v) }
+
+func (a *App) healthz(w http.ResponseWriter, _ *http.Request) {
+	if a.Fault != nil && a.Fault.Active() {
+		a.sabLogMu.Lock()
+		first := !a.sabLoud
+		a.sabLoud = true
+		a.sabLogMu.Unlock()
+		if first {
+			a.Log.Error("GOOSE_SABOTAGE set in config; refusing traffic", "key", "GOOSE_SABOTAGE")
+		}
+		http.Error(w, "sabotaged: GOOSE_SABOTAGE set in config", http.StatusServiceUnavailable)
+		return
+	}
+	if !a.ready.Load() {
+		http.Error(w, "not ready", http.StatusServiceUnavailable)
+		return
+	}
+	fmt.Fprintln(w, "ok")
+}
+
+// Run serves until ctx is cancelled, then shuts down gracefully. It returns
+// nil on a clean shutdown.
+func (a *App) Run(ctx context.Context, addr string) error {
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		return err
+	}
+	srv := &http.Server{Handler: a.mux, ReadHeaderTimeout: 5 * time.Second}
+	a.Log.Info("listening", "addr", ln.Addr().String(), "version", a.Version)
+	errc := make(chan error, 1)
+	go func() { errc <- srv.Serve(ln) }()
+	select {
+	case err := <-errc:
+		return err
+	case <-ctx.Done():
+	}
+	sctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := srv.Shutdown(sctx); err != nil {
+		return err
+	}
+	if err := <-errc; err != nil && !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return nil
+}

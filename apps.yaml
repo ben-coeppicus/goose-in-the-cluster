@@ -1,0 +1,12 @@
+# Single list of example-app images: name, pinned version (as referenced by
+# content/official/modules), base image family. Read by the Taskfile, CI and tests.
+apps:
+  - {name: hello-goose, version: 1.0.0, base: static}
+  - {name: checkout, version: 2.4.1, base: static}
+  - {name: storefront, version: 3.1.0, base: static}
+  - {name: nightly-tidy, version: 1.2.0, base: shell}
+  - {name: fleet-registry, version: 2.0.1, base: static}
+  - {name: telemetry-ingest, version: 1.3.0, base: static}
+  - {name: telemetry-generator, version: 1.0.0, base: shell}
+  - {name: records-service, version: 2.2.0, base: static}
+  - {name: privacy-audit, version: 1.4.0, base: static}
