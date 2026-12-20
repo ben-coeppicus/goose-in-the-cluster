@@ -294,6 +294,8 @@ paths:
     $ref: 'paths/runs.yaml#/~1runs~1{runId}~1cliffhanger'
   /runs/{runId}/mute:
     $ref: 'paths/runs.yaml#/~1runs~1{runId}~1mute'
+  /runs/{runId}/mute/{playerId}:
+    $ref: 'paths/runs.yaml#/~1runs~1{runId}~1mute~1{playerId}'
   /runs/{runId}/messages/{messageId}:
     $ref: 'paths/runs.yaml#/~1runs~1{runId}~1messages~1{messageId}'
   /players/me/abilities:

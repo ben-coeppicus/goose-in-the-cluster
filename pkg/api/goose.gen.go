@@ -11309,6 +11309,13 @@ type ClientInterface interface {
 	// Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
 	MutePlayer(ctx context.Context, runId RunId, body MutePlayerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UnmutePlayer Unmute a player in table talk (host)
+	//
+	// Lifts a mute early, including a timed one.
+	//
+	// Corresponds with DELETE /runs/{runId}/mute/{playerId} (the `UnmutePlayer` operationId).
+	UnmutePlayer(ctx context.Context, runId RunId, playerId PlayerId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListObjectives Live objective tracker
 	//
 	// Secret objectives appear only for the owning player or the host.
@@ -14365,6 +14372,23 @@ func (c *Client) MutePlayerWithBody(ctx context.Context, runId RunId, contentTyp
 // Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
 func (c *Client) MutePlayer(ctx context.Context, runId RunId, body MutePlayerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMutePlayerRequest(c.Server, runId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnmutePlayer Unmute a player in table talk (host)
+//
+// Lifts a mute early, including a timed one.
+//
+// Corresponds with DELETE /runs/{runId}/mute/{playerId} (the `UnmutePlayer` operationId).
+func (c *Client) UnmutePlayer(ctx context.Context, runId RunId, playerId PlayerId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnmutePlayerRequest(c.Server, runId, playerId)
 	if err != nil {
 		return nil, err
 	}
@@ -20174,6 +20198,47 @@ func NewMutePlayerRequestWithBody(server string, runId RunId, contentType string
 	return req, nil
 }
 
+// NewUnmutePlayerRequest constructs an http.Request for the UnmutePlayer method
+func NewUnmutePlayerRequest(server string, runId RunId, playerId PlayerId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "playerId", playerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/mute/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListObjectivesRequest constructs an http.Request for the ListObjectives method
 func NewListObjectivesRequest(server string, runId RunId, params *ListObjectivesParams) (*http.Request, error) {
 	var err error
@@ -23027,6 +23092,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
 	MutePlayerWithResponse(ctx context.Context, runId RunId, body MutePlayerJSONRequestBody, reqEditors ...RequestEditorFn) (*MutePlayerResponse, error)
+
+	// UnmutePlayerWithResponse Unmute a player in table talk (host)
+	//
+	// Lifts a mute early, including a timed one.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /runs/{runId}/mute/{playerId} (the `UnmutePlayer` operationId).
+	UnmutePlayerWithResponse(ctx context.Context, runId RunId, playerId PlayerId, reqEditors ...RequestEditorFn) (*UnmutePlayerResponse, error)
 
 	// ListObjectivesWithResponse Live objective tracker
 	//
@@ -30583,6 +30657,68 @@ func (r MutePlayerResponse) ContentType() string {
 	return ""
 }
 
+type UnmutePlayerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UnmutePlayerResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UnmutePlayerResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UnmutePlayerResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UnmutePlayerResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UnmutePlayerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnmutePlayerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnmutePlayerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnmutePlayerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListObjectivesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -34942,6 +35078,21 @@ func (c *ClientWithResponses) MutePlayerWithResponse(ctx context.Context, runId 
 		return nil, err
 	}
 	return ParseMutePlayerResponse(rsp)
+}
+
+// UnmutePlayerWithResponse Unmute a player in table talk (host)
+//
+// Lifts a mute early, including a timed one.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /runs/{runId}/mute/{playerId} (the `UnmutePlayer` operationId).
+func (c *ClientWithResponses) UnmutePlayerWithResponse(ctx context.Context, runId RunId, playerId PlayerId, reqEditors ...RequestEditorFn) (*UnmutePlayerResponse, error) {
+	rsp, err := c.UnmutePlayer(ctx, runId, playerId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnmutePlayerResponse(rsp)
 }
 
 // ListObjectivesWithResponse Live objective tracker
@@ -41011,6 +41162,56 @@ func ParseMutePlayerResponse(rsp *http.Response) (*MutePlayerResponse, error) {
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnmutePlayerResponse parses an HTTP response from a UnmutePlayerWithResponse call
+func ParseUnmutePlayerResponse(rsp *http.Response) (*UnmutePlayerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnmutePlayerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Unauthorized

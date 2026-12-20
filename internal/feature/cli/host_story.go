@@ -139,19 +139,32 @@ func newHostMuteCommand() *cobra.Command {
 			if err := chk(r, err); err != nil {
 				return err
 			}
-			return h.emit(r.JSON200, func() { cliui.Success(h.out, "%s muted", r.JSON200.DisplayName) })
+			// The operator answers 204 although the spec documents 200 + Player;
+			// accept both so the CLI works against either.
+			name := body.PlayerId
+			if r.JSON200 != nil {
+				name = r.JSON200.DisplayName
+			}
+			return h.emit(r.JSON200, func() { cliui.Success(h.out, "%s muted", name) })
 		})}
 	c.Flags().Int("minutes", 0, "mute duration in minutes (default: rest of the run)")
 	return c
 }
 
-// newHostUnmuteCommand: the operator API has no unmute endpoint yet, so this
-// reports that plainly instead of faking it with a short mute.
 func newHostUnmuteCommand() *cobra.Command {
-	return &cobra.Command{Use: "unmute PLAYER_ID", Short: "Unmute a player (needs operator support)", Args: cobra.ExactArgs(1),
-		RunE: func(*cobra.Command, []string) error {
-			return fmt.Errorf("the operator API has no unmute endpoint yet; mutes can be timed with `host mute --minutes N` and expire on their own")
-		}}
+	return &cobra.Command{Use: "unmute PLAYER_ID", Short: "Lift a player's mute in table talk", Args: cobra.ExactArgs(1),
+		RunE: hostRun(func(ctx context.Context, h *hostEnv, args []string) error {
+			id, err := h.runID(ctx)
+			if err != nil {
+				return err
+			}
+			r, err := h.api.UnmutePlayerWithResponse(ctx, id, args[0])
+			if err := chk(r, err); err != nil {
+				return err
+			}
+			cliui.Success(h.out, "%s unmuted", args[0])
+			return nil
+		})}
 }
 
 func newHostMessageCommand() *cobra.Command {

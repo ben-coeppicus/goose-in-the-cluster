@@ -133,6 +133,19 @@ func (s *Service) MutePlayer(ctx context.Context, runID string, req api.MuteRequ
 	return nil
 }
 
+// UnmutePlayer lifts a player's mute early, including a timed one (host).
+func (s *Service) UnmutePlayer(ctx context.Context, runID, playerID string) error {
+	if _, err := s.st.Q.GetRun(ctx, runID); err != nil {
+		return apperr.NotFound("run-not-found", "no such run")
+	}
+	if _, err := s.st.Q.GetPlayer(ctx, playerID); err != nil {
+		return apperr.NotFound("player-not-found", "no such player")
+	}
+	return apperr.Wrap(s.st.Q.SetPlayerMuted(ctx, storegen.SetPlayerMutedParams{
+		Muted: 0, MuteUntil: nil, ID: playerID,
+	}))
+}
+
 // DeleteMessage tombstones a message: text cleared, replay keeps the fact (host).
 func (s *Service) DeleteMessage(ctx context.Context, runID, messageID string) error {
 	msg, err := s.st.Q.GetMessage(ctx, messageID)

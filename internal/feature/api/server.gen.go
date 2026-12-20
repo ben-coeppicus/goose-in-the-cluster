@@ -360,6 +360,9 @@ type ServerInterface interface {
 	// MutePlayer Mute a player in table talk (host)
 	// (POST /runs/{runId}/mute)
 	MutePlayer(w http.ResponseWriter, r *http.Request, runId RunId)
+	// UnmutePlayer Unmute a player in table talk (host)
+	// (DELETE /runs/{runId}/mute/{playerId})
+	UnmutePlayer(w http.ResponseWriter, r *http.Request, runId RunId, playerId PlayerId)
 	// ListObjectives Live objective tracker
 	// (GET /runs/{runId}/objectives)
 	ListObjectives(w http.ResponseWriter, r *http.Request, runId RunId, params ListObjectivesParams)
@@ -1145,6 +1148,12 @@ func (_ Unimplemented) DeleteMessage(w http.ResponseWriter, r *http.Request, run
 // MutePlayer Mute a player in table talk (host)
 // (POST /runs/{runId}/mute)
 func (_ Unimplemented) MutePlayer(w http.ResponseWriter, r *http.Request, runId RunId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UnmutePlayer Unmute a player in table talk (host)
+// (DELETE /runs/{runId}/mute/{playerId})
+func (_ Unimplemented) UnmutePlayer(w http.ResponseWriter, r *http.Request, runId RunId, playerId PlayerId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -4785,6 +4794,41 @@ func (siw *ServerInterfaceWrapper) MutePlayer(w http.ResponseWriter, r *http.Req
 	handler.ServeHTTP(w, r)
 }
 
+// UnmutePlayer operation middleware
+func (siw *ServerInterfaceWrapper) UnmutePlayer(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "playerId" -------------
+	var playerId PlayerId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "playerId", chi.URLParam(r, "playerId"), &playerId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "playerId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UnmutePlayer(w, r, runId, playerId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListObjectives operation middleware
 func (siw *ServerInterfaceWrapper) ListObjectives(w http.ResponseWriter, r *http.Request) {
 
@@ -6332,6 +6376,9 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/runs/{runId}/mute", wrapper.MutePlayer)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/runs/{runId}/mute/{playerId}", wrapper.UnmutePlayer)
 	})
 	r.Group(func(r chi.Router) {
 		r.Delete(options.BaseURL+"/runs/{runId}/messages/{messageId}", wrapper.DeleteMessage)

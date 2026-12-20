@@ -93,6 +93,14 @@ func (s *Server) MutePlayer(w http.ResponseWriter, r *http.Request, runId api.Ru
 	httpx.Respond(w, http.StatusNoContent, nil, err)
 }
 
+func (s *Server) UnmutePlayer(w http.ResponseWriter, r *http.Request, runId api.RunId, playerId api.PlayerId) {
+	if !httpx.RequireHost(w, r) {
+		return
+	}
+	err := s.runs.UnmutePlayer(r.Context(), runId, playerId)
+	httpx.Respond(w, http.StatusNoContent, nil, err)
+}
+
 func (s *Server) DeleteMessage(w http.ResponseWriter, r *http.Request, runId api.RunId, messageId api.MessageId) {
 	if !httpx.RequireHost(w, r) {
 		return

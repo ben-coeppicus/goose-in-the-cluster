@@ -302,6 +302,7 @@ func TestHostStoryCommands(t *testing.T) {
 		"POST /runs/RUN1/assist":         jsonReply(202, `{}`),
 		"POST /runs/RUN1/mute":           jsonReply(200, `{"id":"p1","displayName":"Ana"}`),
 		"DELETE /runs/RUN1/messages/M1":  jsonReply(204, ``),
+		"DELETE /runs/RUN1/mute/p1":      jsonReply(204, ``),
 		"POST /runs/RUN1/cliffhanger":    jsonReply(200, hostRunJSON),
 		"POST /runs/RUN1/reveal":         jsonReply(200, `{"eligible":3,"votesCast":2,"revealed":true,"runId":"RUN1","tally":[]}`),
 		"POST /runs/RUN1/trail/7/unmask": jsonReply(200, `{"correct":true,"entry":{"seq":7,"action":"a","attribution":"unmasked","time":"2026-01-01T00:00:00Z"}}`),
@@ -316,6 +317,7 @@ func TestHostStoryCommands(t *testing.T) {
 	run("beat", "--title", "Boom", "--body", "x", "--speaker", "honkbert")
 	run("assist", "--note", "look at logs", "--player", "p1")
 	run("mute", "p1", "--minutes", "5")
+	run("unmute", "p1")
 	run("message", "delete", "M1")
 	run("cliffhanger", "To be continued")
 	run("reveal")
@@ -336,8 +338,8 @@ func TestHostStoryCommands(t *testing.T) {
 	if _, err := runHost(t, "", "beat", "--body", "x"); err == nil {
 		t.Fatal("beat without --title must fail")
 	}
-	if _, err := runHost(t, "", "unmute", "p1"); err == nil {
-		t.Fatal("unmute is unsupported and must say so")
+	if f.find("DELETE /runs/RUN1/mute/p1") == nil {
+		t.Fatal("unmute did not call the operator")
 	}
 }
 
