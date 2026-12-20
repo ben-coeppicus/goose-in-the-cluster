@@ -1032,6 +1032,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/cluster/credentials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Issue the caller's role-scoped cluster credentials
+         * @description Per-player cluster access (FR-22/67/88). The player generates a key pair
+         *     locally and submits a PKCS#10 CSR; the operator signs it through the
+         *     Kubernetes CertificateSigningRequest API with an identity bound to the
+         *     caller's role RBAC and returns a short-lived client certificate. The
+         *     private key never leaves the player's machine. The cluster itself, not
+         *     the UI, enforces what the role may do.
+         */
+        post: operations["issueClusterCredentials"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/cluster/reset": {
         parameters: {
             query?: never;
@@ -5085,6 +5110,27 @@ export interface components {
             playerId: components["schemas"]["ULID"];
             durationMinutes?: number;
         };
+        ClusterCredentialsRequest: {
+            /** @description PEM-encoded PKCS#10 certificate signing request generated on the player's machine. */
+            csr: string;
+        };
+        /** @description Short-lived, role-scoped client credentials for the play cluster. */
+        ClusterCredentials: {
+            /** @description Kubernetes API server URL. */
+            server: string;
+            /** @description PEM cluster CA bundle. */
+            caCertificate: string;
+            /** @description PEM signed client certificate. */
+            certificate: string;
+            /** @description Kubernetes user (certificate CN). */
+            username: string;
+            /** @description Kubernetes groups (certificate O) the role RBAC binds to. */
+            groups: string[];
+            /** @description Play-area namespaces the identity may act in. */
+            namespaces?: string[];
+            /** Format: date-time */
+            expiresAt: string;
+        };
     };
     responses: {
         /** @description The request is malformed or fails validation. */
@@ -7034,6 +7080,34 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    issueClusterCredentials: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClusterCredentialsRequest"];
+            };
+        };
+        responses: {
+            /** @description The signed client certificate and connection details. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClusterCredentials"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             500: components["responses"]["InternalError"];
         };
     };

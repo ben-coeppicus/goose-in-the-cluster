@@ -3648,6 +3648,34 @@ type CliffhangerSavedPayload struct {
 // CliffhangerSavedPayloadType defines model for CliffhangerSavedPayload.Type.
 type CliffhangerSavedPayloadType string
 
+// ClusterCredentials Short-lived, role-scoped client credentials for the play cluster.
+type ClusterCredentials struct {
+	// CaCertificate PEM cluster CA bundle.
+	CaCertificate string `json:"caCertificate"`
+
+	// Certificate PEM signed client certificate.
+	Certificate string    `json:"certificate"`
+	ExpiresAt   time.Time `json:"expiresAt"`
+
+	// Groups Kubernetes groups (certificate O) the role RBAC binds to.
+	Groups []string `json:"groups"`
+
+	// Namespaces Play-area namespaces the identity may act in.
+	Namespaces *[]string `json:"namespaces,omitempty"`
+
+	// Server Kubernetes API server URL.
+	Server string `json:"server"`
+
+	// Username Kubernetes user (certificate CN).
+	Username string `json:"username"`
+}
+
+// ClusterCredentialsRequest defines model for ClusterCredentialsRequest.
+type ClusterCredentialsRequest struct {
+	// Csr PEM-encoded PKCS#10 certificate signing request generated on the player's machine.
+	Csr string `json:"csr"`
+}
+
 // ClusterEvent defines model for ClusterEvent.
 type ClusterEvent struct {
 	At      time.Time `json:"at"`
@@ -7750,6 +7778,9 @@ type CreateViewTokenJSONRequestBody = ViewTokenRequest
 // AdvanceCampaignJSONRequestBody defines body for AdvanceCampaign for application/json ContentType.
 type AdvanceCampaignJSONRequestBody = CampaignAdvanceRequest
 
+// IssueClusterCredentialsJSONRequestBody defines body for IssueClusterCredentials for application/json ContentType.
+type IssueClusterCredentialsJSONRequestBody = ClusterCredentialsRequest
+
 // AddContentSourceJSONRequestBody defines body for AddContentSource for application/json ContentType.
 type AddContentSourceJSONRequestBody = ContentSourceRequest
 
@@ -10221,6 +10252,34 @@ type ClientInterface interface {
 	// Corresponds with GET /chaos/packs/{slug} (the `GetChaosPack` operationId).
 	GetChaosPack(ctx context.Context, slug ChaosPackSlug, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// IssueClusterCredentialsWithBody Issue the caller's role-scoped cluster credentials
+	//
+	// Per-player cluster access (FR-22/67/88). The player generates a key pair
+	// locally and submits a PKCS#10 CSR; the operator signs it through the
+	// Kubernetes CertificateSigningRequest API with an identity bound to the
+	// caller's role RBAC and returns a short-lived client certificate. The
+	// private key never leaves the player's machine. The cluster itself, not
+	// the UI, enforces what the role may do.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /cluster/credentials (the `IssueClusterCredentials` operationId).
+	IssueClusterCredentialsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// IssueClusterCredentials Issue the caller's role-scoped cluster credentials
+	//
+	// Per-player cluster access (FR-22/67/88). The player generates a key pair
+	// locally and submits a PKCS#10 CSR; the operator signs it through the
+	// Kubernetes CertificateSigningRequest API with an identity bound to the
+	// caller's role RBAC and returns a short-lived client certificate. The
+	// private key never leaves the player's machine. The cluster itself, not
+	// the UI, enforces what the role may do.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /cluster/credentials (the `IssueClusterCredentials` operationId).
+	IssueClusterCredentials(ctx context.Context, body IssueClusterCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListClusterInventory Resources inside the isolated play area
 	//
 	// Corresponds with GET /cluster/inventory (the `ListClusterInventory` operationId).
@@ -11899,6 +11958,54 @@ func (c *Client) ListChaosPacks(ctx context.Context, params *ListChaosPacksParam
 // Corresponds with GET /chaos/packs/{slug} (the `GetChaosPack` operationId).
 func (c *Client) GetChaosPack(ctx context.Context, slug ChaosPackSlug, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetChaosPackRequest(c.Server, slug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IssueClusterCredentialsWithBody Issue the caller's role-scoped cluster credentials
+//
+// Per-player cluster access (FR-22/67/88). The player generates a key pair
+// locally and submits a PKCS#10 CSR; the operator signs it through the
+// Kubernetes CertificateSigningRequest API with an identity bound to the
+// caller's role RBAC and returns a short-lived client certificate. The
+// private key never leaves the player's machine. The cluster itself, not
+// the UI, enforces what the role may do.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /cluster/credentials (the `IssueClusterCredentials` operationId).
+func (c *Client) IssueClusterCredentialsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIssueClusterCredentialsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// IssueClusterCredentials Issue the caller's role-scoped cluster credentials
+//
+// Per-player cluster access (FR-22/67/88). The player generates a key pair
+// locally and submits a PKCS#10 CSR; the operator signs it through the
+// Kubernetes CertificateSigningRequest API with an identity bound to the
+// caller's role RBAC and returns a short-lived client certificate. The
+// private key never leaves the player's machine. The cluster itself, not
+// the UI, enforces what the role may do.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /cluster/credentials (the `IssueClusterCredentials` operationId).
+func (c *Client) IssueClusterCredentials(ctx context.Context, body IssueClusterCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewIssueClusterCredentialsRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -15639,6 +15746,46 @@ func NewGetChaosPackRequest(server string, slug ChaosPackSlug) (*http.Request, e
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewIssueClusterCredentialsRequest calls the generic IssueClusterCredentials builder with application/json body
+func NewIssueClusterCredentialsRequest(server string, body IssueClusterCredentialsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewIssueClusterCredentialsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewIssueClusterCredentialsRequestWithBody constructs an http.Request for the IssueClusterCredentials method, with any body, and a specified content type
+func NewIssueClusterCredentialsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/cluster/credentials"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -21702,6 +21849,34 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /chaos/packs/{slug} (the `GetChaosPack` operationId).
 	GetChaosPackWithResponse(ctx context.Context, slug ChaosPackSlug, reqEditors ...RequestEditorFn) (*GetChaosPackResponse, error)
 
+	// IssueClusterCredentialsWithBodyWithResponse Issue the caller's role-scoped cluster credentials
+	//
+	// Per-player cluster access (FR-22/67/88). The player generates a key pair
+	// locally and submits a PKCS#10 CSR; the operator signs it through the
+	// Kubernetes CertificateSigningRequest API with an identity bound to the
+	// caller's role RBAC and returns a short-lived client certificate. The
+	// private key never leaves the player's machine. The cluster itself, not
+	// the UI, enforces what the role may do.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /cluster/credentials (the `IssueClusterCredentials` operationId).
+	IssueClusterCredentialsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IssueClusterCredentialsResponse, error)
+
+	// IssueClusterCredentialsWithResponse Issue the caller's role-scoped cluster credentials
+	//
+	// Per-player cluster access (FR-22/67/88). The player generates a key pair
+	// locally and submits a PKCS#10 CSR; the operator signs it through the
+	// Kubernetes CertificateSigningRequest API with an identity bound to the
+	// caller's role RBAC and returns a short-lived client certificate. The
+	// private key never leaves the player's machine. The cluster itself, not
+	// the UI, enforces what the role may do.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /cluster/credentials (the `IssueClusterCredentials` operationId).
+	IssueClusterCredentialsWithResponse(ctx context.Context, body IssueClusterCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*IssueClusterCredentialsResponse, error)
+
 	// ListClusterInventoryWithResponse Resources inside the isolated play area
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -24220,6 +24395,75 @@ func (r GetChaosPackResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetChaosPackResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type IssueClusterCredentialsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClusterCredentials
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r IssueClusterCredentialsResponse) GetJSON200() *ClusterCredentials {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r IssueClusterCredentialsResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r IssueClusterCredentialsResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r IssueClusterCredentialsResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r IssueClusterCredentialsResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r IssueClusterCredentialsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r IssueClusterCredentialsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r IssueClusterCredentialsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r IssueClusterCredentialsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -32711,6 +32955,46 @@ func (c *ClientWithResponses) GetChaosPackWithResponse(ctx context.Context, slug
 	return ParseGetChaosPackResponse(rsp)
 }
 
+// IssueClusterCredentialsWithBodyWithResponse Issue the caller's role-scoped cluster credentials
+//
+// Per-player cluster access (FR-22/67/88). The player generates a key pair
+// locally and submits a PKCS#10 CSR; the operator signs it through the
+// Kubernetes CertificateSigningRequest API with an identity bound to the
+// caller's role RBAC and returns a short-lived client certificate. The
+// private key never leaves the player's machine. The cluster itself, not
+// the UI, enforces what the role may do.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /cluster/credentials (the `IssueClusterCredentials` operationId).
+func (c *ClientWithResponses) IssueClusterCredentialsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IssueClusterCredentialsResponse, error) {
+	rsp, err := c.IssueClusterCredentialsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIssueClusterCredentialsResponse(rsp)
+}
+
+// IssueClusterCredentialsWithResponse Issue the caller's role-scoped cluster credentials
+//
+// Per-player cluster access (FR-22/67/88). The player generates a key pair
+// locally and submits a PKCS#10 CSR; the operator signs it through the
+// Kubernetes CertificateSigningRequest API with an identity bound to the
+// caller's role RBAC and returns a short-lived client certificate. The
+// private key never leaves the player's machine. The cluster itself, not
+// the UI, enforces what the role may do.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /cluster/credentials (the `IssueClusterCredentials` operationId).
+func (c *ClientWithResponses) IssueClusterCredentialsWithResponse(ctx context.Context, body IssueClusterCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*IssueClusterCredentialsResponse, error) {
+	rsp, err := c.IssueClusterCredentials(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIssueClusterCredentialsResponse(rsp)
+}
+
 // ListClusterInventoryWithResponse Resources inside the isolated play area
 //
 // Returns a wrapper object for the known response body format(s).
@@ -36007,6 +36291,60 @@ func ParseGetChaosPackResponse(rsp *http.Response) (*GetChaosPackResponse, error
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseIssueClusterCredentialsResponse parses an HTTP response from a IssueClusterCredentialsWithResponse call
+func ParseIssueClusterCredentialsResponse(rsp *http.Response) (*IssueClusterCredentialsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &IssueClusterCredentialsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClusterCredentials
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError

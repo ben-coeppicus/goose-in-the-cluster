@@ -200,6 +200,8 @@ paths:
     $ref: 'paths/cluster.yaml#/~1cluster~1inventory'
   /cluster/readiness:
     $ref: 'paths/cluster.yaml#/~1cluster~1readiness'
+  /cluster/credentials:
+    $ref: 'paths/cluster.yaml#/~1cluster~1credentials'
   /cluster/reset:
     $ref: 'paths/cluster.yaml#/~1cluster~1reset'
   /staging/preview:

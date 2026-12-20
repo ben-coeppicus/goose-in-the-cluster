@@ -66,6 +66,9 @@ type ServerInterface interface {
 	// GetChaosPack One pack with its incident definitions
 	// (GET /chaos/packs/{slug})
 	GetChaosPack(w http.ResponseWriter, r *http.Request, slug ChaosPackSlug)
+	// IssueClusterCredentials Issue the caller's role-scoped cluster credentials
+	// (POST /cluster/credentials)
+	IssueClusterCredentials(w http.ResponseWriter, r *http.Request)
 	// ListClusterInventory Resources inside the isolated play area
 	// (GET /cluster/inventory)
 	ListClusterInventory(w http.ResponseWriter, r *http.Request, params ListClusterInventoryParams)
@@ -554,6 +557,12 @@ func (_ Unimplemented) ListChaosPacks(w http.ResponseWriter, r *http.Request, pa
 // GetChaosPack One pack with its incident definitions
 // (GET /chaos/packs/{slug})
 func (_ Unimplemented) GetChaosPack(w http.ResponseWriter, r *http.Request, slug ChaosPackSlug) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// IssueClusterCredentials Issue the caller's role-scoped cluster credentials
+// (POST /cluster/credentials)
+func (_ Unimplemented) IssueClusterCredentials(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -1779,6 +1788,20 @@ func (siw *ServerInterfaceWrapper) GetChaosPack(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetChaosPack(w, r, slug)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// IssueClusterCredentials operation middleware
+func (siw *ServerInterfaceWrapper) IssueClusterCredentials(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.IssueClusterCredentials(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -6144,6 +6167,9 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/cluster/readiness", wrapper.GetClusterReadiness)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/cluster/credentials", wrapper.IssueClusterCredentials)
 	})
 	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/cluster/reset", wrapper.ResetCluster)

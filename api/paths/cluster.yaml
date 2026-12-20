@@ -64,6 +64,41 @@
       '500':
         $ref: ../components/responses/common.yaml#/InternalError
 
+/cluster/credentials:
+  post:
+    operationId: issueClusterCredentials
+    summary: Issue the caller's role-scoped cluster credentials
+    description: |
+      Per-player cluster access (FR-22/67/88). The player generates a key pair
+      locally and submits a PKCS#10 CSR; the operator signs it through the
+      Kubernetes CertificateSigningRequest API with an identity bound to the
+      caller's role RBAC and returns a short-lived client certificate. The
+      private key never leaves the player's machine. The cluster itself, not
+      the UI, enforces what the role may do.
+    tags:
+      - cluster
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/cluster.yaml#/ClusterCredentialsRequest
+    responses:
+      '200':
+        description: The signed client certificate and connection details.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/cluster.yaml#/ClusterCredentials
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
 /cluster/reset:
   post:
     operationId: resetCluster

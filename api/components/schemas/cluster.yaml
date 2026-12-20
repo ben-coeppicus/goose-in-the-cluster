@@ -324,3 +324,49 @@ ResetResult:
     runId:
       $ref: common.yaml#/ULID
       description: The run whose slate is being wiped, when run-scoped.
+
+ClusterCredentialsRequest:
+  type: object
+  required:
+    - csr
+  properties:
+    csr:
+      type: string
+      description: PEM-encoded PKCS#10 certificate signing request generated on the player's machine.
+
+ClusterCredentials:
+  type: object
+  description: Short-lived, role-scoped client credentials for the play cluster.
+  required:
+    - server
+    - caCertificate
+    - certificate
+    - username
+    - groups
+    - expiresAt
+  properties:
+    server:
+      type: string
+      description: Kubernetes API server URL.
+    caCertificate:
+      type: string
+      description: PEM cluster CA bundle.
+    certificate:
+      type: string
+      description: PEM signed client certificate.
+    username:
+      type: string
+      description: Kubernetes user (certificate CN).
+    groups:
+      type: array
+      items:
+        type: string
+      description: Kubernetes groups (certificate O) the role RBAC binds to.
+    namespaces:
+      type: array
+      items:
+        type: string
+      description: Play-area namespaces the identity may act in.
+    expiresAt:
+      type: string
+      format: date-time
