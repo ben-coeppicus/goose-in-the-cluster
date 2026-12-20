@@ -8,6 +8,8 @@ import (
 	"context"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
+
 	"github.com/go-logr/logr"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
@@ -173,7 +175,7 @@ func (e *Engine) timeBudgetElapsed(run storegen.Run, m module.Module) bool {
 	if minutes < 15 {
 		minutes = 15
 	}
-	started := parseTime(run.StartedAt)
+	started := timex.Parse(run.StartedAt)
 	return time.Now().UTC().Sub(started) >= time.Duration(minutes)*time.Minute
 }
 
@@ -226,12 +228,4 @@ func rankForPoints(total int) string {
 	default:
 		return "intern-goose"
 	}
-}
-
-func parseTime(s string) time.Time {
-	t, err := time.Parse(time.RFC3339Nano, s)
-	if err != nil {
-		t, _ = time.Parse(time.RFC3339, s)
-	}
-	return t.UTC()
 }

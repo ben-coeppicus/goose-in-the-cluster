@@ -11,6 +11,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/engine"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
@@ -81,7 +84,7 @@ func (s *Service) Preview(ctx context.Context, req api.ProvisionPreviewRequest) 
 			Action   api.ProvisionPreviewChangesAction `json:"action"`
 			Detail   *string                           `json:"detail,omitempty"`
 			Resource string                            `json:"resource"`
-		}{Action: api.ProvisionPreviewChangesAction(c.Action), Detail: strPtr(c.Detail), Resource: c.Resource})
+		}{Action: api.ProvisionPreviewChangesAction(c.Action), Detail: ptr.To(c.Detail), Resource: c.Resource})
 	}
 	return api.ProvisionPreview{
 		Provider: provider, Changes: changes, EstimatedMonthlyCost: pv.EstimatedCost, ConfirmationToken: &confirmToken,
@@ -258,28 +261,21 @@ func projectJob(r localgen.ProvisionJob) api.ProvisionJob {
 		Id: r.ID, State: api.JobState(r.State), Provider: r.Provider, Progress: float32(r.Progress),
 	}
 	if r.Stage != "" {
-		j.Stage = strPtr(r.Stage)
+		j.Stage = ptr.To(r.Stage)
 	}
 	if r.KubeconfigPath != "" {
-		j.KubeconfigPath = strPtr(r.KubeconfigPath)
+		j.KubeconfigPath = ptr.To(r.KubeconfigPath)
 	}
 	if r.Error != "" {
-		j.Error = strPtr(r.Error)
+		j.Error = ptr.To(r.Error)
 	}
 	if r.StartedAt != nil {
-		t := parseTime(*r.StartedAt)
+		t := timex.Parse(*r.StartedAt)
 		j.StartedAt = &t
 	}
 	if r.FinishedAt != nil {
-		t := parseTime(*r.FinishedAt)
+		t := timex.Parse(*r.FinishedAt)
 		j.FinishedAt = &t
 	}
 	return j
 }
-
-func parseTime(s string) time.Time {
-	t, _ := time.Parse(time.RFC3339, s)
-	return t
-}
-
-func strPtr(s string) *string { return &s }

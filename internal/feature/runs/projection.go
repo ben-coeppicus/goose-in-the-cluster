@@ -5,7 +5,8 @@
 package runs
 
 import (
-	"time"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
@@ -26,7 +27,7 @@ func summary(r storegen.Run, playerCount int) api.RunSummary {
 	s := api.RunSummary{
 		Id: r.ID, ModuleSlug: r.ModuleSlug, ModuleTitle: r.ModuleTitle,
 		Frame: api.Frame(r.Frame), Phase: api.RunPhase(r.Phase),
-		PlayerCount: playerCount, StartedAt: parseTime(r.StartedAt),
+		PlayerCount: playerCount, StartedAt: timex.Parse(r.StartedAt),
 		FlockId: &r.FlockID,
 	}
 	if r.DayIndex != nil {
@@ -34,7 +35,7 @@ func summary(r storegen.Run, playerCount int) api.RunSummary {
 		s.DayIndex = &d
 	}
 	if r.EndedAt != nil {
-		t := parseTime(*r.EndedAt)
+		t := timex.Parse(*r.EndedAt)
 		s.EndedAt = &t
 	}
 	paused := r.Paused != 0
@@ -47,7 +48,7 @@ func baseRun(r storegen.Run, playerCount int) api.Run {
 	run := api.Run{
 		Id: r.ID, ModuleSlug: r.ModuleSlug, ModuleTitle: r.ModuleTitle,
 		Frame: api.Frame(r.Frame), Phase: api.RunPhase(r.Phase),
-		PlayerCount: playerCount, StartedAt: parseTime(r.StartedAt),
+		PlayerCount: playerCount, StartedAt: timex.Parse(r.StartedAt),
 		FlockId: &r.FlockID, CurrentBeatId: r.CurrentBeatID,
 		CampaignSlug: r.CampaignSlug, ChapterId: r.ChapterID,
 	}
@@ -56,7 +57,7 @@ func baseRun(r storegen.Run, playerCount int) api.Run {
 		run.DayIndex = &d
 	}
 	if r.EndedAt != nil {
-		t := parseTime(*r.EndedAt)
+		t := timex.Parse(*r.EndedAt)
 		run.EndedAt = &t
 	}
 	paused := r.Paused != 0
@@ -83,11 +84,11 @@ func objective(o storegen.Objective) api.Objective {
 		Id: o.ID, Title: o.Title, Verb: api.ObjectiveVerb(o.Verb),
 		Verification: api.VerificationMode(o.Verification), State: api.ObjectiveState(o.State),
 		Progress: float32(o.Progress), Weight: float32(o.Weight), Scope: api.ObjectiveScope(o.Scope),
-		Secret: o.Secret != 0, Description: strPtr(o.Description),
+		Secret: o.Secret != 0, Description: ptr.OrNil(o.Description),
 		AssigneePlayerId: o.AssigneePlayerID,
 	}
 	if o.VerifiedAt != nil {
-		t := parseTime(*o.VerifiedAt)
+		t := timex.Parse(*o.VerifiedAt)
 		obj.VerifiedAt = &t
 	}
 	if concepts := jsonx.Strings(o.Concepts); len(concepts) > 0 {
@@ -104,19 +105,4 @@ func objective(o storegen.Objective) api.Objective {
 		obj.AssignedRoleIds = &rr
 	}
 	return obj
-}
-
-func strPtr(s string) *string {
-	if s == "" {
-		return nil
-	}
-	return &s
-}
-
-func parseTime(s string) time.Time {
-	t, err := time.Parse(time.RFC3339Nano, s)
-	if err != nil {
-		t, _ = time.Parse(time.RFC3339, s)
-	}
-	return t.UTC()
 }

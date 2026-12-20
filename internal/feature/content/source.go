@@ -5,6 +5,9 @@ import (
 	"os"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
+
 	"github.com/go-git/go-git/v5"
 	"github.com/go-git/go-git/v5/plumbing"
 
@@ -34,7 +37,7 @@ func (s *Service) AddSource(ctx context.Context, repoURL, ref string) (api.Conte
 		return api.ContentSource{}, apperr.BadRequest(apperr.CodeInvalidRequest, "repoUrl is required")
 	}
 	row, err := s.st.Q.CreateContentSource(ctx, storegen.CreateContentSourceParams{
-		ID: ids.New(), RepoUrl: repoURL, Ref: strPtr(ref), Kind: "community", State: "syncing",
+		ID: ids.New(), RepoUrl: repoURL, Ref: ptr.OrNil(ref), Kind: "community", State: "syncing",
 	})
 	if err != nil {
 		return api.ContentSource{}, apperr.Wrap(err)
@@ -42,8 +45,8 @@ func (s *Service) AddSource(ctx context.Context, repoURL, ref string) (api.Conte
 	// Sync asynchronously-ish; a failure is recorded on the source, not fatal.
 	if serr := s.syncRepo(ctx, row.ID, repoURL, ref); serr != nil {
 		_ = s.st.Q.UpdateContentSourceState(ctx, storegen.UpdateContentSourceStateParams{
-			State: "error", LastSyncAt: ptrTime(time.Now()), ModuleCount: 0,
-			Error: strPtr(serr.Error()), ID: row.ID,
+			State: "error", LastSyncAt: timex.Ptr(time.Now()), ModuleCount: 0,
+			Error: ptr.OrNil(serr.Error()), ID: row.ID,
 		})
 	}
 	updated, _ := s.st.Q.GetContentSource(ctx, row.ID)
@@ -86,10 +89,10 @@ func (s *Service) SyncSource(ctx context.Context, id string) (api.ContentSource,
 			return api.ContentSource{}, err
 		}
 	} else {
-		if serr := s.syncRepo(ctx, id, row.RepoUrl, deref(row.Ref)); serr != nil {
+		if serr := s.syncRepo(ctx, id, row.RepoUrl, ptr.Deref(row.Ref)); serr != nil {
 			_ = s.st.Q.UpdateContentSourceState(ctx, storegen.UpdateContentSourceStateParams{
-				State: "error", LastSyncAt: ptrTime(time.Now()), ModuleCount: row.ModuleCount,
-				Error: strPtr(serr.Error()), ID: id,
+				State: "error", LastSyncAt: timex.Ptr(time.Now()), ModuleCount: row.ModuleCount,
+				Error: ptr.OrNil(serr.Error()), ID: id,
 			})
 		}
 	}
@@ -120,7 +123,7 @@ func (s *Service) syncRepo(ctx context.Context, id, repoURL, ref string) error {
 		return err
 	}
 	return s.st.Q.UpdateContentSourceState(ctx, storegen.UpdateContentSourceStateParams{
-		State: "synced", LastSyncAt: ptrTime(time.Now()), ModuleCount: int64(len(b.Modules)),
+		State: "synced", LastSyncAt: timex.Ptr(time.Now()), ModuleCount: int64(len(b.Modules)),
 		Error: nil, ID: id,
 	})
 }
@@ -148,11 +151,11 @@ func (s *Service) ValidateContent(ctx context.Context, repoURL, ref string) (api
 	report := api.ValidationReport{
 		Valid: rep.Valid, Errors: toIssues(rep.Errors), Warnings: toIssues(rep.Warnings),
 	}
-	report.Found.Modules = intPtr(len(b.Modules))
-	report.Found.ChaosPacks = intPtr(len(b.ChaosPacks))
-	report.Found.Roles = intPtr(len(b.Roles))
-	report.Found.Skins = intPtr(len(b.Skins))
-	report.Found.ScoringVariants = intPtr(len(b.ScoringVariants))
+	report.Found.Modules = ptr.To(len(b.Modules))
+	report.Found.ChaosPacks = ptr.To(len(b.ChaosPacks))
+	report.Found.Roles = ptr.To(len(b.Roles))
+	report.Found.Skins = ptr.To(len(b.Skins))
+	report.Found.ScoringVariants = ptr.To(len(b.ScoringVariants))
 	return report, nil
 }
 
@@ -163,7 +166,7 @@ func projectSource(r storegen.ContentSource) api.ContentSource {
 		Ref: r.Ref, Error: r.Error,
 	}
 	if r.LastSyncAt != nil {
-		t := parseTime(*r.LastSyncAt)
+		t := timex.Parse(*r.LastSyncAt)
 		cs.LastSyncAt = &t
 	}
 	return cs
@@ -172,22 +175,7 @@ func projectSource(r storegen.ContentSource) api.ContentSource {
 func toIssues(in []pkgcontent.Issue) []api.ValidationIssue {
 	out := make([]api.ValidationIssue, 0, len(in))
 	for _, i := range in {
-		out = append(out, api.ValidationIssue{Path: i.Path, Message: i.Message, Rule: strPtr(i.Rule)})
+		out = append(out, api.ValidationIssue{Path: i.Path, Message: i.Message, Rule: ptr.OrNil(i.Rule)})
 	}
 	return out
-}
-
-func deref(s *string) string {
-	if s == nil {
-		return ""
-	}
-	return *s
-}
-
-func parseTime(s string) time.Time {
-	t, err := time.Parse(time.RFC3339Nano, s)
-	if err != nil {
-		t, _ = time.Parse(time.RFC3339, s)
-	}
-	return t.UTC()
 }

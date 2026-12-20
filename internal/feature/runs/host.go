@@ -4,6 +4,8 @@ import (
 	"context"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
@@ -94,7 +96,7 @@ func (s *Service) SaveCliffhanger(ctx context.Context, runID string, req api.Cli
 		})
 	} else {
 		_, err = s.st.Q.UpsertCampaignState(ctx, storegen.UpsertCampaignStateParams{
-			CampaignSlug: *row.CampaignSlug, CurrentChapterID: deref(row.ChapterID),
+			CampaignSlug: *row.CampaignSlug, CurrentChapterID: ptr.Deref(row.ChapterID),
 			CompletedChapterIds: "[]", Scars: "[]", Standings: "{}", PlotThreads: "[]",
 			Cliffhanger: &cliff, UpdatedAt: time.Now().UTC().Format(time.RFC3339),
 		})
@@ -162,11 +164,4 @@ func (s *Service) RevealSaboteur(ctx context.Context, runID string) error {
 	}
 	_, _ = s.story.Narrate(ctx, runID, "honkbert", "The hidden goose is revealed. The flock weighs what happened.", "dry")
 	return nil
-}
-
-func deref(s *string) string {
-	if s == nil {
-		return ""
-	}
-	return *s
 }

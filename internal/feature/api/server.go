@@ -10,6 +10,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/access"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/auth"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/campaigns"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
@@ -56,6 +57,7 @@ type Server struct {
 	objectives *objectives.Service
 	campaigns  *campaigns.Service
 	learning   *learning.Service
+	access     *access.Service
 
 	operatorURL string
 }
@@ -81,6 +83,7 @@ type Deps struct {
 	Objectives  *objectives.Service
 	Campaigns   *campaigns.Service
 	Learning    *learning.Service
+	Access      *access.Service
 	OperatorURL string
 }
 
@@ -91,7 +94,7 @@ func NewServer(d Deps) *Server {
 		flocks: d.Flocks, content: d.Content, cluster: d.Cluster, staging: d.Staging,
 		runs: d.Runs, scoring: d.Scoring, metrics: d.Metrics, extensions: d.Extensions,
 		gathering: d.Gathering, dashboards: d.Dashboards, story: d.Story, objectives: d.Objectives,
-		campaigns: d.Campaigns, learning: d.Learning, operatorURL: d.OperatorURL,
+		campaigns: d.Campaigns, learning: d.Learning, access: d.Access, operatorURL: d.OperatorURL,
 	}
 }
 

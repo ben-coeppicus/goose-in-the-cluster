@@ -9,6 +9,8 @@ import (
 	"io/fs"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store"
@@ -120,7 +122,7 @@ func (s *Service) LoadOfficial(ctx context.Context, fsys fs.FS) error {
 		return err
 	}
 	return apperr.Wrap(s.st.Q.UpdateContentSourceState(ctx, storegen.UpdateContentSourceStateParams{
-		State: "synced", LastSyncAt: ptrTime(time.Now()), ModuleCount: int64(len(b.Modules)),
+		State: "synced", LastSyncAt: timex.Ptr(time.Now()), ModuleCount: int64(len(b.Modules)),
 		Error: nil, ID: OfficialSourceID,
 	}))
 }
@@ -149,9 +151,4 @@ func (s *Service) InternalRole(ctx context.Context, id string) (pkgrole.Role, er
 		return pkgrole.Role{}, apperr.Wrap(err)
 	}
 	return r, nil
-}
-
-func ptrTime(t time.Time) *string {
-	s := t.UTC().Format(time.RFC3339)
-	return &s
 }

@@ -8,6 +8,8 @@ import (
 	"context"
 	"slices"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/content"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
@@ -74,12 +76,5 @@ func (s *Service) ValidateContent(ctx context.Context, req api.ValidateContentJS
 	if req.RepoUrl == "" {
 		return api.ValidationReport{}, apperr.BadRequest(apperr.CodeInvalidRequest, "repoUrl is required")
 	}
-	return s.content.ValidateContent(ctx, req.RepoUrl, deref(req.Ref))
-}
-
-func deref(s *string) string {
-	if s == nil {
-		return ""
-	}
-	return *s
+	return s.content.ValidateContent(ctx, req.RepoUrl, ptr.Deref(req.Ref))
 }

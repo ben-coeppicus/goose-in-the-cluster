@@ -4,7 +4,7 @@
 package players
 
 import (
-	"time"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
@@ -42,8 +42,8 @@ func ToPlayer(p storegen.Player, badges []api.BadgeAward) api.Player {
 		GooseRank:    api.GooseRank(p.GooseRank),
 		CareerPoints: int(p.CareerPoints),
 		IsHost:       p.IsHost != 0,
-		JoinedAt:     parseTime(p.JoinedAt),
-		LastSeenAt:   parseTime(p.LastSeenAt),
+		JoinedAt:     timex.Parse(p.JoinedAt),
+		LastSeenAt:   timex.Parse(p.LastSeenAt),
 	}
 	role := api.RoleId(p.Role)
 	out.Role = &role
@@ -79,12 +79,4 @@ func Career(p storegen.Player) api.Career {
 		}
 	}
 	return c
-}
-
-func parseTime(s string) time.Time {
-	t, err := time.Parse(time.RFC3339Nano, s)
-	if err != nil {
-		t, _ = time.Parse(time.RFC3339, s)
-	}
-	return t.UTC()
 }

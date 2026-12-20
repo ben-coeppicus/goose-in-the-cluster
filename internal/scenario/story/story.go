@@ -8,6 +8,10 @@ import (
 	"context"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
@@ -53,7 +57,7 @@ func (d *Director) Tick(ctx context.Context, run storegen.Run, m module.Module) 
 	for _, b := range m.Beats {
 		byID[b.ID] = b
 	}
-	started := parseTime(run.StartedAt)
+	started := timex.Parse(run.StartedAt)
 	elapsed := int(time.Now().UTC().Sub(started).Minutes())
 	// Reveal the scripted spine in order, one beat per tick, so narration
 	// unfolds. A beat gated on an objective/time waits until its trigger met.
@@ -100,7 +104,7 @@ func (d *Director) triggerMet(ctx context.Context, run storegen.Run, t module.Tr
 // RevealBeat reveals a beat, sets it current, narrates, and emits story.beat.
 func (d *Director) RevealBeat(ctx context.Context, runID, beatID string, mb module.Beat) error {
 	now := time.Now().UTC()
-	if err := d.st.Q.RevealBeat(ctx, storegen.RevealBeatParams{RevealedAt: ptrTime(now), ID: beatID}); err != nil {
+	if err := d.st.Q.RevealBeat(ctx, storegen.RevealBeatParams{RevealedAt: timex.Ptr(now), ID: beatID}); err != nil {
 		return apperr.Wrap(err)
 	}
 	mood := d.currentMood(ctx, runID)
@@ -158,21 +162,6 @@ func (d *Director) InjectBeat(ctx context.Context, runID string, req api.ManualB
 	return d.RevealBeat(ctx, runID, id, mb)
 }
 
-// SetMood updates the narrator mood (driven by chaos tier, FR-59).
-func (d *Director) SetMood(ctx context.Context, runID string, mood api.NarratorMood) error {
-	return apperr.Wrap(d.st.Q.SetRunNarratorMood(ctx, storegen.SetRunNarratorMoodParams{
-		NarratorMood: string(mood), ID: runID,
-	}))
-}
-
-func (d *Director) currentMood(ctx context.Context, runID string) api.NarratorMood {
-	run, err := d.st.Q.GetRun(ctx, runID)
-	if err != nil {
-		return api.NarratorMoodCalm
-	}
-	return api.NarratorMood(run.NarratorMood)
-}
-
 func (d *Director) projectBeat(ctx context.Context, beatID string) api.Beat {
 	row, err := d.st.Q.GetBeat(ctx, beatID)
 	if err != nil {
@@ -180,7 +169,7 @@ func (d *Director) projectBeat(ctx context.Context, beatID string) api.Beat {
 	}
 	b := api.Beat{Id: row.ID, Title: row.Title, Kind: api.BeatKind(row.Kind), Body: row.Body}
 	if row.RevealedAt != nil {
-		t := parseTime(*row.RevealedAt)
+		t := timex.Parse(*row.RevealedAt)
 		b.RevealedAt = &t
 	}
 	var choices []module.Choice
@@ -193,67 +182,11 @@ func (d *Director) projectBeat(ctx context.Context, beatID string) api.Beat {
 					Description *string `json:"description,omitempty"`
 					Id          string  `json:"id"`
 					Label       string  `json:"label"`
-				}{Id: o.ID, Label: o.Label, Description: strPtr(o.Description)})
+				}{Id: o.ID, Label: o.Label, Description: ptr.OrNil(o.Description)})
 			}
 			apiChoices = append(apiChoices, ac)
 		}
 		b.Choices = &apiChoices
 	}
 	return b
-}
-
-// MoodForTier maps escalation tier to narrator mood (FR-59).
-func MoodForTier(tier int) api.NarratorMood {
-	switch {
-	case tier <= 1:
-		return api.NarratorMoodCalm
-	case tier == 2:
-		return api.NarratorMoodWry
-	case tier == 3:
-		return api.NarratorMoodCryptic
-	case tier == 4:
-		return api.NarratorMoodTaunting
-	default:
-		return api.NarratorMoodChaotic
-	}
-}
-
-func toneForMood(m api.NarratorMood) string {
-	switch m {
-	case api.NarratorMoodCalm:
-		return "warm"
-	case api.NarratorMoodWry:
-		return "dry"
-	case api.NarratorMoodCryptic:
-		return "cryptic"
-	default:
-		return "taunting"
-	}
-}
-
-func speakerOf(s string) string {
-	if s == "" {
-		return "honkbert"
-	}
-	return s
-}
-
-func strPtr(s string) *string {
-	if s == "" {
-		return nil
-	}
-	return &s
-}
-
-func ptrTime(t time.Time) *string {
-	s := t.UTC().Format(time.RFC3339)
-	return &s
-}
-
-func parseTime(s string) time.Time {
-	t, err := time.Parse(time.RFC3339Nano, s)
-	if err != nil {
-		t, _ = time.Parse(time.RFC3339, s)
-	}
-	return t.UTC()
 }

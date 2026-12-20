@@ -6,7 +6,8 @@
 package story
 
 import (
-	"time"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/jsonx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
@@ -18,7 +19,7 @@ import (
 func beat(row storegen.Beat) api.Beat {
 	b := api.Beat{Id: row.ID, Title: row.Title, Kind: api.BeatKind(row.Kind), Body: row.Body}
 	if row.RevealedAt != nil {
-		t := parseTime(*row.RevealedAt)
+		t := timex.Parse(*row.RevealedAt)
 		b.RevealedAt = &t
 	}
 	var choices []module.Choice
@@ -31,7 +32,7 @@ func beat(row storegen.Beat) api.Beat {
 					Description *string `json:"description,omitempty"`
 					Id          string  `json:"id"`
 					Label       string  `json:"label"`
-				}{Id: o.ID, Label: o.Label, Description: strPtr(o.Description)})
+				}{Id: o.ID, Label: o.Label, Description: ptr.OrNil(o.Description)})
 			}
 			apiChoices = append(apiChoices, ac)
 		}
@@ -44,7 +45,7 @@ func beat(row storegen.Beat) api.Beat {
 func narratorLine(r storegen.NarratorLine) api.NarratorLine {
 	return api.NarratorLine{
 		Id: r.ID, Speaker: api.NarratorLineSpeaker(r.Speaker), Text: r.Text,
-		Tone: api.NarratorTone(r.Tone), At: parseTime(r.At), CharacterId: r.CharacterID,
+		Tone: api.NarratorTone(r.Tone), At: timex.Parse(r.At), CharacterId: r.CharacterID,
 	}
 }
 
@@ -52,7 +53,7 @@ func narratorLine(r storegen.NarratorLine) api.NarratorLine {
 func declaration(r storegen.Declaration) api.Declaration {
 	d := api.Declaration{
 		Id: r.ID, RunId: r.RunID, PlayerId: r.PlayerID, Kind: api.DeclarationKind(r.Kind),
-		Text: r.Text, Status: api.DeclarationStatus(r.Status), At: parseTime(r.At),
+		Text: r.Text, Status: api.DeclarationStatus(r.Status), At: timex.Parse(r.At),
 		TargetPlayerId: r.TargetPlayerID, ChoiceId: r.ChoiceID,
 	}
 	if ev := jsonx.Strings(r.Evidence); len(ev) > 0 {
@@ -71,7 +72,7 @@ func declaration(r storegen.Declaration) api.Declaration {
 func hint(r storegen.Hint) api.Hint {
 	return api.Hint{
 		Id: r.ID, Level: int(r.Level), ObjectiveId: r.ObjectiveID,
-		Text: r.Text, At: parseTime(r.At),
+		Text: r.Text, At: timex.Parse(r.At),
 	}
 }
 
@@ -80,7 +81,7 @@ func hint(r storegen.Hint) api.Hint {
 func message(r storegen.Message) api.Message {
 	m := api.Message{
 		Id: r.ID, RunId: r.RunID, PlayerId: r.PlayerID, DisplayName: r.DisplayName,
-		Channel: api.MessageChannel(r.Channel), Text: r.Text, At: parseTime(r.At),
+		Channel: api.MessageChannel(r.Channel), Text: r.Text, At: timex.Parse(r.At),
 	}
 	if r.Deleted != 0 {
 		deleted := true
@@ -88,26 +89,4 @@ func message(r storegen.Message) api.Message {
 		m.Text = ""
 	}
 	return m
-}
-
-func strPtr(s string) *string {
-	if s == "" {
-		return nil
-	}
-	return &s
-}
-
-func deref(s *string) string {
-	if s == nil {
-		return ""
-	}
-	return *s
-}
-
-func parseTime(s string) time.Time {
-	t, err := time.Parse(time.RFC3339Nano, s)
-	if err != nil {
-		t, _ = time.Parse(time.RFC3339, s)
-	}
-	return t.UTC()
 }

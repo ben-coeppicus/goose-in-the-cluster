@@ -7,6 +7,8 @@ import (
 	"context"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
@@ -166,7 +168,7 @@ func (s *Service) project(ctx context.Context, row storegen.Flock) (api.Flock, e
 		HomeNamespaces: jsonx.Strings(row.HomeNamespaces),
 		PlayerIds:      ids,
 		ActiveRunId:    row.ActiveRunID,
-		CreatedAt:      parseTime(row.CreatedAt),
+		CreatedAt:      timex.Parse(row.CreatedAt),
 	}, nil
 }
 
@@ -174,7 +176,7 @@ func (s *Service) project(ctx context.Context, row storegen.Flock) (api.Flock, e
 // scenario engine (avatar.state events) or defaulting to idle.
 func Avatar(ctx context.Context, st *store.Store, p storegen.Player) api.GooseAvatar {
 	mood := api.AvatarMoodIdle
-	since := parseTime(p.JoinedAt)
+	since := timex.Parse(p.JoinedAt)
 	if kv, err := st.Q.GetKV(ctx, "avatar:"+p.ID); err == nil {
 		var st struct {
 			Mood  string `json:"mood"`
@@ -182,7 +184,7 @@ func Avatar(ctx context.Context, st *store.Store, p storegen.Player) api.GooseAv
 		}
 		if jsonx.Unmarshal(kv.Value, &st) == nil && st.Mood != "" {
 			mood = api.AvatarMood(st.Mood)
-			if t := parseTime(st.Since); !t.IsZero() {
+			if t := timex.Parse(st.Since); !t.IsZero() {
 				since = t
 			}
 		}
@@ -215,12 +217,4 @@ func SetAvatarMood(ctx context.Context, st *store.Store, bus *events.Bus, player
 			})
 		}
 	}
-}
-
-func parseTime(s string) time.Time {
-	t, err := time.Parse(time.RFC3339Nano, s)
-	if err != nil {
-		t, _ = time.Parse(time.RFC3339, s)
-	}
-	return t.UTC()
 }

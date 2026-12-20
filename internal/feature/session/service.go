@@ -7,6 +7,9 @@ import (
 	"context"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/auth"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
@@ -162,7 +165,7 @@ func project(row storegen.Session, playerCount int) api.Session {
 		Phase:           api.SessionPhase(row.Phase),
 		ClusterPath:     api.ClusterPath(row.ClusterPath),
 		Hardening:       api.HardeningLevel(row.Hardening),
-		CreatedAt:       parseTime(row.CreatedAt),
+		CreatedAt:       timex.Parse(row.CreatedAt),
 		MetricsConsent:  api.MetricsChoice(row.MetricsConsent),
 		OperatorVersion: row.OperatorVersion,
 		PlayerCount:     playerCount,
@@ -170,22 +173,11 @@ func project(row storegen.Session, playerCount int) api.Session {
 		Settings: api.SessionSettings{
 			Name:            &row.Name,
 			Language:        &row.Language,
-			RulesMode:       ptrRules(api.RulesMode(row.RulesMode)),
-			AllowSpectators: boolPtr(row.AllowSpectators != 0),
+			RulesMode:       ptr.To(api.RulesMode(row.RulesMode)),
+			AllowSpectators: ptr.To(row.AllowSpectators != 0),
 		},
 	}
 	joinCode := row.JoinCode
 	sess.JoinCode = &joinCode
 	return sess
-}
-
-func ptrRules(r api.RulesMode) *api.RulesMode { return &r }
-func boolPtr(b bool) *bool                    { return &b }
-
-func parseTime(s string) time.Time {
-	t, err := time.Parse(time.RFC3339Nano, s)
-	if err != nil {
-		t, _ = time.Parse(time.RFC3339, s)
-	}
-	return t.UTC()
 }

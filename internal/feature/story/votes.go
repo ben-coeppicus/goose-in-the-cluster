@@ -5,6 +5,8 @@ import (
 	"sort"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
@@ -32,7 +34,7 @@ func (s *Service) CastVote(ctx context.Context, runID, voterID string, req api.V
 	}
 	if _, err := s.st.Q.CastVote(ctx, storegen.CastVoteParams{
 		RunID: runID, VoterID: voterID, AccusedID: req.AccusedPlayerId,
-		Reason: deref(req.Reason), At: time.Now().UTC().Format(time.RFC3339),
+		Reason: ptr.Deref(req.Reason), At: time.Now().UTC().Format(time.RFC3339),
 	}); err != nil {
 		return api.VoteTally{}, apperr.Wrap(err)
 	}

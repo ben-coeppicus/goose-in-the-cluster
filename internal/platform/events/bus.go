@@ -11,6 +11,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/httpx"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store"
@@ -191,10 +193,10 @@ func rowToEvent(r storegen.Event) Event {
 		ID:         r.ID,
 		Type:       r.Type,
 		Time:       t,
-		RunID:      deref(r.RunID),
+		RunID:      ptr.Deref(r.RunID),
 		Visibility: r.Visibility,
-		RoleID:     deref(r.RoleID),
-		PlayerID:   deref(r.PlayerID),
+		RoleID:     ptr.Deref(r.RoleID),
+		PlayerID:   ptr.Deref(r.PlayerID),
 		Actor:      r.Actor,
 		Payload:    json.RawMessage(r.Payload),
 	}
@@ -222,11 +224,4 @@ func nullable(s string) *string {
 		return nil
 	}
 	return &s
-}
-
-func deref(s *string) string {
-	if s == nil {
-		return ""
-	}
-	return *s
 }

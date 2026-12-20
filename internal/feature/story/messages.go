@@ -4,6 +4,8 @@ import (
 	"context"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/timex"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/httpx"
@@ -99,7 +101,7 @@ func isMuted(pl storegen.Player) bool {
 	if pl.Muted == 0 {
 		return false
 	}
-	if pl.MuteUntil != nil && !parseTime(*pl.MuteUntil).After(time.Now().UTC()) {
+	if pl.MuteUntil != nil && !timex.Parse(*pl.MuteUntil).After(time.Now().UTC()) {
 		return false
 	}
 	return true

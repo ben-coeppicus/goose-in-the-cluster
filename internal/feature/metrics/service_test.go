@@ -5,6 +5,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ptr"
+
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/ids"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/testutil"
@@ -28,8 +30,6 @@ func newService(t *testing.T) (*Service, *store.Store, *recordingCollector, cont
 	col := &recordingCollector{}
 	return New(st, testutil.NewBus(st), col, ""), st, col, context.Background()
 }
-
-func strPtr(s string) *string { return &s }
 
 func enableConsent(t *testing.T, s *Service, ctx context.Context) {
 	t.Helper()
@@ -119,8 +119,8 @@ func TestDestinationSetGet(t *testing.T) {
 
 	want := api.MetricsDestination{
 		Collector: "http",
-		Endpoint:  strPtr("http://localhost:8080/metrics/events"),
-		KeyRef:    strPtr("keychain:goose-collector"),
+		Endpoint:  ptr.To("http://localhost:8080/metrics/events"),
+		KeyRef:    ptr.To("keychain:goose-collector"),
 	}
 	got, err := s.SetDestination(ctx, want)
 	if err != nil {
