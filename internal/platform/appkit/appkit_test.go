@@ -158,3 +158,19 @@ func TestShellAppsDeclareTheBinaryTheModulesInvoke(t *testing.T) {
 		}
 	}
 }
+
+func TestContextEndsWhenRunReturns(t *testing.T) {
+	a := New("x", "1")
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() { _ = a.Run(ctx, "127.0.0.1:0"); close(done) }()
+	time.Sleep(50 * time.Millisecond)
+	if a.Context().Err() != nil {
+		t.Fatal("app context should be live while serving")
+	}
+	cancel()
+	<-done
+	if a.Context().Err() == nil {
+		t.Fatal("app context should end when Run returns (background loops must stop)")
+	}
+}

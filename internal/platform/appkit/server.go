@@ -29,6 +29,8 @@ type App struct {
 	// Fault, when set, makes /healthz fail while sabotage is active.
 	Fault *Fault
 
+	ctx      context.Context
+	cancel   context.CancelFunc
 	mux      *http.ServeMux
 	reg      *prometheus.Registry
 	ready    atomic.Bool
@@ -39,7 +41,8 @@ type App struct {
 // New builds an App with /healthz and /metrics registered. It is not ready
 // until SetReady(true).
 func New(name, version string) *App {
-	a := &App{Name: name, Version: version, Log: NewLogger(name), mux: http.NewServeMux(), reg: prometheus.NewRegistry()}
+	ctx, cancel := context.WithCancel(context.Background())
+	a := &App{ctx: ctx, cancel: cancel, Name: name, Version: version, Log: NewLogger(name), mux: http.NewServeMux(), reg: prometheus.NewRegistry()}
 	info := prometheus.NewGauge(prometheus.GaugeOpts{
 		Name:        "goose_app_info",
 		Help:        "Static app identity.",
@@ -51,6 +54,9 @@ func New(name, version string) *App {
 	a.mux.Handle("GET /metrics", promhttp.HandlerFor(a.reg, promhttp.HandlerOpts{}))
 	return a
 }
+
+// Context ends when Run returns; background loops should stop with it.
+func (a *App) Context() context.Context { return a.ctx }
 
 // Mux returns the mux apps register their routes on.
 func (a *App) Mux() *http.ServeMux { return a.mux }
@@ -83,6 +89,7 @@ func (a *App) healthz(w http.ResponseWriter, _ *http.Request) {
 // Run serves until ctx is cancelled, then shuts down gracefully. It returns
 // nil on a clean shutdown.
 func (a *App) Run(ctx context.Context, addr string) error {
+	defer a.cancel()
 	ln, err := net.Listen("tcp", addr)
 	if err != nil {
 		return err
