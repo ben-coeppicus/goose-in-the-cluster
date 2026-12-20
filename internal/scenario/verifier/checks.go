@@ -233,6 +233,11 @@ func (e *Engine) podRunning(ctx context.Context, nn types.NamespacedName) Outcom
 // a moment after each restart, and that must never read as "fixed".
 const stableFor = 10 * time.Second
 
+// crashWindow is how long after a container's last termination it still
+// counts as crash-looping (kubelet back-off climbs to minutes, and a slow
+// OOM cycle must not read as healthy between kills).
+const crashWindow = 2 * time.Minute
+
 // podStable reports whether every container has been running for stableFor.
 // A pod with no container statuses (not yet scheduled, or a bare fixture) is
 // judged on its phase and Ready condition alone.
@@ -240,6 +245,11 @@ func podStable(p corev1.Pod, now time.Time) bool {
 	for _, cs := range p.Status.ContainerStatuses {
 		r := cs.State.Running
 		if r == nil || now.Sub(r.StartedAt.Time) < stableFor {
+			return false
+		}
+		// A slow crasher is "up" longer than stableFor between crashes; a
+		// recent termination still counts against it.
+		if t := cs.LastTerminationState.Terminated; t != nil && now.Sub(t.FinishedAt.Time) < crashWindow {
 			return false
 		}
 	}

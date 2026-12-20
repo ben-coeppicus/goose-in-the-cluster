@@ -433,3 +433,17 @@ func TestSpecChangeNotYetObservedIsNotHealthy(t *testing.T) {
 		t.Fatalf("generation 3 not yet observed (status is stale) must not verify: %+v", out)
 	}
 }
+
+// A slow crasher (e.g. an OOM every ~25s) is "up" for longer than stableFor
+// between crashes; a recent termination must still disqualify it.
+func TestRecentTerminationIsNotStable(t *testing.T) {
+	p := runningFor("hello-goose-aaa", "hello-goose", 40*time.Second, 3)
+	p.Status.ContainerStatuses[0].LastTerminationState = corev1.ContainerState{Terminated: &corev1.ContainerStateTerminated{
+		Reason: "OOMKilled", FinishedAt: metav1.NewTime(time.Now().Add(-41 * time.Second)),
+	}}
+	e, _, _ := newVerifier(t, p)
+	out := e.evaluate(context.Background(), module.Check{Kind: "podRunning", Params: map[string]string{"namespace": "onboarding", "name": "hello-goose"}})
+	if out.Verified {
+		t.Fatalf("a pod killed 41s ago is still crash-looping: %+v", out)
+	}
+}
