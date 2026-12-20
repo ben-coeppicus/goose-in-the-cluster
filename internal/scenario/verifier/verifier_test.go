@@ -285,3 +285,21 @@ func TestDeploymentHealthyAcceptsStablePods(t *testing.T) {
 		t.Fatalf("stable pods must verify: %+v", out)
 	}
 }
+
+// The "Scale Checkout to Zero" incident is the outage: zero replicas must not
+// read as healthy, or the chaos itself would solve the objective.
+func TestDeploymentScaledToZeroIsNotHealthy(t *testing.T) {
+	zero := int32(0)
+	d := &appsv1.Deployment{
+		ObjectMeta: metav1.ObjectMeta{Name: "checkout", Namespace: "honkart"},
+		Spec:       appsv1.DeploymentSpec{Replicas: &zero},
+	}
+	e, _, _ := newVerifier(t, d)
+	out := e.evaluate(context.Background(), module.Check{Kind: "deploymentHealthy", Params: map[string]string{"namespace": "honkart", "name": "checkout"}})
+	if out.Verified {
+		t.Fatalf("a deployment scaled to zero is down, not healthy: %+v", out)
+	}
+	if len(out.Gaps) == 0 {
+		t.Fatal("the gap should say nothing is serving")
+	}
+}

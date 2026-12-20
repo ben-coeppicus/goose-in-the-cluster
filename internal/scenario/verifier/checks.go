@@ -89,7 +89,7 @@ func (e *Engine) deploymentHealthy(ctx context.Context, nn types.NamespacedName)
 		desired = *d.Spec.Replicas
 	}
 	if desired == 0 {
-		return pass("deployment %s scaled to 0 (suspended)", nn.Name)
+		return gap(0, "deployment %s is scaled to 0: nothing is serving", nn.Name)
 	}
 	if d.Status.ReadyReplicas >= desired {
 		if stable, total := e.stablePods(ctx, d); total > 0 && stable < int(desired) {
