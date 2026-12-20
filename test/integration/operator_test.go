@@ -6,52 +6,27 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"io"
-	"net/http"
 	"net/http/httptest"
 	"testing"
 
 	appsv1 "k8s.io/api/apps/v1"
-	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
-	networkingv1 "k8s.io/api/networking/v1"
-	rbacv1 "k8s.io/api/rbac/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	contentfs "github.com/ben-coeppicus/goose-in-the-cluster/content"
-	apiserver "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/api"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/auth"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/campaigns"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/content"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/dashboards"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/extensions"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/flocks"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/gathering"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/learning"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/metrics"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/objectives"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/players"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/runs"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/scoring"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/session"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/staging"
-	storyfeature "github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/story"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/config"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/events"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/store/storegen"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/scenario/chaos"
-	scenariostory "github.com/ben-coeppicus/goose-in-the-cluster/internal/scenario/story"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/scenario/verifier"
-	"github.com/ben-coeppicus/goose-in-the-cluster/internal/testutil"
-	pkgmetrics "github.com/ben-coeppicus/goose-in-the-cluster/pkg/metrics"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/testutil/opwire"
 )
 
 type operator struct {
+	w       *opwire.Operator
 	server  *httptest.Server
 	store   *store.Store
 	k8s     client.Client
@@ -63,93 +38,19 @@ type operator struct {
 
 func newOperator(t *testing.T) *operator {
 	t.Helper()
-	st := testutil.NewStore(t)
-	testutil.SeedSession(t, st, "TESTJOIN", "testhost")
-	bus := testutil.NewBus(st)
-
-	scheme := runtime.NewScheme()
-	_ = corev1.AddToScheme(scheme)
-	_ = appsv1.AddToScheme(scheme)
-	_ = batchv1.AddToScheme(scheme)
-	_ = rbacv1.AddToScheme(scheme)
-	_ = networkingv1.AddToScheme(scheme)
-	k8s := fake.NewClientBuilder().WithScheme(scheme).Build()
-
-	contentSvc := content.New(st)
-	authSvc := auth.New(st, bus, config.OIDCConfig{}, "")
-	sessionSvc := session.New(st, bus, authSvc)
-	playersSvc := players.New(st, bus, contentSvc)
-	flocksSvc := flocks.New(st, bus)
-	clusterSvc := cluster.New(k8s, st, bus)
-	stagingSvc := staging.New(k8s, st, bus, contentSvc)
-	scoringSvc := scoring.New(st, bus)
-	chaosEng := chaos.New(k8s, st, bus, contentSvc.InternalChaosPack)
-	director := scenariostory.New(st, bus)
-	verifyEng := verifier.New(k8s, st, bus, scoringSvc)
-	runsSvc := runs.New(st, bus, contentSvc, scoringSvc, stagingSvc, sessionSvc, clusterSvc, chaosEng, director)
-	metricsSvc := metrics.New(st, bus, pkgmetrics.Noop{}, "")
-	extensionsSvc := extensions.New(contentSvc)
-	gatheringSvc := gathering.New(st, bus)
-	dashboardsSvc := dashboards.New(st, sessionSvc, flocksSvc, clusterSvc, scoringSvc)
-	campaignsSvc := campaigns.New(st, bus, contentSvc, runsSvc)
-	learningSvc := learning.New(st, bus, contentSvc)
-	storySvc := storyfeature.New(st, bus, director).WithContent(contentSvc)
-	objectivesSvc := objectives.New(st)
-
-	if err := contentSvc.LoadOfficial(context.Background(), contentfs.Official); err != nil {
-		t.Fatalf("load content: %v", err)
-	}
-
-	srv := apiserver.NewServer(apiserver.Deps{
-		Store: st, Bus: bus, Auth: authSvc, Session: sessionSvc, Players: playersSvc,
-		Flocks: flocksSvc, Content: contentSvc, Cluster: clusterSvc, Staging: stagingSvc,
-		Runs: runsSvc, Scoring: scoringSvc, Metrics: metricsSvc, Extensions: extensionsSvc,
-		Gathering: gatheringSvc, Dashboards: dashboardsSvc, Story: storySvc, Objectives: objectivesSvc,
-		Campaigns: campaignsSvc, Learning: learningSvc, OperatorURL: "http://localhost",
-	})
-	hs := httptest.NewServer(srv.Router())
-	t.Cleanup(hs.Close)
-	return &operator{server: hs, store: st, k8s: k8s, bus: bus, runs: runsSvc, verify: verifyEng, content: contentSvc}
+	k8s := fake.NewClientBuilder().WithScheme(opwire.Scheme()).Build()
+	w := opwire.New(t, k8s)
+	return &operator{w: w, server: w.Server, store: w.Store, k8s: k8s, bus: w.Bus, runs: w.Runs, verify: w.Verify, content: w.Content}
 }
 
 func (o *operator) do(t *testing.T, method, path, token string, body any) (int, []byte) {
 	t.Helper()
-	var rdr io.Reader
-	if body != nil {
-		b, _ := json.Marshal(body)
-		rdr = bytes.NewReader(b)
-	}
-	req, err := http.NewRequest(method, o.server.URL+path, rdr)
-	if err != nil {
-		t.Fatalf("request: %v", err)
-	}
-	if token != "" {
-		req.Header.Set("Authorization", "Bearer "+token)
-	}
-	req.Header.Set("Content-Type", "application/json")
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		t.Fatalf("do: %v", err)
-	}
-	defer resp.Body.Close()
-	data, _ := io.ReadAll(resp.Body)
-	return resp.StatusCode, data
+	return o.w.Do(t, method, path, token, body)
 }
 
 func (o *operator) token(t *testing.T, path string, body any) string {
 	t.Helper()
-	status, data := o.do(t, "POST", path, "", body)
-	if status != 200 {
-		t.Fatalf("%s -> %d: %s", path, status, data)
-	}
-	var tr struct {
-		Token string `json:"token"`
-	}
-	_ = json.Unmarshal(data, &tr)
-	if tr.Token == "" {
-		t.Fatalf("no token in %s", data)
-	}
-	return tr.Token
+	return o.w.Token(t, path, body)
 }
 
 // TestColdOpenEndToEnd plays the first-day module through the HTTP API: host

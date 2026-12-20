@@ -1,0 +1,8 @@
+# kind cluster for the cluster e2e: one control plane + two workers, matching
+# the Hetzner shape (1 CP + 2 workers) so scheduling behaves alike.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker
