@@ -49,3 +49,12 @@ func TestAuditRejectsEventWithoutAction(t *testing.T) {
 		t.Fatalf("got %d, want 400", rec.Code)
 	}
 }
+
+func TestAuditSabotageFailsReadiness(t *testing.T) {
+	t.Setenv("GOOSE_SABOTAGE", "true")
+	app := appkit.New("privacy-audit", Version)
+	Mount(app)
+	if rec := call(app, "GET", "/healthz", ""); rec.Code != 503 {
+		t.Fatalf("healthz %d, want 503", rec.Code)
+	}
+}

@@ -299,6 +299,12 @@ staging:
                 image: "ghcr.io/ben-coeppicus/fleet-registry:2.0.1"
                 ports:
                   - containerPort: 8080
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 5
                 envFrom:
                   - configMapRef:
                       name: "fleet-registry"

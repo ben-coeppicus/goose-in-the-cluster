@@ -95,6 +95,9 @@ func (a *App) Run(ctx context.Context, addr string) error {
 		return err
 	}
 	srv := &http.Server{Handler: a.mux, ReadHeaderTimeout: 5 * time.Second}
+	if a.Fault != nil && a.Fault.Active() {
+		a.Log.Error("GOOSE_SABOTAGE set in config; this app will refuse traffic", "key", SabotageKey)
+	}
 	a.Log.Info("listening", "addr", ln.Addr().String(), "version", a.Version)
 	errc := make(chan error, 1)
 	go func() { errc <- srv.Serve(ln) }()

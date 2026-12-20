@@ -26,6 +26,7 @@ type event struct {
 
 // Mount registers /events, /audit and /summary.
 func Mount(app *appkit.App) {
+	app.Fault = appkit.Sabotage("")
 	var mu sync.Mutex
 	var events []event
 	app.Mux().HandleFunc("POST /events", func(w http.ResponseWriter, r *http.Request) {

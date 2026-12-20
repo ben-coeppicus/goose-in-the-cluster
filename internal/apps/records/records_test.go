@@ -100,3 +100,12 @@ func TestRecordsDeliversAuditEvents(t *testing.T) {
 		t.Fatal("no audit event delivered")
 	}
 }
+
+func TestRecordsSabotageFailsReadiness(t *testing.T) {
+	t.Setenv("GOOSE_SABOTAGE", "true")
+	app := appkit.New("records-service", Version)
+	Mount(app)
+	if rec := call(app, "GET", "/healthz", ""); rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("healthz %d, want 503", rec.Code)
+	}
+}

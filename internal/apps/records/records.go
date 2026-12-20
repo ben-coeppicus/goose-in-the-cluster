@@ -54,6 +54,7 @@ func Mount(app *appkit.App) {
 	if pw := os.Getenv("DB_PASSWORD"); weak(pw) {
 		app.Log.Warn("DB_PASSWORD looks guessable or shared; rotate it", "key", "DB_PASSWORD", "user", os.Getenv("DB_USER"))
 	}
+	app.Fault = appkit.Sabotage("")
 	reqs := prometheus.NewCounter(prometheus.CounterOpts{Name: "records_requests_total", Help: "Record requests."})
 	app.Registry().MustRegister(reqs)
 	if url := os.Getenv("PRIVACY_AUDIT_URL"); url != "" {

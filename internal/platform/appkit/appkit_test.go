@@ -174,3 +174,20 @@ func TestContextEndsWhenRunReturns(t *testing.T) {
 		t.Fatal("app context should end when Run returns (background loops must stop)")
 	}
 }
+
+func TestRunLogsSabotageAtStartupNamingTheKey(t *testing.T) {
+	t.Setenv("GOOSE_SABOTAGE", "true")
+	var buf bytes.Buffer
+	a := New("x", "1")
+	a.Log = slog.New(slog.NewJSONHandler(&buf, nil))
+	a.Fault = Sabotage("")
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() { _ = a.Run(ctx, "127.0.0.1:0"); close(done) }()
+	time.Sleep(50 * time.Millisecond)
+	cancel()
+	<-done
+	if !strings.Contains(buf.String(), "GOOSE_SABOTAGE") {
+		t.Fatalf("a sabotaged app must say so at startup (no probe needed), got:\n%s", buf.String())
+	}
+}
