@@ -72,6 +72,44 @@ tasks:
           --build-arg DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           -t {{.IMAGE}}:{{.VERSION}} .
 
+  image:app:
+    desc: Build one example-app image from apps.yaml (APP=<name>, PUSH=true to push multi-arch to ghcr.io)
+    vars:
+      VERSION:
+        sh: go run ./tool/appversion --field version {{.APP}}
+      BASE:
+        sh: go run ./tool/appversion --field base {{.APP}}
+      BIN:
+        sh: '[ "$(go run ./tool/appversion --field base {{.APP}})" = shell ] && go run ./tool/appversion --field bin {{.APP}} || echo app'
+      BASE_IMAGE: '{{if eq .BASE "shell"}}busybox:1.37-musl{{else}}gcr.io/distroless/static-debian12:nonroot{{end}}'
+      IMAGE: ghcr.io/ben-coeppicus/{{.APP}}
+    requires:
+      vars: [APP]
+    cmds:
+      - cmd: >-
+          docker buildx build -f Dockerfile.app
+          {{if eq .PUSH "true"}}--platform linux/amd64,linux/arm64 --push -t {{.IMAGE}}:latest{{else}}--load{{end}}
+          --build-arg APP={{.APP}} --build-arg BIN={{.BIN}}
+          --build-arg BASE_IMAGE={{.BASE_IMAGE}} --build-arg VERSION={{.VERSION}}
+          -t {{.IMAGE}}:{{.VERSION}} .
+
+  image:apps:
+    desc: Build every example-app image listed in apps.yaml (PUSH=true to push)
+    cmds:
+      - cmd: |
+          for a in $(go run ./tool/appversion --list); do
+            task image:app APP=$a PUSH={{.PUSH | default "false"}} || exit 1
+          done
+
+  image:kind-load:
+    desc: Load the operator and every example-app image into a kind cluster (CLUSTER=goose-e2e)
+    cmds:
+      - cmd: |
+          for a in $(go run ./tool/appversion --list); do
+            kind load docker-image ghcr.io/ben-coeppicus/$a:$(go run ./tool/appversion --field version $a) --name {{.CLUSTER | default "goose-e2e"}} || exit 1
+          done
+          kind load docker-image ghcr.io/ben-coeppicus/goose-operator:dev --name {{.CLUSTER | default "goose-e2e"}}
+
   lint:
     desc: Lint Go code
     cmds:

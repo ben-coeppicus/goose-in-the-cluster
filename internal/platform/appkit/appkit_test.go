@@ -125,3 +125,36 @@ func TestLoadRegistry(t *testing.T) {
 		}
 	}
 }
+
+func TestRegistryValidateRejectsBadEntries(t *testing.T) {
+	cases := map[string][]AppSpec{
+		"unknown base":  {{Name: "a", Version: "1", Base: "alpine"}},
+		"empty version": {{Name: "a", Version: "", Base: "static"}},
+		"empty name":    {{Name: "", Version: "1", Base: "static"}},
+		"duplicate":     {{Name: "a", Version: "1", Base: "static"}, {Name: "a", Version: "2", Base: "static"}},
+	}
+	for name, apps := range cases {
+		if err := Validate(apps); err == nil {
+			t.Errorf("%s: expected error", name)
+		}
+	}
+	if err := Validate([]AppSpec{{Name: "a", Version: "1", Base: "shell"}}); err != nil {
+		t.Errorf("valid entry rejected: %v", err)
+	}
+}
+
+func TestShellAppsDeclareTheBinaryTheModulesInvoke(t *testing.T) {
+	apps, err := LoadRegistry("../../../apps.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{"nightly-tidy": "tidy", "telemetry-generator": "generate"}
+	for _, a := range apps {
+		if got := a.BinName(); a.Base == "shell" && got != want[a.Name] {
+			t.Errorf("%s: BinName %q, want %q", a.Name, got, want[a.Name])
+		}
+		if a.Base == "static" && a.BinName() != a.Name {
+			t.Errorf("%s: static apps use the app name as binary, got %q", a.Name, a.BinName())
+		}
+	}
+}
