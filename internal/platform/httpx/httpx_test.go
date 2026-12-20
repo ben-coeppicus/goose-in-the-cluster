@@ -1,8 +1,14 @@
 package httpx
 
 import (
+	"bytes"
+	"errors"
+	"log/slog"
 	"net/http/httptest"
+	"strings"
 	"testing"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/apperr"
 )
 
 func TestNegotiateLanguage(t *testing.T) {
@@ -67,5 +73,36 @@ func TestWriteJSONCachedETag(t *testing.T) {
 	WriteJSONCached(w2, r2, 200, body)
 	if w2.Code != 304 {
 		t.Fatalf("expected 304, got %d", w2.Code)
+	}
+}
+
+func TestWriteErrorLogsUnexpectedErrorsButDoesNotLeakThem(t *testing.T) {
+	var buf bytes.Buffer
+	prev := slog.Default()
+	slog.SetDefault(slog.New(slog.NewTextHandler(&buf, nil)))
+	t.Cleanup(func() { slog.SetDefault(prev) })
+
+	rec := httptest.NewRecorder()
+	WriteError(rec, errors.New("kaboom: secret detail"))
+
+	if rec.Code != 500 {
+		t.Fatalf("status %d, want 500", rec.Code)
+	}
+	if strings.Contains(rec.Body.String(), "kaboom") {
+		t.Fatalf("internal detail leaked to the client: %s", rec.Body)
+	}
+	if !strings.Contains(buf.String(), "kaboom: secret detail") {
+		t.Fatalf("the real error must be logged server-side, log was: %q", buf.String())
+	}
+}
+
+func TestWriteErrorDoesNotLogExpectedErrors(t *testing.T) {
+	var buf bytes.Buffer
+	prev := slog.Default()
+	slog.SetDefault(slog.New(slog.NewTextHandler(&buf, nil)))
+	t.Cleanup(func() { slog.SetDefault(prev) })
+	WriteError(httptest.NewRecorder(), apperr.NotFound("no-such-thing", "nope"))
+	if buf.Len() != 0 {
+		t.Fatalf("expected errors (404) must not be logged as errors: %q", buf.String())
 	}
 }

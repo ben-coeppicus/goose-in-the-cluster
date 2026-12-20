@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"net/http"
 	"strings"
 
@@ -79,6 +80,12 @@ func WriteJSON(w http.ResponseWriter, status int, v any) {
 
 // WriteError renders an apperr.Error as the uniform error envelope.
 func WriteError(w http.ResponseWriter, err error) {
+	var known *apperr.Error
+	if err != nil && !errors.As(err, &known) {
+		// An unexpected error: the client gets a generic 500, the operator log
+		// gets the real cause (otherwise a cluster failure is undiagnosable).
+		slog.Error("unhandled error", "err", err.Error())
+	}
 	e, ok := apperr.Wrap(err).(*apperr.Error)
 	if !ok || e == nil {
 		e = apperr.Internal("an internal error occurred")
