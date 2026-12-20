@@ -30,6 +30,15 @@ EventType:
     - hint.available
     - debrief.ready
     - run.phase
+    - avatar.state
+    - honk.called
+    - honk.answered
+    - ability.activated
+    - trail.unmasked
+    - campaign.chapter
+    - cliffhanger.saved
+    - flag.raised
+    - player.muted
 
 Event:
   type: object
@@ -80,6 +89,15 @@ Event:
         - $ref: '#/HintAvailablePayload'
         - $ref: '#/DebriefReadyPayload'
         - $ref: '#/RunPhasePayload'
+        - $ref: '#/AvatarStatePayload'
+        - $ref: '#/HonkCalledPayload'
+        - $ref: '#/HonkAnsweredPayload'
+        - $ref: '#/AbilityActivatedPayload'
+        - $ref: '#/TrailUnmaskedPayload'
+        - $ref: '#/CampaignChapterPayload'
+        - $ref: '#/CliffhangerSavedPayload'
+        - $ref: '#/FlagRaisedPayload'
+        - $ref: '#/PlayerMutedPayload'
       discriminator:
         propertyName: type
         mapping:
@@ -104,6 +122,15 @@ Event:
           hint.available: '#/HintAvailablePayload'
           debrief.ready: '#/DebriefReadyPayload'
           run.phase: '#/RunPhasePayload'
+          avatar.state: '#/AvatarStatePayload'
+          honk.called: '#/HonkCalledPayload'
+          honk.answered: '#/HonkAnsweredPayload'
+          ability.activated: '#/AbilityActivatedPayload'
+          trail.unmasked: '#/TrailUnmaskedPayload'
+          campaign.chapter: '#/CampaignChapterPayload'
+          cliffhanger.saved: '#/CliffhangerSavedPayload'
+          flag.raised: '#/FlagRaisedPayload'
+          player.muted: '#/PlayerMutedPayload'
 
 SessionPhasePayload:
   type: object
@@ -426,3 +453,147 @@ RunPhasePayload:
       $ref: common.yaml#/ULID
     phase:
       $ref: common.yaml#/RunPhase
+
+AvatarStatePayload:
+  type: object
+  description: Drives Threlte animation crossfades on stage and player (FR-110).
+  required:
+    - type
+    - goose
+  properties:
+    type:
+      type: string
+      enum:
+        - avatar.state
+    goose:
+      $ref: dashboards.yaml#/GooseAvatar
+
+HonkCalledPayload:
+  type: object
+  required:
+    - type
+    - honk
+  properties:
+    type:
+      type: string
+      enum:
+        - honk.called
+    honk:
+      $ref: flocks.yaml#/Honk
+
+HonkAnsweredPayload:
+  type: object
+  required:
+    - type
+    - honk
+  properties:
+    type:
+      type: string
+      enum:
+        - honk.answered
+    honk:
+      $ref: flocks.yaml#/Honk
+
+AbilityActivatedPayload:
+  type: object
+  description: Public evidence that an ability was used; results stay private.
+  required:
+    - type
+    - playerId
+    - abilityId
+    - kind
+  properties:
+    type:
+      type: string
+      enum:
+        - ability.activated
+    playerId:
+      $ref: common.yaml#/ULID
+    abilityId:
+      type: string
+    kind:
+      type: string
+      enum:
+        - report
+        - favor
+        - intervention
+        - shortcut
+
+TrailUnmaskedPayload:
+  type: object
+  required:
+    - type
+    - entry
+    - byPlayerId
+    - correct
+  properties:
+    type:
+      type: string
+      enum:
+        - trail.unmasked
+    entry:
+      $ref: flocks.yaml#/TrailEntry
+    byPlayerId:
+      $ref: common.yaml#/ULID
+    correct:
+      type: boolean
+
+CampaignChapterPayload:
+  type: object
+  required:
+    - type
+    - campaignSlug
+    - chapterId
+  properties:
+    type:
+      type: string
+      enum:
+        - campaign.chapter
+    campaignSlug:
+      $ref: common.yaml#/Slug
+    chapterId:
+      $ref: common.yaml#/Slug
+
+CliffhangerSavedPayload:
+  type: object
+  required:
+    - type
+    - campaignSlug
+    - text
+  properties:
+    type:
+      type: string
+      enum:
+        - cliffhanger.saved
+    campaignSlug:
+      $ref: common.yaml#/Slug
+    text:
+      type: string
+
+FlagRaisedPayload:
+  type: object
+  required:
+    - type
+    - flag
+  properties:
+    type:
+      type: string
+      enum:
+        - flag.raised
+    flag:
+      $ref: flocks.yaml#/Flag
+
+PlayerMutedPayload:
+  type: object
+  required:
+    - type
+    - playerId
+  properties:
+    type:
+      type: string
+      enum:
+        - player.muted
+    playerId:
+      $ref: common.yaml#/ULID
+    durationMinutes:
+      type: integer

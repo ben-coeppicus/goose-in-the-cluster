@@ -30,6 +30,9 @@ type ServerInterface interface {
 	// OidcLogin Start the optional OIDC login flow
 	// (GET /auth/oidc/login)
 	OidcLogin(w http.ResponseWriter, r *http.Request)
+	// RefreshToken Rotate the presented bearer token
+	// (POST /auth/refresh)
+	RefreshToken(w http.ResponseWriter, r *http.Request)
 	// RevokeToken Revoke the presented token
 	// (DELETE /auth/token)
 	RevokeToken(w http.ResponseWriter, r *http.Request)
@@ -39,6 +42,30 @@ type ServerInterface interface {
 	// ListBadges The mastery-badge / concept map
 	// (GET /badges)
 	ListBadges(w http.ResponseWriter, r *http.Request, params ListBadgesParams)
+	// ListCampaigns Campaign catalog across content sources
+	// (GET /campaigns)
+	ListCampaigns(w http.ResponseWriter, r *http.Request)
+	// GetCampaign Campaign declaration — chapters, recurring cast, capstone flag
+	// (GET /campaigns/{slug})
+	GetCampaign(w http.ResponseWriter, r *http.Request, slug CampaignSlug, params GetCampaignParams)
+	// GetCampaignStandings Campaign totals that decide the arc's ending
+	// (GET /campaigns/{slug}/standings)
+	GetCampaignStandings(w http.ResponseWriter, r *http.Request, slug CampaignSlug)
+	// GetCampaignState The arc's memory in this session
+	// (GET /campaigns/{slug}/state)
+	GetCampaignState(w http.ResponseWriter, r *http.Request, slug CampaignSlug, params GetCampaignStateParams)
+	// AdvanceCampaign Move the arc to its next chapter (host)
+	// (POST /campaigns/{slug}/state/advance)
+	AdvanceCampaign(w http.ResponseWriter, r *http.Request, slug CampaignSlug)
+	// ExportCampaignState Export campaign continuity for local persistence
+	// (GET /campaigns/{slug}/state/export)
+	ExportCampaignState(w http.ResponseWriter, r *http.Request, slug CampaignSlug)
+	// ListChaosPacks Chaos incident packs across content sources
+	// (GET /chaos/packs)
+	ListChaosPacks(w http.ResponseWriter, r *http.Request, params ListChaosPacksParams)
+	// GetChaosPack One pack with its incident definitions
+	// (GET /chaos/packs/{slug})
+	GetChaosPack(w http.ResponseWriter, r *http.Request, slug ChaosPackSlug)
 	// ListClusterInventory Resources inside the isolated play area
 	// (GET /cluster/inventory)
 	ListClusterInventory(w http.ResponseWriter, r *http.Request, params ListClusterInventoryParams)
@@ -51,6 +78,9 @@ type ServerInterface interface {
 	// GetClusterVitals Read-only cluster health and events
 	// (GET /cluster/vitals)
 	GetClusterVitals(w http.ResponseWriter, r *http.Request)
+	// GetVitalsHistory Downsampled vitals time series for charts
+	// (GET /cluster/vitals/history)
+	GetVitalsHistory(w http.ResponseWriter, r *http.Request, params GetVitalsHistoryParams)
 	// ListCompanies Example companies
 	// (GET /companies)
 	ListCompanies(w http.ResponseWriter, r *http.Request)
@@ -69,15 +99,69 @@ type ServerInterface interface {
 	// SyncContentSource Re-sync a content source (host)
 	// (POST /content/sources/{sourceId}/sync)
 	SyncContentSource(w http.ResponseWriter, r *http.Request, sourceId SourceId)
+	// ValidateContent Validate a content repository (host / author)
+	// (POST /content/validate)
+	ValidateContent(w http.ResponseWriter, r *http.Request)
 	// StreamEvents Live game events (server-sent events)
 	// (GET /events)
 	StreamEvents(w http.ResponseWriter, r *http.Request, params StreamEventsParams)
+	// ListFlocks The flocks at this table
+	// (GET /flocks)
+	ListFlocks(w http.ResponseWriter, r *http.Request)
+	// CreateFlock Create a flock (host)
+	// (POST /flocks)
+	CreateFlock(w http.ResponseWriter, r *http.Request, params CreateFlockParams)
+	// DissolveFlock Dissolve a flock (host)
+	// (DELETE /flocks/{flockId})
+	DissolveFlock(w http.ResponseWriter, r *http.Request, flockId FlockId)
+	// GetFlock One flock — seats, territory, active run
+	// (GET /flocks/{flockId})
+	GetFlock(w http.ResponseWriter, r *http.Request, flockId FlockId)
+	// UpdateFlock Rename or re-territory a flock (host)
+	// (PATCH /flocks/{flockId})
+	UpdateFlock(w http.ResponseWriter, r *http.Request, flockId FlockId)
+	// GetFlockGeese The flock's 3D goose avatar states
+	// (GET /flocks/{flockId}/geese)
+	GetFlockGeese(w http.ResponseWriter, r *http.Request, flockId FlockId)
+	// CallHonk Call for aid — the honk (gathering rule 4)
+	// (POST /flocks/{flockId}/honks)
+	CallHonk(w http.ResponseWriter, r *http.Request, flockId FlockId, params CallHonkParams)
+	// AddFlockMember Move a player into this flock (host)
+	// (POST /flocks/{flockId}/members)
+	AddFlockMember(w http.ResponseWriter, r *http.Request, flockId FlockId)
+	// RemoveFlockMember Remove a player from this flock (host)
+	// (DELETE /flocks/{flockId}/members/{playerId})
+	RemoveFlockMember(w http.ResponseWriter, r *http.Request, flockId FlockId, playerId PlayerId)
+	// PenalizeFlock Issue a host penalty (gathering rule 6)
+	// (POST /flocks/{flockId}/penalties)
+	PenalizeFlock(w http.ResponseWriter, r *http.Request, flockId FlockId)
 	// GetHealth Liveness probe of the goose-operator
 	// (GET /healthz)
 	GetHealth(w http.ResponseWriter, r *http.Request)
+	// ListHonks Open and recent honks across the session
+	// (GET /honks)
+	ListHonks(w http.ResponseWriter, r *http.Request, params ListHonksParams)
+	// AnswerHonk Answer a honk with another flock
+	// (POST /honks/{honkId}/answer)
+	AnswerHonk(w http.ResponseWriter, r *http.Request, honkId HonkId, params AnswerHonkParams)
+	// GetHostDashboard The host's full overview (host)
+	// (GET /host/dashboard)
+	GetHostDashboard(w http.ResponseWriter, r *http.Request, params GetHostDashboardParams)
 	// GetLeaderboard Session or local leaderboard
 	// (GET /leaderboard)
 	GetLeaderboard(w http.ResponseWriter, r *http.Request, params GetLeaderboardParams)
+	// ValidateLocalContent Validate local content authoring (CLI 'goose content validate')
+	// (POST /local/content/validate)
+	ValidateLocalContent(w http.ResponseWriter, r *http.Request)
+	// UndeployOperator Remove the operator from the cluster
+	// (DELETE /local/operator)
+	UndeployOperator(w http.ResponseWriter, r *http.Request)
+	// GetLocalOperator Inspect the deployed operator (CLI 'goose operator inspect')
+	// (GET /local/operator)
+	GetLocalOperator(w http.ResponseWriter, r *http.Request)
+	// DeployOperator Deploy the goose-operator into a cluster (FR-3)
+	// (POST /local/operator/deploy)
+	DeployOperator(w http.ResponseWriter, r *http.Request, params DeployOperatorParams)
 	// DeleteLocalProfile Delete local data
 	// (DELETE /local/profile)
 	DeleteLocalProfile(w http.ResponseWriter, r *http.Request)
@@ -87,6 +171,21 @@ type ServerInterface interface {
 	// UpdateLocalProfile Update the local profile / merge session progression
 	// (PUT /local/profile)
 	UpdateLocalProfile(w http.ResponseWriter, r *http.Request)
+	// ExportLocalProfile Full local data export (FR-90)
+	// (GET /local/profile/export)
+	ExportLocalProfile(w http.ResponseWriter, r *http.Request)
+	// ProvisionCluster Provision the disposable cluster
+	// (POST /local/provision)
+	ProvisionCluster(w http.ResponseWriter, r *http.Request, params ProvisionClusterParams)
+	// GetProvisionJob Provisioning job progress
+	// (GET /local/provision/jobs/{jobId})
+	GetProvisionJob(w http.ResponseWriter, r *http.Request, jobId JobId)
+	// DestroyProvisionedCluster Dispose the provisioned cluster
+	// (POST /local/provision/jobs/{jobId}/destroy)
+	DestroyProvisionedCluster(w http.ResponseWriter, r *http.Request, jobId JobId)
+	// PreviewProvisioning Pulumi preview of the disposable cluster
+	// (POST /local/provision/preview)
+	PreviewProvisioning(w http.ResponseWriter, r *http.Request)
 	// GetLocalReadiness Last local readiness report
 	// (GET /local/readiness)
 	GetLocalReadiness(w http.ResponseWriter, r *http.Request)
@@ -99,12 +198,33 @@ type ServerInterface interface {
 	// GetLocalState Background process connection state
 	// (GET /local/state)
 	GetLocalState(w http.ResponseWriter, r *http.Request)
+	// ListMentorships Active mentorships visible to me
+	// (GET /mentorships)
+	ListMentorships(w http.ResponseWriter, r *http.Request)
+	// FormMentorship Pair with a learner (FR-73)
+	// (POST /mentorships)
+	FormMentorship(w http.ResponseWriter, r *http.Request, params FormMentorshipParams)
+	// EndMentorship End a mentorship
+	// (DELETE /mentorships/{mentorshipId})
+	EndMentorship(w http.ResponseWriter, r *http.Request, mentorshipId MentorshipId)
+	// HandoffTask Hand a task to the learner — a verified mentoring act
+	// (POST /mentorships/{mentorshipId}/handoff)
+	HandoffTask(w http.ResponseWriter, r *http.Request, mentorshipId MentorshipId)
+	// GetMetricsCatalog Public catalog of every metric point
+	// (GET /metrics/catalog)
+	GetMetricsCatalog(w http.ResponseWriter, r *http.Request)
 	// GetMetricsConsent Current metrics consent state
 	// (GET /metrics/consent)
 	GetMetricsConsent(w http.ResponseWriter, r *http.Request)
 	// SetMetricsConsent Answer the forced metrics choice (host)
 	// (PUT /metrics/consent)
 	SetMetricsConsent(w http.ResponseWriter, r *http.Request)
+	// GetMetricsDestination Current collector destination (host)
+	// (GET /metrics/destination)
+	GetMetricsDestination(w http.ResponseWriter, r *http.Request)
+	// SetMetricsDestination Re-plug the metrics destination (host/owner)
+	// (PUT /metrics/destination)
+	SetMetricsDestination(w http.ResponseWriter, r *http.Request)
 	// IngestMetrics Reference collector ingest endpoint
 	// (POST /metrics/events)
 	IngestMetrics(w http.ResponseWriter, r *http.Request)
@@ -129,15 +249,27 @@ type ServerInterface interface {
 	// UpdateMe Update my display name or language
 	// (PATCH /players/me)
 	UpdateMe(w http.ResponseWriter, r *http.Request)
+	// ListMyAbilities My role-granted abilities and uses left
+	// (GET /players/me/abilities)
+	ListMyAbilities(w http.ResponseWriter, r *http.Request)
+	// ActivateAbility Activate a role ability (FR-68)
+	// (POST /players/me/abilities/{abilityId}/activate)
+	ActivateAbility(w http.ResponseWriter, r *http.Request, abilityId AbilityId, params ActivateAbilityParams)
 	// GetMyBriefing My private role briefing and whispers
 	// (GET /players/me/briefing)
 	GetMyBriefing(w http.ResponseWriter, r *http.Request, params GetMyBriefingParams)
 	// ExportMyProgression Export my progression for local persistence
 	// (GET /players/me/career)
 	ExportMyProgression(w http.ResponseWriter, r *http.Request)
+	// ExportMyData Export everything the operator holds about me
+	// (GET /players/me/export)
+	ExportMyData(w http.ResponseWriter, r *http.Request)
 	// RequestRoleSwap Request a role swap
 	// (POST /players/me/role-request)
 	RequestRoleSwap(w http.ResponseWriter, r *http.Request)
+	// ClaimSecretProgress Claim progress on my secret objective (saboteur)
+	// (POST /players/me/secret-objectives/{objectiveId}/progress)
+	ClaimSecretProgress(w http.ResponseWriter, r *http.Request, objectiveId ObjectiveId)
 	// ListRoleRequests Pending role swap requests (host)
 	// (GET /players/role-requests)
 	ListRoleRequests(w http.ResponseWriter, r *http.Request)
@@ -147,6 +279,12 @@ type ServerInterface interface {
 	// SetPlayerRole Assign or change a player's role (host)
 	// (PUT /players/{playerId}/role)
 	SetPlayerRole(w http.ResponseWriter, r *http.Request, playerId PlayerId)
+	// KickPlayer Release a player's seat (host)
+	// (DELETE /players/{playerId}/seat)
+	KickPlayer(w http.ResponseWriter, r *http.Request, playerId PlayerId)
+	// GetReadiness Readiness probe — ready to serve the game
+	// (GET /readyz)
+	GetReadiness(w http.ResponseWriter, r *http.Request)
 	// ListRoles The launch role roster
 	// (GET /roles)
 	ListRoles(w http.ResponseWriter, r *http.Request)
@@ -155,19 +293,37 @@ type ServerInterface interface {
 	ListRuns(w http.ResponseWriter, r *http.Request, params ListRunsParams)
 	// StartRun Start a module run (host)
 	// (POST /runs)
-	StartRun(w http.ResponseWriter, r *http.Request)
+	StartRun(w http.ResponseWriter, r *http.Request, params StartRunParams)
+	// CompareRuns Compare parallel runs side by side
+	// (GET /runs/compare)
+	CompareRuns(w http.ResponseWriter, r *http.Request, params CompareRunsParams)
+	// ResumeRunFromSnapshot Restore an epic run into this session (host)
+	// (POST /runs/resume)
+	ResumeRunFromSnapshot(w http.ResponseWriter, r *http.Request, params ResumeRunFromSnapshotParams)
 	// GetRun Full run state
 	// (GET /runs/{runId})
 	GetRun(w http.ResponseWriter, r *http.Request, runId RunId, params GetRunParams)
 	// AdvanceRun Skip a beat or jump a phase (host)
 	// (POST /runs/{runId}/advance)
 	AdvanceRun(w http.ResponseWriter, r *http.Request, runId RunId)
+	// ListChaosAlerts Chaos alert feed — the stage ticker / player alert tray
+	// (GET /runs/{runId}/alerts)
+	ListChaosAlerts(w http.ResponseWriter, r *http.Request, runId RunId, params ListChaosAlertsParams)
 	// AssistFlock Help a struggling flock (host)
 	// (POST /runs/{runId}/assist)
 	AssistFlock(w http.ResponseWriter, r *http.Request, runId RunId)
+	// InjectBeat Improvise a narrator beat (host)
+	// (POST /runs/{runId}/beats)
+	InjectBeat(w http.ResponseWriter, r *http.Request, runId RunId, params InjectBeatParams)
 	// TuneChaos Tune the chaos budget, tier, or director (host)
 	// (POST /runs/{runId}/chaos)
 	TuneChaos(w http.ResponseWriter, r *http.Request, runId RunId)
+	// FireManualIncident Play the goose — fire an incident manually (host)
+	// (POST /runs/{runId}/chaos/incidents)
+	FireManualIncident(w http.ResponseWriter, r *http.Request, runId RunId, params FireManualIncidentParams)
+	// SaveCliffhanger End the capstone day on a cliffhanger (host)
+	// (POST /runs/{runId}/cliffhanger)
+	SaveCliffhanger(w http.ResponseWriter, r *http.Request, runId RunId)
 	// GetDebrief Debrief report, per flock or per player (JSON or Markdown)
 	// (GET /runs/{runId}/debrief)
 	GetDebrief(w http.ResponseWriter, r *http.Request, runId RunId, params GetDebriefParams)
@@ -176,7 +332,13 @@ type ServerInterface interface {
 	ListDeclarations(w http.ResponseWriter, r *http.Request, runId RunId, params ListDeclarationsParams)
 	// CreateDeclaration Declare a finding, deduction, accusation, or choice
 	// (POST /runs/{runId}/declarations)
-	CreateDeclaration(w http.ResponseWriter, r *http.Request, runId RunId)
+	CreateDeclaration(w http.ResponseWriter, r *http.Request, runId RunId, params CreateDeclarationParams)
+	// ListFeedback Feedback for this run
+	// (GET /runs/{runId}/feedback)
+	ListFeedback(w http.ResponseWriter, r *http.Request, runId RunId)
+	// GiveFeedback Instructor feedback (instructor or host token)
+	// (POST /runs/{runId}/feedback)
+	GiveFeedback(w http.ResponseWriter, r *http.Request, runId RunId)
 	// ListHints Hints received so far
 	// (GET /runs/{runId}/hints)
 	ListHints(w http.ResponseWriter, r *http.Request, runId RunId)
@@ -189,6 +351,12 @@ type ServerInterface interface {
 	// PostMessage Table talk — post a chat message
 	// (POST /runs/{runId}/messages)
 	PostMessage(w http.ResponseWriter, r *http.Request, runId RunId)
+	// DeleteMessage Remove a table-talk message (host)
+	// (DELETE /runs/{runId}/messages/{messageId})
+	DeleteMessage(w http.ResponseWriter, r *http.Request, runId RunId, messageId MessageId)
+	// MutePlayer Mute a player in table talk (host)
+	// (POST /runs/{runId}/mute)
+	MutePlayer(w http.ResponseWriter, r *http.Request, runId RunId)
 	// ListObjectives Live objective tracker
 	// (GET /runs/{runId}/objectives)
 	ListObjectives(w http.ResponseWriter, r *http.Request, runId RunId, params ListObjectivesParams)
@@ -198,6 +366,12 @@ type ServerInterface interface {
 	// PauseRun Pause the run (host)
 	// (POST /runs/{runId}/pause)
 	PauseRun(w http.ResponseWriter, r *http.Request, runId RunId)
+	// GetQuiz Optional pre/post quiz or debrief comprehension checks (FR-51)
+	// (GET /runs/{runId}/quiz)
+	GetQuiz(w http.ResponseWriter, r *http.Request, runId RunId, params GetQuizParams)
+	// SubmitQuizAnswers Submit quiz answers
+	// (POST /runs/{runId}/quiz/answers)
+	SubmitQuizAnswers(w http.ResponseWriter, r *http.Request, runId RunId, params SubmitQuizAnswersParams)
 	// GetReplay Reconstructable replay audit trail
 	// (GET /runs/{runId}/replay)
 	GetReplay(w http.ResponseWriter, r *http.Request, runId RunId, params GetReplayParams)
@@ -210,21 +384,36 @@ type ServerInterface interface {
 	// RevealSaboteur Trigger the timed reveal (host)
 	// (POST /runs/{runId}/reveal)
 	RevealSaboteur(w http.ResponseWriter, r *http.Request, runId RunId)
+	// GetSabotageReport Damage vs evidence vs suspicion (FR-27)
+	// (GET /runs/{runId}/sabotage-report)
+	GetSabotageReport(w http.ResponseWriter, r *http.Request, runId RunId)
 	// GetScoreboard Live scoreboard — flock and per-player
 	// (GET /runs/{runId}/scores)
 	GetScoreboard(w http.ResponseWriter, r *http.Request, runId RunId)
 	// AdjudicateScore Adjust a player's scores (host adjudication)
 	// (PATCH /runs/{runId}/scores/{playerId})
 	AdjudicateScore(w http.ResponseWriter, r *http.Request, runId RunId, playerId PlayerId)
+	// SnapshotRun Export full resumable run state (host)
+	// (GET /runs/{runId}/snapshot)
+	SnapshotRun(w http.ResponseWriter, r *http.Request, runId RunId)
 	// GetStoryState Current story state — beat, narration, narrator mood
 	// (GET /runs/{runId}/story)
 	GetStoryState(w http.ResponseWriter, r *http.Request, runId RunId, params GetStoryStateParams)
+	// GetTrail Monitoring-attributed action trail
+	// (GET /runs/{runId}/trail)
+	GetTrail(w http.ResponseWriter, r *http.Request, runId RunId, params GetTrailParams)
+	// UnmaskTrailEntry Deduce who performed a hidden trail entry (race frames)
+	// (POST /runs/{runId}/trail/{seq}/unmask)
+	UnmaskTrailEntry(w http.ResponseWriter, r *http.Request, runId RunId, seq TrailSeq, params UnmaskTrailEntryParams)
 	// GetVoteTally Current accusation tally
 	// (GET /runs/{runId}/votes)
 	GetVoteTally(w http.ResponseWriter, r *http.Request, runId RunId)
 	// CastVote Cast an accusation vote (hidden-saboteur endgame)
 	// (POST /runs/{runId}/votes)
-	CastVote(w http.ResponseWriter, r *http.Request, runId RunId)
+	CastVote(w http.ResponseWriter, r *http.Request, runId RunId, params CastVoteParams)
+	// ListScoringVariants Alternative scoring rules (FR-45)
+	// (GET /scoring/variants)
+	ListScoringVariants(w http.ResponseWriter, r *http.Request)
 	// GetSession Current session state
 	// (GET /session)
 	GetSession(w http.ResponseWriter, r *http.Request, params GetSessionParams)
@@ -234,15 +423,33 @@ type ServerInterface interface {
 	// EndSession End the session (host)
 	// (POST /session/end)
 	EndSession(w http.ResponseWriter, r *http.Request)
+	// ListFlags Interference flags (host)
+	// (GET /session/flags)
+	ListFlags(w http.ResponseWriter, r *http.Request)
+	// TransferHost Hand the wheel to another player (host)
+	// (POST /session/host)
+	TransferHost(w http.ResponseWriter, r *http.Request)
+	// RotateJoinCode Rotate a leaked join code (host)
+	// (POST /session/join-code/rotate)
+	RotateJoinCode(w http.ResponseWriter, r *http.Request)
+	// ListSkins Settings & narrative skins for modules (FR-45)
+	// (GET /skins)
+	ListSkins(w http.ResponseWriter, r *http.Request, params ListSkinsParams)
+	// GetStageDashboard One aggregate for goose-stage
+	// (GET /stage/dashboard)
+	GetStageDashboard(w http.ResponseWriter, r *http.Request, params GetStageDashboardParams)
 	// ApplyStaging Stage the module into the play area (host)
 	// (POST /staging/apply)
-	ApplyStaging(w http.ResponseWriter, r *http.Request)
+	ApplyStaging(w http.ResponseWriter, r *http.Request, params ApplyStagingParams)
 	// GetStagingJob Staging job status
 	// (GET /staging/jobs/{jobId})
 	GetStagingJob(w http.ResponseWriter, r *http.Request, jobId JobId)
 	// PreviewStaging Dry-run preview of what a module will touch
 	// (POST /staging/preview)
 	PreviewStaging(w http.ResponseWriter, r *http.Request)
+	// GetVersion Operator version and API compatibility
+	// (GET /version)
+	GetVersion(w http.ResponseWriter, r *http.Request)
 }
 
 // Unimplemented server implementation that returns http.StatusNotImplemented for each endpoint.
@@ -278,6 +485,12 @@ func (_ Unimplemented) OidcLogin(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// RefreshToken Rotate the presented bearer token
+// (POST /auth/refresh)
+func (_ Unimplemented) RefreshToken(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // RevokeToken Revoke the presented token
 // (DELETE /auth/token)
 func (_ Unimplemented) RevokeToken(w http.ResponseWriter, r *http.Request) {
@@ -293,6 +506,54 @@ func (_ Unimplemented) CreateViewToken(w http.ResponseWriter, r *http.Request) {
 // ListBadges The mastery-badge / concept map
 // (GET /badges)
 func (_ Unimplemented) ListBadges(w http.ResponseWriter, r *http.Request, params ListBadgesParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListCampaigns Campaign catalog across content sources
+// (GET /campaigns)
+func (_ Unimplemented) ListCampaigns(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetCampaign Campaign declaration — chapters, recurring cast, capstone flag
+// (GET /campaigns/{slug})
+func (_ Unimplemented) GetCampaign(w http.ResponseWriter, r *http.Request, slug CampaignSlug, params GetCampaignParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetCampaignStandings Campaign totals that decide the arc's ending
+// (GET /campaigns/{slug}/standings)
+func (_ Unimplemented) GetCampaignStandings(w http.ResponseWriter, r *http.Request, slug CampaignSlug) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetCampaignState The arc's memory in this session
+// (GET /campaigns/{slug}/state)
+func (_ Unimplemented) GetCampaignState(w http.ResponseWriter, r *http.Request, slug CampaignSlug, params GetCampaignStateParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// AdvanceCampaign Move the arc to its next chapter (host)
+// (POST /campaigns/{slug}/state/advance)
+func (_ Unimplemented) AdvanceCampaign(w http.ResponseWriter, r *http.Request, slug CampaignSlug) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ExportCampaignState Export campaign continuity for local persistence
+// (GET /campaigns/{slug}/state/export)
+func (_ Unimplemented) ExportCampaignState(w http.ResponseWriter, r *http.Request, slug CampaignSlug) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListChaosPacks Chaos incident packs across content sources
+// (GET /chaos/packs)
+func (_ Unimplemented) ListChaosPacks(w http.ResponseWriter, r *http.Request, params ListChaosPacksParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetChaosPack One pack with its incident definitions
+// (GET /chaos/packs/{slug})
+func (_ Unimplemented) GetChaosPack(w http.ResponseWriter, r *http.Request, slug ChaosPackSlug) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -317,6 +578,12 @@ func (_ Unimplemented) ResetCluster(w http.ResponseWriter, r *http.Request) {
 // GetClusterVitals Read-only cluster health and events
 // (GET /cluster/vitals)
 func (_ Unimplemented) GetClusterVitals(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetVitalsHistory Downsampled vitals time series for charts
+// (GET /cluster/vitals/history)
+func (_ Unimplemented) GetVitalsHistory(w http.ResponseWriter, r *http.Request, params GetVitalsHistoryParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -356,9 +623,75 @@ func (_ Unimplemented) SyncContentSource(w http.ResponseWriter, r *http.Request,
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// ValidateContent Validate a content repository (host / author)
+// (POST /content/validate)
+func (_ Unimplemented) ValidateContent(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // StreamEvents Live game events (server-sent events)
 // (GET /events)
 func (_ Unimplemented) StreamEvents(w http.ResponseWriter, r *http.Request, params StreamEventsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListFlocks The flocks at this table
+// (GET /flocks)
+func (_ Unimplemented) ListFlocks(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CreateFlock Create a flock (host)
+// (POST /flocks)
+func (_ Unimplemented) CreateFlock(w http.ResponseWriter, r *http.Request, params CreateFlockParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DissolveFlock Dissolve a flock (host)
+// (DELETE /flocks/{flockId})
+func (_ Unimplemented) DissolveFlock(w http.ResponseWriter, r *http.Request, flockId FlockId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetFlock One flock — seats, territory, active run
+// (GET /flocks/{flockId})
+func (_ Unimplemented) GetFlock(w http.ResponseWriter, r *http.Request, flockId FlockId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UpdateFlock Rename or re-territory a flock (host)
+// (PATCH /flocks/{flockId})
+func (_ Unimplemented) UpdateFlock(w http.ResponseWriter, r *http.Request, flockId FlockId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetFlockGeese The flock's 3D goose avatar states
+// (GET /flocks/{flockId}/geese)
+func (_ Unimplemented) GetFlockGeese(w http.ResponseWriter, r *http.Request, flockId FlockId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CallHonk Call for aid — the honk (gathering rule 4)
+// (POST /flocks/{flockId}/honks)
+func (_ Unimplemented) CallHonk(w http.ResponseWriter, r *http.Request, flockId FlockId, params CallHonkParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// AddFlockMember Move a player into this flock (host)
+// (POST /flocks/{flockId}/members)
+func (_ Unimplemented) AddFlockMember(w http.ResponseWriter, r *http.Request, flockId FlockId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// RemoveFlockMember Remove a player from this flock (host)
+// (DELETE /flocks/{flockId}/members/{playerId})
+func (_ Unimplemented) RemoveFlockMember(w http.ResponseWriter, r *http.Request, flockId FlockId, playerId PlayerId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PenalizeFlock Issue a host penalty (gathering rule 6)
+// (POST /flocks/{flockId}/penalties)
+func (_ Unimplemented) PenalizeFlock(w http.ResponseWriter, r *http.Request, flockId FlockId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -368,9 +701,51 @@ func (_ Unimplemented) GetHealth(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// ListHonks Open and recent honks across the session
+// (GET /honks)
+func (_ Unimplemented) ListHonks(w http.ResponseWriter, r *http.Request, params ListHonksParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// AnswerHonk Answer a honk with another flock
+// (POST /honks/{honkId}/answer)
+func (_ Unimplemented) AnswerHonk(w http.ResponseWriter, r *http.Request, honkId HonkId, params AnswerHonkParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetHostDashboard The host's full overview (host)
+// (GET /host/dashboard)
+func (_ Unimplemented) GetHostDashboard(w http.ResponseWriter, r *http.Request, params GetHostDashboardParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetLeaderboard Session or local leaderboard
 // (GET /leaderboard)
 func (_ Unimplemented) GetLeaderboard(w http.ResponseWriter, r *http.Request, params GetLeaderboardParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ValidateLocalContent Validate local content authoring (CLI 'goose content validate')
+// (POST /local/content/validate)
+func (_ Unimplemented) ValidateLocalContent(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UndeployOperator Remove the operator from the cluster
+// (DELETE /local/operator)
+func (_ Unimplemented) UndeployOperator(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetLocalOperator Inspect the deployed operator (CLI 'goose operator inspect')
+// (GET /local/operator)
+func (_ Unimplemented) GetLocalOperator(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DeployOperator Deploy the goose-operator into a cluster (FR-3)
+// (POST /local/operator/deploy)
+func (_ Unimplemented) DeployOperator(w http.ResponseWriter, r *http.Request, params DeployOperatorParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -389,6 +764,36 @@ func (_ Unimplemented) GetLocalProfile(w http.ResponseWriter, r *http.Request) {
 // UpdateLocalProfile Update the local profile / merge session progression
 // (PUT /local/profile)
 func (_ Unimplemented) UpdateLocalProfile(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ExportLocalProfile Full local data export (FR-90)
+// (GET /local/profile/export)
+func (_ Unimplemented) ExportLocalProfile(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ProvisionCluster Provision the disposable cluster
+// (POST /local/provision)
+func (_ Unimplemented) ProvisionCluster(w http.ResponseWriter, r *http.Request, params ProvisionClusterParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetProvisionJob Provisioning job progress
+// (GET /local/provision/jobs/{jobId})
+func (_ Unimplemented) GetProvisionJob(w http.ResponseWriter, r *http.Request, jobId JobId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// DestroyProvisionedCluster Dispose the provisioned cluster
+// (POST /local/provision/jobs/{jobId}/destroy)
+func (_ Unimplemented) DestroyProvisionedCluster(w http.ResponseWriter, r *http.Request, jobId JobId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// PreviewProvisioning Pulumi preview of the disposable cluster
+// (POST /local/provision/preview)
+func (_ Unimplemented) PreviewProvisioning(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -416,6 +821,36 @@ func (_ Unimplemented) GetLocalState(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// ListMentorships Active mentorships visible to me
+// (GET /mentorships)
+func (_ Unimplemented) ListMentorships(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// FormMentorship Pair with a learner (FR-73)
+// (POST /mentorships)
+func (_ Unimplemented) FormMentorship(w http.ResponseWriter, r *http.Request, params FormMentorshipParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// EndMentorship End a mentorship
+// (DELETE /mentorships/{mentorshipId})
+func (_ Unimplemented) EndMentorship(w http.ResponseWriter, r *http.Request, mentorshipId MentorshipId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// HandoffTask Hand a task to the learner — a verified mentoring act
+// (POST /mentorships/{mentorshipId}/handoff)
+func (_ Unimplemented) HandoffTask(w http.ResponseWriter, r *http.Request, mentorshipId MentorshipId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetMetricsCatalog Public catalog of every metric point
+// (GET /metrics/catalog)
+func (_ Unimplemented) GetMetricsCatalog(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetMetricsConsent Current metrics consent state
 // (GET /metrics/consent)
 func (_ Unimplemented) GetMetricsConsent(w http.ResponseWriter, r *http.Request) {
@@ -425,6 +860,18 @@ func (_ Unimplemented) GetMetricsConsent(w http.ResponseWriter, r *http.Request)
 // SetMetricsConsent Answer the forced metrics choice (host)
 // (PUT /metrics/consent)
 func (_ Unimplemented) SetMetricsConsent(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetMetricsDestination Current collector destination (host)
+// (GET /metrics/destination)
+func (_ Unimplemented) GetMetricsDestination(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// SetMetricsDestination Re-plug the metrics destination (host/owner)
+// (PUT /metrics/destination)
+func (_ Unimplemented) SetMetricsDestination(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -476,6 +923,18 @@ func (_ Unimplemented) UpdateMe(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// ListMyAbilities My role-granted abilities and uses left
+// (GET /players/me/abilities)
+func (_ Unimplemented) ListMyAbilities(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ActivateAbility Activate a role ability (FR-68)
+// (POST /players/me/abilities/{abilityId}/activate)
+func (_ Unimplemented) ActivateAbility(w http.ResponseWriter, r *http.Request, abilityId AbilityId, params ActivateAbilityParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetMyBriefing My private role briefing and whispers
 // (GET /players/me/briefing)
 func (_ Unimplemented) GetMyBriefing(w http.ResponseWriter, r *http.Request, params GetMyBriefingParams) {
@@ -488,9 +947,21 @@ func (_ Unimplemented) ExportMyProgression(w http.ResponseWriter, r *http.Reques
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// ExportMyData Export everything the operator holds about me
+// (GET /players/me/export)
+func (_ Unimplemented) ExportMyData(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // RequestRoleSwap Request a role swap
 // (POST /players/me/role-request)
 func (_ Unimplemented) RequestRoleSwap(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ClaimSecretProgress Claim progress on my secret objective (saboteur)
+// (POST /players/me/secret-objectives/{objectiveId}/progress)
+func (_ Unimplemented) ClaimSecretProgress(w http.ResponseWriter, r *http.Request, objectiveId ObjectiveId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -512,6 +983,18 @@ func (_ Unimplemented) SetPlayerRole(w http.ResponseWriter, r *http.Request, pla
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// KickPlayer Release a player's seat (host)
+// (DELETE /players/{playerId}/seat)
+func (_ Unimplemented) KickPlayer(w http.ResponseWriter, r *http.Request, playerId PlayerId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetReadiness Readiness probe — ready to serve the game
+// (GET /readyz)
+func (_ Unimplemented) GetReadiness(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // ListRoles The launch role roster
 // (GET /roles)
 func (_ Unimplemented) ListRoles(w http.ResponseWriter, r *http.Request) {
@@ -526,7 +1009,19 @@ func (_ Unimplemented) ListRuns(w http.ResponseWriter, r *http.Request, params L
 
 // StartRun Start a module run (host)
 // (POST /runs)
-func (_ Unimplemented) StartRun(w http.ResponseWriter, r *http.Request) {
+func (_ Unimplemented) StartRun(w http.ResponseWriter, r *http.Request, params StartRunParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// CompareRuns Compare parallel runs side by side
+// (GET /runs/compare)
+func (_ Unimplemented) CompareRuns(w http.ResponseWriter, r *http.Request, params CompareRunsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ResumeRunFromSnapshot Restore an epic run into this session (host)
+// (POST /runs/resume)
+func (_ Unimplemented) ResumeRunFromSnapshot(w http.ResponseWriter, r *http.Request, params ResumeRunFromSnapshotParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -542,15 +1037,39 @@ func (_ Unimplemented) AdvanceRun(w http.ResponseWriter, r *http.Request, runId 
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// ListChaosAlerts Chaos alert feed — the stage ticker / player alert tray
+// (GET /runs/{runId}/alerts)
+func (_ Unimplemented) ListChaosAlerts(w http.ResponseWriter, r *http.Request, runId RunId, params ListChaosAlertsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // AssistFlock Help a struggling flock (host)
 // (POST /runs/{runId}/assist)
 func (_ Unimplemented) AssistFlock(w http.ResponseWriter, r *http.Request, runId RunId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// InjectBeat Improvise a narrator beat (host)
+// (POST /runs/{runId}/beats)
+func (_ Unimplemented) InjectBeat(w http.ResponseWriter, r *http.Request, runId RunId, params InjectBeatParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // TuneChaos Tune the chaos budget, tier, or director (host)
 // (POST /runs/{runId}/chaos)
 func (_ Unimplemented) TuneChaos(w http.ResponseWriter, r *http.Request, runId RunId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// FireManualIncident Play the goose — fire an incident manually (host)
+// (POST /runs/{runId}/chaos/incidents)
+func (_ Unimplemented) FireManualIncident(w http.ResponseWriter, r *http.Request, runId RunId, params FireManualIncidentParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// SaveCliffhanger End the capstone day on a cliffhanger (host)
+// (POST /runs/{runId}/cliffhanger)
+func (_ Unimplemented) SaveCliffhanger(w http.ResponseWriter, r *http.Request, runId RunId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -568,7 +1087,19 @@ func (_ Unimplemented) ListDeclarations(w http.ResponseWriter, r *http.Request, 
 
 // CreateDeclaration Declare a finding, deduction, accusation, or choice
 // (POST /runs/{runId}/declarations)
-func (_ Unimplemented) CreateDeclaration(w http.ResponseWriter, r *http.Request, runId RunId) {
+func (_ Unimplemented) CreateDeclaration(w http.ResponseWriter, r *http.Request, runId RunId, params CreateDeclarationParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListFeedback Feedback for this run
+// (GET /runs/{runId}/feedback)
+func (_ Unimplemented) ListFeedback(w http.ResponseWriter, r *http.Request, runId RunId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GiveFeedback Instructor feedback (instructor or host token)
+// (POST /runs/{runId}/feedback)
+func (_ Unimplemented) GiveFeedback(w http.ResponseWriter, r *http.Request, runId RunId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -596,6 +1127,18 @@ func (_ Unimplemented) PostMessage(w http.ResponseWriter, r *http.Request, runId
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// DeleteMessage Remove a table-talk message (host)
+// (DELETE /runs/{runId}/messages/{messageId})
+func (_ Unimplemented) DeleteMessage(w http.ResponseWriter, r *http.Request, runId RunId, messageId MessageId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// MutePlayer Mute a player in table talk (host)
+// (POST /runs/{runId}/mute)
+func (_ Unimplemented) MutePlayer(w http.ResponseWriter, r *http.Request, runId RunId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // ListObjectives Live objective tracker
 // (GET /runs/{runId}/objectives)
 func (_ Unimplemented) ListObjectives(w http.ResponseWriter, r *http.Request, runId RunId, params ListObjectivesParams) {
@@ -611,6 +1154,18 @@ func (_ Unimplemented) GetObjective(w http.ResponseWriter, r *http.Request, runI
 // PauseRun Pause the run (host)
 // (POST /runs/{runId}/pause)
 func (_ Unimplemented) PauseRun(w http.ResponseWriter, r *http.Request, runId RunId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetQuiz Optional pre/post quiz or debrief comprehension checks (FR-51)
+// (GET /runs/{runId}/quiz)
+func (_ Unimplemented) GetQuiz(w http.ResponseWriter, r *http.Request, runId RunId, params GetQuizParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// SubmitQuizAnswers Submit quiz answers
+// (POST /runs/{runId}/quiz/answers)
+func (_ Unimplemented) SubmitQuizAnswers(w http.ResponseWriter, r *http.Request, runId RunId, params SubmitQuizAnswersParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -638,6 +1193,12 @@ func (_ Unimplemented) RevealSaboteur(w http.ResponseWriter, r *http.Request, ru
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// GetSabotageReport Damage vs evidence vs suspicion (FR-27)
+// (GET /runs/{runId}/sabotage-report)
+func (_ Unimplemented) GetSabotageReport(w http.ResponseWriter, r *http.Request, runId RunId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetScoreboard Live scoreboard — flock and per-player
 // (GET /runs/{runId}/scores)
 func (_ Unimplemented) GetScoreboard(w http.ResponseWriter, r *http.Request, runId RunId) {
@@ -650,9 +1211,27 @@ func (_ Unimplemented) AdjudicateScore(w http.ResponseWriter, r *http.Request, r
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// SnapshotRun Export full resumable run state (host)
+// (GET /runs/{runId}/snapshot)
+func (_ Unimplemented) SnapshotRun(w http.ResponseWriter, r *http.Request, runId RunId) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // GetStoryState Current story state — beat, narration, narrator mood
 // (GET /runs/{runId}/story)
 func (_ Unimplemented) GetStoryState(w http.ResponseWriter, r *http.Request, runId RunId, params GetStoryStateParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetTrail Monitoring-attributed action trail
+// (GET /runs/{runId}/trail)
+func (_ Unimplemented) GetTrail(w http.ResponseWriter, r *http.Request, runId RunId, params GetTrailParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// UnmaskTrailEntry Deduce who performed a hidden trail entry (race frames)
+// (POST /runs/{runId}/trail/{seq}/unmask)
+func (_ Unimplemented) UnmaskTrailEntry(w http.ResponseWriter, r *http.Request, runId RunId, seq TrailSeq, params UnmaskTrailEntryParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -664,7 +1243,13 @@ func (_ Unimplemented) GetVoteTally(w http.ResponseWriter, r *http.Request, runI
 
 // CastVote Cast an accusation vote (hidden-saboteur endgame)
 // (POST /runs/{runId}/votes)
-func (_ Unimplemented) CastVote(w http.ResponseWriter, r *http.Request, runId RunId) {
+func (_ Unimplemented) CastVote(w http.ResponseWriter, r *http.Request, runId RunId, params CastVoteParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListScoringVariants Alternative scoring rules (FR-45)
+// (GET /scoring/variants)
+func (_ Unimplemented) ListScoringVariants(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -686,9 +1271,39 @@ func (_ Unimplemented) EndSession(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
+// ListFlags Interference flags (host)
+// (GET /session/flags)
+func (_ Unimplemented) ListFlags(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// TransferHost Hand the wheel to another player (host)
+// (POST /session/host)
+func (_ Unimplemented) TransferHost(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// RotateJoinCode Rotate a leaked join code (host)
+// (POST /session/join-code/rotate)
+func (_ Unimplemented) RotateJoinCode(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// ListSkins Settings & narrative skins for modules (FR-45)
+// (GET /skins)
+func (_ Unimplemented) ListSkins(w http.ResponseWriter, r *http.Request, params ListSkinsParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetStageDashboard One aggregate for goose-stage
+// (GET /stage/dashboard)
+func (_ Unimplemented) GetStageDashboard(w http.ResponseWriter, r *http.Request, params GetStageDashboardParams) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
 // ApplyStaging Stage the module into the play area (host)
 // (POST /staging/apply)
-func (_ Unimplemented) ApplyStaging(w http.ResponseWriter, r *http.Request) {
+func (_ Unimplemented) ApplyStaging(w http.ResponseWriter, r *http.Request, params ApplyStagingParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -701,6 +1316,12 @@ func (_ Unimplemented) GetStagingJob(w http.ResponseWriter, r *http.Request, job
 // PreviewStaging Dry-run preview of what a module will touch
 // (POST /staging/preview)
 func (_ Unimplemented) PreviewStaging(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// GetVersion Operator version and API compatibility
+// (GET /version)
+func (_ Unimplemented) GetVersion(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -815,6 +1436,20 @@ func (siw *ServerInterfaceWrapper) OidcLogin(w http.ResponseWriter, r *http.Requ
 	handler.ServeHTTP(w, r)
 }
 
+// RefreshToken operation middleware
+func (siw *ServerInterfaceWrapper) RefreshToken(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RefreshToken(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // RevokeToken operation middleware
 func (siw *ServerInterfaceWrapper) RevokeToken(w http.ResponseWriter, r *http.Request) {
 
@@ -867,6 +1502,283 @@ func (siw *ServerInterfaceWrapper) ListBadges(w http.ResponseWriter, r *http.Req
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListBadges(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListCampaigns operation middleware
+func (siw *ServerInterfaceWrapper) ListCampaigns(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListCampaigns(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetCampaign operation middleware
+func (siw *ServerInterfaceWrapper) GetCampaign(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "slug" -------------
+	var slug CampaignSlug
+
+	err = runtime.BindStyledParameterWithOptions("simple", "slug", chi.URLParam(r, "slug"), &slug, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "slug", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetCampaignParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage AcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = &AcceptLanguage
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetCampaign(w, r, slug, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetCampaignStandings operation middleware
+func (siw *ServerInterfaceWrapper) GetCampaignStandings(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "slug" -------------
+	var slug CampaignSlug
+
+	err = runtime.BindStyledParameterWithOptions("simple", "slug", chi.URLParam(r, "slug"), &slug, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "slug", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetCampaignStandings(w, r, slug)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetCampaignState operation middleware
+func (siw *ServerInterfaceWrapper) GetCampaignState(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "slug" -------------
+	var slug CampaignSlug
+
+	err = runtime.BindStyledParameterWithOptions("simple", "slug", chi.URLParam(r, "slug"), &slug, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "slug", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetCampaignStateParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage AcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = &AcceptLanguage
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetCampaignState(w, r, slug, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AdvanceCampaign operation middleware
+func (siw *ServerInterfaceWrapper) AdvanceCampaign(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "slug" -------------
+	var slug CampaignSlug
+
+	err = runtime.BindStyledParameterWithOptions("simple", "slug", chi.URLParam(r, "slug"), &slug, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "slug", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AdvanceCampaign(w, r, slug)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ExportCampaignState operation middleware
+func (siw *ServerInterfaceWrapper) ExportCampaignState(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "slug" -------------
+	var slug CampaignSlug
+
+	err = runtime.BindStyledParameterWithOptions("simple", "slug", chi.URLParam(r, "slug"), &slug, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "slug", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ExportCampaignState(w, r, slug)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListChaosPacks operation middleware
+func (siw *ServerInterfaceWrapper) ListChaosPacks(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListChaosPacksParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "layer" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "layer", r.URL.Query(), &params.Layer, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "layer"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "layer", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListChaosPacks(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetChaosPack operation middleware
+func (siw *ServerInterfaceWrapper) GetChaosPack(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "slug" -------------
+	var slug ChaosPackSlug
+
+	err = runtime.BindStyledParameterWithOptions("simple", "slug", chi.URLParam(r, "slug"), &slug, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "slug", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetChaosPack(w, r, slug)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -968,6 +1880,65 @@ func (siw *ServerInterfaceWrapper) GetClusterVitals(w http.ResponseWriter, r *ht
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetClusterVitals(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetVitalsHistory operation middleware
+func (siw *ServerInterfaceWrapper) GetVitalsHistory(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetVitalsHistoryParams
+
+	// ------------- Optional query parameter "window" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "window", r.URL.Query(), &params.Window, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "window"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "window", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "resolution" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "resolution", r.URL.Query(), &params.Resolution, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "resolution"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "resolution", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "fields", r.URL.Query(), &params.Fields, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetVitalsHistory(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1153,6 +2124,20 @@ func (siw *ServerInterfaceWrapper) SyncContentSource(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// ValidateContent operation middleware
+func (siw *ServerInterfaceWrapper) ValidateContent(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ValidateContent(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // StreamEvents operation middleware
 func (siw *ServerInterfaceWrapper) StreamEvents(w http.ResponseWriter, r *http.Request) {
 
@@ -1220,11 +2205,457 @@ func (siw *ServerInterfaceWrapper) StreamEvents(w http.ResponseWriter, r *http.R
 	handler.ServeHTTP(w, r)
 }
 
+// ListFlocks operation middleware
+func (siw *ServerInterfaceWrapper) ListFlocks(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListFlocks(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateFlock operation middleware
+func (siw *ServerInterfaceWrapper) CreateFlock(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateFlockParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateFlock(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DissolveFlock operation middleware
+func (siw *ServerInterfaceWrapper) DissolveFlock(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flockId" -------------
+	var flockId FlockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flockId", chi.URLParam(r, "flockId"), &flockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flockId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DissolveFlock(w, r, flockId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetFlock operation middleware
+func (siw *ServerInterfaceWrapper) GetFlock(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flockId" -------------
+	var flockId FlockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flockId", chi.URLParam(r, "flockId"), &flockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flockId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetFlock(w, r, flockId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateFlock operation middleware
+func (siw *ServerInterfaceWrapper) UpdateFlock(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flockId" -------------
+	var flockId FlockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flockId", chi.URLParam(r, "flockId"), &flockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flockId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateFlock(w, r, flockId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetFlockGeese operation middleware
+func (siw *ServerInterfaceWrapper) GetFlockGeese(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flockId" -------------
+	var flockId FlockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flockId", chi.URLParam(r, "flockId"), &flockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flockId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetFlockGeese(w, r, flockId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CallHonk operation middleware
+func (siw *ServerInterfaceWrapper) CallHonk(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flockId" -------------
+	var flockId FlockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flockId", chi.URLParam(r, "flockId"), &flockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flockId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CallHonkParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CallHonk(w, r, flockId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AddFlockMember operation middleware
+func (siw *ServerInterfaceWrapper) AddFlockMember(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flockId" -------------
+	var flockId FlockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flockId", chi.URLParam(r, "flockId"), &flockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flockId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AddFlockMember(w, r, flockId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RemoveFlockMember operation middleware
+func (siw *ServerInterfaceWrapper) RemoveFlockMember(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flockId" -------------
+	var flockId FlockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flockId", chi.URLParam(r, "flockId"), &flockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flockId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "playerId" -------------
+	var playerId PlayerId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "playerId", chi.URLParam(r, "playerId"), &playerId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "playerId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RemoveFlockMember(w, r, flockId, playerId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PenalizeFlock operation middleware
+func (siw *ServerInterfaceWrapper) PenalizeFlock(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "flockId" -------------
+	var flockId FlockId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "flockId", chi.URLParam(r, "flockId"), &flockId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flockId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PenalizeFlock(w, r, flockId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetHealth operation middleware
 func (siw *ServerInterfaceWrapper) GetHealth(w http.ResponseWriter, r *http.Request) {
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetHealth(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListHonks operation middleware
+func (siw *ServerInterfaceWrapper) ListHonks(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListHonksParams
+
+	// ------------- Optional query parameter "status" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "status", r.URL.Query(), &params.Status, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "status"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "status", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListHonks(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// AnswerHonk operation middleware
+func (siw *ServerInterfaceWrapper) AnswerHonk(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "honkId" -------------
+	var honkId HonkId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "honkId", chi.URLParam(r, "honkId"), &honkId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "honkId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params AnswerHonkParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AnswerHonk(w, r, honkId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetHostDashboard operation middleware
+func (siw *ServerInterfaceWrapper) GetHostDashboard(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetHostDashboardParams
+
+	// ------------- Optional query parameter "view" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "view", r.URL.Query(), &params.View, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "view"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "view", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "fields", r.URL.Query(), &params.Fields, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "If-None-Match" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("If-None-Match")]; found {
+		var IfNoneMatch IfNoneMatch
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "If-None-Match", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "If-None-Match", valueList[0], &IfNoneMatch, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "If-None-Match", Err: err})
+			return
+		}
+
+		params.IfNoneMatch = &IfNoneMatch
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetHostDashboard(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1306,6 +2737,89 @@ func (siw *ServerInterfaceWrapper) GetLeaderboard(w http.ResponseWriter, r *http
 	handler.ServeHTTP(w, r)
 }
 
+// ValidateLocalContent operation middleware
+func (siw *ServerInterfaceWrapper) ValidateLocalContent(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ValidateLocalContent(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UndeployOperator operation middleware
+func (siw *ServerInterfaceWrapper) UndeployOperator(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UndeployOperator(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetLocalOperator operation middleware
+func (siw *ServerInterfaceWrapper) GetLocalOperator(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetLocalOperator(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeployOperator operation middleware
+func (siw *ServerInterfaceWrapper) DeployOperator(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeployOperatorParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeployOperator(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteLocalProfile operation middleware
 func (siw *ServerInterfaceWrapper) DeleteLocalProfile(w http.ResponseWriter, r *http.Request) {
 
@@ -1339,6 +2853,127 @@ func (siw *ServerInterfaceWrapper) UpdateLocalProfile(w http.ResponseWriter, r *
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateLocalProfile(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ExportLocalProfile operation middleware
+func (siw *ServerInterfaceWrapper) ExportLocalProfile(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ExportLocalProfile(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ProvisionCluster operation middleware
+func (siw *ServerInterfaceWrapper) ProvisionCluster(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ProvisionClusterParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ProvisionCluster(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetProvisionJob operation middleware
+func (siw *ServerInterfaceWrapper) GetProvisionJob(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "jobId" -------------
+	var jobId JobId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "jobId", chi.URLParam(r, "jobId"), &jobId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "jobId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetProvisionJob(w, r, jobId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DestroyProvisionedCluster operation middleware
+func (siw *ServerInterfaceWrapper) DestroyProvisionedCluster(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "jobId" -------------
+	var jobId JobId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "jobId", chi.URLParam(r, "jobId"), &jobId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "jobId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DestroyProvisionedCluster(w, r, jobId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PreviewProvisioning operation middleware
+func (siw *ServerInterfaceWrapper) PreviewProvisioning(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PreviewProvisioning(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1404,6 +3039,127 @@ func (siw *ServerInterfaceWrapper) GetLocalState(w http.ResponseWriter, r *http.
 	handler.ServeHTTP(w, r)
 }
 
+// ListMentorships operation middleware
+func (siw *ServerInterfaceWrapper) ListMentorships(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMentorships(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// FormMentorship operation middleware
+func (siw *ServerInterfaceWrapper) FormMentorship(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params FormMentorshipParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.FormMentorship(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EndMentorship operation middleware
+func (siw *ServerInterfaceWrapper) EndMentorship(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "mentorshipId" -------------
+	var mentorshipId MentorshipId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "mentorshipId", chi.URLParam(r, "mentorshipId"), &mentorshipId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "mentorshipId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EndMentorship(w, r, mentorshipId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// HandoffTask operation middleware
+func (siw *ServerInterfaceWrapper) HandoffTask(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "mentorshipId" -------------
+	var mentorshipId MentorshipId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "mentorshipId", chi.URLParam(r, "mentorshipId"), &mentorshipId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "mentorshipId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.HandoffTask(w, r, mentorshipId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetMetricsCatalog operation middleware
+func (siw *ServerInterfaceWrapper) GetMetricsCatalog(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetMetricsCatalog(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetMetricsConsent operation middleware
 func (siw *ServerInterfaceWrapper) GetMetricsConsent(w http.ResponseWriter, r *http.Request) {
 
@@ -1423,6 +3179,34 @@ func (siw *ServerInterfaceWrapper) SetMetricsConsent(w http.ResponseWriter, r *h
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.SetMetricsConsent(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetMetricsDestination operation middleware
+func (siw *ServerInterfaceWrapper) GetMetricsDestination(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetMetricsDestination(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetMetricsDestination operation middleware
+func (siw *ServerInterfaceWrapper) SetMetricsDestination(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetMetricsDestination(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1699,6 +3483,70 @@ func (siw *ServerInterfaceWrapper) UpdateMe(w http.ResponseWriter, r *http.Reque
 	handler.ServeHTTP(w, r)
 }
 
+// ListMyAbilities operation middleware
+func (siw *ServerInterfaceWrapper) ListMyAbilities(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMyAbilities(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ActivateAbility operation middleware
+func (siw *ServerInterfaceWrapper) ActivateAbility(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "abilityId" -------------
+	var abilityId AbilityId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "abilityId", chi.URLParam(r, "abilityId"), &abilityId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "abilityId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ActivateAbilityParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ActivateAbility(w, r, abilityId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetMyBriefing operation middleware
 func (siw *ServerInterfaceWrapper) GetMyBriefing(w http.ResponseWriter, r *http.Request) {
 
@@ -1754,11 +3602,51 @@ func (siw *ServerInterfaceWrapper) ExportMyProgression(w http.ResponseWriter, r 
 	handler.ServeHTTP(w, r)
 }
 
+// ExportMyData operation middleware
+func (siw *ServerInterfaceWrapper) ExportMyData(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ExportMyData(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // RequestRoleSwap operation middleware
 func (siw *ServerInterfaceWrapper) RequestRoleSwap(w http.ResponseWriter, r *http.Request) {
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.RequestRoleSwap(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ClaimSecretProgress operation middleware
+func (siw *ServerInterfaceWrapper) ClaimSecretProgress(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "objectiveId" -------------
+	var objectiveId ObjectiveId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "objectiveId", chi.URLParam(r, "objectiveId"), &objectiveId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "objectiveId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ClaimSecretProgress(w, r, objectiveId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1834,6 +3722,46 @@ func (siw *ServerInterfaceWrapper) SetPlayerRole(w http.ResponseWriter, r *http.
 	handler.ServeHTTP(w, r)
 }
 
+// KickPlayer operation middleware
+func (siw *ServerInterfaceWrapper) KickPlayer(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "playerId" -------------
+	var playerId PlayerId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "playerId", chi.URLParam(r, "playerId"), &playerId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "playerId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.KickPlayer(w, r, playerId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetReadiness operation middleware
+func (siw *ServerInterfaceWrapper) GetReadiness(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetReadiness(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListRoles operation middleware
 func (siw *ServerInterfaceWrapper) ListRoles(w http.ResponseWriter, r *http.Request) {
 
@@ -1896,6 +3824,19 @@ func (siw *ServerInterfaceWrapper) ListRuns(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
+	// ------------- Optional query parameter "flockId" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "flockId", r.URL.Query(), &params.FlockId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "flockId"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "flockId", Err: err})
+		}
+		return
+	}
+
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListRuns(w, r, params)
 	}))
@@ -1910,8 +3851,109 @@ func (siw *ServerInterfaceWrapper) ListRuns(w http.ResponseWriter, r *http.Reque
 // StartRun operation middleware
 func (siw *ServerInterfaceWrapper) StartRun(w http.ResponseWriter, r *http.Request) {
 
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params StartRunParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.StartRun(w, r)
+		siw.Handler.StartRun(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CompareRuns operation middleware
+func (siw *ServerInterfaceWrapper) CompareRuns(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CompareRunsParams
+
+	// ------------- Required query parameter "ids" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, true, "ids", r.URL.Query(), &params.Ids, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ids"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ids", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CompareRuns(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ResumeRunFromSnapshot operation middleware
+func (siw *ServerInterfaceWrapper) ResumeRunFromSnapshot(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ResumeRunFromSnapshotParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ResumeRunFromSnapshot(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1997,6 +4039,87 @@ func (siw *ServerInterfaceWrapper) AdvanceRun(w http.ResponseWriter, r *http.Req
 	handler.ServeHTTP(w, r)
 }
 
+// ListChaosAlerts operation middleware
+func (siw *ServerInterfaceWrapper) ListChaosAlerts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListChaosAlertsParams
+
+	// ------------- Optional query parameter "status" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "status", r.URL.Query(), &params.Status, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "status"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "status", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "severity" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "severity", r.URL.Query(), &params.Severity, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "severity"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "severity", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListChaosAlerts(w, r, runId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // AssistFlock operation middleware
 func (siw *ServerInterfaceWrapper) AssistFlock(w http.ResponseWriter, r *http.Request) {
 
@@ -2023,6 +4146,56 @@ func (siw *ServerInterfaceWrapper) AssistFlock(w http.ResponseWriter, r *http.Re
 	handler.ServeHTTP(w, r)
 }
 
+// InjectBeat operation middleware
+func (siw *ServerInterfaceWrapper) InjectBeat(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params InjectBeatParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage AcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = &AcceptLanguage
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.InjectBeat(w, r, runId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // TuneChaos operation middleware
 func (siw *ServerInterfaceWrapper) TuneChaos(w http.ResponseWriter, r *http.Request) {
 
@@ -2040,6 +4213,82 @@ func (siw *ServerInterfaceWrapper) TuneChaos(w http.ResponseWriter, r *http.Requ
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.TuneChaos(w, r, runId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// FireManualIncident operation middleware
+func (siw *ServerInterfaceWrapper) FireManualIncident(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params FireManualIncidentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.FireManualIncident(w, r, runId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SaveCliffhanger operation middleware
+func (siw *ServerInterfaceWrapper) SaveCliffhanger(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SaveCliffhanger(w, r, runId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -2208,8 +4457,84 @@ func (siw *ServerInterfaceWrapper) CreateDeclaration(w http.ResponseWriter, r *h
 		return
 	}
 
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateDeclarationParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.CreateDeclaration(w, r, runId)
+		siw.Handler.CreateDeclaration(w, r, runId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListFeedback operation middleware
+func (siw *ServerInterfaceWrapper) ListFeedback(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListFeedback(w, r, runId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GiveFeedback operation middleware
+func (siw *ServerInterfaceWrapper) GiveFeedback(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GiveFeedback(w, r, runId)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -2376,6 +4701,67 @@ func (siw *ServerInterfaceWrapper) PostMessage(w http.ResponseWriter, r *http.Re
 	handler.ServeHTTP(w, r)
 }
 
+// DeleteMessage operation middleware
+func (siw *ServerInterfaceWrapper) DeleteMessage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "messageId" -------------
+	var messageId MessageId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "messageId", chi.URLParam(r, "messageId"), &messageId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "messageId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteMessage(w, r, runId, messageId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// MutePlayer operation middleware
+func (siw *ServerInterfaceWrapper) MutePlayer(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.MutePlayer(w, r, runId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListObjectives operation middleware
 func (siw *ServerInterfaceWrapper) ListObjectives(w http.ResponseWriter, r *http.Request) {
 
@@ -2393,6 +4779,19 @@ func (siw *ServerInterfaceWrapper) ListObjectives(w http.ResponseWriter, r *http
 
 	// Parameter object where we will unmarshal all parameters from the context
 	var params ListObjectivesParams
+
+	// ------------- Optional query parameter "scope" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "scope", r.URL.Query(), &params.Scope, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "scope"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "scope", Err: err})
+		}
+		return
+	}
 
 	headers := r.Header
 
@@ -2502,6 +4901,119 @@ func (siw *ServerInterfaceWrapper) PauseRun(w http.ResponseWriter, r *http.Reque
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.PauseRun(w, r, runId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetQuiz operation middleware
+func (siw *ServerInterfaceWrapper) GetQuiz(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetQuizParams
+
+	// ------------- Required query parameter "phase" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "phase", r.URL.Query(), &params.Phase, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "phase"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "phase", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage AcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = &AcceptLanguage
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetQuiz(w, r, runId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SubmitQuizAnswers operation middleware
+func (siw *ServerInterfaceWrapper) SubmitQuizAnswers(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SubmitQuizAnswersParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SubmitQuizAnswers(w, r, runId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -2644,6 +5156,32 @@ func (siw *ServerInterfaceWrapper) RevealSaboteur(w http.ResponseWriter, r *http
 	handler.ServeHTTP(w, r)
 }
 
+// GetSabotageReport operation middleware
+func (siw *ServerInterfaceWrapper) GetSabotageReport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSabotageReport(w, r, runId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetScoreboard operation middleware
 func (siw *ServerInterfaceWrapper) GetScoreboard(w http.ResponseWriter, r *http.Request) {
 
@@ -2705,6 +5243,32 @@ func (siw *ServerInterfaceWrapper) AdjudicateScore(w http.ResponseWriter, r *htt
 	handler.ServeHTTP(w, r)
 }
 
+// SnapshotRun operation middleware
+func (siw *ServerInterfaceWrapper) SnapshotRun(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SnapshotRun(w, r, runId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetStoryState operation middleware
 func (siw *ServerInterfaceWrapper) GetStoryState(w http.ResponseWriter, r *http.Request) {
 
@@ -2755,6 +5319,120 @@ func (siw *ServerInterfaceWrapper) GetStoryState(w http.ResponseWriter, r *http.
 	handler.ServeHTTP(w, r)
 }
 
+// GetTrail operation middleware
+func (siw *ServerInterfaceWrapper) GetTrail(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetTrailParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetTrail(w, r, runId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UnmaskTrailEntry operation middleware
+func (siw *ServerInterfaceWrapper) UnmaskTrailEntry(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "runId" -------------
+	var runId RunId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "runId", chi.URLParam(r, "runId"), &runId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "runId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "seq" -------------
+	var seq TrailSeq
+
+	err = runtime.BindStyledParameterWithOptions("simple", "seq", chi.URLParam(r, "seq"), &seq, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "", ValueIsUnescaped: r.URL.RawPath == ""})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "seq", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UnmaskTrailEntryParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UnmaskTrailEntry(w, r, runId, seq, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetVoteTally operation middleware
 func (siw *ServerInterfaceWrapper) GetVoteTally(w http.ResponseWriter, r *http.Request) {
 
@@ -2796,8 +5474,46 @@ func (siw *ServerInterfaceWrapper) CastVote(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CastVoteParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.CastVote(w, r, runId)
+		siw.Handler.CastVote(w, r, runId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListScoringVariants operation middleware
+func (siw *ServerInterfaceWrapper) ListScoringVariants(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListScoringVariants(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -2876,11 +5592,199 @@ func (siw *ServerInterfaceWrapper) EndSession(w http.ResponseWriter, r *http.Req
 	handler.ServeHTTP(w, r)
 }
 
+// ListFlags operation middleware
+func (siw *ServerInterfaceWrapper) ListFlags(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListFlags(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// TransferHost operation middleware
+func (siw *ServerInterfaceWrapper) TransferHost(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.TransferHost(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RotateJoinCode operation middleware
+func (siw *ServerInterfaceWrapper) RotateJoinCode(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RotateJoinCode(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListSkins operation middleware
+func (siw *ServerInterfaceWrapper) ListSkins(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListSkinsParams
+
+	// ------------- Optional query parameter "moduleSlug" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "moduleSlug", r.URL.Query(), &params.ModuleSlug, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "moduleSlug"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "moduleSlug", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListSkins(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetStageDashboard operation middleware
+func (siw *ServerInterfaceWrapper) GetStageDashboard(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetStageDashboardParams
+
+	// ------------- Optional query parameter "view" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "view", r.URL.Query(), &params.View, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "view"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "view", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "fields" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "fields", r.URL.Query(), &params.Fields, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "fields"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fields", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Accept-Language" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept-Language")]; found {
+		var AcceptLanguage AcceptLanguage
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept-Language", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept-Language", valueList[0], &AcceptLanguage, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept-Language", Err: err})
+			return
+		}
+
+		params.AcceptLanguage = &AcceptLanguage
+
+	}
+
+	// ------------- Optional header parameter "If-None-Match" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("If-None-Match")]; found {
+		var IfNoneMatch IfNoneMatch
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "If-None-Match", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "If-None-Match", valueList[0], &IfNoneMatch, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "If-None-Match", Err: err})
+			return
+		}
+
+		params.IfNoneMatch = &IfNoneMatch
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetStageDashboard(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ApplyStaging operation middleware
 func (siw *ServerInterfaceWrapper) ApplyStaging(w http.ResponseWriter, r *http.Request) {
 
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ApplyStagingParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.ApplyStaging(w, r)
+		siw.Handler.ApplyStaging(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -2921,6 +5825,20 @@ func (siw *ServerInterfaceWrapper) PreviewStaging(w http.ResponseWriter, r *http
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.PreviewStaging(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetVersion operation middleware
+func (siw *ServerInterfaceWrapper) GetVersion(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetVersion(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -3271,6 +6189,213 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Get(options.BaseURL+"/local/sessions", wrapper.ListLocalSessions)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/local/provision/preview", wrapper.PreviewProvisioning)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/local/provision", wrapper.ProvisionCluster)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/local/provision/jobs/{jobId}", wrapper.GetProvisionJob)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/local/provision/jobs/{jobId}/destroy", wrapper.DestroyProvisionedCluster)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/local/operator", wrapper.UndeployOperator)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/local/operator", wrapper.GetLocalOperator)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/local/operator/deploy", wrapper.DeployOperator)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/local/content/validate", wrapper.ValidateLocalContent)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/local/profile/export", wrapper.ExportLocalProfile)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/flocks", wrapper.ListFlocks)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/flocks", wrapper.CreateFlock)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/flocks/{flockId}", wrapper.DissolveFlock)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/flocks/{flockId}", wrapper.GetFlock)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/flocks/{flockId}", wrapper.UpdateFlock)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/flocks/{flockId}/members", wrapper.AddFlockMember)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/flocks/{flockId}/members/{playerId}", wrapper.RemoveFlockMember)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/flocks/{flockId}/honks", wrapper.CallHonk)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/flocks/{flockId}/geese", wrapper.GetFlockGeese)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/flocks/{flockId}/penalties", wrapper.PenalizeFlock)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/honks", wrapper.ListHonks)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/honks/{honkId}/answer", wrapper.AnswerHonk)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/session/flags", wrapper.ListFlags)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/session/host", wrapper.TransferHost)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/session/join-code/rotate", wrapper.RotateJoinCode)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/campaigns", wrapper.ListCampaigns)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/campaigns/{slug}", wrapper.GetCampaign)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/campaigns/{slug}/state", wrapper.GetCampaignState)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/campaigns/{slug}/state/advance", wrapper.AdvanceCampaign)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/campaigns/{slug}/state/export", wrapper.ExportCampaignState)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/campaigns/{slug}/standings", wrapper.GetCampaignStandings)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/runs/compare", wrapper.CompareRuns)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/runs/resume", wrapper.ResumeRunFromSnapshot)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/runs/{runId}/trail", wrapper.GetTrail)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/runs/{runId}/trail/{seq}/unmask", wrapper.UnmaskTrailEntry)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/runs/{runId}/snapshot", wrapper.SnapshotRun)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/runs/{runId}/chaos/incidents", wrapper.FireManualIncident)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/runs/{runId}/beats", wrapper.InjectBeat)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/runs/{runId}/cliffhanger", wrapper.SaveCliffhanger)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/runs/{runId}/mute", wrapper.MutePlayer)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/runs/{runId}/messages/{messageId}", wrapper.DeleteMessage)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/players/me/abilities", wrapper.ListMyAbilities)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/players/me/abilities/{abilityId}/activate", wrapper.ActivateAbility)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/players/me/export", wrapper.ExportMyData)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/players/me/secret-objectives/{objectiveId}/progress", wrapper.ClaimSecretProgress)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/players/{playerId}/seat", wrapper.KickPlayer)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/mentorships", wrapper.ListMentorships)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/mentorships", wrapper.FormMentorship)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/mentorships/{mentorshipId}/handoff", wrapper.HandoffTask)
+	})
+	r.Group(func(r chi.Router) {
+		r.Delete(options.BaseURL+"/mentorships/{mentorshipId}", wrapper.EndMentorship)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/runs/{runId}/quiz", wrapper.GetQuiz)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/runs/{runId}/quiz/answers", wrapper.SubmitQuizAnswers)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/runs/{runId}/feedback", wrapper.ListFeedback)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/runs/{runId}/feedback", wrapper.GiveFeedback)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/runs/{runId}/sabotage-report", wrapper.GetSabotageReport)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/stage/dashboard", wrapper.GetStageDashboard)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/host/dashboard", wrapper.GetHostDashboard)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/cluster/vitals/history", wrapper.GetVitalsHistory)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/runs/{runId}/alerts", wrapper.ListChaosAlerts)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/chaos/packs", wrapper.ListChaosPacks)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/chaos/packs/{slug}", wrapper.GetChaosPack)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/scoring/variants", wrapper.ListScoringVariants)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/skins", wrapper.ListSkins)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/content/validate", wrapper.ValidateContent)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/metrics/catalog", wrapper.GetMetricsCatalog)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/metrics/destination", wrapper.GetMetricsDestination)
+	})
+	r.Group(func(r chi.Router) {
+		r.Put(options.BaseURL+"/metrics/destination", wrapper.SetMetricsDestination)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/auth/refresh", wrapper.RefreshToken)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/version", wrapper.GetVersion)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/readyz", wrapper.GetReadiness)
 	})
 
 	return r

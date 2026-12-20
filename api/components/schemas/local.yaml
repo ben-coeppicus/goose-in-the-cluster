@@ -32,7 +32,8 @@ LocalProfile:
   type: object
   description: |
     The local-bound goose profile (FR-83/84): career, badges, and personal
-    bests persisted across sessions. The cluster never persists (FR-35).
+    bests persisted across sessions — plus campaign continuity and run
+    snapshots for multi-day epics. The cluster never persists (FR-35).
   required:
     - career
     - badges
@@ -52,6 +53,16 @@ LocalProfile:
       type: array
       items:
         $ref: players.yaml#/PersonalBest
+    campaignStates:
+      type: array
+      description: Imported campaign continuity between epic sessions (FR-38).
+      items:
+        $ref: campaigns.yaml#/CampaignStateExport
+    runSnapshots:
+      type: array
+      description: Saved capstone/epic run states awaiting the next day.
+      items:
+        $ref: run.yaml#/RunSnapshot
     createdAt:
       type: string
       format: date-time
@@ -73,6 +84,209 @@ LocalProfilePatch:
       description: |
         Session results fetched from the operator (GET /players/me/career)
         merged into the local profile so they survive teardown (FR-84).
+    mergeCampaignState:
+      $ref: campaigns.yaml#/CampaignStateExport
+    mergeRunSnapshot:
+      $ref: run.yaml#/RunSnapshot
+
+LocalProfileExport:
+  type: object
+  description: Full local data export (FR-90); keychain tokens excluded.
+  required:
+    - profile
+    - sessions
+    - exportedAt
+  properties:
+    profile:
+      $ref: '#/LocalProfile'
+    sessions:
+      type: array
+      items:
+        $ref: '#/LocalSessionRef'
+    exportedAt:
+      type: string
+      format: date-time
+
+ProvisionPreviewRequest:
+  type: object
+  description: Pulumi preview of the disposable cluster (FR-112).
+  required:
+    - provider
+  properties:
+    provider:
+      type: string
+      enum:
+        - hetzner
+      description: Initial provider (FR-8); more later.
+    region:
+      type: string
+    size:
+      type: string
+      description: VM size class.
+    nodeCount:
+      type: integer
+      minimum: 1
+      default: 3
+    hardening:
+      $ref: common.yaml#/HardeningLevel
+
+ProvisionPreview:
+  type: object
+  required:
+    - provider
+    - changes
+    - estimatedMonthlyCost
+  properties:
+    provider:
+      type: string
+    changes:
+      type: array
+      description: Pulumi plan summary (VMs, network, kubeadm shape).
+      items:
+        type: object
+        required:
+          - action
+          - resource
+        properties:
+          action:
+            type: string
+            enum:
+              - create
+              - modify
+              - delete
+          resource:
+            type: string
+          detail:
+            type: string
+    estimatedMonthlyCost:
+      type: string
+      description: Display estimate; the player pays their own provider (FR-79).
+    confirmationToken:
+      type: string
+
+ProvisionRequest:
+  type: object
+  description: |
+    Provision the disposable cluster. The provider token is read from the
+    OS keychain (FR-89) — never sent in the request body.
+  required:
+    - provider
+    - confirmationToken
+  properties:
+    provider:
+      type: string
+      enum:
+        - hetzner
+    confirmationToken:
+      type: string
+    region:
+      type: string
+    size:
+      type: string
+    nodeCount:
+      type: integer
+      minimum: 1
+      default: 3
+    hardening:
+      $ref: common.yaml#/HardeningLevel
+
+ProvisionJob:
+  type: object
+  required:
+    - id
+    - state
+    - provider
+    - progress
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    state:
+      $ref: common.yaml#/JobState
+    provider:
+      type: string
+    progress:
+      type: number
+      minimum: 0
+      maximum: 100
+    stage:
+      type: string
+      description: e.g. vms, kubeadm, hardening, ready.
+    kubeconfigPath:
+      type: string
+      description: Local path written on success; contents never leave the machine.
+    error:
+      type: string
+    startedAt:
+      type: string
+      format: date-time
+    finishedAt:
+      type: string
+      format: date-time
+
+OperatorDeployRequest:
+  type: object
+  description: Deploy the goose-operator into the chosen cluster (FR-3).
+  required:
+    - context
+    - metricsConsent
+  properties:
+    context:
+      type: string
+      description: kubeconfig context of the target cluster.
+    sessionSettings:
+      $ref: session.yaml#/SessionSettings
+    metricsConsent:
+      type: string
+      enum:
+        - 'yes'
+        - 'no'
+      description: The forced choice, answered before deploy completes (FR-52).
+    byoConfirmation:
+      type: boolean
+      description: |
+        Required for bring-your-own: explicit confirmation the cluster is
+        disposable and may be destroyed (FR-9, NFR-3).
+
+OperatorDeployJob:
+  type: object
+  required:
+    - id
+    - state
+    - progress
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    state:
+      $ref: common.yaml#/JobState
+    progress:
+      type: number
+      minimum: 0
+      maximum: 100
+    operatorUrl:
+      type: string
+      description: Tunnel/port-forward URL once deployed (FR-86).
+    joinCode:
+      type: string
+    error:
+      type: string
+
+OperatorStatus:
+  type: object
+  required:
+    - deployed
+  properties:
+    deployed:
+      type: boolean
+    context:
+      type: string
+    operatorUrl:
+      type: string
+    operatorVersion:
+      type: string
+    healthy:
+      type: boolean
+    sessionPhase:
+      $ref: common.yaml#/SessionPhase
 
 LocalSessionRef:
   type: object

@@ -91,3 +91,125 @@ LastEventId:
     buffered events after this id, then continues live.
   schema:
     type: string
+
+FlockId:
+  name: flockId
+  in: path
+  required: true
+  description: ULID of the flock.
+  schema:
+    $ref: ../schemas/common.yaml#/ULID
+
+HonkId:
+  name: honkId
+  in: path
+  required: true
+  description: ULID of the honk.
+  schema:
+    $ref: ../schemas/common.yaml#/ULID
+
+MentorshipId:
+  name: mentorshipId
+  in: path
+  required: true
+  description: ULID of the mentorship.
+  schema:
+    $ref: ../schemas/common.yaml#/ULID
+
+AbilityId:
+  name: abilityId
+  in: path
+  required: true
+  description: Role-granted ability id.
+  schema:
+    type: string
+
+MessageId:
+  name: messageId
+  in: path
+  required: true
+  description: ULID of the table-talk message.
+  schema:
+    $ref: ../schemas/common.yaml#/ULID
+
+TrailSeq:
+  name: seq
+  in: path
+  required: true
+  description: Sequence number of the trail entry.
+  schema:
+    type: integer
+    minimum: 0
+
+CampaignSlug:
+  name: slug
+  in: path
+  required: true
+  description: Stable campaign slug.
+  schema:
+    $ref: ../schemas/common.yaml#/Slug
+
+ChaosPackSlug:
+  name: slug
+  in: path
+  required: true
+  description: Stable chaos pack slug.
+  schema:
+    $ref: ../schemas/common.yaml#/Slug
+
+Fields:
+  name: fields
+  in: query
+  description: |
+    Sparse projection (NFR-1 low-bandwidth mode): comma-separated top-level
+    field names to include; omitted = everything.
+  style: form
+  explode: false
+  schema:
+    type: array
+    items:
+      type: string
+
+CompactView:
+  name: view
+  in: query
+  description: '`compact` trims payloads for low-bandwidth mode (NFR-1).'
+  schema:
+    type: string
+    enum:
+      - full
+      - compact
+    default: full
+
+Window:
+  name: window
+  in: query
+  description: History window, e.g. 15m, 1h, or `run` for the whole run.
+  schema:
+    type: string
+    default: 15m
+
+Resolution:
+  name: resolution
+  in: query
+  description: Desired sample resolution in seconds; the operator coarsens as needed.
+  schema:
+    type: integer
+    minimum: 1
+    default: 15
+
+IdempotencyKey:
+  name: Idempotency-Key
+  in: header
+  description: |
+    Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+    return the original result. Recommended on all mutating POSTs.
+  schema:
+    type: string
+
+IfNoneMatch:
+  name: If-None-Match
+  in: header
+  description: ETag from a previous read; matching returns 304.
+  schema:
+    type: string

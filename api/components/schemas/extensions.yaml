@@ -1,0 +1,214 @@
+# Extension content (FR-45/99): chaos incident packs, scoring variants,
+# skins — the remaining community authoring types — plus validation.
+
+ChaosPack:
+  type: object
+  description: A pack of goose mischief any module can draw from.
+  required:
+    - slug
+    - title
+    - layers
+    - incidents
+    - sourceId
+  properties:
+    slug:
+      $ref: common.yaml#/Slug
+    title:
+      type: string
+    description:
+      type: string
+    layers:
+      type: array
+      items:
+        $ref: common.yaml#/ChaosLayer
+    incidents:
+      type: array
+      items:
+        $ref: '#/ChaosIncidentDef'
+    sourceId:
+      $ref: common.yaml#/ULID
+
+ChaosIncidentDef:
+  type: object
+  required:
+    - id
+    - title
+    - layer
+    - cost
+  properties:
+    id:
+      $ref: common.yaml#/Slug
+    title:
+      type: string
+    summary:
+      type: string
+    layer:
+      $ref: common.yaml#/ChaosLayer
+    cost:
+      type: integer
+      minimum: 1
+      description: Chaos budget points the incident costs.
+    minTier:
+      type: integer
+      minimum: 1
+      maximum: 5
+    severity:
+      type: string
+      enum:
+        - low
+        - medium
+        - high
+
+ChaosPackList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/ChaosPack'
+
+ScoringVariant:
+  type: object
+  description: Alternative scoring rules and competitive frames (FR-45).
+  required:
+    - slug
+    - title
+    - weights
+    - sourceId
+  properties:
+    slug:
+      $ref: common.yaml#/Slug
+    title:
+      type: string
+    description:
+      type: string
+    weights:
+      $ref: content.yaml#/ScoringWeights
+    frames:
+      type: array
+      items:
+        $ref: common.yaml#/Frame
+    sourceId:
+      $ref: common.yaml#/ULID
+
+ScoringVariantList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/ScoringVariant'
+
+Skin:
+  type: object
+  description: A setting/narrative skin for existing modules (FR-45).
+  required:
+    - slug
+    - title
+    - moduleSlugs
+    - sourceId
+  properties:
+    slug:
+      $ref: common.yaml#/Slug
+    title:
+      type: string
+    description:
+      type: string
+    moduleSlugs:
+      type: array
+      description: Modules this skin can restyle.
+      items:
+        $ref: common.yaml#/Slug
+    companySlug:
+      $ref: common.yaml#/Slug
+      description: Alternate setting/company, when the skin swaps it.
+    sourceId:
+      $ref: common.yaml#/ULID
+
+SkinList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Skin'
+
+ValidationRequest:
+  type: object
+  description: Validate a content repository before publishing (FR-99).
+  required:
+    - repoUrl
+  properties:
+    repoUrl:
+      type: string
+      format: uri
+    ref:
+      type: string
+
+LocalValidationRequest:
+  type: object
+  description: Validate local content authoring (CLI 'goose content validate').
+  required:
+    - path
+  properties:
+    path:
+      type: string
+      description: Local directory containing module/pack/role/skin content.
+
+ValidationReport:
+  type: object
+  required:
+    - valid
+    - errors
+    - warnings
+    - found
+  properties:
+    valid:
+      type: boolean
+    errors:
+      type: array
+      items:
+        $ref: '#/ValidationIssue'
+    warnings:
+      type: array
+      items:
+        $ref: '#/ValidationIssue'
+    found:
+      type: object
+      description: Content counts discovered.
+      properties:
+        modules:
+          type: integer
+          minimum: 0
+        chaosPacks:
+          type: integer
+          minimum: 0
+        roles:
+          type: integer
+          minimum: 0
+        skins:
+          type: integer
+          minimum: 0
+        scoringVariants:
+          type: integer
+          minimum: 0
+
+ValidationIssue:
+  type: object
+  required:
+    - path
+    - message
+  properties:
+    path:
+      type: string
+      description: File or schema path of the issue.
+    message:
+      type: string
+    rule:
+      type: string

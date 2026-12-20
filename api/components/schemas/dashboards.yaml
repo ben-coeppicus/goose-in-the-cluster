@@ -1,0 +1,244 @@
+# Dashboards & live presentation (FR-109, NFR-1): aggregates for the stage
+# and the host, vitals history for charts, chaos alerts, 3D flock state.
+
+StageDashboard:
+  type: object
+  description: |
+    One read-only aggregate for goose-stage: everything the big TV shows,
+    in a single request. SSE keeps it live afterwards. ?view=compact and
+    ?fields= trim it for low-bandwidth mode (NFR-1).
+  required:
+    - session
+    - narration
+    - objectives
+    - vitals
+    - geese
+    - scoreboard
+    - alerts
+    - generatedAt
+  properties:
+    session:
+      $ref: session.yaml#/Session
+    run:
+      $ref: run.yaml#/RunSummary
+    narration:
+      type: array
+      description: Recent public narrator lines.
+      items:
+        $ref: story.yaml#/NarratorLine
+    currentBeat:
+      $ref: story.yaml#/Beat
+    objectives:
+      type: array
+      description: Public objective tracker (secrets excluded).
+      items:
+        $ref: objectives.yaml#/Objective
+    vitals:
+      $ref: cluster.yaml#/Vitals
+    geese:
+      type: array
+      description: The live 3D flock — avatar states for Threlte.
+      items:
+        $ref: '#/GooseAvatar'
+    scoreboard:
+      $ref: objectives.yaml#/Scoreboard
+    leaderboard:
+      $ref: objectives.yaml#/Leaderboard
+    alerts:
+      type: array
+      items:
+        $ref: '#/ChaosAlert'
+    generatedAt:
+      type: string
+      format: date-time
+
+HostDashboard:
+  type: object
+  description: |
+    The host's full overview (CLI 'goose session status'): every flock and
+    run, chaos budgets, struggling players, pending decisions.
+  required:
+    - session
+    - flocks
+    - runs
+    - pending
+    - generatedAt
+  properties:
+    session:
+      $ref: session.yaml#/Session
+    flocks:
+      type: array
+      items:
+        $ref: flocks.yaml#/Flock
+    runs:
+      type: array
+      items:
+        $ref: run.yaml#/Run
+    chaos:
+      type: array
+      description: Per-run chaos state at a glance.
+      items:
+        type: object
+        required:
+          - runId
+          - chaos
+        properties:
+          runId:
+            $ref: common.yaml#/ULID
+          chaos:
+            $ref: run.yaml#/ChaosState
+    strugglingPlayerIds:
+      type: array
+      description: Adaptive director's read on who is drowning.
+      items:
+        $ref: common.yaml#/ULID
+    pending:
+      type: object
+      required:
+        - roleRequests
+        - openHonks
+        - flags
+        - metricsConsent
+      properties:
+        roleRequests:
+          type: integer
+          minimum: 0
+        openHonks:
+          type: integer
+          minimum: 0
+        flags:
+          type: integer
+          minimum: 0
+        metricsConsent:
+          $ref: common.yaml#/MetricsChoice
+    generatedAt:
+      type: string
+      format: date-time
+
+VitalsHistory:
+  type: object
+  description: Downsampled time series from the operator's ring buffer.
+  required:
+    - window
+    - resolutionSeconds
+    - series
+  properties:
+    window:
+      type: string
+      description: e.g. 15m, 1h, run.
+    resolutionSeconds:
+      type: integer
+      minimum: 1
+    series:
+      type: array
+      items:
+        $ref: '#/VitalsSeries'
+
+VitalsSeries:
+  type: object
+  required:
+    - metric
+    - points
+  properties:
+    metric:
+      type: string
+      description: e.g. overall.health, node.cpuPercent, workload.restarts.
+    subject:
+      type: string
+      description: Node or workload ref the metric belongs to.
+    points:
+      type: array
+      items:
+        type: object
+        required:
+          - time
+          - value
+        properties:
+          time:
+            type: string
+            format: date-time
+          value:
+            type: number
+
+ChaosAlert:
+  type: object
+  description: The stage's chaos ticker / the player's alert tray.
+  required:
+    - id
+    - incidentId
+    - layer
+    - severity
+    - title
+    - status
+    - firedAt
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    incidentId:
+      $ref: common.yaml#/Slug
+    layer:
+      $ref: common.yaml#/ChaosLayer
+    severity:
+      type: string
+      enum:
+        - low
+        - medium
+        - high
+    title:
+      type: string
+    targetRef:
+      type: string
+    status:
+      $ref: common.yaml#/AlertStatus
+    firedAt:
+      type: string
+      format: date-time
+    containedAt:
+      type: string
+      format: date-time
+
+AlertList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/ChaosAlert'
+
+GooseAvatar:
+  type: object
+  description: A player's goose as the flock sees it (FR-60/110).
+  required:
+    - playerId
+    - displayName
+    - mood
+    - since
+  properties:
+    playerId:
+      $ref: common.yaml#/ULID
+    displayName:
+      type: string
+    role:
+      $ref: common.yaml#/RoleId
+    flockId:
+      $ref: common.yaml#/ULID
+    modelAsset:
+      type: string
+      description: Role-based low-poly model; static fallback client-side.
+    mood:
+      $ref: common.yaml#/AvatarMood
+    since:
+      type: string
+      format: date-time
+
+GeeseList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/GooseAvatar'

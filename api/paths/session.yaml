@@ -74,3 +74,56 @@
         $ref: ../components/responses/common.yaml#/Forbidden
       '500':
         $ref: ../components/responses/common.yaml#/InternalError
+
+/session/host:
+  post:
+    operationId: transferHost
+    summary: Hand the wheel to another player (host)
+    tags:
+      - session
+    x-principal: host
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/session.yaml#/HostTransferRequest
+    responses:
+      '200':
+        description: Host transferred; the new host receives a host token.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/auth.yaml#/TokenResponse
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/session/join-code/rotate:
+  post:
+    operationId: rotateJoinCode
+    summary: Rotate a leaked join code (host)
+    description: Existing tokens keep working; only new joins need the new code.
+    tags:
+      - session
+    x-principal: host
+    responses:
+      '200':
+        description: New code and link.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/session.yaml#/JoinCodeResult
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

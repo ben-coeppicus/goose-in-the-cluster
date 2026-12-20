@@ -265,10 +265,82 @@ NarratorTone:
 Principal:
   type: string
   description: |
-    The three bearer-token principals. Player tokens act as a seated player;
+    The bearer-token principals. Player tokens act as a seated player;
     host tokens additionally carry host controls (FR-47/49); view tokens are
-    read-only (goose-stage, spectators — FR-48/95).
+    read-only (goose-stage, spectators — FR-48/95); instructor tokens are
+    read-only plus learning-evidence feedback (FR-51).
   enum:
     - player
     - host
     - view
+    - instructor
+
+AvatarMood:
+  type: string
+  description: |
+    Goose animation states for Threlte crossfades (architecture.md):
+    idle, waddle, honk, flap, panic.
+  enum:
+    - idle
+    - waddle
+    - honk
+    - flap
+    - panic
+
+HonkStatus:
+  type: string
+  enum:
+    - open
+    - answered
+    - expired
+
+AlertStatus:
+  type: string
+  enum:
+    - active
+    - contained
+    - expired
+
+TrailAttribution:
+  type: string
+  description: |
+    Gatherings: every action attributed and visible. Race frames: actions
+    are not labeled live — players unmask them during play (modes.md).
+  enum:
+    - visible
+    - hidden
+    - unmasked
+
+RulesMode:
+  type: string
+  description: |
+    Co-op gathering ruleset by default; repeated deliberate interference
+    can shift the session toward race rules (modes.md).
+  enum:
+    - coop
+    - race
+
+QuizPhase:
+  type: string
+  enum:
+    - pre
+    - post
+    - debrief
+
+MetricCategory:
+  type: string
+  description: The three anonymous metric categories (FR-52).
+  enum:
+    - gameplay
+    - learning
+    - setup
+
+JobState:
+  type: string
+  description: Lifecycle of local provisioning/deploy jobs.
+  enum:
+    - pending
+    - running
+    - succeeded
+    - failed
+    - destroyed

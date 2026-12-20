@@ -13,6 +13,8 @@
     tags:
       - runs
     x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
     requestBody:
       required: true
       content:
@@ -49,6 +51,11 @@
         description: Filter by phase; use `phase=adventure&limit=1` to find the active run.
         schema:
           $ref: ../components/schemas/common.yaml#/RunPhase
+      - name: flockId
+        in: query
+        description: Filter to one flock's runs (gatherings run one run per flock).
+        schema:
+          $ref: ../components/schemas/common.yaml#/ULID
     responses:
       '200':
         description: A page of runs, newest first.
@@ -340,6 +347,293 @@
               $ref: ../components/schemas/run.yaml#/ReplayTrail
       '401':
         $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/trail:
+  get:
+    operationId: getTrail
+    summary: Monitoring-attributed action trail
+    description: |
+      Who did what (FR-28/32). Gatherings: attribution visible. Race
+      frames: actors hidden live — unmask entries with evidence during play.
+    tags:
+      - runs
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+    responses:
+      '200':
+        description: A page of the trail.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/Trail
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/trail/{seq}/unmask:
+  post:
+    operationId: unmaskTrailEntry
+    summary: Deduce who performed a hidden trail entry (race frames)
+    description: Correct unmasking scores; the trail stays public — only the actor was hidden.
+    tags:
+      - runs
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/TrailSeq
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/flocks.yaml#/UnmaskRequest
+    responses:
+      '200':
+        description: Unmask result.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/UnmaskResult
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/snapshot:
+  get:
+    operationId: snapshotRun
+    summary: Export full resumable run state (host)
+    description: Multi-day epics — the capstone saga survives teardown via snapshots (FR-38/107).
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    responses:
+      '200':
+        description: Run snapshot.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/RunSnapshot
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/resume:
+  post:
+    operationId: resumeRunFromSnapshot
+    summary: Restore an epic run into this session (host)
+    description: |
+      Resumes a snapshot-exported run (e.g. yesterday's capstone day) on a
+      fresh cluster; narrative scars restage, live cluster state never carries.
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/run.yaml#/RunResumeRequest
+    responses:
+      '201':
+        description: Run restored; staging restages the scars.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/Run
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/chaos/incidents:
+  post:
+    operationId: fireManualIncident
+    summary: Play the goose — fire an incident manually (host)
+    description: FR-47 host improvisation; replay-logged and broadcast on SSE.
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/run.yaml#/ManualIncidentRequest
+    responses:
+      '202':
+        description: Incident fired into the world.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/dashboards.yaml#/ChaosAlert
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/beats:
+  post:
+    operationId: injectBeat
+    summary: Improvise a narrator beat (host)
+    description: FR-47 — override beats, play the goose, improvise. Replay-logged.
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/run.yaml#/ManualBeatRequest
+    responses:
+      '201':
+        description: Beat injected into the story.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/story.yaml#/Beat
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/cliffhanger:
+  post:
+    operationId: saveCliffhanger
+    summary: End the capstone day on a cliffhanger (host)
+    description: Pauses the mega-run and saves the cliffhanger into campaign state until tomorrow's resume.
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/run.yaml#/CliffhangerRequest
+    responses:
+      '200':
+        description: Run paused on the cliffhanger.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/run.yaml#/Run
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/mute:
+  post:
+    operationId: mutePlayer
+    summary: Mute a player in table talk (host)
+    description: Accusations and votes are unaffected.
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/story.yaml#/MuteRequest
+    responses:
+      '200':
+        description: Player muted.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/Player
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/messages/{messageId}:
+  delete:
+    operationId: deleteMessage
+    summary: Remove a table-talk message (host)
+    description: Tombstoned — the replay keeps the fact, the text is cleared.
+    tags:
+      - runs
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/MessageId
+    responses:
+      '204':
+        description: Message removed.
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
       '404':
         $ref: ../components/responses/common.yaml#/NotFound
       '500':

@@ -1,0 +1,355 @@
+# Flocks & gatherings: sub-teams, home territories, the honk, mutual aid,
+# attribution flags and host penalties (FR-29, modes.md gathering rules).
+
+/flocks:
+  post:
+    operationId: createFlock
+    summary: Create a flock (host)
+    description: Gatherings form many flocks; solo/casual sessions use the implicit default flock.
+    tags:
+      - flocks
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/flocks.yaml#/FlockCreateRequest
+    responses:
+      '201':
+        description: Flock created with its home territory.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/Flock
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  get:
+    operationId: listFlocks
+    summary: The flocks at this table
+    tags:
+      - flocks
+    responses:
+      '200':
+        description: All flocks.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/FlockList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/flocks/{flockId}:
+  get:
+    operationId: getFlock
+    summary: One flock — seats, territory, active run
+    tags:
+      - flocks
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/FlockId
+    responses:
+      '200':
+        description: The flock.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/Flock
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  patch:
+    operationId: updateFlock
+    summary: Rename or re-territory a flock (host)
+    tags:
+      - flocks
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/FlockId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/flocks.yaml#/FlockPatch
+    responses:
+      '200':
+        description: Updated flock.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/Flock
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  delete:
+    operationId: dissolveFlock
+    summary: Dissolve a flock (host)
+    description: Members return to the default flock; an active run must be ended first.
+    tags:
+      - flocks
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/FlockId
+    responses:
+      '204':
+        description: Flock dissolved.
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/flocks/{flockId}/members:
+  post:
+    operationId: addFlockMember
+    summary: Move a player into this flock (host)
+    tags:
+      - flocks
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/FlockId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/flocks.yaml#/FlockMemberRequest
+    responses:
+      '200':
+        description: Updated flock.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/Flock
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/flocks/{flockId}/members/{playerId}:
+  delete:
+    operationId: removeFlockMember
+    summary: Remove a player from this flock (host)
+    description: The player returns to the default flock.
+    tags:
+      - flocks
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/FlockId
+      - $ref: ../components/parameters/common.yaml#/PlayerId
+    responses:
+      '200':
+        description: Updated flock.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/Flock
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/flocks/{flockId}/honks:
+  post:
+    operationId: callHonk
+    summary: Call for aid — the honk (gathering rule 4)
+    description: Any flock can honk; answering is scored teamwork.
+    tags:
+      - flocks
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/FlockId
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/flocks.yaml#/HonkRequest
+    responses:
+      '201':
+        description: Honk broadcast to the table.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/Honk
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/flocks/{flockId}/geese:
+  get:
+    operationId: getFlockGeese
+    summary: The flock's 3D goose avatar states
+    description: Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+    tags:
+      - flocks
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/FlockId
+    responses:
+      '200':
+        description: Avatar states.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/dashboards.yaml#/GeeseList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/flocks/{flockId}/penalties:
+  post:
+    operationId: penalizeFlock
+    summary: Issue a host penalty (gathering rule 6)
+    description: For repeated deliberate interference; accidents are not crimes.
+    tags:
+      - flocks
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/FlockId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/flocks.yaml#/PenaltyRequest
+    responses:
+      '201':
+        description: Penalty applied and replay-logged.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/Penalty
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/honks:
+  get:
+    operationId: listHonks
+    summary: Open and recent honks across the session
+    tags:
+      - flocks
+    parameters:
+      - name: status
+        in: query
+        schema:
+          $ref: ../components/schemas/common.yaml#/HonkStatus
+    responses:
+      '200':
+        description: Honks.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/HonkList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/honks/{honkId}/answer:
+  post:
+    operationId: answerHonk
+    summary: Answer a honk with another flock
+    description: Mutual aid is scored; cross-flock mentoring counts double (rule 5).
+    tags:
+      - flocks
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/HonkId
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/flocks.yaml#/HonkAnswerRequest
+    responses:
+      '200':
+        description: Honk answered.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/Honk
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/session/flags:
+  get:
+    operationId: listFlags
+    summary: Interference flags (host)
+    description: Monitoring-flagged meddling; the host separates accident from grief.
+    tags:
+      - flocks
+    x-principal: host
+    responses:
+      '200':
+        description: Flags.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/flocks.yaml#/FlagList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

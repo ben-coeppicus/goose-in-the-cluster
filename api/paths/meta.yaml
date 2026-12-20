@@ -1,0 +1,59 @@
+# Operator meta: version compatibility and readiness (FR-82).
+
+/version:
+  get:
+    operationId: getVersion
+    summary: Operator version and API compatibility
+    description: Public; the CLI checks compatibility before play (FR-82).
+    tags:
+      - meta
+    security: []
+    responses:
+      '200':
+        description: Version metadata.
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - version
+                - apiVersion
+              properties:
+                version:
+                  type: string
+                commit:
+                  type: string
+                apiVersion:
+                  type: string
+                  description: The OpenAPI info.version this operator serves.
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/readyz:
+  get:
+    operationId: getReadiness
+    summary: Readiness probe — ready to serve the game
+    description: Distinct from /healthz liveness; checks cluster access and game state.
+    tags:
+      - meta
+    security: []
+    responses:
+      '200':
+        description: Ready.
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum:
+                    - ok
+      '503':
+        description: Not ready.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/error.yaml#/Error

@@ -16,6 +16,8 @@ PlayerSummary:
       type: string
     role:
       $ref: common.yaml#/RoleId
+    flockId:
+      $ref: common.yaml#/ULID
     connection:
       $ref: common.yaml#/ConnectionState
     seatHeld:
@@ -24,6 +26,10 @@ PlayerSummary:
     avatarAsset:
       type: string
       description: Role-based goose model asset (FR-60).
+    muted:
+      type: boolean
+      default: false
+      description: Host-muted in table talk.
 
 Player:
   allOf:

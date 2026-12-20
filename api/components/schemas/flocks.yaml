@@ -1,0 +1,298 @@
+# Flocks & gatherings (FR-29, modes.md co-op gathering rules): many flocks
+# on one cluster, home territories, the honk, mutual aid, attribution.
+
+Flock:
+  type: object
+  description: |
+    A sub-team at the table. Solo/casual sessions have one implicit default
+    flock; gatherings (12–30+) create many. Each flock owns a home territory
+    (namespaces); open borders — helping is welcome, meddling is flagged.
+  required:
+    - id
+    - name
+    - playerIds
+    - homeNamespaces
+    - createdAt
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    name:
+      type: string
+    playerIds:
+      type: array
+      items:
+        $ref: common.yaml#/ULID
+    homeNamespaces:
+      type: array
+      description: The flock's home territory (FR-10 isolation per flock).
+      items:
+        type: string
+    activeRunId:
+      $ref: common.yaml#/ULID
+    createdAt:
+      type: string
+      format: date-time
+
+FlockCreateRequest:
+  type: object
+  required:
+    - name
+  properties:
+    name:
+      type: string
+      minLength: 1
+      maxLength: 64
+    playerIds:
+      type: array
+      items:
+        $ref: common.yaml#/ULID
+    homeNamespaces:
+      type: array
+      description: Chosen by the operator when omitted.
+      items:
+        type: string
+
+FlockPatch:
+  type: object
+  properties:
+    name:
+      type: string
+      minLength: 1
+      maxLength: 64
+    homeNamespaces:
+      type: array
+      items:
+        type: string
+
+FlockMemberRequest:
+  type: object
+  required:
+    - playerId
+  properties:
+    playerId:
+      $ref: common.yaml#/ULID
+
+FlockList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Flock'
+
+Honk:
+  type: object
+  description: |
+    A call for aid (gathering rule 4). Answering a honk is a scored teamwork
+    objective; a flock that never answers loses teamwork points at debrief.
+  required:
+    - id
+    - flockId
+    - status
+    - at
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    flockId:
+      $ref: common.yaml#/ULID
+    message:
+      type: string
+    objectiveId:
+      type: string
+    status:
+      $ref: common.yaml#/HonkStatus
+    answeredByFlockId:
+      $ref: common.yaml#/ULID
+    at:
+      type: string
+      format: date-time
+    expiresAt:
+      type: string
+      format: date-time
+
+HonkRequest:
+  type: object
+  properties:
+    message:
+      type: string
+      maxLength: 500
+    objectiveId:
+      type: string
+
+HonkAnswerRequest:
+  type: object
+  required:
+    - flockId
+  properties:
+    flockId:
+      $ref: common.yaml#/ULID
+      description: The answering flock (must differ from the caller).
+
+HonkList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Honk'
+
+TrailEntry:
+  type: object
+  description: |
+    One monitoring-attributed action (FR-28/32). In race frames the actor
+    is hidden live; players unmask entries with evidence during play.
+  required:
+    - seq
+    - time
+    - action
+    - attribution
+  properties:
+    seq:
+      type: integer
+      minimum: 0
+    time:
+      type: string
+      format: date-time
+    actorPlayerId:
+      $ref: common.yaml#/ULID
+      description: Present when attribution is visible or unmasked.
+    actorFlockId:
+      $ref: common.yaml#/ULID
+    action:
+      type: string
+      description: e.g. scaled deployment, rotated secret, deleted pod.
+    resourceRef:
+      type: string
+      description: namespace/kind/name.
+    attribution:
+      $ref: common.yaml#/TrailAttribution
+    crossFlock:
+      type: boolean
+      description: True when the action touched another flock's home territory.
+
+Trail:
+  type: object
+  required:
+    - runId
+    - items
+  properties:
+    runId:
+      $ref: common.yaml#/ULID
+    items:
+      type: array
+      items:
+        $ref: '#/TrailEntry'
+    nextCursor:
+      type: string
+
+UnmaskRequest:
+  type: object
+  description: |
+    A player's deduction about who performed a hidden trail entry. Correct
+    unmasking scores; the trail itself stays public (nothing is masked
+    about what happened — only who).
+  required:
+    - suspectPlayerId
+  properties:
+    suspectPlayerId:
+      $ref: common.yaml#/ULID
+    evidence:
+      type: array
+      items:
+        type: string
+
+UnmaskResult:
+  type: object
+  required:
+    - correct
+    - entry
+  properties:
+    correct:
+      type: boolean
+    entry:
+      $ref: '#/TrailEntry'
+    pointsAwarded:
+      type: number
+
+Flag:
+  type: object
+  description: |
+    Monitoring-flagged cross-flock interference (gathering rule 2/6).
+    Accidents are not crimes — the host separates accident from grief.
+  required:
+    - id
+    - kind
+    - at
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    kind:
+      type: string
+      enum:
+        - meddling
+        - interference
+    flockId:
+      $ref: common.yaml#/ULID
+    playerId:
+      $ref: common.yaml#/ULID
+    trailSeq:
+      type: integer
+    detail:
+      type: string
+    at:
+      type: string
+      format: date-time
+
+FlagList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Flag'
+
+PenaltyRequest:
+  type: object
+  description: Host penalty for repeated deliberate interference (rule 6).
+  required:
+    - reason
+    - points
+  properties:
+    reason:
+      type: string
+      minLength: 1
+    points:
+      type: number
+      description: Teamwork points deducted (positive number).
+    playerId:
+      $ref: common.yaml#/ULID
+      description: Omit to penalize the whole flock.
+
+Penalty:
+  type: object
+  required:
+    - id
+    - flockId
+    - reason
+    - points
+    - at
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    flockId:
+      $ref: common.yaml#/ULID
+    playerId:
+      $ref: common.yaml#/ULID
+    reason:
+      type: string
+    points:
+      type: number
+    at:
+      type: string
+      format: date-time

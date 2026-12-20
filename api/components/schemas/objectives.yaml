@@ -12,6 +12,7 @@ Objective:
     - progress
     - weight
     - secret
+    - scope
   properties:
     id:
       type: string
@@ -34,6 +35,20 @@ Objective:
       type: number
       minimum: 0
       maximum: 1
+    scope:
+      type: string
+      description: |
+        flock = this run's flock; session = shared-fate, requires the whole
+        cluster healthy (gathering rule 3) and scores into every flock's
+        teamwork.
+      enum:
+        - flock
+        - session
+    assigneePlayerId:
+      $ref: common.yaml#/ULID
+      description: |
+        Personal adaptive objective matched to a player's level (modes.md);
+        private to the assignee until revealed.
     concepts:
       type: array
       items:
@@ -115,6 +130,10 @@ PlayerScore:
     rank:
       type: integer
       minimum: 1
+    hintsUsed:
+      type: integer
+      minimum: 0
+      description: Hints are free; usage gently informs the learning dimension.
 
 FlockScore:
   type: object

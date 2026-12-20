@@ -22,4 +22,4 @@ get:
       content:
         application/json:
           schema:
-            $ref: ../components/schemas/error.yaml
+            $ref: ../components/schemas/error.yaml#/Error

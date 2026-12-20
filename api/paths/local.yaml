@@ -129,3 +129,212 @@
               $ref: ../components/schemas/local.yaml#/LocalSessionList
       '500':
         $ref: ../components/responses/common.yaml#/InternalError
+
+/local/provision/preview:
+  post:
+    operationId: previewProvisioning
+    summary: Pulumi preview of the disposable cluster
+    description: Shows VMs, network, and estimated cost before the player commits (FR-79/112).
+    tags:
+      - local
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/local.yaml#/ProvisionPreviewRequest
+    responses:
+      '200':
+        description: The plan preview with confirmation token.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/ProvisionPreview
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/local/provision:
+  post:
+    operationId: provisionCluster
+    summary: Provision the disposable cluster
+    description: |
+      Pulumi Automation API in the CLI (FR-112); Ubuntu VMs + kubeadm
+      (FR-80). The provider token is read from the OS keychain (FR-89).
+    tags:
+      - local
+    security: []
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/local.yaml#/ProvisionRequest
+    responses:
+      '202':
+        description: Provisioning job started.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/ProvisionJob
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/local/provision/jobs/{jobId}:
+  get:
+    operationId: getProvisionJob
+    summary: Provisioning job progress
+    tags:
+      - local
+    security: []
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/JobId
+    responses:
+      '200':
+        description: The job.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/ProvisionJob
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/local/provision/jobs/{jobId}/destroy:
+  post:
+    operationId: destroyProvisionedCluster
+    summary: Dispose the provisioned cluster
+    description: The cluster is expendable (FR-13); ending a session does this automatically (FR-78).
+    tags:
+      - local
+    security: []
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/JobId
+    responses:
+      '202':
+        description: Destruction started.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/ProvisionJob
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/local/operator:
+  get:
+    operationId: getLocalOperator
+    summary: Inspect the deployed operator (CLI 'goose operator inspect')
+    tags:
+      - local
+    security: []
+    responses:
+      '200':
+        description: Operator status.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/OperatorStatus
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  delete:
+    operationId: undeployOperator
+    summary: Remove the operator from the cluster
+    description: BYO clusters keep running; provisioned clusters are disposed separately.
+    tags:
+      - local
+    security: []
+    responses:
+      '202':
+        description: Undeploy started.
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/local/operator/deploy:
+  post:
+    operationId: deployOperator
+    summary: Deploy the goose-operator into a cluster (FR-3)
+    description: |
+      BYO requires the explicit disposable-cluster confirmation (FR-9,
+      NFR-3); the metrics forced choice must be answered (FR-52).
+    tags:
+      - local
+    security: []
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/local.yaml#/OperatorDeployRequest
+    responses:
+      '202':
+        description: Deploy job started.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/OperatorDeployJob
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/local/content/validate:
+  post:
+    operationId: validateLocalContent
+    summary: Validate local content authoring (CLI 'goose content validate')
+    tags:
+      - local
+    security: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/extensions.yaml#/LocalValidationRequest
+    responses:
+      '200':
+        description: Validation report.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/extensions.yaml#/ValidationReport
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/local/profile/export:
+  get:
+    operationId: exportLocalProfile
+    summary: Full local data export (FR-90)
+    description: Keychain tokens excluded.
+    tags:
+      - local
+    security: []
+    responses:
+      '200':
+        description: Local profile and session history.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/local.yaml#/LocalProfileExport
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

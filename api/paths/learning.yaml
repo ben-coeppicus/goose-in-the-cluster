@@ -1,0 +1,331 @@
+# Learning & role mechanics: ability activation, mentorships, quizzes,
+# instructor feedback, saboteur progress and the sabotage report.
+
+/players/me/abilities:
+  get:
+    operationId: listMyAbilities
+    summary: My role-granted abilities and uses left
+    tags:
+      - learning
+    responses:
+      '200':
+        description: Ability grants.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/AbilityGrantList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/players/me/abilities/{abilityId}/activate:
+  post:
+    operationId: activateAbility
+    summary: Activate a role ability (FR-68)
+    description: |
+      Reports return forensics, favors a narrator line, interventions an
+      engine effect, shortcuts a guided helper. Usage is public evidence;
+      results are private.
+    tags:
+      - learning
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/AbilityId
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/learning.yaml#/AbilityActivateRequest
+    responses:
+      '200':
+        description: Typed ability result.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/AbilityResult
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/mentorships:
+  post:
+    operationId: formMentorship
+    summary: Pair with a learner (FR-73)
+    description: Both benefit; cross-flock mentoring counts double at gatherings.
+    tags:
+      - learning
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/learning.yaml#/MentorshipRequest
+    responses:
+      '201':
+        description: Mentorship formed.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/Mentorship
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  get:
+    operationId: listMentorships
+    summary: Active mentorships visible to me
+    tags:
+      - learning
+    responses:
+      '200':
+        description: Mentorships.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/MentorshipList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/mentorships/{mentorshipId}/handoff:
+  post:
+    operationId: handoffTask
+    summary: Hand a task to the learner — a verified mentoring act
+    tags:
+      - learning
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/MentorshipId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/learning.yaml#/HandoffRequest
+    responses:
+      '200':
+        description: Updated mentorship.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/Mentorship
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/mentorships/{mentorshipId}:
+  delete:
+    operationId: endMentorship
+    summary: End a mentorship
+    tags:
+      - learning
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/MentorshipId
+    responses:
+      '204':
+        description: Mentorship ended.
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/quiz:
+  get:
+    operationId: getQuiz
+    summary: Optional pre/post quiz or debrief comprehension checks (FR-51)
+    description: Questions without answers; modules declare whether quizzes exist.
+    tags:
+      - learning
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+      - name: phase
+        in: query
+        required: true
+        schema:
+          $ref: ../components/schemas/common.yaml#/QuizPhase
+    responses:
+      '200':
+        description: The quiz.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/Quiz
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/quiz/answers:
+  post:
+    operationId: submitQuizAnswers
+    summary: Submit quiz answers
+    description: Scores into learning evidence and badge progress — never a hard fail.
+    tags:
+      - learning
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/learning.yaml#/QuizAnswersRequest
+    responses:
+      '200':
+        description: Quiz result.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/QuizResult
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/feedback:
+  post:
+    operationId: giveFeedback
+    summary: Instructor feedback (instructor or host token)
+    description: Part of learning evidence (FR-51); instructors are otherwise read-only.
+    tags:
+      - learning
+    x-principal: instructor
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/learning.yaml#/FeedbackRequest
+    responses:
+      '201':
+        description: Feedback recorded.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/Feedback
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  get:
+    operationId: listFeedback
+    summary: Feedback for this run
+    tags:
+      - learning
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    responses:
+      '200':
+        description: Feedback entries.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/FeedbackList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/players/me/secret-objectives/{objectiveId}/progress:
+  post:
+    operationId: claimSecretProgress
+    summary: Claim progress on my secret objective (saboteur)
+    description: Monitoring verifies where possible; declarations alone never earn points (FR-31).
+    tags:
+      - learning
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/ObjectiveId
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/learning.yaml#/SecretProgressRequest
+    responses:
+      '200':
+        description: Updated secret objective.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/players.yaml#/SecretObjective
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/sabotage-report:
+  get:
+    operationId: getSabotageReport
+    summary: Damage vs evidence vs suspicion (FR-27)
+    description: Host-visible during play; public once the reveal has happened.
+    tags:
+      - learning
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+    responses:
+      '200':
+        description: The sabotage report.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/SabotageReport
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

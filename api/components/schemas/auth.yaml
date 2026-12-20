@@ -62,9 +62,15 @@ HostAuthRequest:
 ViewTokenRequest:
   type: object
   description: |
-    Host creates a read-only view token for goose-stage / spectators
-    (FR-48/95).
+    Host creates a read-only token: `view` for goose-stage / spectators
+    (FR-48/95), `instructor` adds learning-evidence feedback (FR-51).
   properties:
+    principal:
+      type: string
+      enum:
+        - view
+        - instructor
+      default: view
     label:
       type: string
       description: Human label, e.g. "big TV".

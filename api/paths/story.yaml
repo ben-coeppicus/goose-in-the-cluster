@@ -81,6 +81,7 @@
       - story
     parameters:
       - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
     requestBody:
       required: true
       content:
@@ -241,6 +242,7 @@
       - story
     parameters:
       - $ref: ../components/parameters/common.yaml#/RunId
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
     requestBody:
       required: true
       content:

@@ -1,0 +1,121 @@
+# Extension content catalogs (FR-45) and author-facing validation (FR-99).
+
+/chaos/packs:
+  get:
+    operationId: listChaosPacks
+    summary: Chaos incident packs across content sources
+    tags:
+      - extensions
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+      - name: layer
+        in: query
+        schema:
+          $ref: ../components/schemas/common.yaml#/ChaosLayer
+    responses:
+      '200':
+        description: A page of packs.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/extensions.yaml#/ChaosPackList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/chaos/packs/{slug}:
+  get:
+    operationId: getChaosPack
+    summary: One pack with its incident definitions
+    tags:
+      - extensions
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/ChaosPackSlug
+    responses:
+      '200':
+        description: The pack.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/extensions.yaml#/ChaosPack
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/scoring/variants:
+  get:
+    operationId: listScoringVariants
+    summary: Alternative scoring rules (FR-45)
+    tags:
+      - extensions
+    responses:
+      '200':
+        description: Scoring variants.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/extensions.yaml#/ScoringVariantList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/skins:
+  get:
+    operationId: listSkins
+    summary: Settings & narrative skins for modules (FR-45)
+    tags:
+      - extensions
+    parameters:
+      - name: moduleSlug
+        in: query
+        schema:
+          $ref: ../components/schemas/common.yaml#/Slug
+    responses:
+      '200':
+        description: Skins.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/extensions.yaml#/SkinList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/content/validate:
+  post:
+    operationId: validateContent
+    summary: Validate a content repository (host / author)
+    description: |
+      The same validation used on source sync (FR-99), exposed pre-publish
+      for community authors.
+    tags:
+      - extensions
+    x-principal: host
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/extensions.yaml#/ValidationRequest
+    responses:
+      '200':
+        description: Validation report.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/extensions.yaml#/ValidationReport
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

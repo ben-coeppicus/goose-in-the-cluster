@@ -187,3 +187,22 @@
         $ref: ../components/responses/common.yaml#/Unauthorized
       '500':
         $ref: ../components/responses/common.yaml#/InternalError
+
+/auth/refresh:
+  post:
+    operationId: refreshToken
+    summary: Rotate the presented bearer token
+    description: Player tokens expire; refresh before expiry for seamless long sessions.
+    tags:
+      - auth
+    responses:
+      '200':
+        description: Fresh token.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/auth.yaml#/TokenResponse
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

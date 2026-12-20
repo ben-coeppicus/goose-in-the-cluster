@@ -1,0 +1,370 @@
+# Learning & role mechanics (FR-51/68/73, modes.md): ability activation,
+# mentorships, quizzes, instructor feedback, saboteur endgame evidence.
+
+AbilityGrant:
+  type: object
+  description: An ability granted to the player by their role, with uses left.
+  required:
+    - abilityId
+    - kind
+    - name
+  properties:
+    abilityId:
+      type: string
+    kind:
+      type: string
+      enum:
+        - report
+        - favor
+        - intervention
+        - shortcut
+    name:
+      type: string
+    description:
+      type: string
+    usesLeft:
+      type: integer
+      minimum: 0
+      description: Absent = unlimited.
+
+AbilityGrantList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/AbilityGrant'
+
+AbilityActivateRequest:
+  type: object
+  properties:
+    target:
+      type: string
+      description: Resource ref, NPC id, or player id depending on the ability.
+    params:
+      type: object
+      additionalProperties: true
+
+AbilityResult:
+  type: object
+  description: |
+    Typed result per ability kind: reports return forensic data, favors a
+    narrator line (NPC interview / pulled record), interventions an engine
+    effect (chaos freeze, forced reveal), shortcuts a guided helper payload.
+  required:
+    - abilityId
+    - kind
+    - at
+  properties:
+    abilityId:
+      type: string
+    kind:
+      type: string
+      enum:
+        - report
+        - favor
+        - intervention
+        - shortcut
+    report:
+      type: object
+      description: Read-only forensics (kind=report).
+      properties:
+        title:
+          type: string
+        body:
+          type: string
+          description: Markdown.
+        data:
+          type: object
+          additionalProperties: true
+    line:
+      $ref: story.yaml#/NarratorLine
+    effect:
+      type: string
+      description: Engine effect applied (kind=intervention), e.g. chaos-frozen.
+    helper:
+      type: object
+      description: Guided helper payload (kind=shortcut).
+      properties:
+        title:
+          type: string
+        steps:
+          type: array
+          items:
+            type: string
+        commands:
+          type: array
+          items:
+            type: string
+    at:
+      type: string
+      format: date-time
+
+Mentorship:
+  type: object
+  description: |
+    A mentor/learner pair (FR-73). Both benefit: teamwork points, badge
+    progress, career reputation; cross-flock mentoring counts double.
+  required:
+    - id
+    - mentorId
+    - learnerId
+    - state
+    - at
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    mentorId:
+      $ref: common.yaml#/ULID
+    learnerId:
+      $ref: common.yaml#/ULID
+    objectiveId:
+      type: string
+    crossFlock:
+      type: boolean
+    state:
+      type: string
+      enum:
+        - active
+        - ended
+    handoffs:
+      type: integer
+      minimum: 0
+    at:
+      type: string
+      format: date-time
+
+MentorshipRequest:
+  type: object
+  required:
+    - learnerId
+  properties:
+    learnerId:
+      $ref: common.yaml#/ULID
+    objectiveId:
+      type: string
+
+HandoffRequest:
+  type: object
+  description: Hand a task over — a verified mentoring act.
+  required:
+    - objectiveId
+  properties:
+    objectiveId:
+      type: string
+    note:
+      type: string
+
+MentorshipList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Mentorship'
+
+Quiz:
+  type: object
+  description: Optional pre/post quiz or debrief comprehension checks (FR-51).
+  required:
+    - runId
+    - phase
+    - questions
+  properties:
+    runId:
+      $ref: common.yaml#/ULID
+    phase:
+      $ref: common.yaml#/QuizPhase
+    questions:
+      type: array
+      items:
+        $ref: run.yaml#/QuizItem
+
+QuizAnswersRequest:
+  type: object
+  required:
+    - phase
+    - answers
+  properties:
+    phase:
+      $ref: common.yaml#/QuizPhase
+    answers:
+      type: array
+      items:
+        type: object
+        required:
+          - questionId
+          - optionId
+        properties:
+          questionId:
+            type: string
+          optionId:
+            type: string
+
+QuizResult:
+  type: object
+  required:
+    - phase
+    - score
+    - correct
+    - total
+  properties:
+    phase:
+      $ref: common.yaml#/QuizPhase
+    score:
+      type: number
+      minimum: 0
+      maximum: 100
+    correct:
+      type: integer
+      minimum: 0
+    total:
+      type: integer
+      minimum: 0
+    badgeProgress:
+      type: array
+      description: Concepts the answers demonstrated progress on.
+      items:
+        type: string
+
+FeedbackRequest:
+  type: object
+  description: Instructor feedback — part of learning evidence (FR-51).
+  required:
+    - text
+  properties:
+    text:
+      type: string
+      minLength: 1
+      maxLength: 4000
+    playerId:
+      $ref: common.yaml#/ULID
+    flockId:
+      $ref: common.yaml#/ULID
+    rating:
+      type: integer
+      minimum: 1
+      maximum: 5
+
+Feedback:
+  type: object
+  required:
+    - id
+    - runId
+    - authorId
+    - text
+    - at
+  properties:
+    id:
+      $ref: common.yaml#/ULID
+    runId:
+      $ref: common.yaml#/ULID
+    authorId:
+      $ref: common.yaml#/ULID
+    playerId:
+      $ref: common.yaml#/ULID
+    flockId:
+      $ref: common.yaml#/ULID
+    text:
+      type: string
+    rating:
+      type: integer
+      minimum: 1
+      maximum: 5
+    at:
+      type: string
+      format: date-time
+
+FeedbackList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/Feedback'
+
+SecretProgressRequest:
+  type: object
+  description: |
+    The saboteur claims progress on a secret objective; monitoring verifies
+    where possible (declarations alone never earn points — FR-31).
+  required:
+    - evidence
+  properties:
+    evidence:
+      type: array
+      minItems: 1
+      items:
+        type: string
+    note:
+      type: string
+
+SabotageReport:
+  type: object
+  description: |
+    Endgame scoring weights (FR-27): damage caused vs evidence gathered vs
+    suspicion raised. Host-visible during play; public at the reveal.
+  required:
+    - runId
+    - saboteurId
+    - damageCaused
+    - evidenceGathered
+    - suspicionRaised
+    - revealed
+  properties:
+    runId:
+      $ref: common.yaml#/ULID
+    saboteurId:
+      $ref: common.yaml#/ULID
+    damageCaused:
+      type: number
+      minimum: 0
+      maximum: 100
+    evidenceGathered:
+      type: number
+      minimum: 0
+      maximum: 100
+      description: Evidence the flock gathered against the saboteur.
+    suspicionRaised:
+      type: number
+      minimum: 0
+      maximum: 100
+    secretObjectivesCompleted:
+      type: integer
+      minimum: 0
+    revealed:
+      type: boolean
+
+PlayerExport:
+  type: object
+  description: Everything the operator holds about me (FR-90 export).
+  required:
+    - player
+    - progression
+    - exportedAt
+  properties:
+    player:
+      $ref: players.yaml#/PlayerPrivate
+    progression:
+      $ref: players.yaml#/ProgressionExport
+    declarations:
+      type: array
+      items:
+        $ref: story.yaml#/Declaration
+    messages:
+      type: array
+      items:
+        $ref: story.yaml#/Message
+    feedbackReceived:
+      type: array
+      items:
+        $ref: '#/Feedback'
+    exportedAt:
+      type: string
+      format: date-time

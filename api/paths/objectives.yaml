@@ -13,6 +13,14 @@
     parameters:
       - $ref: ../components/parameters/common.yaml#/RunId
       - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+      - name: scope
+        in: query
+        description: Filter by scope; session-scoped objectives are shared-fate (gathering rule 3).
+        schema:
+          type: string
+          enum:
+            - flock
+            - session
     responses:
       '200':
         description: Objectives with live progress.

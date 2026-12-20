@@ -27,6 +27,16 @@ export type PlayerPrivate = components['schemas']['PlayerPrivate'];
 export type Module = components['schemas']['Module'];
 export type Scoreboard = components['schemas']['Scoreboard'];
 export type Vitals = components['schemas']['Vitals'];
+export type Flock = components['schemas']['Flock'];
+export type Honk = components['schemas']['Honk'];
+export type Campaign = components['schemas']['Campaign'];
+export type CampaignState = components['schemas']['CampaignState'];
+export type StageDashboard = components['schemas']['StageDashboard'];
+export type HostDashboard = components['schemas']['HostDashboard'];
+export type ChaosAlert = components['schemas']['ChaosAlert'];
+export type GooseAvatar = components['schemas']['GooseAvatar'];
+export type MetricEvent = components['schemas']['MetricEvent'];
+export type RunSnapshot = components['schemas']['RunSnapshot'];
 
 export interface GooseApiOptions {
 	/**

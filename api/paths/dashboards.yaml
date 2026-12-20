@@ -1,0 +1,126 @@
+# Dashboards & live presentation: stage/host aggregates, vitals history,
+# chaos alerts (FR-109, NFR-1).
+
+/stage/dashboard:
+  get:
+    operationId: getStageDashboard
+    summary: One aggregate for goose-stage
+    description: |
+      Everything the big TV shows in a single read-only request; SSE keeps
+      it live. Supports ?view=compact and ?fields= (NFR-1) and ETag caching.
+    tags:
+      - dashboards
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+      - $ref: ../components/parameters/common.yaml#/CompactView
+      - $ref: ../components/parameters/common.yaml#/Fields
+      - $ref: ../components/parameters/common.yaml#/IfNoneMatch
+    responses:
+      '200':
+        description: The stage dashboard.
+        headers:
+          ETag:
+            schema:
+              type: string
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/dashboards.yaml#/StageDashboard
+      '304':
+        $ref: ../components/responses/common.yaml#/NotModified
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/host/dashboard:
+  get:
+    operationId: getHostDashboard
+    summary: The host's full overview (host)
+    description: Every flock and run, chaos budgets, struggling players, pending decisions.
+    tags:
+      - dashboards
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/CompactView
+      - $ref: ../components/parameters/common.yaml#/Fields
+      - $ref: ../components/parameters/common.yaml#/IfNoneMatch
+    responses:
+      '200':
+        description: The host dashboard.
+        headers:
+          ETag:
+            schema:
+              type: string
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/dashboards.yaml#/HostDashboard
+      '304':
+        $ref: ../components/responses/common.yaml#/NotModified
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/cluster/vitals/history:
+  get:
+    operationId: getVitalsHistory
+    summary: Downsampled vitals time series for charts
+    tags:
+      - dashboards
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/Window
+      - $ref: ../components/parameters/common.yaml#/Resolution
+      - $ref: ../components/parameters/common.yaml#/Fields
+    responses:
+      '200':
+        description: Time series from the operator's ring buffer.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/dashboards.yaml#/VitalsHistory
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/{runId}/alerts:
+  get:
+    operationId: listChaosAlerts
+    summary: Chaos alert feed — the stage ticker / player alert tray
+    tags:
+      - dashboards
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/RunId
+      - name: status
+        in: query
+        schema:
+          $ref: ../components/schemas/common.yaml#/AlertStatus
+      - name: severity
+        in: query
+        schema:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+      - $ref: ../components/parameters/common.yaml#/Cursor
+      - $ref: ../components/parameters/common.yaml#/Limit
+    responses:
+      '200':
+        description: Alerts, newest first.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/dashboards.yaml#/AlertList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

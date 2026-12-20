@@ -1,0 +1,187 @@
+# Campaigns: connected arcs, narrative scars, standings, cliffhangers,
+# and parallel-run comparison (FR-37/38/107).
+
+/campaigns:
+  get:
+    operationId: listCampaigns
+    summary: Campaign catalog across content sources
+    tags:
+      - campaigns
+    responses:
+      '200':
+        description: Campaigns.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/campaigns.yaml#/CampaignList
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/campaigns/{slug}:
+  get:
+    operationId: getCampaign
+    summary: Campaign declaration — chapters, recurring cast, capstone flag
+    tags:
+      - campaigns
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/CampaignSlug
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: The campaign.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/campaigns.yaml#/Campaign
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/campaigns/{slug}/state:
+  get:
+    operationId: getCampaignState
+    summary: The arc's memory in this session
+    description: Current chapter, scars, standings, plot threads, cliffhanger (FR-38).
+    tags:
+      - campaigns
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/CampaignSlug
+      - $ref: ../components/parameters/common.yaml#/AcceptLanguage
+    responses:
+      '200':
+        description: Campaign state.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/campaigns.yaml#/CampaignState
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/campaigns/{slug}/state/advance:
+  post:
+    operationId: advanceCampaign
+    summary: Move the arc to its next chapter (host)
+    description: Between runs/days; optionally saves a cliffhanger with the transition.
+    tags:
+      - campaigns
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/CampaignSlug
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/campaigns.yaml#/CampaignAdvanceRequest
+    responses:
+      '200':
+        description: Updated campaign state.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/campaigns.yaml#/CampaignState
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '409':
+        $ref: ../components/responses/common.yaml#/Conflict
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/campaigns/{slug}/state/export:
+  get:
+    operationId: exportCampaignState
+    summary: Export campaign continuity for local persistence
+    description: |
+      The background process merges this into the local profile so epics
+      survive session teardown (FR-84 pattern); import via the next
+      session's run resume / campaign state.
+    tags:
+      - campaigns
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/CampaignSlug
+    responses:
+      '200':
+        description: Campaign state export.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/campaigns.yaml#/CampaignStateExport
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/campaigns/{slug}/standings:
+  get:
+    operationId: getCampaignStandings
+    summary: Campaign totals that decide the arc's ending
+    tags:
+      - campaigns
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/CampaignSlug
+    responses:
+      '200':
+        description: Standings.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/campaigns.yaml#/Standings
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/runs/compare:
+  get:
+    operationId: compareRuns
+    summary: Compare parallel runs side by side
+    description: Parallel runs play in separate sessions; comparison uses runs known to this session or imported results.
+    tags:
+      - campaigns
+    parameters:
+      - name: ids
+        in: query
+        required: true
+        description: Run ULIDs to compare (2–8).
+        style: form
+        explode: false
+        schema:
+          type: array
+          minItems: 2
+          maxItems: 8
+          items:
+            $ref: ../components/schemas/common.yaml#/ULID
+    responses:
+      '200':
+        description: Side-by-side scoreboards.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/campaigns.yaml#/RunCompare
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

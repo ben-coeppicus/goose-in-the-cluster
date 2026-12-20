@@ -8,6 +8,11 @@ RunStartRequest:
   properties:
     moduleSlug:
       $ref: common.yaml#/Slug
+    flockId:
+      $ref: common.yaml#/ULID
+      description: |
+        The flock this run belongs to; omitted = the default flock. Many
+        runs may be active concurrently — one per flock (gatherings/races).
     frame:
       $ref: common.yaml#/Frame
     difficulty:
@@ -18,6 +23,48 @@ RunStartRequest:
       type: boolean
       description: Auto-scale the module for solo play (FR-25).
       default: false
+    campaignSlug:
+      $ref: common.yaml#/Slug
+      description: Links the run to a campaign chapter (capstone days).
+    chapterId:
+      $ref: common.yaml#/Slug
+    modifiers:
+      $ref: '#/ReplayModifiers'
+    chaosPacks:
+      type: array
+      description: Extra incident packs the goose may draw from (FR-45).
+      items:
+        $ref: common.yaml#/Slug
+    scoringVariant:
+      $ref: common.yaml#/Slug
+      description: Overrides the module's scoring weights.
+    skin:
+      $ref: common.yaml#/Slug
+      description: Setting/narrative skin for this run.
+
+ReplayModifiers:
+  type: object
+  description: Replayability knobs (FR-44); available twists are declared per module.
+  properties:
+    chaosSeed:
+      type: integer
+      description: Fixed seed for reproducible varied chaos (VHS demos, replays).
+    roleRotation:
+      type: boolean
+      description: Rotate seats from the previous run.
+    saboteurRotation:
+      type: boolean
+      description: Pick a different hidden goose than last run.
+    twists:
+      type: array
+      description: Module-declared difficulty modifiers for veterans.
+      items:
+        type: string
+    branchPreferences:
+      type: array
+      description: Choice ids to steer toward roads not taken.
+      items:
+        type: string
 
 DifficultyKnobs:
   type: object
@@ -105,6 +152,8 @@ RunSummary:
   properties:
     id:
       $ref: common.yaml#/ULID
+    flockId:
+      $ref: common.yaml#/ULID
     moduleSlug:
       $ref: common.yaml#/Slug
     moduleTitle:
@@ -113,6 +162,10 @@ RunSummary:
       $ref: common.yaml#/Frame
     phase:
       $ref: common.yaml#/RunPhase
+    dayIndex:
+      type: integer
+      minimum: 1
+      description: Capstone day (1–4) when this run is the multi-day saga.
     startedAt:
       type: string
       format: date-time
@@ -140,6 +193,10 @@ Run:
           $ref: '#/RunSettings'
         chaos:
           $ref: '#/ChaosState'
+        campaignSlug:
+          $ref: common.yaml#/Slug
+        chapterId:
+          $ref: common.yaml#/Slug
         currentBeatId:
           type: string
         objectives:
@@ -364,3 +421,85 @@ ReplayTrail:
         $ref: '#/ReplayEntry'
     nextCursor:
       type: string
+
+ManualIncidentRequest:
+  type: object
+  description: The host plays the goose — fire a chosen incident manually (FR-47).
+  required:
+    - incidentId
+  properties:
+    incidentId:
+      $ref: common.yaml#/Slug
+    targetRef:
+      type: string
+      description: namespace/kind/name; the director picks when omitted.
+
+ManualBeatRequest:
+  type: object
+  description: The host improvises a narrator beat/reveal (FR-47). Replay-logged.
+  required:
+    - title
+    - body
+  properties:
+    title:
+      type: string
+    body:
+      type: string
+      description: Markdown narrative.
+    speaker:
+      type: string
+      enum:
+        - honkbert
+        - chaos-goose
+        - character
+      default: honkbert
+
+CliffhangerRequest:
+  type: object
+  description: |
+    End the capstone day on a cliffhanger: pauses the mega-run, saves the
+    cliffhanger into campaign state, and makes the run snapshot-exportable
+    until the next day's session resumes it.
+  required:
+    - text
+  properties:
+    text:
+      type: string
+      minLength: 1
+
+RunSnapshot:
+  type: object
+  description: |
+    Full resumable run state for multi-day epics: the capstone is one
+    continuous run across sessions; the cluster resets but the saga resumes
+    from this snapshot with scars restaged.
+  required:
+    - run
+    - exportedAt
+  properties:
+    run:
+      $ref: '#/Run'
+    storyCursor:
+      type: string
+      description: Current beat id / story position.
+    campaignState:
+      $ref: campaigns.yaml#/CampaignState
+    trail:
+      type: array
+      items:
+        $ref: '#/ReplayEntry'
+    exportedAt:
+      type: string
+      format: date-time
+
+RunResumeRequest:
+  type: object
+  required:
+    - snapshot
+  properties:
+    snapshot:
+      $ref: '#/RunSnapshot'
+    restageScars:
+      type: boolean
+      default: true
+      description: Restage narrative scars into the fresh cluster (FR-38).

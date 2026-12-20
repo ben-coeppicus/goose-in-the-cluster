@@ -17,6 +17,153 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Defines values for AbilityActivatedPayloadKind.
+const (
+	AbilityActivatedPayloadKindFavor        AbilityActivatedPayloadKind = "favor"
+	AbilityActivatedPayloadKindIntervention AbilityActivatedPayloadKind = "intervention"
+	AbilityActivatedPayloadKindReport       AbilityActivatedPayloadKind = "report"
+	AbilityActivatedPayloadKindShortcut     AbilityActivatedPayloadKind = "shortcut"
+)
+
+// Valid indicates whether the value is a known member of the AbilityActivatedPayloadKind enum.
+func (e AbilityActivatedPayloadKind) Valid() bool {
+	switch e {
+	case AbilityActivatedPayloadKindFavor:
+		return true
+	case AbilityActivatedPayloadKindIntervention:
+		return true
+	case AbilityActivatedPayloadKindReport:
+		return true
+	case AbilityActivatedPayloadKindShortcut:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AbilityActivatedPayloadType.
+const (
+	AbilityActivatedPayloadTypeAbilityActivated AbilityActivatedPayloadType = "ability.activated"
+)
+
+// Valid indicates whether the value is a known member of the AbilityActivatedPayloadType enum.
+func (e AbilityActivatedPayloadType) Valid() bool {
+	switch e {
+	case AbilityActivatedPayloadTypeAbilityActivated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AbilityActivatedPointKind.
+const (
+	AbilityActivatedPointKindFavor        AbilityActivatedPointKind = "favor"
+	AbilityActivatedPointKindIntervention AbilityActivatedPointKind = "intervention"
+	AbilityActivatedPointKindReport       AbilityActivatedPointKind = "report"
+	AbilityActivatedPointKindShortcut     AbilityActivatedPointKind = "shortcut"
+)
+
+// Valid indicates whether the value is a known member of the AbilityActivatedPointKind enum.
+func (e AbilityActivatedPointKind) Valid() bool {
+	switch e {
+	case AbilityActivatedPointKindFavor:
+		return true
+	case AbilityActivatedPointKindIntervention:
+		return true
+	case AbilityActivatedPointKindReport:
+		return true
+	case AbilityActivatedPointKindShortcut:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AbilityActivatedPointName.
+const (
+	AbilityActivatedPointNameAbilityActivated AbilityActivatedPointName = "ability.activated"
+)
+
+// Valid indicates whether the value is a known member of the AbilityActivatedPointName enum.
+func (e AbilityActivatedPointName) Valid() bool {
+	switch e {
+	case AbilityActivatedPointNameAbilityActivated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AbilityGrantKind.
+const (
+	AbilityGrantKindFavor        AbilityGrantKind = "favor"
+	AbilityGrantKindIntervention AbilityGrantKind = "intervention"
+	AbilityGrantKindReport       AbilityGrantKind = "report"
+	AbilityGrantKindShortcut     AbilityGrantKind = "shortcut"
+)
+
+// Valid indicates whether the value is a known member of the AbilityGrantKind enum.
+func (e AbilityGrantKind) Valid() bool {
+	switch e {
+	case AbilityGrantKindFavor:
+		return true
+	case AbilityGrantKindIntervention:
+		return true
+	case AbilityGrantKindReport:
+		return true
+	case AbilityGrantKindShortcut:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AbilityResultKind.
+const (
+	AbilityResultKindFavor        AbilityResultKind = "favor"
+	AbilityResultKindIntervention AbilityResultKind = "intervention"
+	AbilityResultKindReport       AbilityResultKind = "report"
+	AbilityResultKindShortcut     AbilityResultKind = "shortcut"
+)
+
+// Valid indicates whether the value is a known member of the AbilityResultKind enum.
+func (e AbilityResultKind) Valid() bool {
+	switch e {
+	case AbilityResultKindFavor:
+		return true
+	case AbilityResultKindIntervention:
+		return true
+	case AbilityResultKindReport:
+		return true
+	case AbilityResultKindShortcut:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AlertStatus.
+const (
+	AlertStatusActive    AlertStatus = "active"
+	AlertStatusContained AlertStatus = "contained"
+	AlertStatusExpired   AlertStatus = "expired"
+)
+
+// Valid indicates whether the value is a known member of the AlertStatus enum.
+func (e AlertStatus) Valid() bool {
+	switch e {
+	case AlertStatusActive:
+		return true
+	case AlertStatusContained:
+		return true
+	case AlertStatusExpired:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApplicationArchitecture.
 const (
 	EventDriven   ApplicationArchitecture = "event-driven"
@@ -35,6 +182,63 @@ func (e ApplicationArchitecture) Valid() bool {
 	case Mixed:
 		return true
 	case Monolith:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AvatarMood.
+const (
+	AvatarMoodFlap   AvatarMood = "flap"
+	AvatarMoodHonk   AvatarMood = "honk"
+	AvatarMoodIdle   AvatarMood = "idle"
+	AvatarMoodPanic  AvatarMood = "panic"
+	AvatarMoodWaddle AvatarMood = "waddle"
+)
+
+// Valid indicates whether the value is a known member of the AvatarMood enum.
+func (e AvatarMood) Valid() bool {
+	switch e {
+	case AvatarMoodFlap:
+		return true
+	case AvatarMoodHonk:
+		return true
+	case AvatarMoodIdle:
+		return true
+	case AvatarMoodPanic:
+		return true
+	case AvatarMoodWaddle:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AvatarStatePayloadType.
+const (
+	AvatarStatePayloadTypeAvatarState AvatarStatePayloadType = "avatar.state"
+)
+
+// Valid indicates whether the value is a known member of the AvatarStatePayloadType enum.
+func (e AvatarStatePayloadType) Valid() bool {
+	switch e {
+	case AvatarStatePayloadTypeAvatarState:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BadgeAwardedPointName.
+const (
+	BadgeAwardedPointNameBadgeAwarded BadgeAwardedPointName = "badge.awarded"
+)
+
+// Valid indicates whether the value is a known member of the BadgeAwardedPointName enum.
+func (e BadgeAwardedPointName) Valid() bool {
+	switch e {
+	case BadgeAwardedPointNameBadgeAwarded:
 		return true
 	default:
 		return false
@@ -83,6 +287,114 @@ func (e BeatOutlineKind) Valid() bool {
 	case BeatOutlineKindReactive:
 		return true
 	case BeatOutlineKindScripted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CampaignChapterPayloadType.
+const (
+	CampaignChapterPayloadTypeCampaignChapter CampaignChapterPayloadType = "campaign.chapter"
+)
+
+// Valid indicates whether the value is a known member of the CampaignChapterPayloadType enum.
+func (e CampaignChapterPayloadType) Valid() bool {
+	switch e {
+	case CampaignChapterPayloadTypeCampaignChapter:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChaosAlertSeverity.
+const (
+	ChaosAlertSeverityHigh   ChaosAlertSeverity = "high"
+	ChaosAlertSeverityLow    ChaosAlertSeverity = "low"
+	ChaosAlertSeverityMedium ChaosAlertSeverity = "medium"
+)
+
+// Valid indicates whether the value is a known member of the ChaosAlertSeverity enum.
+func (e ChaosAlertSeverity) Valid() bool {
+	switch e {
+	case ChaosAlertSeverityHigh:
+		return true
+	case ChaosAlertSeverityLow:
+		return true
+	case ChaosAlertSeverityMedium:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChaosIncidentContainedPointName.
+const (
+	ChaosIncidentContainedPointNameChaosIncidentContained ChaosIncidentContainedPointName = "chaos.incident_contained"
+)
+
+// Valid indicates whether the value is a known member of the ChaosIncidentContainedPointName enum.
+func (e ChaosIncidentContainedPointName) Valid() bool {
+	switch e {
+	case ChaosIncidentContainedPointNameChaosIncidentContained:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChaosIncidentDefSeverity.
+const (
+	ChaosIncidentDefSeverityHigh   ChaosIncidentDefSeverity = "high"
+	ChaosIncidentDefSeverityLow    ChaosIncidentDefSeverity = "low"
+	ChaosIncidentDefSeverityMedium ChaosIncidentDefSeverity = "medium"
+)
+
+// Valid indicates whether the value is a known member of the ChaosIncidentDefSeverity enum.
+func (e ChaosIncidentDefSeverity) Valid() bool {
+	switch e {
+	case ChaosIncidentDefSeverityHigh:
+		return true
+	case ChaosIncidentDefSeverityLow:
+		return true
+	case ChaosIncidentDefSeverityMedium:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChaosIncidentFiredPointName.
+const (
+	ChaosIncidentFiredPointNameChaosIncidentFired ChaosIncidentFiredPointName = "chaos.incident_fired"
+)
+
+// Valid indicates whether the value is a known member of the ChaosIncidentFiredPointName enum.
+func (e ChaosIncidentFiredPointName) Valid() bool {
+	switch e {
+	case ChaosIncidentFiredPointNameChaosIncidentFired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChaosIncidentFiredPointSeverity.
+const (
+	ChaosIncidentFiredPointSeverityHigh   ChaosIncidentFiredPointSeverity = "high"
+	ChaosIncidentFiredPointSeverityLow    ChaosIncidentFiredPointSeverity = "low"
+	ChaosIncidentFiredPointSeverityMedium ChaosIncidentFiredPointSeverity = "medium"
+)
+
+// Valid indicates whether the value is a known member of the ChaosIncidentFiredPointSeverity enum.
+func (e ChaosIncidentFiredPointSeverity) Valid() bool {
+	switch e {
+	case ChaosIncidentFiredPointSeverityHigh:
+		return true
+	case ChaosIncidentFiredPointSeverityLow:
+		return true
+	case ChaosIncidentFiredPointSeverityMedium:
 		return true
 	default:
 		return false
@@ -200,6 +512,36 @@ func (e ChaosTuneRequestDirectorMode) Valid() bool {
 	}
 }
 
+// Defines values for CliSessionJoinPointName.
+const (
+	CliSessionJoinPointNameCliSessionJoin CliSessionJoinPointName = "cli.session_join"
+)
+
+// Valid indicates whether the value is a known member of the CliSessionJoinPointName enum.
+func (e CliSessionJoinPointName) Valid() bool {
+	switch e {
+	case CliSessionJoinPointNameCliSessionJoin:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CliffhangerSavedPayloadType.
+const (
+	CliffhangerSavedPayloadTypeCliffhangerSaved CliffhangerSavedPayloadType = "cliffhanger.saved"
+)
+
+// Valid indicates whether the value is a known member of the CliffhangerSavedPayloadType enum.
+func (e CliffhangerSavedPayloadType) Valid() bool {
+	switch e {
+	case CliffhangerSavedPayloadTypeCliffhangerSaved:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ClusterEventType.
 const (
 	Normal  ClusterEventType = "normal"
@@ -272,6 +614,36 @@ func (e CompanySummaryDomain) Valid() bool {
 	case CompanySummaryDomainSecurity:
 		return true
 	case CompanySummaryDomainWorkloads:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ComprehensionCheckPassedPointName.
+const (
+	ComprehensionCheckPassedPointNameComprehensionCheckPassed ComprehensionCheckPassedPointName = "comprehension.check_passed"
+)
+
+// Valid indicates whether the value is a known member of the ComprehensionCheckPassedPointName enum.
+func (e ComprehensionCheckPassedPointName) Valid() bool {
+	switch e {
+	case ComprehensionCheckPassedPointNameComprehensionCheckPassed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConceptDemonstratedPointName.
+const (
+	ConceptDemonstratedPointNameConceptDemonstrated ConceptDemonstratedPointName = "concept.demonstrated"
+)
+
+// Valid indicates whether the value is a known member of the ConceptDemonstratedPointName enum.
+func (e ConceptDemonstratedPointName) Valid() bool {
+	switch e {
+	case ConceptDemonstratedPointNameConceptDemonstrated:
 		return true
 	default:
 		return false
@@ -449,6 +821,21 @@ func (e DeclarationKind) Valid() bool {
 	}
 }
 
+// Defines values for DeclarationMadePointName.
+const (
+	DeclarationMadePointNameDeclarationMade DeclarationMadePointName = "declaration.made"
+)
+
+// Valid indicates whether the value is a known member of the DeclarationMadePointName enum.
+func (e DeclarationMadePointName) Valid() bool {
+	switch e {
+	case DeclarationMadePointNameDeclarationMade:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeclarationPayloadType.
 const (
 	DeclarationPayloadTypeDeclarationNew DeclarationPayloadType = "declaration.new"
@@ -490,18 +877,26 @@ func (e DifficultyRating) Valid() bool {
 
 // Defines values for EventType.
 const (
+	EventTypeAbilityActivated  EventType = "ability.activated"
+	EventTypeAvatarState       EventType = "avatar.state"
+	EventTypeCampaignChapter   EventType = "campaign.chapter"
 	EventTypeChaosIncident     EventType = "chaos.incident"
 	EventTypeChaosTier         EventType = "chaos.tier"
+	EventTypeCliffhangerSaved  EventType = "cliffhanger.saved"
 	EventTypeClusterStaging    EventType = "cluster.staging"
 	EventTypeClusterVitals     EventType = "cluster.vitals"
 	EventTypeDebriefReady      EventType = "debrief.ready"
 	EventTypeDeclarationNew    EventType = "declaration.new"
+	EventTypeFlagRaised        EventType = "flag.raised"
 	EventTypeGooseDefeated     EventType = "goose.defeated"
 	EventTypeHintAvailable     EventType = "hint.available"
+	EventTypeHonkAnswered      EventType = "honk.answered"
+	EventTypeHonkCalled        EventType = "honk.called"
 	EventTypeObjectiveProgress EventType = "objective.progress"
 	EventTypeObjectiveVerified EventType = "objective.verified"
 	EventTypePlayerJoined      EventType = "player.joined"
 	EventTypePlayerLeft        EventType = "player.left"
+	EventTypePlayerMuted       EventType = "player.muted"
 	EventTypePlayerRole        EventType = "player.role"
 	EventTypeRunPhase          EventType = "run.phase"
 	EventTypeScoreUpdate       EventType = "score.update"
@@ -510,15 +905,24 @@ const (
 	EventTypeStoryBeat         EventType = "story.beat"
 	EventTypeStoryNarrator     EventType = "story.narrator"
 	EventTypeTableMessage      EventType = "table.message"
+	EventTypeTrailUnmasked     EventType = "trail.unmasked"
 	EventTypeVoteUpdate        EventType = "vote.update"
 )
 
 // Valid indicates whether the value is a known member of the EventType enum.
 func (e EventType) Valid() bool {
 	switch e {
+	case EventTypeAbilityActivated:
+		return true
+	case EventTypeAvatarState:
+		return true
+	case EventTypeCampaignChapter:
+		return true
 	case EventTypeChaosIncident:
 		return true
 	case EventTypeChaosTier:
+		return true
+	case EventTypeCliffhangerSaved:
 		return true
 	case EventTypeClusterStaging:
 		return true
@@ -528,9 +932,15 @@ func (e EventType) Valid() bool {
 		return true
 	case EventTypeDeclarationNew:
 		return true
+	case EventTypeFlagRaised:
+		return true
 	case EventTypeGooseDefeated:
 		return true
 	case EventTypeHintAvailable:
+		return true
+	case EventTypeHonkAnswered:
+		return true
+	case EventTypeHonkCalled:
 		return true
 	case EventTypeObjectiveProgress:
 		return true
@@ -539,6 +949,8 @@ func (e EventType) Valid() bool {
 	case EventTypePlayerJoined:
 		return true
 	case EventTypePlayerLeft:
+		return true
+	case EventTypePlayerMuted:
 		return true
 	case EventTypePlayerRole:
 		return true
@@ -555,6 +967,8 @@ func (e EventType) Valid() bool {
 	case EventTypeStoryNarrator:
 		return true
 	case EventTypeTableMessage:
+		return true
+	case EventTypeTrailUnmasked:
 		return true
 	case EventTypeVoteUpdate:
 		return true
@@ -584,27 +998,60 @@ func (e EventVisibility) Valid() bool {
 	}
 }
 
+// Defines values for FlagKind.
+const (
+	FlagKindInterference FlagKind = "interference"
+	FlagKindMeddling     FlagKind = "meddling"
+)
+
+// Valid indicates whether the value is a known member of the FlagKind enum.
+func (e FlagKind) Valid() bool {
+	switch e {
+	case FlagKindInterference:
+		return true
+	case FlagKindMeddling:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FlagRaisedPayloadType.
+const (
+	FlagRaisedPayloadTypeFlagRaised FlagRaisedPayloadType = "flag.raised"
+)
+
+// Valid indicates whether the value is a known member of the FlagRaisedPayloadType enum.
+func (e FlagRaisedPayloadType) Valid() bool {
+	switch e {
+	case FlagRaisedPayloadTypeFlagRaised:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Frame.
 const (
-	Coop     Frame = "coop"
-	Mastery  Frame = "mastery"
-	Parallel Frame = "parallel"
-	Race     Frame = "race"
-	Saboteur Frame = "saboteur"
+	FrameCoop     Frame = "coop"
+	FrameMastery  Frame = "mastery"
+	FrameParallel Frame = "parallel"
+	FrameRace     Frame = "race"
+	FrameSaboteur Frame = "saboteur"
 )
 
 // Valid indicates whether the value is a known member of the Frame enum.
 func (e Frame) Valid() bool {
 	switch e {
-	case Coop:
+	case FrameCoop:
 		return true
-	case Mastery:
+	case FrameMastery:
 		return true
-	case Parallel:
+	case FrameParallel:
 		return true
-	case Race:
+	case FrameRace:
 		return true
-	case Saboteur:
+	case FrameSaboteur:
 		return true
 	default:
 		return false
@@ -620,6 +1067,21 @@ const (
 func (e GooseDefeatedPayloadType) Valid() bool {
 	switch e {
 	case GooseDefeatedPayloadTypeGooseDefeated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GooseDefeatedPointName.
+const (
+	GooseDefeatedPointNameGooseDefeated GooseDefeatedPointName = "goose.defeated"
+)
+
+// Valid indicates whether the value is a known member of the GooseDefeatedPointName enum.
+func (e GooseDefeatedPointName) Valid() bool {
+	switch e {
+	case GooseDefeatedPointNameGooseDefeated:
 		return true
 	default:
 		return false
@@ -695,6 +1157,102 @@ func (e HintAvailablePayloadType) Valid() bool {
 	}
 }
 
+// Defines values for HintRequestedPointName.
+const (
+	HintRequestedPointNameHintRequested HintRequestedPointName = "hint.requested"
+)
+
+// Valid indicates whether the value is a known member of the HintRequestedPointName enum.
+func (e HintRequestedPointName) Valid() bool {
+	switch e {
+	case HintRequestedPointNameHintRequested:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HonkAnsweredPayloadType.
+const (
+	HonkAnsweredPayloadTypeHonkAnswered HonkAnsweredPayloadType = "honk.answered"
+)
+
+// Valid indicates whether the value is a known member of the HonkAnsweredPayloadType enum.
+func (e HonkAnsweredPayloadType) Valid() bool {
+	switch e {
+	case HonkAnsweredPayloadTypeHonkAnswered:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HonkAnsweredPointName.
+const (
+	HonkAnsweredPointNameHonkAnswered HonkAnsweredPointName = "honk.answered"
+)
+
+// Valid indicates whether the value is a known member of the HonkAnsweredPointName enum.
+func (e HonkAnsweredPointName) Valid() bool {
+	switch e {
+	case HonkAnsweredPointNameHonkAnswered:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HonkCalledPayloadType.
+const (
+	HonkCalledPayloadTypeHonkCalled HonkCalledPayloadType = "honk.called"
+)
+
+// Valid indicates whether the value is a known member of the HonkCalledPayloadType enum.
+func (e HonkCalledPayloadType) Valid() bool {
+	switch e {
+	case HonkCalledPayloadTypeHonkCalled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HonkCalledPointName.
+const (
+	HonkCalledPointNameHonkCalled HonkCalledPointName = "honk.called"
+)
+
+// Valid indicates whether the value is a known member of the HonkCalledPointName enum.
+func (e HonkCalledPointName) Valid() bool {
+	switch e {
+	case HonkCalledPointNameHonkCalled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HonkStatus.
+const (
+	HonkStatusAnswered HonkStatus = "answered"
+	HonkStatusExpired  HonkStatus = "expired"
+	HonkStatusOpen     HonkStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the HonkStatus enum.
+func (e HonkStatus) Valid() bool {
+	switch e {
+	case HonkStatusAnswered:
+		return true
+	case HonkStatusExpired:
+		return true
+	case HonkStatusOpen:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for IdentityMode.
 const (
 	IdentityModeLocal IdentityMode = "local"
@@ -707,6 +1265,39 @@ func (e IdentityMode) Valid() bool {
 	case IdentityModeLocal:
 		return true
 	case IdentityModeOidc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InterferenceFlaggedPointKind.
+const (
+	InterferenceFlaggedPointKindInterference InterferenceFlaggedPointKind = "interference"
+	InterferenceFlaggedPointKindMeddling     InterferenceFlaggedPointKind = "meddling"
+)
+
+// Valid indicates whether the value is a known member of the InterferenceFlaggedPointKind enum.
+func (e InterferenceFlaggedPointKind) Valid() bool {
+	switch e {
+	case InterferenceFlaggedPointKindInterference:
+		return true
+	case InterferenceFlaggedPointKindMeddling:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InterferenceFlaggedPointName.
+const (
+	InterferenceFlaggedPointNameInterferenceFlagged InterferenceFlaggedPointName = "interference.flagged"
+)
+
+// Valid indicates whether the value is a known member of the InterferenceFlaggedPointName enum.
+func (e InterferenceFlaggedPointName) Valid() bool {
+	switch e {
+	case InterferenceFlaggedPointNameInterferenceFlagged:
 		return true
 	default:
 		return false
@@ -728,6 +1319,33 @@ func (e InventoryItemManagedBy) Valid() bool {
 	case InventoryItemManagedByPlayer:
 		return true
 	case InventoryItemManagedByUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for JobState.
+const (
+	JobStateDestroyed JobState = "destroyed"
+	JobStateFailed    JobState = "failed"
+	JobStatePending   JobState = "pending"
+	JobStateRunning   JobState = "running"
+	JobStateSucceeded JobState = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the JobState enum.
+func (e JobState) Valid() bool {
+	switch e {
+	case JobStateDestroyed:
+		return true
+	case JobStateFailed:
+		return true
+	case JobStatePending:
+		return true
+	case JobStateRunning:
+		return true
+	case JobStateSucceeded:
 		return true
 	default:
 		return false
@@ -800,6 +1418,75 @@ func (e LocalStateConnection) Valid() bool {
 	}
 }
 
+// Defines values for ManualBeatRequestSpeaker.
+const (
+	ManualBeatRequestSpeakerChaosGoose ManualBeatRequestSpeaker = "chaos-goose"
+	ManualBeatRequestSpeakerCharacter  ManualBeatRequestSpeaker = "character"
+	ManualBeatRequestSpeakerHonkbert   ManualBeatRequestSpeaker = "honkbert"
+)
+
+// Valid indicates whether the value is a known member of the ManualBeatRequestSpeaker enum.
+func (e ManualBeatRequestSpeaker) Valid() bool {
+	switch e {
+	case ManualBeatRequestSpeakerChaosGoose:
+		return true
+	case ManualBeatRequestSpeakerCharacter:
+		return true
+	case ManualBeatRequestSpeakerHonkbert:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MentorshipState.
+const (
+	MentorshipStateActive MentorshipState = "active"
+	MentorshipStateEnded  MentorshipState = "ended"
+)
+
+// Valid indicates whether the value is a known member of the MentorshipState enum.
+func (e MentorshipState) Valid() bool {
+	switch e {
+	case MentorshipStateActive:
+		return true
+	case MentorshipStateEnded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MentorshipFormedPointName.
+const (
+	MentorshipFormedPointNameMentorshipFormed MentorshipFormedPointName = "mentorship.formed"
+)
+
+// Valid indicates whether the value is a known member of the MentorshipFormedPointName enum.
+func (e MentorshipFormedPointName) Valid() bool {
+	switch e {
+	case MentorshipFormedPointNameMentorshipFormed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MentorshipHandoffPointName.
+const (
+	MentorshipHandoffPointNameMentorshipHandoff MentorshipHandoffPointName = "mentorship.handoff"
+)
+
+// Valid indicates whether the value is a known member of the MentorshipHandoffPointName enum.
+func (e MentorshipHandoffPointName) Valid() bool {
+	switch e {
+	case MentorshipHandoffPointNameMentorshipHandoff:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MessageChannel.
 const (
 	MessageChannelRole  MessageChannel = "role"
@@ -830,6 +1517,120 @@ func (e MessageRequestChannel) Valid() bool {
 	case MessageRequestChannelRole:
 		return true
 	case MessageRequestChannelTable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MetricCategory.
+const (
+	MetricCategoryGameplay MetricCategory = "gameplay"
+	MetricCategoryLearning MetricCategory = "learning"
+	MetricCategorySetup    MetricCategory = "setup"
+)
+
+// Valid indicates whether the value is a known member of the MetricCategory enum.
+func (e MetricCategory) Valid() bool {
+	switch e {
+	case MetricCategoryGameplay:
+		return true
+	case MetricCategoryLearning:
+		return true
+	case MetricCategorySetup:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MetricName.
+const (
+	MetricNameAbilityActivated         MetricName = "ability.activated"
+	MetricNameBadgeAwarded             MetricName = "badge.awarded"
+	MetricNameChaosIncidentContained   MetricName = "chaos.incident_contained"
+	MetricNameChaosIncidentFired       MetricName = "chaos.incident_fired"
+	MetricNameCliSessionJoin           MetricName = "cli.session_join"
+	MetricNameComprehensionCheckPassed MetricName = "comprehension.check_passed"
+	MetricNameConceptDemonstrated      MetricName = "concept.demonstrated"
+	MetricNameDeclarationMade          MetricName = "declaration.made"
+	MetricNameGooseDefeated            MetricName = "goose.defeated"
+	MetricNameHintRequested            MetricName = "hint.requested"
+	MetricNameHonkAnswered             MetricName = "honk.answered"
+	MetricNameHonkCalled               MetricName = "honk.called"
+	MetricNameInterferenceFlagged      MetricName = "interference.flagged"
+	MetricNameMentorshipFormed         MetricName = "mentorship.formed"
+	MetricNameMentorshipHandoff        MetricName = "mentorship.handoff"
+	MetricNameModuleCompleted          MetricName = "module.completed"
+	MetricNameOperatorSetup            MetricName = "operator.setup"
+	MetricNameProvisioningCompleted    MetricName = "provisioning.completed"
+	MetricNameQuizCompleted            MetricName = "quiz.completed"
+	MetricNameReadinessCompleted       MetricName = "readiness.completed"
+	MetricNameResetPerformed           MetricName = "reset.performed"
+	MetricNameRunEnded                 MetricName = "run.ended"
+	MetricNameRunPhaseChanged          MetricName = "run.phase_changed"
+	MetricNameRunStarted               MetricName = "run.started"
+	MetricNameSessionCreated           MetricName = "session.created"
+	MetricNameSessionEnded             MetricName = "session.ended"
+	MetricNameUnlockAchieved           MetricName = "unlock.achieved"
+)
+
+// Valid indicates whether the value is a known member of the MetricName enum.
+func (e MetricName) Valid() bool {
+	switch e {
+	case MetricNameAbilityActivated:
+		return true
+	case MetricNameBadgeAwarded:
+		return true
+	case MetricNameChaosIncidentContained:
+		return true
+	case MetricNameChaosIncidentFired:
+		return true
+	case MetricNameCliSessionJoin:
+		return true
+	case MetricNameComprehensionCheckPassed:
+		return true
+	case MetricNameConceptDemonstrated:
+		return true
+	case MetricNameDeclarationMade:
+		return true
+	case MetricNameGooseDefeated:
+		return true
+	case MetricNameHintRequested:
+		return true
+	case MetricNameHonkAnswered:
+		return true
+	case MetricNameHonkCalled:
+		return true
+	case MetricNameInterferenceFlagged:
+		return true
+	case MetricNameMentorshipFormed:
+		return true
+	case MetricNameMentorshipHandoff:
+		return true
+	case MetricNameModuleCompleted:
+		return true
+	case MetricNameOperatorSetup:
+		return true
+	case MetricNameProvisioningCompleted:
+		return true
+	case MetricNameQuizCompleted:
+		return true
+	case MetricNameReadinessCompleted:
+		return true
+	case MetricNameResetPerformed:
+		return true
+	case MetricNameRunEnded:
+		return true
+	case MetricNameRunPhaseChanged:
+		return true
+	case MetricNameRunStarted:
+		return true
+	case MetricNameSessionCreated:
+		return true
+	case MetricNameSessionEnded:
+		return true
+	case MetricNameUnlockAchieved:
 		return true
 	default:
 		return false
@@ -875,21 +1676,36 @@ func (e MetricsConsentRequestChoice) Valid() bool {
 	}
 }
 
+// Defines values for ModuleCompletedPointName.
+const (
+	ModuleCompletedPointNameModuleCompleted ModuleCompletedPointName = "module.completed"
+)
+
+// Valid indicates whether the value is a known member of the ModuleCompletedPointName enum.
+func (e ModuleCompletedPointName) Valid() bool {
+	switch e {
+	case ModuleCompletedPointNameModuleCompleted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for NarratorLineSpeaker.
 const (
-	ChaosGoose NarratorLineSpeaker = "chaos-goose"
-	Character  NarratorLineSpeaker = "character"
-	Honkbert   NarratorLineSpeaker = "honkbert"
+	NarratorLineSpeakerChaosGoose NarratorLineSpeaker = "chaos-goose"
+	NarratorLineSpeakerCharacter  NarratorLineSpeaker = "character"
+	NarratorLineSpeakerHonkbert   NarratorLineSpeaker = "honkbert"
 )
 
 // Valid indicates whether the value is a known member of the NarratorLineSpeaker enum.
 func (e NarratorLineSpeaker) Valid() bool {
 	switch e {
-	case ChaosGoose:
+	case NarratorLineSpeakerChaosGoose:
 		return true
-	case Character:
+	case NarratorLineSpeakerCharacter:
 		return true
-	case Honkbert:
+	case NarratorLineSpeakerHonkbert:
 		return true
 	default:
 		return false
@@ -956,6 +1772,24 @@ func (e NarratorTone) Valid() bool {
 	case NarratorToneTaunting:
 		return true
 	case NarratorToneWarm:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ObjectiveScope.
+const (
+	ObjectiveScopeFlock   ObjectiveScope = "flock"
+	ObjectiveScopeSession ObjectiveScope = "session"
+)
+
+// Valid indicates whether the value is a known member of the ObjectiveScope enum.
+func (e ObjectiveScope) Valid() bool {
+	switch e {
+	case ObjectiveScopeFlock:
+		return true
+	case ObjectiveScopeSession:
 		return true
 	default:
 		return false
@@ -1043,6 +1877,57 @@ func (e ObjectiveVerifiedPayloadType) Valid() bool {
 	}
 }
 
+// Defines values for OperatorDeployRequestMetricsConsent.
+const (
+	OperatorDeployRequestMetricsConsentNo  OperatorDeployRequestMetricsConsent = "no"
+	OperatorDeployRequestMetricsConsentYes OperatorDeployRequestMetricsConsent = "yes"
+)
+
+// Valid indicates whether the value is a known member of the OperatorDeployRequestMetricsConsent enum.
+func (e OperatorDeployRequestMetricsConsent) Valid() bool {
+	switch e {
+	case OperatorDeployRequestMetricsConsentNo:
+		return true
+	case OperatorDeployRequestMetricsConsentYes:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OperatorSetupPointMetricsChoice.
+const (
+	OperatorSetupPointMetricsChoiceNo  OperatorSetupPointMetricsChoice = "no"
+	OperatorSetupPointMetricsChoiceYes OperatorSetupPointMetricsChoice = "yes"
+)
+
+// Valid indicates whether the value is a known member of the OperatorSetupPointMetricsChoice enum.
+func (e OperatorSetupPointMetricsChoice) Valid() bool {
+	switch e {
+	case OperatorSetupPointMetricsChoiceNo:
+		return true
+	case OperatorSetupPointMetricsChoiceYes:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OperatorSetupPointName.
+const (
+	OperatorSetupPointNameOperatorSetup OperatorSetupPointName = "operator.setup"
+)
+
+// Valid indicates whether the value is a known member of the OperatorSetupPointName enum.
+func (e OperatorSetupPointName) Valid() bool {
+	switch e {
+	case OperatorSetupPointNameOperatorSetup:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PlayerJoinedPayloadType.
 const (
 	PlayerJoinedPayloadTypePlayerJoined PlayerJoinedPayloadType = "player.joined"
@@ -1073,6 +1958,21 @@ func (e PlayerLeftPayloadType) Valid() bool {
 	}
 }
 
+// Defines values for PlayerMutedPayloadType.
+const (
+	PlayerMutedPayloadTypePlayerMuted PlayerMutedPayloadType = "player.muted"
+)
+
+// Valid indicates whether the value is a known member of the PlayerMutedPayloadType enum.
+func (e PlayerMutedPayloadType) Valid() bool {
+	switch e {
+	case PlayerMutedPayloadTypePlayerMuted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PlayerRolePayloadType.
 const (
 	PlayerRolePayloadTypePlayerRole PlayerRolePayloadType = "player.role"
@@ -1090,15 +1990,18 @@ func (e PlayerRolePayloadType) Valid() bool {
 
 // Defines values for Principal.
 const (
-	PrincipalHost   Principal = "host"
-	PrincipalPlayer Principal = "player"
-	PrincipalView   Principal = "view"
+	PrincipalHost       Principal = "host"
+	PrincipalInstructor Principal = "instructor"
+	PrincipalPlayer     Principal = "player"
+	PrincipalView       Principal = "view"
 )
 
 // Valid indicates whether the value is a known member of the Principal enum.
 func (e Principal) Valid() bool {
 	switch e {
 	case PrincipalHost:
+		return true
+	case PrincipalInstructor:
 		return true
 	case PrincipalPlayer:
 		return true
@@ -1130,6 +2033,174 @@ func (e ProblemSeverity) Valid() bool {
 	}
 }
 
+// Defines values for ProvisionPreviewChangesAction.
+const (
+	ProvisionPreviewChangesActionCreate ProvisionPreviewChangesAction = "create"
+	ProvisionPreviewChangesActionDelete ProvisionPreviewChangesAction = "delete"
+	ProvisionPreviewChangesActionModify ProvisionPreviewChangesAction = "modify"
+)
+
+// Valid indicates whether the value is a known member of the ProvisionPreviewChangesAction enum.
+func (e ProvisionPreviewChangesAction) Valid() bool {
+	switch e {
+	case ProvisionPreviewChangesActionCreate:
+		return true
+	case ProvisionPreviewChangesActionDelete:
+		return true
+	case ProvisionPreviewChangesActionModify:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProvisionPreviewRequestProvider.
+const (
+	ProvisionPreviewRequestProviderHetzner ProvisionPreviewRequestProvider = "hetzner"
+)
+
+// Valid indicates whether the value is a known member of the ProvisionPreviewRequestProvider enum.
+func (e ProvisionPreviewRequestProvider) Valid() bool {
+	switch e {
+	case ProvisionPreviewRequestProviderHetzner:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProvisionRequestProvider.
+const (
+	ProvisionRequestProviderHetzner ProvisionRequestProvider = "hetzner"
+)
+
+// Valid indicates whether the value is a known member of the ProvisionRequestProvider enum.
+func (e ProvisionRequestProvider) Valid() bool {
+	switch e {
+	case ProvisionRequestProviderHetzner:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProvisioningCompletedPointName.
+const (
+	ProvisioningCompletedPointNameProvisioningCompleted ProvisioningCompletedPointName = "provisioning.completed"
+)
+
+// Valid indicates whether the value is a known member of the ProvisioningCompletedPointName enum.
+func (e ProvisioningCompletedPointName) Valid() bool {
+	switch e {
+	case ProvisioningCompletedPointNameProvisioningCompleted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProvisioningCompletedPointOutcome.
+const (
+	ProvisioningCompletedPointOutcomeFailed    ProvisioningCompletedPointOutcome = "failed"
+	ProvisioningCompletedPointOutcomeSucceeded ProvisioningCompletedPointOutcome = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the ProvisioningCompletedPointOutcome enum.
+func (e ProvisioningCompletedPointOutcome) Valid() bool {
+	switch e {
+	case ProvisioningCompletedPointOutcomeFailed:
+		return true
+	case ProvisioningCompletedPointOutcomeSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QuizCompletedPointName.
+const (
+	QuizCompletedPointNameQuizCompleted QuizCompletedPointName = "quiz.completed"
+)
+
+// Valid indicates whether the value is a known member of the QuizCompletedPointName enum.
+func (e QuizCompletedPointName) Valid() bool {
+	switch e {
+	case QuizCompletedPointNameQuizCompleted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QuizPhase.
+const (
+	QuizPhaseDebrief QuizPhase = "debrief"
+	QuizPhasePost    QuizPhase = "post"
+	QuizPhasePre     QuizPhase = "pre"
+)
+
+// Valid indicates whether the value is a known member of the QuizPhase enum.
+func (e QuizPhase) Valid() bool {
+	switch e {
+	case QuizPhaseDebrief:
+		return true
+	case QuizPhasePost:
+		return true
+	case QuizPhasePre:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadinessCompletedPointName.
+const (
+	ReadinessCompletedPointNameReadinessCompleted ReadinessCompletedPointName = "readiness.completed"
+)
+
+// Valid indicates whether the value is a known member of the ReadinessCompletedPointName enum.
+func (e ReadinessCompletedPointName) Valid() bool {
+	switch e {
+	case ReadinessCompletedPointNameReadinessCompleted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResetPerformedPointName.
+const (
+	ResetPerformedPointNameResetPerformed ResetPerformedPointName = "reset.performed"
+)
+
+// Valid indicates whether the value is a known member of the ResetPerformedPointName enum.
+func (e ResetPerformedPointName) Valid() bool {
+	switch e {
+	case ResetPerformedPointNameResetPerformed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResetPerformedPointScope.
+const (
+	ResetPerformedPointScopeCluster ResetPerformedPointScope = "cluster"
+	ResetPerformedPointScopeRun     ResetPerformedPointScope = "run"
+)
+
+// Valid indicates whether the value is a known member of the ResetPerformedPointScope enum.
+func (e ResetPerformedPointScope) Valid() bool {
+	switch e {
+	case ResetPerformedPointScopeCluster:
+		return true
+	case ResetPerformedPointScopeRun:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ResetResultState.
 const (
 	Resetting ResetResultState = "resetting"
@@ -1147,22 +2218,22 @@ func (e ResetResultState) Valid() bool {
 
 // Defines values for RoleAbilityKind.
 const (
-	Favor        RoleAbilityKind = "favor"
-	Intervention RoleAbilityKind = "intervention"
-	Report       RoleAbilityKind = "report"
-	Shortcut     RoleAbilityKind = "shortcut"
+	RoleAbilityKindFavor        RoleAbilityKind = "favor"
+	RoleAbilityKindIntervention RoleAbilityKind = "intervention"
+	RoleAbilityKindReport       RoleAbilityKind = "report"
+	RoleAbilityKindShortcut     RoleAbilityKind = "shortcut"
 )
 
 // Valid indicates whether the value is a known member of the RoleAbilityKind enum.
 func (e RoleAbilityKind) Valid() bool {
 	switch e {
-	case Favor:
+	case RoleAbilityKindFavor:
 		return true
-	case Intervention:
+	case RoleAbilityKindIntervention:
 		return true
-	case Report:
+	case RoleAbilityKindReport:
 		return true
-	case Shortcut:
+	case RoleAbilityKindShortcut:
 		return true
 	default:
 		return false
@@ -1226,6 +2297,60 @@ func (e RoleRequestState) Valid() bool {
 	}
 }
 
+// Defines values for RulesMode.
+const (
+	RulesModeCoop RulesMode = "coop"
+	RulesModeRace RulesMode = "race"
+)
+
+// Valid indicates whether the value is a known member of the RulesMode enum.
+func (e RulesMode) Valid() bool {
+	switch e {
+	case RulesModeCoop:
+		return true
+	case RulesModeRace:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RunEndedPointName.
+const (
+	RunEndedPointNameRunEnded RunEndedPointName = "run.ended"
+)
+
+// Valid indicates whether the value is a known member of the RunEndedPointName enum.
+func (e RunEndedPointName) Valid() bool {
+	switch e {
+	case RunEndedPointNameRunEnded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RunEndedPointOutcome.
+const (
+	RunEndedPointOutcomeHonorableDisaster RunEndedPointOutcome = "honorable-disaster"
+	RunEndedPointOutcomePartial           RunEndedPointOutcome = "partial"
+	RunEndedPointOutcomeTriumph           RunEndedPointOutcome = "triumph"
+)
+
+// Valid indicates whether the value is a known member of the RunEndedPointOutcome enum.
+func (e RunEndedPointOutcome) Valid() bool {
+	switch e {
+	case RunEndedPointOutcomeHonorableDisaster:
+		return true
+	case RunEndedPointOutcomePartial:
+		return true
+	case RunEndedPointOutcomeTriumph:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RunPhase.
 const (
 	RunPhaseAdventure RunPhase = "adventure"
@@ -1256,6 +2381,21 @@ func (e RunPhase) Valid() bool {
 	}
 }
 
+// Defines values for RunPhaseChangedPointName.
+const (
+	RunPhaseChangedPointNameRunPhaseChanged RunPhaseChangedPointName = "run.phase_changed"
+)
+
+// Valid indicates whether the value is a known member of the RunPhaseChangedPointName enum.
+func (e RunPhaseChangedPointName) Valid() bool {
+	switch e {
+	case RunPhaseChangedPointNameRunPhaseChanged:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RunPhasePayloadType.
 const (
 	RunPhasePayloadTypeRunPhase RunPhasePayloadType = "run.phase"
@@ -1265,6 +2405,21 @@ const (
 func (e RunPhasePayloadType) Valid() bool {
 	switch e {
 	case RunPhasePayloadTypeRunPhase:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RunStartedPointName.
+const (
+	RunStartedPointNameRunStarted RunStartedPointName = "run.started"
+)
+
+// Valid indicates whether the value is a known member of the RunStartedPointName enum.
+func (e RunStartedPointName) Valid() bool {
+	switch e {
+	case RunStartedPointNameRunStarted:
 		return true
 	default:
 		return false
@@ -1288,28 +2443,43 @@ func (e ScoreUpdatePayloadType) Valid() bool {
 
 // Defines values for ScoringDimension.
 const (
-	Correctness ScoringDimension = "correctness"
-	Cost        ScoringDimension = "cost"
-	Learning    ScoringDimension = "learning"
-	Speed       ScoringDimension = "speed"
-	Style       ScoringDimension = "style"
-	Teamwork    ScoringDimension = "teamwork"
+	ScoringDimensionCorrectness ScoringDimension = "correctness"
+	ScoringDimensionCost        ScoringDimension = "cost"
+	ScoringDimensionLearning    ScoringDimension = "learning"
+	ScoringDimensionSpeed       ScoringDimension = "speed"
+	ScoringDimensionStyle       ScoringDimension = "style"
+	ScoringDimensionTeamwork    ScoringDimension = "teamwork"
 )
 
 // Valid indicates whether the value is a known member of the ScoringDimension enum.
 func (e ScoringDimension) Valid() bool {
 	switch e {
-	case Correctness:
+	case ScoringDimensionCorrectness:
 		return true
-	case Cost:
+	case ScoringDimensionCost:
 		return true
-	case Learning:
+	case ScoringDimensionLearning:
 		return true
-	case Speed:
+	case ScoringDimensionSpeed:
 		return true
-	case Style:
+	case ScoringDimensionStyle:
 		return true
-	case Teamwork:
+	case ScoringDimensionTeamwork:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SessionCreatedPointName.
+const (
+	SessionCreatedPointNameSessionCreated SessionCreatedPointName = "session.created"
+)
+
+// Valid indicates whether the value is a known member of the SessionCreatedPointName enum.
+func (e SessionCreatedPointName) Valid() bool {
+	switch e {
+	case SessionCreatedPointNameSessionCreated:
 		return true
 	default:
 		return false
@@ -1340,6 +2510,21 @@ const (
 func (e SessionEndedPayloadType) Valid() bool {
 	switch e {
 	case SessionEndedPayloadTypeSessionEnded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SessionEndedPointName.
+const (
+	SessionEndedPointNameSessionEnded SessionEndedPointName = "session.ended"
+)
+
+// Valid indicates whether the value is a known member of the SessionEndedPointName enum.
+func (e SessionEndedPointName) Valid() bool {
+	switch e {
+	case SessionEndedPointNameSessionEnded:
 		return true
 	default:
 		return false
@@ -1399,19 +2584,19 @@ func (e SessionPhasePayloadType) Valid() bool {
 
 // Defines values for StagingChangeAction.
 const (
-	Create StagingChangeAction = "create"
-	Delete StagingChangeAction = "delete"
-	Modify StagingChangeAction = "modify"
+	StagingChangeActionCreate StagingChangeAction = "create"
+	StagingChangeActionDelete StagingChangeAction = "delete"
+	StagingChangeActionModify StagingChangeAction = "modify"
 )
 
 // Valid indicates whether the value is a known member of the StagingChangeAction enum.
 func (e StagingChangeAction) Valid() bool {
 	switch e {
-	case Create:
+	case StagingChangeActionCreate:
 		return true
-	case Delete:
+	case StagingChangeActionDelete:
 		return true
-	case Modify:
+	case StagingChangeActionModify:
 		return true
 	default:
 		return false
@@ -1487,6 +2672,78 @@ func (e TableMessagePayloadType) Valid() bool {
 	}
 }
 
+// Defines values for TrailAttribution.
+const (
+	Hidden   TrailAttribution = "hidden"
+	Unmasked TrailAttribution = "unmasked"
+	Visible  TrailAttribution = "visible"
+)
+
+// Valid indicates whether the value is a known member of the TrailAttribution enum.
+func (e TrailAttribution) Valid() bool {
+	switch e {
+	case Hidden:
+		return true
+	case Unmasked:
+		return true
+	case Visible:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TrailUnmaskedPayloadType.
+const (
+	TrailUnmaskedPayloadTypeTrailUnmasked TrailUnmaskedPayloadType = "trail.unmasked"
+)
+
+// Valid indicates whether the value is a known member of the TrailUnmaskedPayloadType enum.
+func (e TrailUnmaskedPayloadType) Valid() bool {
+	switch e {
+	case TrailUnmaskedPayloadTypeTrailUnmasked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnlockAchievedPointGate.
+const (
+	UnlockAchievedPointGateBadge    UnlockAchievedPointGate = "badge"
+	UnlockAchievedPointGateCampaign UnlockAchievedPointGate = "campaign"
+	UnlockAchievedPointGateScore    UnlockAchievedPointGate = "score"
+)
+
+// Valid indicates whether the value is a known member of the UnlockAchievedPointGate enum.
+func (e UnlockAchievedPointGate) Valid() bool {
+	switch e {
+	case UnlockAchievedPointGateBadge:
+		return true
+	case UnlockAchievedPointGateCampaign:
+		return true
+	case UnlockAchievedPointGateScore:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UnlockAchievedPointName.
+const (
+	UnlockAchievedPointNameUnlockAchieved UnlockAchievedPointName = "unlock.achieved"
+)
+
+// Valid indicates whether the value is a known member of the UnlockAchievedPointName enum.
+func (e UnlockAchievedPointName) Valid() bool {
+	switch e {
+	case UnlockAchievedPointNameUnlockAchieved:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for VerificationMode.
 const (
 	VerificationModeDeclaration VerificationMode = "declaration"
@@ -1502,6 +2759,24 @@ func (e VerificationMode) Valid() bool {
 	case VerificationModeHybrid:
 		return true
 	case VerificationModeMonitoring:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ViewTokenRequestPrincipal.
+const (
+	ViewTokenRequestPrincipalInstructor ViewTokenRequestPrincipal = "instructor"
+	ViewTokenRequestPrincipalView       ViewTokenRequestPrincipal = "view"
+)
+
+// Valid indicates whether the value is a known member of the ViewTokenRequestPrincipal enum.
+func (e ViewTokenRequestPrincipal) Valid() bool {
+	switch e {
+	case ViewTokenRequestPrincipalInstructor:
+		return true
+	case ViewTokenRequestPrincipalView:
 		return true
 	default:
 		return false
@@ -1562,15 +2837,51 @@ func (e VoteUpdatePayloadType) Valid() bool {
 	}
 }
 
+// Defines values for CompactView.
+const (
+	CompactViewCompact CompactView = "compact"
+	CompactViewFull    CompactView = "full"
+)
+
+// Valid indicates whether the value is a known member of the CompactView enum.
+func (e CompactView) Valid() bool {
+	switch e {
+	case CompactViewCompact:
+		return true
+	case CompactViewFull:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetHealth200JSONResponseBodyStatus.
 const (
-	Ok GetHealth200JSONResponseBodyStatus = "ok"
+	GetHealth200JSONResponseBodyStatusOk GetHealth200JSONResponseBodyStatus = "ok"
 )
 
 // Valid indicates whether the value is a known member of the GetHealth200JSONResponseBodyStatus enum.
 func (e GetHealth200JSONResponseBodyStatus) Valid() bool {
 	switch e {
-	case Ok:
+	case GetHealth200JSONResponseBodyStatusOk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetHostDashboardParamsView.
+const (
+	GetHostDashboardParamsViewCompact GetHostDashboardParamsView = "compact"
+	GetHostDashboardParamsViewFull    GetHostDashboardParamsView = "full"
+)
+
+// Valid indicates whether the value is a known member of the GetHostDashboardParamsView enum.
+func (e GetHostDashboardParamsView) Valid() bool {
+	switch e {
+	case GetHostDashboardParamsViewCompact:
+		return true
+	case GetHostDashboardParamsViewFull:
 		return true
 	default:
 		return false
@@ -1589,6 +2900,42 @@ func (e GetLeaderboardParamsScope) Valid() bool {
 	case GetLeaderboardParamsScopeLocal:
 		return true
 	case GetLeaderboardParamsScopeSession:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetReadiness200JSONResponseBodyStatus.
+const (
+	GetReadiness200JSONResponseBodyStatusOk GetReadiness200JSONResponseBodyStatus = "ok"
+)
+
+// Valid indicates whether the value is a known member of the GetReadiness200JSONResponseBodyStatus enum.
+func (e GetReadiness200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case GetReadiness200JSONResponseBodyStatusOk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListChaosAlertsParamsSeverity.
+const (
+	ListChaosAlertsParamsSeverityHigh   ListChaosAlertsParamsSeverity = "high"
+	ListChaosAlertsParamsSeverityLow    ListChaosAlertsParamsSeverity = "low"
+	ListChaosAlertsParamsSeverityMedium ListChaosAlertsParamsSeverity = "medium"
+)
+
+// Valid indicates whether the value is a known member of the ListChaosAlertsParamsSeverity enum.
+func (e ListChaosAlertsParamsSeverity) Valid() bool {
+	switch e {
+	case ListChaosAlertsParamsSeverityHigh:
+		return true
+	case ListChaosAlertsParamsSeverityLow:
+		return true
+	case ListChaosAlertsParamsSeverityMedium:
 		return true
 	default:
 		return false
@@ -1630,6 +2977,144 @@ func (e GetDebriefParamsFormat) Valid() bool {
 		return false
 	}
 }
+
+// Defines values for ListObjectivesParamsScope.
+const (
+	ListObjectivesParamsScopeFlock   ListObjectivesParamsScope = "flock"
+	ListObjectivesParamsScopeSession ListObjectivesParamsScope = "session"
+)
+
+// Valid indicates whether the value is a known member of the ListObjectivesParamsScope enum.
+func (e ListObjectivesParamsScope) Valid() bool {
+	switch e {
+	case ListObjectivesParamsScopeFlock:
+		return true
+	case ListObjectivesParamsScopeSession:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetStageDashboardParamsView.
+const (
+	GetStageDashboardParamsViewCompact GetStageDashboardParamsView = "compact"
+	GetStageDashboardParamsViewFull    GetStageDashboardParamsView = "full"
+)
+
+// Valid indicates whether the value is a known member of the GetStageDashboardParamsView enum.
+func (e GetStageDashboardParamsView) Valid() bool {
+	switch e {
+	case GetStageDashboardParamsViewCompact:
+		return true
+	case GetStageDashboardParamsViewFull:
+		return true
+	default:
+		return false
+	}
+}
+
+// AbilityActivateRequest defines model for AbilityActivateRequest.
+type AbilityActivateRequest struct {
+	Params *map[string]any `json:"params,omitempty"`
+
+	// Target Resource ref, NPC id, or player id depending on the ability.
+	Target *string `json:"target,omitempty"`
+}
+
+// AbilityActivatedPayload Public evidence that an ability was used; results stay private.
+type AbilityActivatedPayload struct {
+	AbilityId string                      `json:"abilityId"`
+	Kind      AbilityActivatedPayloadKind `json:"kind"`
+
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId ULID                        `json:"playerId"`
+	Type     AbilityActivatedPayloadType `json:"type"`
+}
+
+// AbilityActivatedPayloadKind defines model for AbilityActivatedPayload.Kind.
+type AbilityActivatedPayloadKind string
+
+// AbilityActivatedPayloadType defines model for AbilityActivatedPayload.Type.
+type AbilityActivatedPayloadType string
+
+// AbilityActivatedPoint defines model for AbilityActivatedPoint.
+type AbilityActivatedPoint struct {
+	Kind AbilityActivatedPointKind `json:"kind"`
+	Name AbilityActivatedPointName `json:"name"`
+}
+
+// AbilityActivatedPointKind defines model for AbilityActivatedPoint.Kind.
+type AbilityActivatedPointKind string
+
+// AbilityActivatedPointName defines model for AbilityActivatedPoint.Name.
+type AbilityActivatedPointName string
+
+// AbilityGrant An ability granted to the player by their role, with uses left.
+type AbilityGrant struct {
+	AbilityId   string           `json:"abilityId"`
+	Description *string          `json:"description,omitempty"`
+	Kind        AbilityGrantKind `json:"kind"`
+	Name        string           `json:"name"`
+
+	// UsesLeft Absent = unlimited.
+	UsesLeft *int `json:"usesLeft,omitempty"`
+}
+
+// AbilityGrantKind defines model for AbilityGrant.Kind.
+type AbilityGrantKind string
+
+// AbilityGrantList defines model for AbilityGrantList.
+type AbilityGrantList struct {
+	Items []AbilityGrant `json:"items"`
+}
+
+// AbilityResult Typed result per ability kind: reports return forensic data, favors a
+// narrator line (NPC interview / pulled record), interventions an engine
+// effect (chaos freeze, forced reveal), shortcuts a guided helper payload.
+type AbilityResult struct {
+	AbilityId string    `json:"abilityId"`
+	At        time.Time `json:"at"`
+
+	// Effect Engine effect applied (kind=intervention), e.g. chaos-frozen.
+	Effect *string `json:"effect,omitempty"`
+
+	// Helper Guided helper payload (kind=shortcut).
+	Helper *struct {
+		Commands *[]string `json:"commands,omitempty"`
+		Steps    *[]string `json:"steps,omitempty"`
+		Title    *string   `json:"title,omitempty"`
+	} `json:"helper,omitempty"`
+	Kind AbilityResultKind `json:"kind"`
+
+	// Line One line from the guide goose (Honkbert), the chaos goose, or a company
+	// character. The adaptive narrator scales voice with difficulty and chaos
+	// (FR-59) but never states anything false (FR-65).
+	Line *NarratorLine `json:"line,omitempty"`
+
+	// Report Read-only forensics (kind=report).
+	Report *struct {
+		// Body Markdown.
+		Body  *string         `json:"body,omitempty"`
+		Data  *map[string]any `json:"data,omitempty"`
+		Title *string         `json:"title,omitempty"`
+	} `json:"report,omitempty"`
+}
+
+// AbilityResultKind defines model for AbilityResult.Kind.
+type AbilityResultKind string
+
+// AlertList defines model for AlertList.
+type AlertList struct {
+	Items []ChaosAlert `json:"items"`
+}
+
+// AlertStatus defines model for AlertStatus.
+type AlertStatus string
 
 // Application A fully working, deployable service with scheduled data generators (FR-58/103).
 type Application struct {
@@ -1675,6 +3160,20 @@ type AuthConfig struct {
 	SessionName *string `json:"sessionName,omitempty"`
 }
 
+// AvatarMood Goose animation states for Threlte crossfades (architecture.md):
+// idle, waddle, honk, flap, panic.
+type AvatarMood string
+
+// AvatarStatePayload Drives Threlte animation crossfades on stage and player (FR-110).
+type AvatarStatePayload struct {
+	// Goose A player's goose as the flock sees it (FR-60/110).
+	Goose GooseAvatar            `json:"goose"`
+	Type  AvatarStatePayloadType `json:"type"`
+}
+
+// AvatarStatePayloadType defines model for AvatarStatePayload.Type.
+type AvatarStatePayloadType string
+
 // Badge A mastery badge tied to one concept of the ~56-concept map (FR-64).
 type Badge struct {
 	Concept     string  `json:"concept"`
@@ -1709,6 +3208,21 @@ type BadgeAward struct {
 	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
 	RunId *ULID `json:"runId,omitempty"`
 }
+
+// BadgeAwardedPoint defines model for BadgeAwardedPoint.
+type BadgeAwardedPoint struct {
+	// BadgeId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	BadgeId Slug `json:"badgeId"`
+
+	// Domain Curriculum domains of the concept/mastery-badge map (FR-64).
+	Domain ConceptDomain         `json:"domain"`
+	Name   BadgeAwardedPointName `json:"name"`
+}
+
+// BadgeAwardedPointName defines model for BadgeAwardedPoint.Name.
+type BadgeAwardedPointName string
 
 // BadgeList defines model for BadgeList.
 type BadgeList struct {
@@ -1749,6 +3263,145 @@ type Briefing struct {
 	Whispers  *[]NarratorLine `json:"whispers,omitempty"`
 }
 
+// Campaign defines model for Campaign.
+type Campaign struct {
+	// Capstone True for the 4-day GaggleCorp saga (FR-107).
+	Capstone    *bool             `json:"capstone,omitempty"`
+	ChapterList []CampaignChapter `json:"chapterList"`
+
+	// Chapters Module count of the arc (capstone = 4 day-chapters).
+	Chapters int `json:"chapters"`
+
+	// Description Markdown.
+	Description string `json:"description"`
+
+	// RecurringCast Cast member ids appearing across the arc.
+	RecurringCast []string `json:"recurringCast"`
+
+	// Slug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	Slug Slug `json:"slug"`
+
+	// SourceId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	SourceId ULID    `json:"sourceId"`
+	Tagline  *string `json:"tagline,omitempty"`
+	Title    string  `json:"title"`
+}
+
+// CampaignAdvanceRequest Host moves the arc to its next chapter (between runs/days).
+type CampaignAdvanceRequest struct {
+	// ChapterId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ChapterId Slug `json:"chapterId"`
+
+	// Cliffhanger Narrative cliffhanger saved with the transition.
+	Cliffhanger *string `json:"cliffhanger,omitempty"`
+}
+
+// CampaignChapter defines model for CampaignChapter.
+type CampaignChapter struct {
+	// DayIndex Capstone day (1–4); absent for ordinary chapters.
+	DayIndex *int `json:"dayIndex,omitempty"`
+
+	// Frame One of the five competitive frames (FR-26).
+	Frame *Frame `json:"frame,omitempty"`
+
+	// Id Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	Id Slug `json:"id"`
+
+	// ModuleSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ModuleSlug Slug    `json:"moduleSlug"`
+	Summary    *string `json:"summary,omitempty"`
+	Title      string  `json:"title"`
+}
+
+// CampaignChapterPayload defines model for CampaignChapterPayload.
+type CampaignChapterPayload struct {
+	// CampaignSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	CampaignSlug Slug `json:"campaignSlug"`
+
+	// ChapterId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ChapterId Slug                       `json:"chapterId"`
+	Type      CampaignChapterPayloadType `json:"type"`
+}
+
+// CampaignChapterPayloadType defines model for CampaignChapterPayload.Type.
+type CampaignChapterPayloadType string
+
+// CampaignList defines model for CampaignList.
+type CampaignList struct {
+	Items []CampaignSummary `json:"items"`
+}
+
+// CampaignState The arc's memory in this session (FR-38): story & characters, career &
+// unlocks (via profiles), narrative scars, scores & standings.
+type CampaignState struct {
+	// CampaignSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	CampaignSlug Slug `json:"campaignSlug"`
+
+	// Cliffhanger The last saved cliffhanger between days/sessions.
+	Cliffhanger         *string `json:"cliffhanger,omitempty"`
+	CompletedChapterIds *[]Slug `json:"completedChapterIds,omitempty"`
+
+	// CurrentChapterId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	CurrentChapterId Slug `json:"currentChapterId"`
+
+	// PlotThreads Open narrative threads the fiction remembers.
+	PlotThreads []string `json:"plotThreads"`
+	Scars       []Scar   `json:"scars"`
+
+	// Standings Campaign totals that decide the arc's ending.
+	Standings Standings `json:"standings"`
+}
+
+// CampaignStateExport Campaign continuity shaped for local persistence (FR-84 pattern):
+// survives session teardown, imports into the next session of the epic.
+type CampaignStateExport struct {
+	ExportedAt time.Time `json:"exportedAt"`
+
+	// State The arc's memory in this session (FR-38): story & characters, career &
+	// unlocks (via profiles), narrative scars, scores & standings.
+	State CampaignState `json:"state"`
+}
+
+// CampaignSummary defines model for CampaignSummary.
+type CampaignSummary struct {
+	// Chapters Module count of the arc (capstone = 4 day-chapters).
+	Chapters int `json:"chapters"`
+
+	// Slug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	Slug Slug `json:"slug"`
+
+	// SourceId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	SourceId ULID    `json:"sourceId"`
+	Tagline  *string `json:"tagline,omitempty"`
+	Title    string  `json:"title"`
+}
+
 // Career defines model for Career.
 type Career struct {
 	Mentoring *struct {
@@ -1783,6 +3436,88 @@ type CastMember struct {
 	Role string `json:"role"`
 }
 
+// ChaosAlert The stage's chaos ticker / the player's alert tray.
+type ChaosAlert struct {
+	ContainedAt *time.Time `json:"containedAt,omitempty"`
+	FiredAt     time.Time  `json:"firedAt"`
+
+	// Id ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	Id ULID `json:"id"`
+
+	// IncidentId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	IncidentId Slug `json:"incidentId"`
+
+	// Layer The four layers the chaos goose reaches (FR-19).
+	Layer     ChaosLayer         `json:"layer"`
+	Severity  ChaosAlertSeverity `json:"severity"`
+	Status    AlertStatus        `json:"status"`
+	TargetRef *string            `json:"targetRef,omitempty"`
+	Title     string             `json:"title"`
+}
+
+// ChaosAlertSeverity defines model for ChaosAlert.Severity.
+type ChaosAlertSeverity string
+
+// ChaosIncidentContainedPoint defines model for ChaosIncidentContainedPoint.
+type ChaosIncidentContainedPoint struct {
+	// IncidentId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	IncidentId       Slug                            `json:"incidentId"`
+	Name             ChaosIncidentContainedPointName `json:"name"`
+	SecondsToContain int                             `json:"secondsToContain"`
+}
+
+// ChaosIncidentContainedPointName defines model for ChaosIncidentContainedPoint.Name.
+type ChaosIncidentContainedPointName string
+
+// ChaosIncidentDef defines model for ChaosIncidentDef.
+type ChaosIncidentDef struct {
+	// Cost Chaos budget points the incident costs.
+	Cost int `json:"cost"`
+
+	// Id Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	Id Slug `json:"id"`
+
+	// Layer The four layers the chaos goose reaches (FR-19).
+	Layer    ChaosLayer                `json:"layer"`
+	MinTier  *int                      `json:"minTier,omitempty"`
+	Severity *ChaosIncidentDefSeverity `json:"severity,omitempty"`
+	Summary  *string                   `json:"summary,omitempty"`
+	Title    string                    `json:"title"`
+}
+
+// ChaosIncidentDefSeverity defines model for ChaosIncidentDef.Severity.
+type ChaosIncidentDefSeverity string
+
+// ChaosIncidentFiredPoint defines model for ChaosIncidentFiredPoint.
+type ChaosIncidentFiredPoint struct {
+	// IncidentId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	IncidentId Slug `json:"incidentId"`
+
+	// Layer The four layers the chaos goose reaches (FR-19).
+	Layer    ChaosLayer                       `json:"layer"`
+	Name     ChaosIncidentFiredPointName      `json:"name"`
+	Severity *ChaosIncidentFiredPointSeverity `json:"severity,omitempty"`
+	Tier     int                              `json:"tier"`
+}
+
+// ChaosIncidentFiredPointName defines model for ChaosIncidentFiredPoint.Name.
+type ChaosIncidentFiredPointName string
+
+// ChaosIncidentFiredPointSeverity defines model for ChaosIncidentFiredPoint.Severity.
+type ChaosIncidentFiredPointSeverity string
+
 // ChaosIncidentPayload defines model for ChaosIncidentPayload.
 type ChaosIncidentPayload struct {
 	// IncidentId Stable content identifier (modules, companies, roles, badges).
@@ -1808,6 +3543,31 @@ type ChaosIncidentPayloadType string
 
 // ChaosLayer The four layers the chaos goose reaches (FR-19).
 type ChaosLayer string
+
+// ChaosPack A pack of goose mischief any module can draw from.
+type ChaosPack struct {
+	Description *string            `json:"description,omitempty"`
+	Incidents   []ChaosIncidentDef `json:"incidents"`
+	Layers      []ChaosLayer       `json:"layers"`
+
+	// Slug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	Slug Slug `json:"slug"`
+
+	// SourceId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	SourceId ULID   `json:"sourceId"`
+	Title    string `json:"title"`
+}
+
+// ChaosPackList defines model for ChaosPackList.
+type ChaosPackList struct {
+	Items []ChaosPack `json:"items"`
+}
 
 // ChaosState Chaos budget, escalation tier, and adaptive director (FR-20).
 type ChaosState struct {
@@ -1855,6 +3615,38 @@ type Choice struct {
 	} `json:"options"`
 	Prompt string `json:"prompt"`
 }
+
+// CliSessionJoinPoint defines model for CliSessionJoinPoint.
+type CliSessionJoinPoint struct {
+	Arch         string                  `json:"arch"`
+	GooseVersion string                  `json:"gooseVersion"`
+	Name         CliSessionJoinPointName `json:"name"`
+	Os           string                  `json:"os"`
+	ToolsPresent *[]string               `json:"toolsPresent,omitempty"`
+}
+
+// CliSessionJoinPointName defines model for CliSessionJoinPoint.Name.
+type CliSessionJoinPointName string
+
+// CliffhangerRequest End the capstone day on a cliffhanger: pauses the mega-run, saves the
+// cliffhanger into campaign state, and makes the run snapshot-exportable
+// until the next day's session resumes it.
+type CliffhangerRequest struct {
+	Text string `json:"text"`
+}
+
+// CliffhangerSavedPayload defines model for CliffhangerSavedPayload.
+type CliffhangerSavedPayload struct {
+	// CampaignSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	CampaignSlug Slug                        `json:"campaignSlug"`
+	Text         string                      `json:"text"`
+	Type         CliffhangerSavedPayloadType `json:"type"`
+}
+
+// CliffhangerSavedPayloadType defines model for CliffhangerSavedPayload.Type.
+type CliffhangerSavedPayloadType string
 
 // ClusterEvent defines model for ClusterEvent.
 type ClusterEvent struct {
@@ -1924,6 +3716,37 @@ type CompanySummary struct {
 
 // CompanySummaryDomain Teaching domain lean (FR-105).
 type CompanySummaryDomain string
+
+// ComprehensionCheckPassedPoint defines model for ComprehensionCheckPassedPoint.
+type ComprehensionCheckPassedPoint struct {
+	ChecksPassed *int `json:"checksPassed,omitempty"`
+	ChecksTotal  *int `json:"checksTotal,omitempty"`
+
+	// ModuleSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ModuleSlug Slug                              `json:"moduleSlug"`
+	Name       ComprehensionCheckPassedPointName `json:"name"`
+}
+
+// ComprehensionCheckPassedPointName defines model for ComprehensionCheckPassedPoint.Name.
+type ComprehensionCheckPassedPointName string
+
+// ConceptDemonstratedPoint defines model for ConceptDemonstratedPoint.
+type ConceptDemonstratedPoint struct {
+	// ConceptId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ConceptId Slug                         `json:"conceptId"`
+	Name      ConceptDemonstratedPointName `json:"name"`
+
+	// VerifiedBy How an objective is verified. Monitoring is the scoring authority;
+	// declarations alone never earn points (FR-31).
+	VerifiedBy *VerificationMode `json:"verifiedBy,omitempty"`
+}
+
+// ConceptDemonstratedPointName defines model for ConceptDemonstratedPoint.Name.
+type ConceptDemonstratedPointName string
 
 // ConceptDomain Curriculum domains of the concept/mastery-badge map (FR-64).
 type ConceptDomain string
@@ -2090,6 +3913,19 @@ type DeclarationList struct {
 	NextCursor *string       `json:"nextCursor,omitempty"`
 }
 
+// DeclarationMadePoint defines model for DeclarationMadePoint.
+type DeclarationMadePoint struct {
+	// ActedUpon Whether the story engine reacted — never the text itself.
+	ActedUpon *bool `json:"actedUpon,omitempty"`
+
+	// Kind Player-provided information that steers the story (FR-17).
+	Kind DeclarationKind          `json:"kind"`
+	Name DeclarationMadePointName `json:"name"`
+}
+
+// DeclarationMadePointName defines model for DeclarationMadePoint.Name.
+type DeclarationMadePointName string
+
 // DeclarationPayload defines model for DeclarationPayload.
 type DeclarationPayload struct {
 	Declaration Declaration            `json:"declaration"`
@@ -2144,6 +3980,27 @@ type DimensionScore struct {
 	Weighted float32 `json:"weighted"`
 }
 
+// Error Uniform error body for all non-2xx responses. `code` is stable and
+// machine-readable; `message` is human-readable (English, not localized).
+type Error struct {
+	// Code Machine-readable error code (e.g. `seat-taken`, `consent-required`).
+	//
+	// Example: objective-not-found
+	Code string `json:"code"`
+
+	// Details Field-level detail, present on validation errors.
+	Details *[]struct {
+		// Field JSON path of the offending field, when applicable.
+		Field *string `json:"field,omitempty"`
+
+		// Reason Why the field or request was rejected.
+		Reason string `json:"reason"`
+	} `json:"details,omitempty"`
+
+	// Message Human-readable error message.
+	Message string `json:"message"`
+}
+
 // Event defines model for Event.
 type Event struct {
 	// Id ULID identifier for runtime entities (session, run, player, event, job).
@@ -2192,6 +4049,175 @@ type EventType string
 // read-only stage.
 type EventVisibility string
 
+// Feedback defines model for Feedback.
+type Feedback struct {
+	At time.Time `json:"at"`
+
+	// AuthorId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	AuthorId ULID `json:"authorId"`
+
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId *ULID `json:"flockId,omitempty"`
+
+	// Id ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	Id ULID `json:"id"`
+
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId *ULID `json:"playerId,omitempty"`
+	Rating   *int  `json:"rating,omitempty"`
+
+	// RunId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	RunId ULID   `json:"runId"`
+	Text  string `json:"text"`
+}
+
+// FeedbackList defines model for FeedbackList.
+type FeedbackList struct {
+	Items []Feedback `json:"items"`
+}
+
+// FeedbackRequest Instructor feedback — part of learning evidence (FR-51).
+type FeedbackRequest struct {
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId *ULID `json:"flockId,omitempty"`
+
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId *ULID  `json:"playerId,omitempty"`
+	Rating   *int   `json:"rating,omitempty"`
+	Text     string `json:"text"`
+}
+
+// Flag Monitoring-flagged cross-flock interference (gathering rule 2/6).
+// Accidents are not crimes — the host separates accident from grief.
+type Flag struct {
+	At     time.Time `json:"at"`
+	Detail *string   `json:"detail,omitempty"`
+
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId *ULID `json:"flockId,omitempty"`
+
+	// Id ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	Id   ULID     `json:"id"`
+	Kind FlagKind `json:"kind"`
+
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId *ULID `json:"playerId,omitempty"`
+	TrailSeq *int  `json:"trailSeq,omitempty"`
+}
+
+// FlagKind defines model for Flag.Kind.
+type FlagKind string
+
+// FlagList defines model for FlagList.
+type FlagList struct {
+	Items []Flag `json:"items"`
+}
+
+// FlagRaisedPayload defines model for FlagRaisedPayload.
+type FlagRaisedPayload struct {
+	// Flag Monitoring-flagged cross-flock interference (gathering rule 2/6).
+	// Accidents are not crimes — the host separates accident from grief.
+	Flag Flag                  `json:"flag"`
+	Type FlagRaisedPayloadType `json:"type"`
+}
+
+// FlagRaisedPayloadType defines model for FlagRaisedPayload.Type.
+type FlagRaisedPayloadType string
+
+// Flock A sub-team at the table. Solo/casual sessions have one implicit default
+// flock; gatherings (12–30+) create many. Each flock owns a home territory
+// (namespaces); open borders — helping is welcome, meddling is flagged.
+type Flock struct {
+	// ActiveRunId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	ActiveRunId *ULID     `json:"activeRunId,omitempty"`
+	CreatedAt   time.Time `json:"createdAt"`
+
+	// HomeNamespaces The flock's home territory (FR-10 isolation per flock).
+	HomeNamespaces []string `json:"homeNamespaces"`
+
+	// Id ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	Id        ULID   `json:"id"`
+	Name      string `json:"name"`
+	PlayerIds []ULID `json:"playerIds"`
+}
+
+// FlockCreateRequest defines model for FlockCreateRequest.
+type FlockCreateRequest struct {
+	// HomeNamespaces Chosen by the operator when omitted.
+	HomeNamespaces *[]string `json:"homeNamespaces,omitempty"`
+	Name           string    `json:"name"`
+	PlayerIds      *[]ULID   `json:"playerIds,omitempty"`
+}
+
+// FlockList defines model for FlockList.
+type FlockList struct {
+	Items []Flock `json:"items"`
+}
+
+// FlockMemberRequest defines model for FlockMemberRequest.
+type FlockMemberRequest struct {
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId ULID `json:"playerId"`
+}
+
+// FlockPatch defines model for FlockPatch.
+type FlockPatch struct {
+	HomeNamespaces *[]string `json:"homeNamespaces,omitempty"`
+	Name           *string   `json:"name,omitempty"`
+}
+
 // FlockScore defines model for FlockScore.
 type FlockScore struct {
 	Dimensions []DimensionScore `json:"dimensions"`
@@ -2200,6 +4226,41 @@ type FlockScore struct {
 
 // Frame One of the five competitive frames (FR-26).
 type Frame string
+
+// GeeseList defines model for GeeseList.
+type GeeseList struct {
+	Items []GooseAvatar `json:"items"`
+}
+
+// GooseAvatar A player's goose as the flock sees it (FR-60/110).
+type GooseAvatar struct {
+	DisplayName string `json:"displayName"`
+
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId *ULID `json:"flockId,omitempty"`
+
+	// ModelAsset Role-based low-poly model; static fallback client-side.
+	ModelAsset *string `json:"modelAsset,omitempty"`
+
+	// Mood Goose animation states for Threlte crossfades (architecture.md):
+	// idle, waddle, honk, flap, panic.
+	Mood AvatarMood `json:"mood"`
+
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId ULID `json:"playerId"`
+
+	// Role Launch role roster (FR-23).
+	Role  *RoleId   `json:"role,omitempty"`
+	Since time.Time `json:"since"`
+}
 
 // GooseDefeatedPayload Counterplay defeated the goose — the story shifts to its finale (FR-21).
 type GooseDefeatedPayload struct {
@@ -2210,8 +4271,28 @@ type GooseDefeatedPayload struct {
 // GooseDefeatedPayloadType defines model for GooseDefeatedPayload.Type.
 type GooseDefeatedPayloadType string
 
+// GooseDefeatedPoint defines model for GooseDefeatedPoint.
+type GooseDefeatedPoint struct {
+	ElapsedSeconds *int `json:"elapsedSeconds,omitempty"`
+
+	// ModuleSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ModuleSlug Slug                   `json:"moduleSlug"`
+	Name       GooseDefeatedPointName `json:"name"`
+}
+
+// GooseDefeatedPointName defines model for GooseDefeatedPoint.Name.
+type GooseDefeatedPointName string
+
 // GooseRank Career ranks from Intern up to Chief Goose (FR-72).
 type GooseRank string
+
+// HandoffRequest Hand a task over — a verified mentoring act.
+type HandoffRequest struct {
+	Note        *string `json:"note,omitempty"`
+	ObjectiveId string  `json:"objectiveId"`
+}
 
 // HardeningLevel Cluster hardening chosen per module to match what it teaches (FR-80).
 type HardeningLevel string
@@ -2258,14 +4339,175 @@ type HintRequest struct {
 	ObjectiveId *string `json:"objectiveId,omitempty"`
 }
 
+// HintRequestedPoint defines model for HintRequestedPoint.
+type HintRequestedPoint struct {
+	Level int                    `json:"level"`
+	Name  HintRequestedPointName `json:"name"`
+
+	// ObjectiveVerb The four player verbs (core-gameplay.md).
+	ObjectiveVerb *ObjectiveVerb `json:"objectiveVerb,omitempty"`
+}
+
+// HintRequestedPointName defines model for HintRequestedPoint.Name.
+type HintRequestedPointName string
+
+// Honk A call for aid (gathering rule 4). Answering a honk is a scored teamwork
+// objective; a flock that never answers loses teamwork points at debrief.
+type Honk struct {
+	// AnsweredByFlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	AnsweredByFlockId *ULID      `json:"answeredByFlockId,omitempty"`
+	At                time.Time  `json:"at"`
+	ExpiresAt         *time.Time `json:"expiresAt,omitempty"`
+
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId ULID `json:"flockId"`
+
+	// Id ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	Id          ULID       `json:"id"`
+	Message     *string    `json:"message,omitempty"`
+	ObjectiveId *string    `json:"objectiveId,omitempty"`
+	Status      HonkStatus `json:"status"`
+}
+
+// HonkAnswerRequest defines model for HonkAnswerRequest.
+type HonkAnswerRequest struct {
+	// FlockId The answering flock (must differ from the caller).
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId ULID `json:"flockId"`
+}
+
+// HonkAnsweredPayload defines model for HonkAnsweredPayload.
+type HonkAnsweredPayload struct {
+	// Honk A call for aid (gathering rule 4). Answering a honk is a scored teamwork
+	// objective; a flock that never answers loses teamwork points at debrief.
+	Honk Honk                    `json:"honk"`
+	Type HonkAnsweredPayloadType `json:"type"`
+}
+
+// HonkAnsweredPayloadType defines model for HonkAnsweredPayload.Type.
+type HonkAnsweredPayloadType string
+
+// HonkAnsweredPoint defines model for HonkAnsweredPoint.
+type HonkAnsweredPoint struct {
+	CrossFlock      *bool                 `json:"crossFlock,omitempty"`
+	Name            HonkAnsweredPointName `json:"name"`
+	SecondsToAnswer int                   `json:"secondsToAnswer"`
+}
+
+// HonkAnsweredPointName defines model for HonkAnsweredPoint.Name.
+type HonkAnsweredPointName string
+
+// HonkCalledPayload defines model for HonkCalledPayload.
+type HonkCalledPayload struct {
+	// Honk A call for aid (gathering rule 4). Answering a honk is a scored teamwork
+	// objective; a flock that never answers loses teamwork points at debrief.
+	Honk Honk                  `json:"honk"`
+	Type HonkCalledPayloadType `json:"type"`
+}
+
+// HonkCalledPayloadType defines model for HonkCalledPayload.Type.
+type HonkCalledPayloadType string
+
+// HonkCalledPoint defines model for HonkCalledPoint.
+type HonkCalledPoint struct {
+	Name          HonkCalledPointName `json:"name"`
+	WithObjective *bool               `json:"withObjective,omitempty"`
+}
+
+// HonkCalledPointName defines model for HonkCalledPoint.Name.
+type HonkCalledPointName string
+
+// HonkList defines model for HonkList.
+type HonkList struct {
+	Items []Honk `json:"items"`
+}
+
+// HonkRequest defines model for HonkRequest.
+type HonkRequest struct {
+	Message     *string `json:"message,omitempty"`
+	ObjectiveId *string `json:"objectiveId,omitempty"`
+}
+
+// HonkStatus defines model for HonkStatus.
+type HonkStatus string
+
 // HostAuthRequest Exchange the host key (configured by the goose CLI at operator deploy)
 // for a host bearer token. Host controls live in the CLI (FR-95).
 type HostAuthRequest struct {
 	HostKey string `json:"hostKey"`
 }
 
+// HostDashboard The host's full overview (CLI 'goose session status'): every flock and
+// run, chaos budgets, struggling players, pending decisions.
+type HostDashboard struct {
+	// Chaos Per-run chaos state at a glance.
+	Chaos *[]struct {
+		// Chaos Chaos budget, escalation tier, and adaptive director (FR-20).
+		Chaos ChaosState `json:"chaos"`
+
+		// RunId ULID identifier for runtime entities (session, run, player, event, job).
+		// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+		//
+		//
+		// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+		RunId ULID `json:"runId"`
+	} `json:"chaos,omitempty"`
+	Flocks      []Flock   `json:"flocks"`
+	GeneratedAt time.Time `json:"generatedAt"`
+	Pending     struct {
+		Flags int `json:"flags"`
+
+		// MetricsConsent Forced choice at operator setup — no default; `unset` blocks play
+		// (FR-52).
+		MetricsConsent MetricsChoice `json:"metricsConsent"`
+		OpenHonks      int           `json:"openHonks"`
+		RoleRequests   int           `json:"roleRequests"`
+	} `json:"pending"`
+	Runs    []Run   `json:"runs"`
+	Session Session `json:"session"`
+
+	// StrugglingPlayerIds Adaptive director's read on who is drowning.
+	StrugglingPlayerIds *[]ULID `json:"strugglingPlayerIds,omitempty"`
+}
+
+// HostTransferRequest Hand the wheel to another seated player.
+type HostTransferRequest struct {
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId ULID `json:"playerId"`
+}
+
 // IdentityMode Local-bound identity by default; optional OIDC (FR-83).
 type IdentityMode string
+
+// InterferenceFlaggedPoint defines model for InterferenceFlaggedPoint.
+type InterferenceFlaggedPoint struct {
+	Kind      InterferenceFlaggedPointKind `json:"kind"`
+	Name      InterferenceFlaggedPointName `json:"name"`
+	Penalized *bool                        `json:"penalized,omitempty"`
+}
+
+// InterferenceFlaggedPointKind defines model for InterferenceFlaggedPoint.Kind.
+type InterferenceFlaggedPointKind string
+
+// InterferenceFlaggedPointName defines model for InterferenceFlaggedPoint.Name.
+type InterferenceFlaggedPointName string
 
 // InventoryItem A resource inside the isolated play area (FR-10).
 type InventoryItem struct {
@@ -2284,6 +4526,17 @@ type InventoryItemManagedBy string
 type InventoryList struct {
 	Items      []InventoryItem `json:"items"`
 	NextCursor *string         `json:"nextCursor,omitempty"`
+}
+
+// JobState Lifecycle of local provisioning/deploy jobs.
+type JobState string
+
+// JoinCodeResult Rotated join code; existing tokens keep working.
+type JoinCodeResult struct {
+	JoinCode string `json:"joinCode"`
+
+	// JoinLink {operatorUrl}#code={joinCode} (FR-85).
+	JoinLink string `json:"joinLink"`
 }
 
 // JoinRequest Exchange a session code/link (FR-85) for a player bearer token. To
@@ -2353,15 +4606,33 @@ type LeaderboardEntry struct {
 type LengthBand string
 
 // LocalProfile The local-bound goose profile (FR-83/84): career, badges, and personal
-// bests persisted across sessions. The cluster never persists (FR-35).
+// bests persisted across sessions — plus campaign continuity and run
+// snapshots for multi-day epics. The cluster never persists (FR-35).
 type LocalProfile struct {
-	Badges        []BadgeAward   `json:"badges"`
-	Career        Career         `json:"career"`
-	CreatedAt     *time.Time     `json:"createdAt,omitempty"`
-	DisplayName   *string        `json:"displayName,omitempty"`
-	Language      *string        `json:"language,omitempty"`
-	PersonalBests []PersonalBest `json:"personalBests"`
-	UpdatedAt     *time.Time     `json:"updatedAt,omitempty"`
+	Badges []BadgeAward `json:"badges"`
+
+	// CampaignStates Imported campaign continuity between epic sessions (FR-38).
+	CampaignStates *[]CampaignStateExport `json:"campaignStates,omitempty"`
+	Career         Career                 `json:"career"`
+	CreatedAt      *time.Time             `json:"createdAt,omitempty"`
+	DisplayName    *string                `json:"displayName,omitempty"`
+	Language       *string                `json:"language,omitempty"`
+	PersonalBests  []PersonalBest         `json:"personalBests"`
+
+	// RunSnapshots Saved capstone/epic run states awaiting the next day.
+	RunSnapshots *[]RunSnapshot `json:"runSnapshots,omitempty"`
+	UpdatedAt    *time.Time     `json:"updatedAt,omitempty"`
+}
+
+// LocalProfileExport Full local data export (FR-90); keychain tokens excluded.
+type LocalProfileExport struct {
+	ExportedAt time.Time `json:"exportedAt"`
+
+	// Profile The local-bound goose profile (FR-83/84): career, badges, and personal
+	// bests persisted across sessions — plus campaign continuity and run
+	// snapshots for multi-day epics. The cluster never persists (FR-35).
+	Profile  LocalProfile      `json:"profile"`
+	Sessions []LocalSessionRef `json:"sessions"`
 }
 
 // LocalProfilePatch defines model for LocalProfilePatch.
@@ -2369,9 +4640,18 @@ type LocalProfilePatch struct {
 	DisplayName *string `json:"displayName,omitempty"`
 	Language    *string `json:"language,omitempty"`
 
+	// MergeCampaignState Campaign continuity shaped for local persistence (FR-84 pattern):
+	// survives session teardown, imports into the next session of the epic.
+	MergeCampaignState *CampaignStateExport `json:"mergeCampaignState,omitempty"`
+
 	// MergeProgression Session results fetched from the operator (GET /players/me/career)
 	// merged into the local profile so they survive teardown (FR-84).
 	MergeProgression *ProgressionExport `json:"mergeProgression,omitempty"`
+
+	// MergeRunSnapshot Full resumable run state for multi-day epics: the capstone is one
+	// continuous run across sessions; the cluster resets but the saga resumes
+	// from this snapshot with scars restaged.
+	MergeRunSnapshot *RunSnapshot `json:"mergeRunSnapshot,omitempty"`
 }
 
 // LocalSessionList defines model for LocalSessionList.
@@ -2423,11 +4703,113 @@ type LocalState struct {
 // LocalStateConnection defines model for LocalState.Connection.
 type LocalStateConnection string
 
+// LocalValidationRequest Validate local content authoring (CLI 'goose content validate').
+type LocalValidationRequest struct {
+	// Path Local directory containing module/pack/role/skin content.
+	Path string `json:"path"`
+}
+
+// ManualBeatRequest The host improvises a narrator beat/reveal (FR-47). Replay-logged.
+type ManualBeatRequest struct {
+	// Body Markdown narrative.
+	Body    string                    `json:"body"`
+	Speaker *ManualBeatRequestSpeaker `json:"speaker,omitempty"`
+	Title   string                    `json:"title"`
+}
+
+// ManualBeatRequestSpeaker defines model for ManualBeatRequest.Speaker.
+type ManualBeatRequestSpeaker string
+
+// ManualIncidentRequest The host plays the goose — fire a chosen incident manually (FR-47).
+type ManualIncidentRequest struct {
+	// IncidentId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	IncidentId Slug `json:"incidentId"`
+
+	// TargetRef namespace/kind/name; the director picks when omitted.
+	TargetRef *string `json:"targetRef,omitempty"`
+}
+
+// Mentorship A mentor/learner pair (FR-73). Both benefit: teamwork points, badge
+// progress, career reputation; cross-flock mentoring counts double.
+type Mentorship struct {
+	At         time.Time `json:"at"`
+	CrossFlock *bool     `json:"crossFlock,omitempty"`
+	Handoffs   *int      `json:"handoffs,omitempty"`
+
+	// Id ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	Id ULID `json:"id"`
+
+	// LearnerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	LearnerId ULID `json:"learnerId"`
+
+	// MentorId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	MentorId    ULID            `json:"mentorId"`
+	ObjectiveId *string         `json:"objectiveId,omitempty"`
+	State       MentorshipState `json:"state"`
+}
+
+// MentorshipState defines model for Mentorship.State.
+type MentorshipState string
+
+// MentorshipFormedPoint defines model for MentorshipFormedPoint.
+type MentorshipFormedPoint struct {
+	CrossFlock bool                      `json:"crossFlock"`
+	Name       MentorshipFormedPointName `json:"name"`
+}
+
+// MentorshipFormedPointName defines model for MentorshipFormedPoint.Name.
+type MentorshipFormedPointName string
+
+// MentorshipHandoffPoint defines model for MentorshipHandoffPoint.
+type MentorshipHandoffPoint struct {
+	CrossFlock bool                       `json:"crossFlock"`
+	Name       MentorshipHandoffPointName `json:"name"`
+
+	// ObjectiveVerb The four player verbs (core-gameplay.md).
+	ObjectiveVerb *ObjectiveVerb `json:"objectiveVerb,omitempty"`
+}
+
+// MentorshipHandoffPointName defines model for MentorshipHandoffPoint.Name.
+type MentorshipHandoffPointName string
+
+// MentorshipList defines model for MentorshipList.
+type MentorshipList struct {
+	Items []Mentorship `json:"items"`
+}
+
+// MentorshipRequest defines model for MentorshipRequest.
+type MentorshipRequest struct {
+	// LearnerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	LearnerId   ULID    `json:"learnerId"`
+	ObjectiveId *string `json:"objectiveId,omitempty"`
+}
+
 // Message defines model for Message.
 type Message struct {
-	At          time.Time      `json:"at"`
-	Channel     MessageChannel `json:"channel"`
-	DisplayName string         `json:"displayName"`
+	At      time.Time      `json:"at"`
+	Channel MessageChannel `json:"channel"`
+
+	// Deleted Host-removed messages are tombstoned (text cleared, replay keeps the fact).
+	Deleted     *bool  `json:"deleted,omitempty"`
+	DisplayName string `json:"displayName"`
 
 	// Id ULID identifier for runtime entities (session, run, player, event, job).
 	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
@@ -2471,24 +4853,50 @@ type MessageRequest struct {
 // MessageRequestChannel `role` channels are visible only to players holding the same role.
 type MessageRequestChannel string
 
-// MetricEvent Anonymous only — no personal identifiers (FR-52). May cover gameplay
-// events, learning signals, and setup & environment. `sessionRef` is an
-// opaque per-session random id, never a player identity.
+// MetricCategory The three anonymous metric categories (FR-52).
+type MetricCategory string
+
+// MetricEvent One anonymous metric point. Discriminated union on `name`; every point
+// carries `at` and may carry the rotating anonymous `sessionRef`.
 type MetricEvent struct {
-	At time.Time `json:"at"`
+	At    time.Time          `json:"at"`
+	Name  MetricName         `json:"name"`
+	Point *MetricEvent_Point `json:"point,omitempty"`
 
-	// Name Example: module.completed
-	Name       string          `json:"name"`
-	Properties *map[string]any `json:"properties,omitempty"`
-
-	// SessionRef Opaque anonymous session reference.
+	// SessionRef Random per-session id; rotated each session, never linkable to a player.
 	SessionRef *string `json:"sessionRef,omitempty"`
 }
 
-// MetricsBatch defines model for MetricsBatch.
+// MetricEvent_Point defines model for MetricEvent.Point.
+type MetricEvent_Point struct {
+	union json.RawMessage
+}
+
+// MetricName defines model for MetricName.
+type MetricName string
+
+// MetricsBatch Idempotent batch: batchId dedups retries (24h). Queued locally, retried
+// with backoff, dropped after TTL — minimal retention (FR-90).
 type MetricsBatch struct {
-	Events []MetricEvent `json:"events"`
-	SentAt time.Time     `json:"sentAt"`
+	// BatchId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	BatchId ULID          `json:"batchId"`
+	Events  []MetricEvent `json:"events"`
+	SentAt  time.Time     `json:"sentAt"`
+}
+
+// MetricsCatalog Public transparency catalog: every point that may be sent, its category
+// and property shapes. The typed union below is the machine contract.
+type MetricsCatalog struct {
+	Points []struct {
+		// Category The three anonymous metric categories (FR-52).
+		Category    MetricCategory `json:"category"`
+		Description string         `json:"description"`
+		Name        MetricName     `json:"name"`
+	} `json:"points"`
 }
 
 // MetricsChoice Forced choice at operator setup — no default; `unset` blocks play
@@ -2507,7 +4915,7 @@ type MetricsConsent struct {
 }
 
 // MetricsConsentRequest The forced choice. Must be answered yes or no before play begins;
-// `unset` is not an acceptable answer.
+// `unset` is not an acceptable answer. Binary by design (FR-52).
 type MetricsConsentRequest struct {
 	Choice MetricsConsentRequestChoice `json:"choice"`
 }
@@ -2515,13 +4923,31 @@ type MetricsConsentRequest struct {
 // MetricsConsentRequestChoice defines model for MetricsConsentRequest.Choice.
 type MetricsConsentRequestChoice string
 
+// MetricsDestination Owner-pluggable destination (FR-52), runtime-configurable.
+type MetricsDestination struct {
+	// Collector Registered pkg/metrics collector name.
+	Collector string `json:"collector"`
+
+	// Endpoint Ingest URL, e.g. the reference POST /metrics/events.
+	Endpoint *string `json:"endpoint,omitempty"`
+
+	// KeyRef Keychain/config reference for the collector key — never the key itself.
+	KeyRef *string `json:"keyRef,omitempty"`
+}
+
 // MetricsIngestResult defines model for MetricsIngestResult.
 type MetricsIngestResult struct {
 	Accepted int `json:"accepted"`
+
+	// Duplicate True when the batchId was already ingested.
+	Duplicate *bool `json:"duplicate,omitempty"`
 }
 
 // MetricsStatus defines model for MetricsStatus.
 type MetricsStatus struct {
+	// Categories Categories the plugged collector actually sends.
+	Categories *[]MetricCategory `json:"categories,omitempty"`
+
 	// Collector Name of the plugged-in collector (pkg/metrics).
 	Collector string `json:"collector"`
 
@@ -2535,13 +4961,19 @@ type MetricsStatus struct {
 	LastError   *string    `json:"lastError,omitempty"`
 	LastSendAt  *time.Time `json:"lastSendAt,omitempty"`
 	Queued      int        `json:"queued"`
-	Sent        int        `json:"sent"`
+
+	// SamplingRate Owner-configurable sampling; 1 = everything.
+	SamplingRate *float32 `json:"samplingRate,omitempty"`
+	Sent         int      `json:"sent"`
 }
 
 // Module defines model for Module.
 type Module struct {
-	AssumedKnowledge *[]string     `json:"assumedKnowledge,omitempty"`
-	Beats            []BeatOutline `json:"beats"`
+	AssumedKnowledge *[]string `json:"assumedKnowledge,omitempty"`
+
+	// AvailableModifiers Replayability options this module declares (FR-44).
+	AvailableModifiers *ModuleModifiers `json:"availableModifiers,omitempty"`
+	Beats              []BeatOutline    `json:"beats"`
 
 	// CampaignSlug Stable content identifier (modules, companies, roles, badges).
 	//
@@ -2604,6 +5036,32 @@ type Module struct {
 	Unlocked bool `json:"unlocked"`
 }
 
+// ModuleCompletedPoint defines model for ModuleCompletedPoint.
+type ModuleCompletedPoint struct {
+	// Dimensions Raw 0–100 per dimension.
+	Dimensions *struct {
+		Correctness *float32 `json:"correctness,omitempty"`
+		Cost        *float32 `json:"cost,omitempty"`
+		Learning    *float32 `json:"learning,omitempty"`
+		Speed       *float32 `json:"speed,omitempty"`
+		Style       *float32 `json:"style,omitempty"`
+		Teamwork    *float32 `json:"teamwork,omitempty"`
+	} `json:"dimensions,omitempty"`
+
+	// Frame One of the five competitive frames (FR-26).
+	Frame *Frame `json:"frame,omitempty"`
+
+	// ModuleSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ModuleSlug Slug                     `json:"moduleSlug"`
+	Name       ModuleCompletedPointName `json:"name"`
+	Total      float32                  `json:"total"`
+}
+
+// ModuleCompletedPointName defines model for ModuleCompletedPoint.Name.
+type ModuleCompletedPointName string
+
 // ModuleEntryRequirements defines model for ModuleEntryRequirements.
 type ModuleEntryRequirements struct {
 	ClusterPaths []ClusterPath `json:"clusterPaths"`
@@ -2617,6 +5075,21 @@ type ModuleEntryRequirements struct {
 type ModuleList struct {
 	Items      []ModuleSummary `json:"items"`
 	NextCursor *string         `json:"nextCursor,omitempty"`
+}
+
+// ModuleModifiers Replayability options this module declares (FR-44).
+type ModuleModifiers struct {
+	// ChaosSeeds Whether fixed chaos seeds are supported.
+	ChaosSeeds       *bool `json:"chaosSeeds,omitempty"`
+	RoleRotation     *bool `json:"roleRotation,omitempty"`
+	SaboteurRotation *bool `json:"saboteurRotation,omitempty"`
+
+	// Twists Declared difficulty modifiers for veterans.
+	Twists *[]struct {
+		Description *string `json:"description,omitempty"`
+		Id          string  `json:"id"`
+		Title       string  `json:"title"`
+	} `json:"twists,omitempty"`
 }
 
 // ModuleSummary Catalog entry with everything needed to match entry requirements (FR-40).
@@ -2664,6 +5137,19 @@ type ModuleSummary struct {
 	// Unlocked For the requesting player. Unlock gates are gentle (FR-74);
 	// introductory content is always open (FR-36).
 	Unlocked bool `json:"unlocked"`
+}
+
+// MuteRequest Host mutes a player in table talk; accusations/votes unaffected.
+type MuteRequest struct {
+	// DurationMinutes Omit for the rest of the run.
+	DurationMinutes *int `json:"durationMinutes,omitempty"`
+
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId ULID `json:"playerId"`
 }
 
 // NarratorLine One line from the guide goose (Honkbert), the chaos goose, or a company
@@ -2724,8 +5210,15 @@ type NodeVital struct {
 type Objective struct {
 	// AssignedRoleIds Roles this objective is primarily addressed to.
 	AssignedRoleIds *[]RoleId `json:"assignedRoleIds,omitempty"`
-	Concepts        *[]string `json:"concepts,omitempty"`
-	Description     *string   `json:"description,omitempty"`
+
+	// AssigneePlayerId Personal adaptive objective matched to a player's level (modes.md);
+	// private to the assignee until revealed.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	AssigneePlayerId *ULID     `json:"assigneePlayerId,omitempty"`
+	Concepts         *[]string `json:"concepts,omitempty"`
+	Description      *string   `json:"description,omitempty"`
 
 	// Evidence Monitoring evidence that verified the objective (FR-16/31).
 	Evidence *[]string `json:"evidence,omitempty"`
@@ -2733,6 +5226,11 @@ type Objective struct {
 
 	// Progress Live progress from monitoring, percent.
 	Progress float32 `json:"progress"`
+
+	// Scope flock = this run's flock; session = shared-fate, requires the whole
+	// cluster healthy (gathering rule 3) and scores into every flock's
+	// teamwork.
+	Scope ObjectiveScope `json:"scope"`
 
 	// Secret Secret objectives (FR-27/69) are only included in responses to the
 	// owning player or the host.
@@ -2752,6 +5250,11 @@ type Objective struct {
 	VerifiedAt   *time.Time       `json:"verifiedAt,omitempty"`
 	Weight       float32          `json:"weight"`
 }
+
+// ObjectiveScope flock = this run's flock; session = shared-fate, requires the whole
+// cluster healthy (gathering rule 3) and scores into every flock's
+// teamwork.
+type ObjectiveScope string
 
 // ObjectiveDecl defines model for ObjectiveDecl.
 type ObjectiveDecl struct {
@@ -2816,6 +5319,116 @@ type OidcLoginRedirect struct {
 	AuthorizationUrl string `json:"authorizationUrl"`
 }
 
+// OperatorDeployJob defines model for OperatorDeployJob.
+type OperatorDeployJob struct {
+	Error *string `json:"error,omitempty"`
+
+	// Id ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	Id       ULID    `json:"id"`
+	JoinCode *string `json:"joinCode,omitempty"`
+
+	// OperatorUrl Tunnel/port-forward URL once deployed (FR-86).
+	OperatorUrl *string `json:"operatorUrl,omitempty"`
+	Progress    float32 `json:"progress"`
+
+	// State Lifecycle of local provisioning/deploy jobs.
+	State JobState `json:"state"`
+}
+
+// OperatorDeployRequest Deploy the goose-operator into the chosen cluster (FR-3).
+type OperatorDeployRequest struct {
+	// ByoConfirmation Required for bring-your-own: explicit confirmation the cluster is
+	// disposable and may be destroyed (FR-9, NFR-3).
+	ByoConfirmation *bool `json:"byoConfirmation,omitempty"`
+
+	// Context kubeconfig context of the target cluster.
+	Context string `json:"context"`
+
+	// MetricsConsent The forced choice, answered before deploy completes (FR-52).
+	MetricsConsent  OperatorDeployRequestMetricsConsent `json:"metricsConsent"`
+	SessionSettings *SessionSettings                    `json:"sessionSettings,omitempty"`
+}
+
+// OperatorDeployRequestMetricsConsent The forced choice, answered before deploy completes (FR-52).
+type OperatorDeployRequestMetricsConsent string
+
+// OperatorSetupPoint defines model for OperatorSetupPoint.
+type OperatorSetupPoint struct {
+	// ClusterPath How the play cluster came to be (FR-8).
+	ClusterPath ClusterPath `json:"clusterPath"`
+
+	// Hardening Cluster hardening chosen per module to match what it teaches (FR-80).
+	Hardening     *HardeningLevel                 `json:"hardening,omitempty"`
+	K8sVersion    *string                         `json:"k8sVersion,omitempty"`
+	MetricsChoice OperatorSetupPointMetricsChoice `json:"metricsChoice"`
+	Name          OperatorSetupPointName          `json:"name"`
+	NodeCount     *int                            `json:"nodeCount,omitempty"`
+	Provider      *string                         `json:"provider,omitempty"`
+}
+
+// OperatorSetupPointMetricsChoice defines model for OperatorSetupPoint.MetricsChoice.
+type OperatorSetupPointMetricsChoice string
+
+// OperatorSetupPointName defines model for OperatorSetupPoint.Name.
+type OperatorSetupPointName string
+
+// OperatorStatus defines model for OperatorStatus.
+type OperatorStatus struct {
+	Context         *string `json:"context,omitempty"`
+	Deployed        bool    `json:"deployed"`
+	Healthy         *bool   `json:"healthy,omitempty"`
+	OperatorUrl     *string `json:"operatorUrl,omitempty"`
+	OperatorVersion *string `json:"operatorVersion,omitempty"`
+
+	// SessionPhase Lifecycle phase of the session. Mirrors the active run's phase while one
+	// is running; `lobby` before the first run and between runs.
+	SessionPhase *SessionPhase `json:"sessionPhase,omitempty"`
+}
+
+// Penalty defines model for Penalty.
+type Penalty struct {
+	At time.Time `json:"at"`
+
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId ULID `json:"flockId"`
+
+	// Id ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	Id ULID `json:"id"`
+
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId *ULID   `json:"playerId,omitempty"`
+	Points   float32 `json:"points"`
+	Reason   string  `json:"reason"`
+}
+
+// PenaltyRequest Host penalty for repeated deliberate interference (rule 6).
+type PenaltyRequest struct {
+	// PlayerId Omit to penalize the whole flock.
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId *ULID `json:"playerId,omitempty"`
+
+	// Points Teamwork points deducted (positive number).
+	Points float32 `json:"points"`
+	Reason string  `json:"reason"`
+}
+
 // PersonalBest defines model for PersonalBest.
 type PersonalBest struct {
 	AchievedAt time.Time `json:"achievedAt"`
@@ -2846,6 +5459,13 @@ type Player struct {
 	Connection  ConnectionState `json:"connection"`
 	DisplayName string          `json:"displayName"`
 
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId *ULID `json:"flockId,omitempty"`
+
 	// GooseRank Career ranks from Intern up to Chief Goose (FR-72).
 	GooseRank GooseRank `json:"gooseRank"`
 
@@ -2859,11 +5479,28 @@ type Player struct {
 	JoinedAt   time.Time `json:"joinedAt"`
 	LastSeenAt time.Time `json:"lastSeenAt"`
 
+	// Muted Host-muted in table talk.
+	Muted *bool `json:"muted,omitempty"`
+
 	// Role Launch role roster (FR-23).
 	Role *RoleId `json:"role,omitempty"`
 
 	// SeatHeld True while a disconnected player's seat is being held (FR-77).
 	SeatHeld bool `json:"seatHeld"`
+}
+
+// PlayerExport Everything the operator holds about me (FR-90 export).
+type PlayerExport struct {
+	Declarations     *[]Declaration `json:"declarations,omitempty"`
+	ExportedAt       time.Time      `json:"exportedAt"`
+	FeedbackReceived *[]Feedback    `json:"feedbackReceived,omitempty"`
+	Messages         *[]Message     `json:"messages,omitempty"`
+	Player           PlayerPrivate  `json:"player"`
+
+	// Progression Everything the operator holds for this player, shaped for persistence
+	// back into the local-bound profile so it survives session teardown
+	// (FR-84). The background process fetches this and merges it locally.
+	Progression ProgressionExport `json:"progression"`
 }
 
 // PlayerJoinedPayload defines model for PlayerJoinedPayload.
@@ -2889,6 +5526,22 @@ type PlayerList struct {
 	Items []Player `json:"items"`
 }
 
+// PlayerMutedPayload defines model for PlayerMutedPayload.
+type PlayerMutedPayload struct {
+	DurationMinutes *int `json:"durationMinutes,omitempty"`
+
+	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	PlayerId ULID                   `json:"playerId"`
+	Type     PlayerMutedPayloadType `json:"type"`
+}
+
+// PlayerMutedPayloadType defines model for PlayerMutedPayload.Type.
+type PlayerMutedPayloadType string
+
 // PlayerPatch defines model for PlayerPatch.
 type PlayerPatch struct {
 	DisplayName *string `json:"displayName,omitempty"`
@@ -2910,6 +5563,13 @@ type PlayerPrivate struct {
 	Connection  ConnectionState `json:"connection"`
 	DisplayName string          `json:"displayName"`
 
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId *ULID `json:"flockId,omitempty"`
+
 	// GooseRank Career ranks from Intern up to Chief Goose (FR-72).
 	GooseRank GooseRank `json:"gooseRank"`
 
@@ -2918,10 +5578,13 @@ type PlayerPrivate struct {
 	//
 	//
 	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
-	Id            ULID           `json:"id"`
-	IsHost        bool           `json:"isHost"`
-	JoinedAt      time.Time      `json:"joinedAt"`
-	LastSeenAt    time.Time      `json:"lastSeenAt"`
+	Id         ULID      `json:"id"`
+	IsHost     bool      `json:"isHost"`
+	JoinedAt   time.Time `json:"joinedAt"`
+	LastSeenAt time.Time `json:"lastSeenAt"`
+
+	// Muted Host-muted in table talk.
+	Muted         *bool          `json:"muted,omitempty"`
 	PersonalBests []PersonalBest `json:"personalBests"`
 
 	// PrivateBriefing Private role briefing and narrator whispers (FR-69).
@@ -2953,6 +5616,9 @@ type PlayerScore struct {
 	Dimensions  []DimensionScore `json:"dimensions"`
 	DisplayName string           `json:"displayName"`
 
+	// HintsUsed Hints are free; usage gently informs the learning dimension.
+	HintsUsed *int `json:"hintsUsed,omitempty"`
+
 	// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
 	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
 	//
@@ -2978,12 +5644,22 @@ type PlayerSummary struct {
 	Connection  ConnectionState `json:"connection"`
 	DisplayName string          `json:"displayName"`
 
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId *ULID `json:"flockId,omitempty"`
+
 	// Id ULID identifier for runtime entities (session, run, player, event, job).
 	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
 	//
 	//
 	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
 	Id ULID `json:"id"`
+
+	// Muted Host-muted in table talk.
+	Muted *bool `json:"muted,omitempty"`
 
 	// Role Launch role roster (FR-23).
 	Role *RoleId `json:"role,omitempty"`
@@ -2992,9 +5668,10 @@ type PlayerSummary struct {
 	SeatHeld bool `json:"seatHeld"`
 }
 
-// Principal The three bearer-token principals. Player tokens act as a seated player;
+// Principal The bearer-token principals. Player tokens act as a seated player;
 // host tokens additionally carry host controls (FR-47/49); view tokens are
-// read-only (goose-stage, spectators — FR-48/95).
+// read-only (goose-stage, spectators — FR-48/95); instructor tokens are
+// read-only plus learning-evidence feedback (FR-51).
 type Principal string
 
 // Problem An entry of the company's problem catalog (FR-104).
@@ -3031,6 +5708,128 @@ type ProgressionExport struct {
 	PlayerId ULID `json:"playerId"`
 }
 
+// ProvisionJob defines model for ProvisionJob.
+type ProvisionJob struct {
+	Error      *string    `json:"error,omitempty"`
+	FinishedAt *time.Time `json:"finishedAt,omitempty"`
+
+	// Id ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	Id ULID `json:"id"`
+
+	// KubeconfigPath Local path written on success; contents never leave the machine.
+	KubeconfigPath *string `json:"kubeconfigPath,omitempty"`
+	Progress       float32 `json:"progress"`
+	Provider       string  `json:"provider"`
+
+	// Stage e.g. vms, kubeadm, hardening, ready.
+	Stage     *string    `json:"stage,omitempty"`
+	StartedAt *time.Time `json:"startedAt,omitempty"`
+
+	// State Lifecycle of local provisioning/deploy jobs.
+	State JobState `json:"state"`
+}
+
+// ProvisionPreview defines model for ProvisionPreview.
+type ProvisionPreview struct {
+	// Changes Pulumi plan summary (VMs, network, kubeadm shape).
+	Changes []struct {
+		Action   ProvisionPreviewChangesAction `json:"action"`
+		Detail   *string                       `json:"detail,omitempty"`
+		Resource string                        `json:"resource"`
+	} `json:"changes"`
+	ConfirmationToken *string `json:"confirmationToken,omitempty"`
+
+	// EstimatedMonthlyCost Display estimate; the player pays their own provider (FR-79).
+	EstimatedMonthlyCost string `json:"estimatedMonthlyCost"`
+	Provider             string `json:"provider"`
+}
+
+// ProvisionPreviewChangesAction defines model for ProvisionPreview.Changes.Action.
+type ProvisionPreviewChangesAction string
+
+// ProvisionPreviewRequest Pulumi preview of the disposable cluster (FR-112).
+type ProvisionPreviewRequest struct {
+	// Hardening Cluster hardening chosen per module to match what it teaches (FR-80).
+	Hardening *HardeningLevel `json:"hardening,omitempty"`
+	NodeCount *int            `json:"nodeCount,omitempty"`
+
+	// Provider Initial provider (FR-8); more later.
+	Provider ProvisionPreviewRequestProvider `json:"provider"`
+	Region   *string                         `json:"region,omitempty"`
+
+	// Size VM size class.
+	Size *string `json:"size,omitempty"`
+}
+
+// ProvisionPreviewRequestProvider Initial provider (FR-8); more later.
+type ProvisionPreviewRequestProvider string
+
+// ProvisionRequest Provision the disposable cluster. The provider token is read from the
+// OS keychain (FR-89) — never sent in the request body.
+type ProvisionRequest struct {
+	ConfirmationToken string `json:"confirmationToken"`
+
+	// Hardening Cluster hardening chosen per module to match what it teaches (FR-80).
+	Hardening *HardeningLevel          `json:"hardening,omitempty"`
+	NodeCount *int                     `json:"nodeCount,omitempty"`
+	Provider  ProvisionRequestProvider `json:"provider"`
+	Region    *string                  `json:"region,omitempty"`
+	Size      *string                  `json:"size,omitempty"`
+}
+
+// ProvisionRequestProvider defines model for ProvisionRequest.Provider.
+type ProvisionRequestProvider string
+
+// ProvisioningCompletedPoint defines model for ProvisioningCompletedPoint.
+type ProvisioningCompletedPoint struct {
+	DurationSeconds *int                              `json:"durationSeconds,omitempty"`
+	Name            ProvisioningCompletedPointName    `json:"name"`
+	Outcome         ProvisioningCompletedPointOutcome `json:"outcome"`
+	Provider        string                            `json:"provider"`
+}
+
+// ProvisioningCompletedPointName defines model for ProvisioningCompletedPoint.Name.
+type ProvisioningCompletedPointName string
+
+// ProvisioningCompletedPointOutcome defines model for ProvisioningCompletedPoint.Outcome.
+type ProvisioningCompletedPointOutcome string
+
+// Quiz Optional pre/post quiz or debrief comprehension checks (FR-51).
+type Quiz struct {
+	Phase     QuizPhase  `json:"phase"`
+	Questions []QuizItem `json:"questions"`
+
+	// RunId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	RunId ULID `json:"runId"`
+}
+
+// QuizAnswersRequest defines model for QuizAnswersRequest.
+type QuizAnswersRequest struct {
+	Answers []struct {
+		OptionId   string `json:"optionId"`
+		QuestionId string `json:"questionId"`
+	} `json:"answers"`
+	Phase QuizPhase `json:"phase"`
+}
+
+// QuizCompletedPoint defines model for QuizCompletedPoint.
+type QuizCompletedPoint struct {
+	Name  QuizCompletedPointName `json:"name"`
+	Phase QuizPhase              `json:"phase"`
+	Score float32                `json:"score"`
+}
+
+// QuizCompletedPointName defines model for QuizCompletedPoint.Name.
+type QuizCompletedPointName string
+
 // QuizItem Debrief comprehension check (FR-51).
 type QuizItem struct {
 	// CorrectOptionId Present in exports; used for scoring the check.
@@ -3043,6 +5842,19 @@ type QuizItem struct {
 	Question string `json:"question"`
 }
 
+// QuizPhase defines model for QuizPhase.
+type QuizPhase string
+
+// QuizResult defines model for QuizResult.
+type QuizResult struct {
+	// BadgeProgress Concepts the answers demonstrated progress on.
+	BadgeProgress *[]string `json:"badgeProgress,omitempty"`
+	Correct       int       `json:"correct"`
+	Phase         QuizPhase `json:"phase"`
+	Score         float32   `json:"score"`
+	Total         int       `json:"total"`
+}
+
 // ReadinessCheck defines model for ReadinessCheck.
 type ReadinessCheck struct {
 	Detail *string `json:"detail,omitempty"`
@@ -3052,6 +5864,17 @@ type ReadinessCheck struct {
 	Passed   bool   `json:"passed"`
 	Required bool   `json:"required"`
 }
+
+// ReadinessCompletedPoint defines model for ReadinessCompletedPoint.
+type ReadinessCompletedPoint struct {
+	// FailedChecks Check names only, never credentials or paths.
+	FailedChecks *[]string                   `json:"failedChecks,omitempty"`
+	Name         ReadinessCompletedPointName `json:"name"`
+	Ready        bool                        `json:"ready"`
+}
+
+// ReadinessCompletedPointName defines model for ReadinessCompletedPoint.Name.
+type ReadinessCompletedPointName string
 
 // ReadinessReport Readiness checks before play (FR-6/82).
 type ReadinessReport struct {
@@ -3078,6 +5901,24 @@ type ReplayEntry struct {
 	Type    EventType `json:"type"`
 }
 
+// ReplayModifiers Replayability knobs (FR-44); available twists are declared per module.
+type ReplayModifiers struct {
+	// BranchPreferences Choice ids to steer toward roads not taken.
+	BranchPreferences *[]string `json:"branchPreferences,omitempty"`
+
+	// ChaosSeed Fixed seed for reproducible varied chaos (VHS demos, replays).
+	ChaosSeed *int `json:"chaosSeed,omitempty"`
+
+	// RoleRotation Rotate seats from the previous run.
+	RoleRotation *bool `json:"roleRotation,omitempty"`
+
+	// SaboteurRotation Pick a different hidden goose than last run.
+	SaboteurRotation *bool `json:"saboteurRotation,omitempty"`
+
+	// Twists Module-declared difficulty modifiers for veterans.
+	Twists *[]string `json:"twists,omitempty"`
+}
+
 // ReplayTrail defines model for ReplayTrail.
 type ReplayTrail struct {
 	Items      []ReplayEntry `json:"items"`
@@ -3090,6 +5931,18 @@ type ReplayTrail struct {
 	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
 	RunId ULID `json:"runId"`
 }
+
+// ResetPerformedPoint defines model for ResetPerformedPoint.
+type ResetPerformedPoint struct {
+	Name  ResetPerformedPointName  `json:"name"`
+	Scope ResetPerformedPointScope `json:"scope"`
+}
+
+// ResetPerformedPointName defines model for ResetPerformedPoint.Name.
+type ResetPerformedPointName string
+
+// ResetPerformedPointScope defines model for ResetPerformedPoint.Scope.
+type ResetPerformedPointScope string
 
 // ResetResult defines model for ResetResult.
 type ResetResult struct {
@@ -3201,13 +6054,37 @@ type RoleSwapRequest struct {
 	RequestedRole RoleId `json:"requestedRole"`
 }
 
+// RulesMode Co-op gathering ruleset by default; repeated deliberate interference
+// can shift the session toward race rules (modes.md).
+type RulesMode string
+
 // Run defines model for Run.
 type Run struct {
+	// CampaignSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	CampaignSlug *Slug `json:"campaignSlug,omitempty"`
+
 	// Chaos Chaos budget, escalation tier, and adaptive director (FR-20).
-	Chaos            ChaosState `json:"chaos"`
-	CurrentBeatId    *string    `json:"currentBeatId,omitempty"`
+	Chaos ChaosState `json:"chaos"`
+
+	// ChapterId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ChapterId     *Slug   `json:"chapterId,omitempty"`
+	CurrentBeatId *string `json:"currentBeatId,omitempty"`
+
+	// DayIndex Capstone day (1–4) when this run is the multi-day saga.
+	DayIndex         *int       `json:"dayIndex,omitempty"`
 	DebriefAvailable *bool      `json:"debriefAvailable,omitempty"`
 	EndedAt          *time.Time `json:"endedAt,omitempty"`
+
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId *ULID `json:"flockId,omitempty"`
 
 	// Frame One of the five competitive frames (FR-26).
 	Frame Frame `json:"frame"`
@@ -3246,6 +6123,44 @@ type RunAdvanceRequest struct {
 	ToPhase *RunPhase `json:"toPhase,omitempty"`
 }
 
+// RunCompare Side-by-side comparison of parallel runs (scores compared).
+type RunCompare struct {
+	Runs []struct {
+		FlockName *string `json:"flockName,omitempty"`
+
+		// ModuleSlug Stable content identifier (modules, companies, roles, badges).
+		//
+		// Example: the-night-outage
+		ModuleSlug Slug `json:"moduleSlug"`
+
+		// RunId ULID identifier for runtime entities (session, run, player, event, job).
+		// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+		//
+		//
+		// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+		RunId      ULID       `json:"runId"`
+		Scoreboard Scoreboard `json:"scoreboard"`
+	} `json:"runs"`
+}
+
+// RunEndedPoint defines model for RunEndedPoint.
+type RunEndedPoint struct {
+	DurationSeconds int `json:"durationSeconds"`
+
+	// ModuleSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ModuleSlug Slug                  `json:"moduleSlug"`
+	Name       RunEndedPointName     `json:"name"`
+	Outcome    *RunEndedPointOutcome `json:"outcome,omitempty"`
+}
+
+// RunEndedPointName defines model for RunEndedPoint.Name.
+type RunEndedPointName string
+
+// RunEndedPointOutcome defines model for RunEndedPoint.Outcome.
+type RunEndedPointOutcome string
+
 // RunList defines model for RunList.
 type RunList struct {
 	Items []RunSummary `json:"items"`
@@ -3257,6 +6172,24 @@ type RunList struct {
 // RunPhase The session arc of one module playthrough (core-gameplay.md):
 // staging → brief → adventure → reckoning → debrief → ended.
 type RunPhase string
+
+// RunPhaseChangedPoint defines model for RunPhaseChangedPoint.
+type RunPhaseChangedPoint struct {
+	DayIndex *int `json:"dayIndex,omitempty"`
+
+	// ModuleSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ModuleSlug Slug                     `json:"moduleSlug"`
+	Name       RunPhaseChangedPointName `json:"name"`
+
+	// Phase The session arc of one module playthrough (core-gameplay.md):
+	// staging → brief → adventure → reckoning → debrief → ended.
+	Phase RunPhase `json:"phase"`
+}
+
+// RunPhaseChangedPointName defines model for RunPhaseChangedPoint.Name.
+type RunPhaseChangedPointName string
 
 // RunPhasePayload defines model for RunPhasePayload.
 type RunPhasePayload struct {
@@ -3276,6 +6209,17 @@ type RunPhasePayload struct {
 // RunPhasePayloadType defines model for RunPhasePayload.Type.
 type RunPhasePayloadType string
 
+// RunResumeRequest defines model for RunResumeRequest.
+type RunResumeRequest struct {
+	// RestageScars Restage narrative scars into the fresh cluster (FR-38).
+	RestageScars *bool `json:"restageScars,omitempty"`
+
+	// Snapshot Full resumable run state for multi-day epics: the capstone is one
+	// continuous run across sessions; the cluster resets but the saga resumes
+	// from this snapshot with scars restaged.
+	Snapshot RunSnapshot `json:"snapshot"`
+}
+
 // RunSettings defines model for RunSettings.
 type RunSettings struct {
 	// Difficulty The five difficulty knobs (FR-41). Omitted knobs use the module's defaults.
@@ -3292,10 +6236,45 @@ type RunSettings struct {
 	TimeBudgetMinutes *int `json:"timeBudgetMinutes,omitempty"`
 }
 
+// RunSnapshot Full resumable run state for multi-day epics: the capstone is one
+// continuous run across sessions; the cluster resets but the saga resumes
+// from this snapshot with scars restaged.
+type RunSnapshot struct {
+	// CampaignState The arc's memory in this session (FR-38): story & characters, career &
+	// unlocks (via profiles), narrative scars, scores & standings.
+	CampaignState *CampaignState `json:"campaignState,omitempty"`
+	ExportedAt    time.Time      `json:"exportedAt"`
+	Run           Run            `json:"run"`
+
+	// StoryCursor Current beat id / story position.
+	StoryCursor *string        `json:"storyCursor,omitempty"`
+	Trail       *[]ReplayEntry `json:"trail,omitempty"`
+}
+
 // RunStartRequest defines model for RunStartRequest.
 type RunStartRequest struct {
+	// CampaignSlug Links the run to a campaign chapter (capstone days).
+	//
+	// Example: the-night-outage
+	CampaignSlug *Slug `json:"campaignSlug,omitempty"`
+
+	// ChaosPacks Extra incident packs the goose may draw from (FR-45).
+	ChaosPacks *[]Slug `json:"chaosPacks,omitempty"`
+
+	// ChapterId Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ChapterId *Slug `json:"chapterId,omitempty"`
+
 	// Difficulty The five difficulty knobs (FR-41). Omitted knobs use the module's defaults.
 	Difficulty *DifficultyKnobs `json:"difficulty,omitempty"`
+
+	// FlockId The flock this run belongs to; omitted = the default flock. Many
+	// runs may be active concurrently — one per flock (gatherings/races).
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId *ULID `json:"flockId,omitempty"`
 
 	// Frame One of the five competitive frames (FR-26).
 	Frame *Frame `json:"frame,omitempty"`
@@ -3303,18 +6282,59 @@ type RunStartRequest struct {
 	// Hardening Cluster hardening chosen per module to match what it teaches (FR-80).
 	Hardening *HardeningLevel `json:"hardening,omitempty"`
 
+	// Modifiers Replayability knobs (FR-44); available twists are declared per module.
+	Modifiers *ReplayModifiers `json:"modifiers,omitempty"`
+
 	// ModuleSlug Stable content identifier (modules, companies, roles, badges).
 	//
 	// Example: the-night-outage
 	ModuleSlug Slug `json:"moduleSlug"`
 
+	// ScoringVariant Overrides the module's scoring weights.
+	//
+	// Example: the-night-outage
+	ScoringVariant *Slug `json:"scoringVariant,omitempty"`
+
+	// Skin Setting/narrative skin for this run.
+	//
+	// Example: the-night-outage
+	Skin *Slug `json:"skin,omitempty"`
+
 	// Solo Auto-scale the module for solo play (FR-25).
 	Solo *bool `json:"solo,omitempty"`
 }
 
+// RunStartedPoint defines model for RunStartedPoint.
+type RunStartedPoint struct {
+	FlockSize *int `json:"flockSize,omitempty"`
+
+	// Frame One of the five competitive frames (FR-26).
+	Frame         Frame     `json:"frame"`
+	ModifiersUsed *[]string `json:"modifiersUsed,omitempty"`
+
+	// ModuleSlug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	ModuleSlug Slug                `json:"moduleSlug"`
+	Name       RunStartedPointName `json:"name"`
+	Solo       *bool               `json:"solo,omitempty"`
+}
+
+// RunStartedPointName defines model for RunStartedPoint.Name.
+type RunStartedPointName string
+
 // RunSummary defines model for RunSummary.
 type RunSummary struct {
-	EndedAt *time.Time `json:"endedAt,omitempty"`
+	// DayIndex Capstone day (1–4) when this run is the multi-day saga.
+	DayIndex *int       `json:"dayIndex,omitempty"`
+	EndedAt  *time.Time `json:"endedAt,omitempty"`
+
+	// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	FlockId *ULID `json:"flockId,omitempty"`
 
 	// Frame One of the five competitive frames (FR-26).
 	Frame Frame `json:"frame"`
@@ -3338,6 +6358,54 @@ type RunSummary struct {
 	Phase       RunPhase  `json:"phase"`
 	PlayerCount int       `json:"playerCount"`
 	StartedAt   time.Time `json:"startedAt"`
+}
+
+// SabotageReport Endgame scoring weights (FR-27): damage caused vs evidence gathered vs
+// suspicion raised. Host-visible during play; public at the reveal.
+type SabotageReport struct {
+	DamageCaused float32 `json:"damageCaused"`
+
+	// EvidenceGathered Evidence the flock gathered against the saboteur.
+	EvidenceGathered float32 `json:"evidenceGathered"`
+	Revealed         bool    `json:"revealed"`
+
+	// RunId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	RunId ULID `json:"runId"`
+
+	// SaboteurId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	SaboteurId                ULID    `json:"saboteurId"`
+	SecretObjectivesCompleted *int    `json:"secretObjectivesCompleted,omitempty"`
+	SuspicionRaised           float32 `json:"suspicionRaised"`
+}
+
+// Scar A narrative consequence of a past run, restaged into each new cluster
+// (FR-38). Never live cluster state.
+type Scar struct {
+	Description string `json:"description"`
+
+	// Id Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	Id Slug `json:"id"`
+
+	// OriginRunId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	OriginRunId *ULID `json:"originRunId,omitempty"`
+
+	// StagingHints How staging should reflect the scar (authored hints).
+	StagingHints *[]string `json:"stagingHints,omitempty"`
+	Title        string    `json:"title"`
 }
 
 // ScoreAdjustmentRequest Host adjudicates a dispute and adjusts results (FR-33).
@@ -3378,6 +6446,34 @@ type Scoreboard struct {
 // ScoringDimension The six scoring dimensions, each scored 0–100 (FR-30, FR-70).
 type ScoringDimension string
 
+// ScoringVariant Alternative scoring rules and competitive frames (FR-45).
+type ScoringVariant struct {
+	Description *string  `json:"description,omitempty"`
+	Frames      *[]Frame `json:"frames,omitempty"`
+
+	// Slug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	Slug Slug `json:"slug"`
+
+	// SourceId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	SourceId ULID   `json:"sourceId"`
+	Title    string `json:"title"`
+
+	// Weights Module weights over the six dimensions (FR-30/70). Weights sum to 1;
+	// each dimension is scored 0–100 and multiplied by its weight.
+	Weights ScoringWeights `json:"weights"`
+}
+
+// ScoringVariantList defines model for ScoringVariantList.
+type ScoringVariantList struct {
+	Items []ScoringVariant `json:"items"`
+}
+
 // ScoringWeights Module weights over the six dimensions (FR-30/70). Weights sum to 1;
 // each dimension is scored 0–100 and multiplied by its weight.
 type ScoringWeights struct {
@@ -3398,10 +6494,17 @@ type SecretObjective struct {
 	Title       string  `json:"title"`
 }
 
+// SecretProgressRequest The saboteur claims progress on a secret objective; monitoring verifies
+// where possible (declarations alone never earn points — FR-31).
+type SecretProgressRequest struct {
+	Evidence []string `json:"evidence"`
+	Note     *string  `json:"note,omitempty"`
+}
+
 // Session defines model for Session.
 type Session struct {
-	// ActiveRunId ULID identifier for runtime entities (session, run, player, event, job).
-	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	// ActiveRunId The default flock's active run. Gatherings run one run per flock —
+	// list them via GET /runs or GET /host/dashboard.
 	//
 	//
 	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
@@ -3436,6 +6539,19 @@ type Session struct {
 	Settings    SessionSettings `json:"settings"`
 }
 
+// SessionCreatedPoint defines model for SessionCreatedPoint.
+type SessionCreatedPoint struct {
+	// ClusterPath How the play cluster came to be (FR-8).
+	ClusterPath ClusterPath `json:"clusterPath"`
+
+	// Hardening Cluster hardening chosen per module to match what it teaches (FR-80).
+	Hardening *HardeningLevel         `json:"hardening,omitempty"`
+	Name      SessionCreatedPointName `json:"name"`
+}
+
+// SessionCreatedPointName defines model for SessionCreatedPoint.Name.
+type SessionCreatedPointName string
+
 // SessionEndResult defines model for SessionEndResult.
 type SessionEndResult struct {
 	// DisposeCluster True for provisioned clusters (disposed on end); false for BYO
@@ -3456,11 +6572,26 @@ type SessionEndedPayload struct {
 // SessionEndedPayloadType defines model for SessionEndedPayload.Type.
 type SessionEndedPayloadType string
 
+// SessionEndedPoint defines model for SessionEndedPoint.
+type SessionEndedPoint struct {
+	DurationSeconds int                   `json:"durationSeconds"`
+	Name            SessionEndedPointName `json:"name"`
+	PlayerCount     int                   `json:"playerCount"`
+	RunsPlayed      *int                  `json:"runsPlayed,omitempty"`
+}
+
+// SessionEndedPointName defines model for SessionEndedPoint.Name.
+type SessionEndedPointName string
+
 // SessionPatch Host-editable session settings.
 type SessionPatch struct {
 	AllowSpectators *bool   `json:"allowSpectators,omitempty"`
 	Language        *string `json:"language,omitempty"`
 	Name            *string `json:"name,omitempty"`
+
+	// RulesMode Co-op gathering ruleset by default; repeated deliberate interference
+	// can shift the session toward race rules (modes.md).
+	RulesMode *RulesMode `json:"rulesMode,omitempty"`
 }
 
 // SessionPhase Lifecycle phase of the session. Mirrors the active run's phase while one
@@ -3486,12 +6617,75 @@ type SessionSettings struct {
 	// Language Default narrative language (BCP-47) for the table.
 	Language *string `json:"language,omitempty"`
 	Name     *string `json:"name,omitempty"`
+
+	// RulesMode Co-op gathering ruleset by default; the host can shift toward race
+	// rules after repeated deliberate interference (modes.md rule 6).
+	RulesMode *RulesMode `json:"rulesMode,omitempty"`
+}
+
+// Skin A setting/narrative skin for existing modules (FR-45).
+type Skin struct {
+	// CompanySlug Alternate setting/company, when the skin swaps it.
+	//
+	// Example: the-night-outage
+	CompanySlug *Slug   `json:"companySlug,omitempty"`
+	Description *string `json:"description,omitempty"`
+
+	// ModuleSlugs Modules this skin can restyle.
+	ModuleSlugs []Slug `json:"moduleSlugs"`
+
+	// Slug Stable content identifier (modules, companies, roles, badges).
+	//
+	// Example: the-night-outage
+	Slug Slug `json:"slug"`
+
+	// SourceId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	SourceId ULID   `json:"sourceId"`
+	Title    string `json:"title"`
+}
+
+// SkinList defines model for SkinList.
+type SkinList struct {
+	Items []Skin `json:"items"`
 }
 
 // Slug Stable content identifier (modules, companies, roles, badges).
 //
 // Example: the-night-outage
 type Slug = string
+
+// StageDashboard One read-only aggregate for goose-stage: everything the big TV shows,
+// in a single request. SSE keeps it live afterwards. ?view=compact and
+// ?fields= trim it for low-bandwidth mode (NFR-1).
+type StageDashboard struct {
+	Alerts      []ChaosAlert `json:"alerts"`
+	CurrentBeat *Beat        `json:"currentBeat,omitempty"`
+
+	// Geese The live 3D flock — avatar states for Threlte.
+	Geese       []GooseAvatar `json:"geese"`
+	GeneratedAt time.Time     `json:"generatedAt"`
+
+	// Leaderboard Local and per-session leaderboards are free (FR-71); central/global
+	// leaderboards are a commercial-edition feature and not part of this API.
+	Leaderboard *Leaderboard `json:"leaderboard,omitempty"`
+
+	// Narration Recent public narrator lines.
+	Narration []NarratorLine `json:"narration"`
+
+	// Objectives Public objective tracker (secrets excluded).
+	Objectives []Objective `json:"objectives"`
+	Run        *RunSummary `json:"run,omitempty"`
+	Scoreboard Scoreboard  `json:"scoreboard"`
+	Session    Session     `json:"session"`
+
+	// Vitals Read-only cluster health for players without their own dashboards
+	// (FR-14). Statuses are colorblind-safe text labels (NFR-1).
+	Vitals Vitals `json:"vitals"`
+}
 
 // StagingApplyRequest defines model for StagingApplyRequest.
 type StagingApplyRequest struct {
@@ -3505,6 +6699,9 @@ type StagingApplyRequest struct {
 	//
 	// Example: the-night-outage
 	ModuleSlug Slug `json:"moduleSlug"`
+
+	// ScarIds Narrative scars to restage, matching the preview.
+	ScarIds *[]Slug `json:"scarIds,omitempty"`
 }
 
 // StagingChange defines model for StagingChange.
@@ -3579,6 +6776,40 @@ type StagingPreviewRequest struct {
 	//
 	// Example: the-night-outage
 	ModuleSlug Slug `json:"moduleSlug"`
+
+	// ScarIds Narrative scars to restage (FR-38); campaign runs pass these.
+	ScarIds *[]Slug `json:"scarIds,omitempty"`
+}
+
+// Standings Campaign totals that decide the arc's ending.
+type Standings struct {
+	Entries []struct {
+		ChapterScores *[]struct {
+			// ChapterId Stable content identifier (modules, companies, roles, badges).
+			//
+			// Example: the-night-outage
+			ChapterId Slug    `json:"chapterId"`
+			Score     float32 `json:"score"`
+		} `json:"chapterScores,omitempty"`
+		DisplayName string `json:"displayName"`
+
+		// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+		// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+		//
+		//
+		// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+		FlockId *ULID `json:"flockId,omitempty"`
+
+		// PlayerId ULID identifier for runtime entities (session, run, player, event, job).
+		// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+		//
+		//
+		// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+		PlayerId *ULID   `json:"playerId,omitempty"`
+		Rank     int     `json:"rank"`
+		Total    float32 `json:"total"`
+	} `json:"entries"`
+	UpdatedAt time.Time `json:"updatedAt"`
 }
 
 // StoryBeatPayload defines model for StoryBeatPayload.
@@ -3631,14 +6862,82 @@ type TokenResponse struct {
 	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
 	Player    *Player    `json:"player,omitempty"`
 
-	// Principal The three bearer-token principals. Player tokens act as a seated player;
+	// Principal The bearer-token principals. Player tokens act as a seated player;
 	// host tokens additionally carry host controls (FR-47/49); view tokens are
-	// read-only (goose-stage, spectators — FR-48/95).
+	// read-only (goose-stage, spectators — FR-48/95); instructor tokens are
+	// read-only plus learning-evidence feedback (FR-51).
 	Principal Principal `json:"principal"`
 
 	// Token Bearer token. Stored in the OS keychain by the CLI (FR-89).
 	Token string `json:"token"`
 }
+
+// Trail defines model for Trail.
+type Trail struct {
+	Items      []TrailEntry `json:"items"`
+	NextCursor *string      `json:"nextCursor,omitempty"`
+
+	// RunId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	RunId ULID `json:"runId"`
+}
+
+// TrailAttribution Gatherings: every action attributed and visible. Race frames: actions
+// are not labeled live — players unmask them during play (modes.md).
+type TrailAttribution string
+
+// TrailEntry One monitoring-attributed action (FR-28/32). In race frames the actor
+// is hidden live; players unmask entries with evidence during play.
+type TrailEntry struct {
+	// Action e.g. scaled deployment, rotated secret, deleted pod.
+	Action string `json:"action"`
+
+	// ActorFlockId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	ActorFlockId *ULID `json:"actorFlockId,omitempty"`
+
+	// ActorPlayerId Present when attribution is visible or unmasked.
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	ActorPlayerId *ULID `json:"actorPlayerId,omitempty"`
+
+	// Attribution Gatherings: every action attributed and visible. Race frames: actions
+	// are not labeled live — players unmask them during play (modes.md).
+	Attribution TrailAttribution `json:"attribution"`
+
+	// CrossFlock True when the action touched another flock's home territory.
+	CrossFlock *bool `json:"crossFlock,omitempty"`
+
+	// ResourceRef namespace/kind/name.
+	ResourceRef *string   `json:"resourceRef,omitempty"`
+	Seq         int       `json:"seq"`
+	Time        time.Time `json:"time"`
+}
+
+// TrailUnmaskedPayload defines model for TrailUnmaskedPayload.
+type TrailUnmaskedPayload struct {
+	// ByPlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	ByPlayerId ULID `json:"byPlayerId"`
+	Correct    bool `json:"correct"`
+
+	// Entry One monitoring-attributed action (FR-28/32). In race frames the actor
+	// is hidden live; players unmask entries with evidence during play.
+	Entry TrailEntry               `json:"entry"`
+	Type  TrailUnmaskedPayloadType `json:"type"`
+}
+
+// TrailUnmaskedPayloadType defines model for TrailUnmaskedPayload.Type.
+type TrailUnmaskedPayloadType string
 
 // ULID ULID identifier for runtime entities (session, run, player, event, job).
 // Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
@@ -3646,18 +6945,89 @@ type TokenResponse struct {
 // Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
 type ULID = string
 
+// UnlockAchievedPoint defines model for UnlockAchievedPoint.
+type UnlockAchievedPoint struct {
+	Gate UnlockAchievedPointGate `json:"gate"`
+	Name UnlockAchievedPointName `json:"name"`
+}
+
+// UnlockAchievedPointGate defines model for UnlockAchievedPoint.Gate.
+type UnlockAchievedPointGate string
+
+// UnlockAchievedPointName defines model for UnlockAchievedPoint.Name.
+type UnlockAchievedPointName string
+
+// UnmaskRequest A player's deduction about who performed a hidden trail entry. Correct
+// unmasking scores; the trail itself stays public (nothing is masked
+// about what happened — only who).
+type UnmaskRequest struct {
+	Evidence *[]string `json:"evidence,omitempty"`
+
+	// SuspectPlayerId ULID identifier for runtime entities (session, run, player, event, job).
+	// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+	//
+	//
+	// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+	SuspectPlayerId ULID `json:"suspectPlayerId"`
+}
+
+// UnmaskResult defines model for UnmaskResult.
+type UnmaskResult struct {
+	Correct bool `json:"correct"`
+
+	// Entry One monitoring-attributed action (FR-28/32). In race frames the actor
+	// is hidden live; players unmask entries with evidence during play.
+	Entry         TrailEntry `json:"entry"`
+	PointsAwarded *float32   `json:"pointsAwarded,omitempty"`
+}
+
+// ValidationIssue defines model for ValidationIssue.
+type ValidationIssue struct {
+	Message string `json:"message"`
+
+	// Path File or schema path of the issue.
+	Path string  `json:"path"`
+	Rule *string `json:"rule,omitempty"`
+}
+
+// ValidationReport defines model for ValidationReport.
+type ValidationReport struct {
+	Errors []ValidationIssue `json:"errors"`
+
+	// Found Content counts discovered.
+	Found struct {
+		ChaosPacks      *int `json:"chaosPacks,omitempty"`
+		Modules         *int `json:"modules,omitempty"`
+		Roles           *int `json:"roles,omitempty"`
+		ScoringVariants *int `json:"scoringVariants,omitempty"`
+		Skins           *int `json:"skins,omitempty"`
+	} `json:"found"`
+	Valid    bool              `json:"valid"`
+	Warnings []ValidationIssue `json:"warnings"`
+}
+
+// ValidationRequest Validate a content repository before publishing (FR-99).
+type ValidationRequest struct {
+	Ref     *string `json:"ref,omitempty"`
+	RepoUrl string  `json:"repoUrl"`
+}
+
 // VerificationMode How an objective is verified. Monitoring is the scoring authority;
 // declarations alone never earn points (FR-31).
 type VerificationMode string
 
-// ViewTokenRequest Host creates a read-only view token for goose-stage / spectators
-// (FR-48/95).
+// ViewTokenRequest Host creates a read-only token: `view` for goose-stage / spectators
+// (FR-48/95), `instructor` adds learning-evidence feedback (FR-51).
 type ViewTokenRequest struct {
 	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
 
 	// Label Human label, e.g. "big TV".
-	Label *string `json:"label,omitempty"`
+	Label     *string                    `json:"label,omitempty"`
+	Principal *ViewTokenRequestPrincipal `json:"principal,omitempty"`
 }
+
+// ViewTokenRequestPrincipal defines model for ViewTokenRequest.Principal.
+type ViewTokenRequestPrincipal string
 
 // Vitals Read-only cluster health for players without their own dashboards
 // (FR-14). Statuses are colorblind-safe text labels (NFR-1).
@@ -3676,6 +7046,15 @@ type Vitals struct {
 // never color alone.
 type VitalsHealth string
 
+// VitalsHistory Downsampled time series from the operator's ring buffer.
+type VitalsHistory struct {
+	ResolutionSeconds int            `json:"resolutionSeconds"`
+	Series            []VitalsSeries `json:"series"`
+
+	// Window e.g. 15m, 1h, run.
+	Window string `json:"window"`
+}
+
 // VitalsPayload defines model for VitalsPayload.
 type VitalsPayload struct {
 	Type VitalsPayloadType `json:"type"`
@@ -3687,6 +7066,19 @@ type VitalsPayload struct {
 
 // VitalsPayloadType defines model for VitalsPayload.Type.
 type VitalsPayloadType string
+
+// VitalsSeries defines model for VitalsSeries.
+type VitalsSeries struct {
+	// Metric e.g. overall.health, node.cpuPercent, workload.restarts.
+	Metric string `json:"metric"`
+	Points []struct {
+		Time  time.Time `json:"time"`
+		Value float32   `json:"value"`
+	} `json:"points"`
+
+	// Subject Node or workload ref the metric belongs to.
+	Subject *string `json:"subject,omitempty"`
+}
 
 // VoteRequest Accusation vote in the hidden-saboteur endgame (FR-27). Public evidence
 // plus secret objectives; nothing is masked.
@@ -3750,29 +7142,24 @@ type WorkloadVital struct {
 	Restarts      int          `json:"restarts"`
 }
 
-// Error Uniform error body for all non-2xx responses. `code` is stable and
-// machine-readable; `message` is human-readable (English, not localized).
-type Error struct {
-	// Code Machine-readable error code (e.g. `seat-taken`, `consent-required`).
-	//
-	// Example: objective-not-found
-	Code string `json:"code"`
-
-	// Details Field-level detail, present on validation errors.
-	Details *[]struct {
-		// Field JSON path of the offending field, when applicable.
-		Field *string `json:"field,omitempty"`
-
-		// Reason Why the field or request was rejected.
-		Reason string `json:"reason"`
-	} `json:"details,omitempty"`
-
-	// Message Human-readable error message.
-	Message string `json:"message"`
-}
+// AbilityId defines model for AbilityId.
+type AbilityId = string
 
 // AcceptLanguage defines model for AcceptLanguage.
 type AcceptLanguage = string
+
+// CampaignSlug Stable content identifier (modules, companies, roles, badges).
+//
+// Example: the-night-outage
+type CampaignSlug = Slug
+
+// ChaosPackSlug Stable content identifier (modules, companies, roles, badges).
+//
+// Example: the-night-outage
+type ChaosPackSlug = Slug
+
+// CompactView defines model for CompactView.
+type CompactView string
 
 // CompanySlug Stable content identifier (modules, companies, roles, badges).
 //
@@ -3781,6 +7168,27 @@ type CompanySlug = Slug
 
 // Cursor defines model for Cursor.
 type Cursor = string
+
+// Fields defines model for Fields.
+type Fields = []string
+
+// FlockId ULID identifier for runtime entities (session, run, player, event, job).
+// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+//
+// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+type FlockId = ULID
+
+// HonkId ULID identifier for runtime entities (session, run, player, event, job).
+// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+//
+// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+type HonkId = ULID
+
+// IdempotencyKey defines model for IdempotencyKey.
+type IdempotencyKey = string
+
+// IfNoneMatch defines model for IfNoneMatch.
+type IfNoneMatch = string
 
 // JobId ULID identifier for runtime entities (session, run, player, event, job).
 // Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
@@ -3793,6 +7201,18 @@ type LastEventId = string
 
 // Limit defines model for Limit.
 type Limit = int
+
+// MentorshipId ULID identifier for runtime entities (session, run, player, event, job).
+// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+//
+// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+type MentorshipId = ULID
+
+// MessageId ULID identifier for runtime entities (session, run, player, event, job).
+// Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
+//
+// Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
+type MessageId = ULID
 
 // ModuleSlug Stable content identifier (modules, companies, roles, badges).
 //
@@ -3808,6 +7228,9 @@ type ObjectiveId = string
 // Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
 type PlayerId = ULID
 
+// Resolution defines model for Resolution.
+type Resolution = int
+
 // RunId ULID identifier for runtime entities (session, run, player, event, job).
 // Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
 //
@@ -3819,6 +7242,12 @@ type RunId = ULID
 //
 // Example: 01J9ZKQ8M3V4N5P6R7S8T9V0W1
 type SourceId = ULID
+
+// TrailSeq defines model for TrailSeq.
+type TrailSeq = int
+
+// Window defines model for Window.
+type Window = string
 
 // BadRequest Uniform error body for all non-2xx responses. `code` is stable and
 // machine-readable; `message` is human-readable (English, not localized).
@@ -3855,6 +7284,32 @@ type ListBadgesParams struct {
 	Domain *ConceptDomain `form:"domain,omitempty" json:"domain,omitempty"`
 }
 
+// GetCampaignParams defines parameters for GetCampaign.
+type GetCampaignParams struct {
+	// AcceptLanguage Preferred language for narrative content (NFR-2). The operator serves the
+	// best match among the six launch languages (en, de, fr, es, zh-Hant,
+	// zh-Hans) with English fallback. UI chrome is localized client-side.
+	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
+}
+
+// GetCampaignStateParams defines parameters for GetCampaignState.
+type GetCampaignStateParams struct {
+	// AcceptLanguage Preferred language for narrative content (NFR-2). The operator serves the
+	// best match among the six launch languages (en, de, fr, es, zh-Hant,
+	// zh-Hans) with English fallback. UI chrome is localized client-side.
+	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
+}
+
+// ListChaosPacksParams defines parameters for ListChaosPacks.
+type ListChaosPacksParams struct {
+	// Cursor Opaque cursor from a previous page's `nextCursor`. Omit for the first page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Maximum items per page.
+	Limit *Limit      `form:"limit,omitempty" json:"limit,omitempty"`
+	Layer *ChaosLayer `form:"layer,omitempty" json:"layer,omitempty"`
+}
+
 // ListClusterInventoryParams defines parameters for ListClusterInventory.
 type ListClusterInventoryParams struct {
 	// Cursor Opaque cursor from a previous page's `nextCursor`. Omit for the first page.
@@ -3863,6 +7318,19 @@ type ListClusterInventoryParams struct {
 	// Limit Maximum items per page.
 	Limit     *Limit  `form:"limit,omitempty" json:"limit,omitempty"`
 	Namespace *string `form:"namespace,omitempty" json:"namespace,omitempty"`
+}
+
+// GetVitalsHistoryParams defines parameters for GetVitalsHistory.
+type GetVitalsHistoryParams struct {
+	// Window History window, e.g. 15m, 1h, or `run` for the whole run.
+	Window *Window `form:"window,omitempty" json:"window,omitempty"`
+
+	// Resolution Desired sample resolution in seconds; the operator coarsens as needed.
+	Resolution *Resolution `form:"resolution,omitempty" json:"resolution,omitempty"`
+
+	// Fields Sparse projection (NFR-1 low-bandwidth mode): comma-separated top-level
+	// field names to include; omitted = everything.
+	Fields *Fields `form:"fields,omitempty" json:"fields,omitempty"`
 }
 
 // GetCompanyParams defines parameters for GetCompany.
@@ -3896,8 +7364,50 @@ type StreamEventsParams struct {
 	LastEventID *LastEventId `json:"Last-Event-ID,omitempty"`
 }
 
+// CreateFlockParams defines parameters for CreateFlock.
+type CreateFlockParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
+// CallHonkParams defines parameters for CallHonk.
+type CallHonkParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
 // GetHealth200JSONResponseBodyStatus defines model for GetHealth200JSONResponseBody.Status.
 type GetHealth200JSONResponseBodyStatus string
+
+// ListHonksParams defines parameters for ListHonks.
+type ListHonksParams struct {
+	Status *HonkStatus `form:"status,omitempty" json:"status,omitempty"`
+}
+
+// AnswerHonkParams defines parameters for AnswerHonk.
+type AnswerHonkParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
+// GetHostDashboardParams defines parameters for GetHostDashboard.
+type GetHostDashboardParams struct {
+	// View `compact` trims payloads for low-bandwidth mode (NFR-1).
+	View *GetHostDashboardParamsView `form:"view,omitempty" json:"view,omitempty"`
+
+	// Fields Sparse projection (NFR-1 low-bandwidth mode): comma-separated top-level
+	// field names to include; omitted = everything.
+	Fields *Fields `form:"fields,omitempty" json:"fields,omitempty"`
+
+	// IfNoneMatch ETag from a previous read; matching returns 304.
+	IfNoneMatch *IfNoneMatch `json:"If-None-Match,omitempty"`
+}
+
+// GetHostDashboardParamsView defines parameters for GetHostDashboard.
+type GetHostDashboardParamsView string
 
 // GetLeaderboardParams defines parameters for GetLeaderboard.
 type GetLeaderboardParams struct {
@@ -3913,6 +7423,27 @@ type GetLeaderboardParams struct {
 
 // GetLeaderboardParamsScope defines parameters for GetLeaderboard.
 type GetLeaderboardParamsScope string
+
+// DeployOperatorParams defines parameters for DeployOperator.
+type DeployOperatorParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
+// ProvisionClusterParams defines parameters for ProvisionCluster.
+type ProvisionClusterParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
+// FormMentorshipParams defines parameters for FormMentorship.
+type FormMentorshipParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
 
 // ListModulesParams defines parameters for ListModules.
 type ListModulesParams struct {
@@ -3947,6 +7478,13 @@ type GetMeParams struct {
 	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
 }
 
+// ActivateAbilityParams defines parameters for ActivateAbility.
+type ActivateAbilityParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
 // GetMyBriefingParams defines parameters for GetMyBriefing.
 type GetMyBriefingParams struct {
 	// AcceptLanguage Preferred language for narrative content (NFR-2). The operator serves the
@@ -3954,6 +7492,9 @@ type GetMyBriefingParams struct {
 	// zh-Hans) with English fallback. UI chrome is localized client-side.
 	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
 }
+
+// GetReadiness200JSONResponseBodyStatus defines model for GetReadiness200JSONResponseBody.Status.
+type GetReadiness200JSONResponseBodyStatus string
 
 // ListRunsParams defines parameters for ListRuns.
 type ListRunsParams struct {
@@ -3965,6 +7506,29 @@ type ListRunsParams struct {
 
 	// Phase Filter by phase; use `phase=adventure&limit=1` to find the active run.
 	Phase *RunPhase `form:"phase,omitempty" json:"phase,omitempty"`
+
+	// FlockId Filter to one flock's runs (gatherings run one run per flock).
+	FlockId *ULID `form:"flockId,omitempty" json:"flockId,omitempty"`
+}
+
+// StartRunParams defines parameters for StartRun.
+type StartRunParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
+// CompareRunsParams defines parameters for CompareRuns.
+type CompareRunsParams struct {
+	// Ids Run ULIDs to compare (2–8).
+	Ids []ULID `form:"ids" json:"ids"`
+}
+
+// ResumeRunFromSnapshotParams defines parameters for ResumeRunFromSnapshot.
+type ResumeRunFromSnapshotParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 }
 
 // GetRunParams defines parameters for GetRun.
@@ -3973,6 +7537,36 @@ type GetRunParams struct {
 	// best match among the six launch languages (en, de, fr, es, zh-Hant,
 	// zh-Hans) with English fallback. UI chrome is localized client-side.
 	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
+}
+
+// ListChaosAlertsParams defines parameters for ListChaosAlerts.
+type ListChaosAlertsParams struct {
+	Status   *AlertStatus                   `form:"status,omitempty" json:"status,omitempty"`
+	Severity *ListChaosAlertsParamsSeverity `form:"severity,omitempty" json:"severity,omitempty"`
+
+	// Cursor Opaque cursor from a previous page's `nextCursor`. Omit for the first page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Maximum items per page.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// ListChaosAlertsParamsSeverity defines parameters for ListChaosAlerts.
+type ListChaosAlertsParamsSeverity string
+
+// InjectBeatParams defines parameters for InjectBeat.
+type InjectBeatParams struct {
+	// AcceptLanguage Preferred language for narrative content (NFR-2). The operator serves the
+	// best match among the six launch languages (en, de, fr, es, zh-Hant,
+	// zh-Hans) with English fallback. UI chrome is localized client-side.
+	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
+}
+
+// FireManualIncidentParams defines parameters for FireManualIncident.
+type FireManualIncidentParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 }
 
 // GetDebriefParams defines parameters for GetDebrief.
@@ -4004,6 +7598,13 @@ type ListDeclarationsParams struct {
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// CreateDeclarationParams defines parameters for CreateDeclaration.
+type CreateDeclarationParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
 // RequestHintParams defines parameters for RequestHint.
 type RequestHintParams struct {
 	// AcceptLanguage Preferred language for narrative content (NFR-2). The operator serves the
@@ -4023,11 +7624,17 @@ type ListMessagesParams struct {
 
 // ListObjectivesParams defines parameters for ListObjectives.
 type ListObjectivesParams struct {
+	// Scope Filter by scope; session-scoped objectives are shared-fate (gathering rule 3).
+	Scope *ListObjectivesParamsScope `form:"scope,omitempty" json:"scope,omitempty"`
+
 	// AcceptLanguage Preferred language for narrative content (NFR-2). The operator serves the
 	// best match among the six launch languages (en, de, fr, es, zh-Hant,
 	// zh-Hans) with English fallback. UI chrome is localized client-side.
 	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
 }
+
+// ListObjectivesParamsScope defines parameters for ListObjectives.
+type ListObjectivesParamsScope string
 
 // GetObjectiveParams defines parameters for GetObjective.
 type GetObjectiveParams struct {
@@ -4035,6 +7642,23 @@ type GetObjectiveParams struct {
 	// best match among the six launch languages (en, de, fr, es, zh-Hant,
 	// zh-Hans) with English fallback. UI chrome is localized client-side.
 	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
+}
+
+// GetQuizParams defines parameters for GetQuiz.
+type GetQuizParams struct {
+	Phase QuizPhase `form:"phase" json:"phase"`
+
+	// AcceptLanguage Preferred language for narrative content (NFR-2). The operator serves the
+	// best match among the six launch languages (en, de, fr, es, zh-Hant,
+	// zh-Hans) with English fallback. UI chrome is localized client-side.
+	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
+}
+
+// SubmitQuizAnswersParams defines parameters for SubmitQuizAnswers.
+type SubmitQuizAnswersParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 }
 
 // GetReplayParams defines parameters for GetReplay.
@@ -4054,12 +7678,68 @@ type GetStoryStateParams struct {
 	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
 }
 
+// GetTrailParams defines parameters for GetTrail.
+type GetTrailParams struct {
+	// Cursor Opaque cursor from a previous page's `nextCursor`. Omit for the first page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Maximum items per page.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// UnmaskTrailEntryParams defines parameters for UnmaskTrailEntry.
+type UnmaskTrailEntryParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
+// CastVoteParams defines parameters for CastVote.
+type CastVoteParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
 // GetSessionParams defines parameters for GetSession.
 type GetSessionParams struct {
 	// AcceptLanguage Preferred language for narrative content (NFR-2). The operator serves the
 	// best match among the six launch languages (en, de, fr, es, zh-Hant,
 	// zh-Hans) with English fallback. UI chrome is localized client-side.
 	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
+}
+
+// ListSkinsParams defines parameters for ListSkins.
+type ListSkinsParams struct {
+	ModuleSlug *Slug `form:"moduleSlug,omitempty" json:"moduleSlug,omitempty"`
+}
+
+// GetStageDashboardParams defines parameters for GetStageDashboard.
+type GetStageDashboardParams struct {
+	// View `compact` trims payloads for low-bandwidth mode (NFR-1).
+	View *GetStageDashboardParamsView `form:"view,omitempty" json:"view,omitempty"`
+
+	// Fields Sparse projection (NFR-1 low-bandwidth mode): comma-separated top-level
+	// field names to include; omitted = everything.
+	Fields *Fields `form:"fields,omitempty" json:"fields,omitempty"`
+
+	// AcceptLanguage Preferred language for narrative content (NFR-2). The operator serves the
+	// best match among the six launch languages (en, de, fr, es, zh-Hant,
+	// zh-Hans) with English fallback. UI chrome is localized client-side.
+	AcceptLanguage *AcceptLanguage `json:"Accept-Language,omitempty"`
+
+	// IfNoneMatch ETag from a previous read; matching returns 304.
+	IfNoneMatch *IfNoneMatch `json:"If-None-Match,omitempty"`
+}
+
+// GetStageDashboardParamsView defines parameters for GetStageDashboard.
+type GetStageDashboardParamsView string
+
+// ApplyStagingParams defines parameters for ApplyStaging.
+type ApplyStagingParams struct {
+	// IdempotencyKey Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+	// return the original result. Recommended on all mutating POSTs.
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 }
 
 // AuthenticateHostJSONRequestBody defines body for AuthenticateHost for application/json ContentType.
@@ -4071,14 +7751,59 @@ type JoinSessionJSONRequestBody = JoinRequest
 // CreateViewTokenJSONRequestBody defines body for CreateViewToken for application/json ContentType.
 type CreateViewTokenJSONRequestBody = ViewTokenRequest
 
+// AdvanceCampaignJSONRequestBody defines body for AdvanceCampaign for application/json ContentType.
+type AdvanceCampaignJSONRequestBody = CampaignAdvanceRequest
+
 // AddContentSourceJSONRequestBody defines body for AddContentSource for application/json ContentType.
 type AddContentSourceJSONRequestBody = ContentSourceRequest
+
+// ValidateContentJSONRequestBody defines body for ValidateContent for application/json ContentType.
+type ValidateContentJSONRequestBody = ValidationRequest
+
+// CreateFlockJSONRequestBody defines body for CreateFlock for application/json ContentType.
+type CreateFlockJSONRequestBody = FlockCreateRequest
+
+// UpdateFlockJSONRequestBody defines body for UpdateFlock for application/json ContentType.
+type UpdateFlockJSONRequestBody = FlockPatch
+
+// CallHonkJSONRequestBody defines body for CallHonk for application/json ContentType.
+type CallHonkJSONRequestBody = HonkRequest
+
+// AddFlockMemberJSONRequestBody defines body for AddFlockMember for application/json ContentType.
+type AddFlockMemberJSONRequestBody = FlockMemberRequest
+
+// PenalizeFlockJSONRequestBody defines body for PenalizeFlock for application/json ContentType.
+type PenalizeFlockJSONRequestBody = PenaltyRequest
+
+// AnswerHonkJSONRequestBody defines body for AnswerHonk for application/json ContentType.
+type AnswerHonkJSONRequestBody = HonkAnswerRequest
+
+// ValidateLocalContentJSONRequestBody defines body for ValidateLocalContent for application/json ContentType.
+type ValidateLocalContentJSONRequestBody = LocalValidationRequest
+
+// DeployOperatorJSONRequestBody defines body for DeployOperator for application/json ContentType.
+type DeployOperatorJSONRequestBody = OperatorDeployRequest
 
 // UpdateLocalProfileJSONRequestBody defines body for UpdateLocalProfile for application/json ContentType.
 type UpdateLocalProfileJSONRequestBody = LocalProfilePatch
 
+// ProvisionClusterJSONRequestBody defines body for ProvisionCluster for application/json ContentType.
+type ProvisionClusterJSONRequestBody = ProvisionRequest
+
+// PreviewProvisioningJSONRequestBody defines body for PreviewProvisioning for application/json ContentType.
+type PreviewProvisioningJSONRequestBody = ProvisionPreviewRequest
+
+// FormMentorshipJSONRequestBody defines body for FormMentorship for application/json ContentType.
+type FormMentorshipJSONRequestBody = MentorshipRequest
+
+// HandoffTaskJSONRequestBody defines body for HandoffTask for application/json ContentType.
+type HandoffTaskJSONRequestBody = HandoffRequest
+
 // SetMetricsConsentJSONRequestBody defines body for SetMetricsConsent for application/json ContentType.
 type SetMetricsConsentJSONRequestBody = MetricsConsentRequest
+
+// SetMetricsDestinationJSONRequestBody defines body for SetMetricsDestination for application/json ContentType.
+type SetMetricsDestinationJSONRequestBody = MetricsDestination
 
 // IngestMetricsJSONRequestBody defines body for IngestMetrics for application/json ContentType.
 type IngestMetricsJSONRequestBody = MetricsBatch
@@ -4086,8 +7811,14 @@ type IngestMetricsJSONRequestBody = MetricsBatch
 // UpdateMeJSONRequestBody defines body for UpdateMe for application/json ContentType.
 type UpdateMeJSONRequestBody = PlayerPatch
 
+// ActivateAbilityJSONRequestBody defines body for ActivateAbility for application/json ContentType.
+type ActivateAbilityJSONRequestBody = AbilityActivateRequest
+
 // RequestRoleSwapJSONRequestBody defines body for RequestRoleSwap for application/json ContentType.
 type RequestRoleSwapJSONRequestBody = RoleSwapRequest
+
+// ClaimSecretProgressJSONRequestBody defines body for ClaimSecretProgress for application/json ContentType.
+type ClaimSecretProgressJSONRequestBody = SecretProgressRequest
 
 // SetPlayerRoleJSONRequestBody defines body for SetPlayerRole for application/json ContentType.
 type SetPlayerRoleJSONRequestBody = RoleAssignRequest
@@ -4095,17 +7826,32 @@ type SetPlayerRoleJSONRequestBody = RoleAssignRequest
 // StartRunJSONRequestBody defines body for StartRun for application/json ContentType.
 type StartRunJSONRequestBody = RunStartRequest
 
+// ResumeRunFromSnapshotJSONRequestBody defines body for ResumeRunFromSnapshot for application/json ContentType.
+type ResumeRunFromSnapshotJSONRequestBody = RunResumeRequest
+
 // AdvanceRunJSONRequestBody defines body for AdvanceRun for application/json ContentType.
 type AdvanceRunJSONRequestBody = RunAdvanceRequest
 
 // AssistFlockJSONRequestBody defines body for AssistFlock for application/json ContentType.
 type AssistFlockJSONRequestBody = AssistRequest
 
+// InjectBeatJSONRequestBody defines body for InjectBeat for application/json ContentType.
+type InjectBeatJSONRequestBody = ManualBeatRequest
+
 // TuneChaosJSONRequestBody defines body for TuneChaos for application/json ContentType.
 type TuneChaosJSONRequestBody = ChaosTuneRequest
 
+// FireManualIncidentJSONRequestBody defines body for FireManualIncident for application/json ContentType.
+type FireManualIncidentJSONRequestBody = ManualIncidentRequest
+
+// SaveCliffhangerJSONRequestBody defines body for SaveCliffhanger for application/json ContentType.
+type SaveCliffhangerJSONRequestBody = CliffhangerRequest
+
 // CreateDeclarationJSONRequestBody defines body for CreateDeclaration for application/json ContentType.
 type CreateDeclarationJSONRequestBody = DeclarationRequest
+
+// GiveFeedbackJSONRequestBody defines body for GiveFeedback for application/json ContentType.
+type GiveFeedbackJSONRequestBody = FeedbackRequest
 
 // RequestHintJSONRequestBody defines body for RequestHint for application/json ContentType.
 type RequestHintJSONRequestBody = HintRequest
@@ -4113,14 +7859,26 @@ type RequestHintJSONRequestBody = HintRequest
 // PostMessageJSONRequestBody defines body for PostMessage for application/json ContentType.
 type PostMessageJSONRequestBody = MessageRequest
 
+// MutePlayerJSONRequestBody defines body for MutePlayer for application/json ContentType.
+type MutePlayerJSONRequestBody = MuteRequest
+
+// SubmitQuizAnswersJSONRequestBody defines body for SubmitQuizAnswers for application/json ContentType.
+type SubmitQuizAnswersJSONRequestBody = QuizAnswersRequest
+
 // AdjudicateScoreJSONRequestBody defines body for AdjudicateScore for application/json ContentType.
 type AdjudicateScoreJSONRequestBody = ScoreAdjustmentRequest
+
+// UnmaskTrailEntryJSONRequestBody defines body for UnmaskTrailEntry for application/json ContentType.
+type UnmaskTrailEntryJSONRequestBody = UnmaskRequest
 
 // CastVoteJSONRequestBody defines body for CastVote for application/json ContentType.
 type CastVoteJSONRequestBody = VoteRequest
 
 // UpdateSessionJSONRequestBody defines body for UpdateSession for application/json ContentType.
 type UpdateSessionJSONRequestBody = SessionPatch
+
+// TransferHostJSONRequestBody defines body for TransferHost for application/json ContentType.
+type TransferHostJSONRequestBody = HostTransferRequest
 
 // ApplyStagingJSONRequestBody defines body for ApplyStaging for application/json ContentType.
 type ApplyStagingJSONRequestBody = StagingApplyRequest
@@ -4842,6 +8600,312 @@ func (t *Event_Payload) MergeRunPhasePayload(v RunPhasePayload) error {
 	return err
 }
 
+// AsAvatarStatePayload returns the union data inside the Event_Payload as a AvatarStatePayload
+func (t Event_Payload) AsAvatarStatePayload() (AvatarStatePayload, error) {
+	var body AvatarStatePayload
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAvatarStatePayload overwrites any union data inside the Event_Payload as the provided AvatarStatePayload
+func (t *Event_Payload) FromAvatarStatePayload(v AvatarStatePayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"avatar.state"}`))
+	t.union = b
+	return err
+}
+
+// MergeAvatarStatePayload performs a merge with any union data inside the Event_Payload, using the provided AvatarStatePayload
+func (t *Event_Payload) MergeAvatarStatePayload(v AvatarStatePayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"avatar.state"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsHonkCalledPayload returns the union data inside the Event_Payload as a HonkCalledPayload
+func (t Event_Payload) AsHonkCalledPayload() (HonkCalledPayload, error) {
+	var body HonkCalledPayload
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHonkCalledPayload overwrites any union data inside the Event_Payload as the provided HonkCalledPayload
+func (t *Event_Payload) FromHonkCalledPayload(v HonkCalledPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"honk.called"}`))
+	t.union = b
+	return err
+}
+
+// MergeHonkCalledPayload performs a merge with any union data inside the Event_Payload, using the provided HonkCalledPayload
+func (t *Event_Payload) MergeHonkCalledPayload(v HonkCalledPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"honk.called"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsHonkAnsweredPayload returns the union data inside the Event_Payload as a HonkAnsweredPayload
+func (t Event_Payload) AsHonkAnsweredPayload() (HonkAnsweredPayload, error) {
+	var body HonkAnsweredPayload
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHonkAnsweredPayload overwrites any union data inside the Event_Payload as the provided HonkAnsweredPayload
+func (t *Event_Payload) FromHonkAnsweredPayload(v HonkAnsweredPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"honk.answered"}`))
+	t.union = b
+	return err
+}
+
+// MergeHonkAnsweredPayload performs a merge with any union data inside the Event_Payload, using the provided HonkAnsweredPayload
+func (t *Event_Payload) MergeHonkAnsweredPayload(v HonkAnsweredPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"honk.answered"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAbilityActivatedPayload returns the union data inside the Event_Payload as a AbilityActivatedPayload
+func (t Event_Payload) AsAbilityActivatedPayload() (AbilityActivatedPayload, error) {
+	var body AbilityActivatedPayload
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAbilityActivatedPayload overwrites any union data inside the Event_Payload as the provided AbilityActivatedPayload
+func (t *Event_Payload) FromAbilityActivatedPayload(v AbilityActivatedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ability.activated"}`))
+	t.union = b
+	return err
+}
+
+// MergeAbilityActivatedPayload performs a merge with any union data inside the Event_Payload, using the provided AbilityActivatedPayload
+func (t *Event_Payload) MergeAbilityActivatedPayload(v AbilityActivatedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ability.activated"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTrailUnmaskedPayload returns the union data inside the Event_Payload as a TrailUnmaskedPayload
+func (t Event_Payload) AsTrailUnmaskedPayload() (TrailUnmaskedPayload, error) {
+	var body TrailUnmaskedPayload
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTrailUnmaskedPayload overwrites any union data inside the Event_Payload as the provided TrailUnmaskedPayload
+func (t *Event_Payload) FromTrailUnmaskedPayload(v TrailUnmaskedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"trail.unmasked"}`))
+	t.union = b
+	return err
+}
+
+// MergeTrailUnmaskedPayload performs a merge with any union data inside the Event_Payload, using the provided TrailUnmaskedPayload
+func (t *Event_Payload) MergeTrailUnmaskedPayload(v TrailUnmaskedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"trail.unmasked"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCampaignChapterPayload returns the union data inside the Event_Payload as a CampaignChapterPayload
+func (t Event_Payload) AsCampaignChapterPayload() (CampaignChapterPayload, error) {
+	var body CampaignChapterPayload
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCampaignChapterPayload overwrites any union data inside the Event_Payload as the provided CampaignChapterPayload
+func (t *Event_Payload) FromCampaignChapterPayload(v CampaignChapterPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"campaign.chapter"}`))
+	t.union = b
+	return err
+}
+
+// MergeCampaignChapterPayload performs a merge with any union data inside the Event_Payload, using the provided CampaignChapterPayload
+func (t *Event_Payload) MergeCampaignChapterPayload(v CampaignChapterPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"campaign.chapter"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCliffhangerSavedPayload returns the union data inside the Event_Payload as a CliffhangerSavedPayload
+func (t Event_Payload) AsCliffhangerSavedPayload() (CliffhangerSavedPayload, error) {
+	var body CliffhangerSavedPayload
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCliffhangerSavedPayload overwrites any union data inside the Event_Payload as the provided CliffhangerSavedPayload
+func (t *Event_Payload) FromCliffhangerSavedPayload(v CliffhangerSavedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"cliffhanger.saved"}`))
+	t.union = b
+	return err
+}
+
+// MergeCliffhangerSavedPayload performs a merge with any union data inside the Event_Payload, using the provided CliffhangerSavedPayload
+func (t *Event_Payload) MergeCliffhangerSavedPayload(v CliffhangerSavedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"cliffhanger.saved"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFlagRaisedPayload returns the union data inside the Event_Payload as a FlagRaisedPayload
+func (t Event_Payload) AsFlagRaisedPayload() (FlagRaisedPayload, error) {
+	var body FlagRaisedPayload
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFlagRaisedPayload overwrites any union data inside the Event_Payload as the provided FlagRaisedPayload
+func (t *Event_Payload) FromFlagRaisedPayload(v FlagRaisedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"flag.raised"}`))
+	t.union = b
+	return err
+}
+
+// MergeFlagRaisedPayload performs a merge with any union data inside the Event_Payload, using the provided FlagRaisedPayload
+func (t *Event_Payload) MergeFlagRaisedPayload(v FlagRaisedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"flag.raised"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlayerMutedPayload returns the union data inside the Event_Payload as a PlayerMutedPayload
+func (t Event_Payload) AsPlayerMutedPayload() (PlayerMutedPayload, error) {
+	var body PlayerMutedPayload
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlayerMutedPayload overwrites any union data inside the Event_Payload as the provided PlayerMutedPayload
+func (t *Event_Payload) FromPlayerMutedPayload(v PlayerMutedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"player.muted"}`))
+	t.union = b
+	return err
+}
+
+// MergePlayerMutedPayload performs a merge with any union data inside the Event_Payload, using the provided PlayerMutedPayload
+func (t *Event_Payload) MergePlayerMutedPayload(v PlayerMutedPayload) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"player.muted"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t Event_Payload) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -4856,10 +8920,18 @@ func (t Event_Payload) ValueByDiscriminator() (any, error) {
 		return nil, err
 	}
 	switch discriminator {
+	case "ability.activated":
+		return t.AsAbilityActivatedPayload()
+	case "avatar.state":
+		return t.AsAvatarStatePayload()
+	case "campaign.chapter":
+		return t.AsCampaignChapterPayload()
 	case "chaos.incident":
 		return t.AsChaosIncidentPayload()
 	case "chaos.tier":
 		return t.AsChaosTierPayload()
+	case "cliffhanger.saved":
+		return t.AsCliffhangerSavedPayload()
 	case "cluster.staging":
 		return t.AsStagingPayload()
 	case "cluster.vitals":
@@ -4868,10 +8940,16 @@ func (t Event_Payload) ValueByDiscriminator() (any, error) {
 		return t.AsDebriefReadyPayload()
 	case "declaration.new":
 		return t.AsDeclarationPayload()
+	case "flag.raised":
+		return t.AsFlagRaisedPayload()
 	case "goose.defeated":
 		return t.AsGooseDefeatedPayload()
 	case "hint.available":
 		return t.AsHintAvailablePayload()
+	case "honk.answered":
+		return t.AsHonkAnsweredPayload()
+	case "honk.called":
+		return t.AsHonkCalledPayload()
 	case "objective.progress":
 		return t.AsObjectiveProgressPayload()
 	case "objective.verified":
@@ -4880,6 +8958,8 @@ func (t Event_Payload) ValueByDiscriminator() (any, error) {
 		return t.AsPlayerJoinedPayload()
 	case "player.left":
 		return t.AsPlayerLeftPayload()
+	case "player.muted":
+		return t.AsPlayerMutedPayload()
 	case "player.role":
 		return t.AsPlayerRolePayload()
 	case "run.phase":
@@ -4896,6 +8976,8 @@ func (t Event_Payload) ValueByDiscriminator() (any, error) {
 		return t.AsNarratorPayload()
 	case "table.message":
 		return t.AsTableMessagePayload()
+	case "trail.unmasked":
+		return t.AsTrailUnmaskedPayload()
 	case "vote.update":
 		return t.AsVoteUpdatePayload()
 	default:
@@ -4909,6 +8991,1007 @@ func (t Event_Payload) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Event_Payload) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSessionCreatedPoint returns the union data inside the MetricEvent_Point as a SessionCreatedPoint
+func (t MetricEvent_Point) AsSessionCreatedPoint() (SessionCreatedPoint, error) {
+	var body SessionCreatedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSessionCreatedPoint overwrites any union data inside the MetricEvent_Point as the provided SessionCreatedPoint
+func (t *MetricEvent_Point) FromSessionCreatedPoint(v SessionCreatedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"session.created"}`))
+	t.union = b
+	return err
+}
+
+// MergeSessionCreatedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided SessionCreatedPoint
+func (t *MetricEvent_Point) MergeSessionCreatedPoint(v SessionCreatedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"session.created"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsSessionEndedPoint returns the union data inside the MetricEvent_Point as a SessionEndedPoint
+func (t MetricEvent_Point) AsSessionEndedPoint() (SessionEndedPoint, error) {
+	var body SessionEndedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSessionEndedPoint overwrites any union data inside the MetricEvent_Point as the provided SessionEndedPoint
+func (t *MetricEvent_Point) FromSessionEndedPoint(v SessionEndedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"session.ended"}`))
+	t.union = b
+	return err
+}
+
+// MergeSessionEndedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided SessionEndedPoint
+func (t *MetricEvent_Point) MergeSessionEndedPoint(v SessionEndedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"session.ended"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRunStartedPoint returns the union data inside the MetricEvent_Point as a RunStartedPoint
+func (t MetricEvent_Point) AsRunStartedPoint() (RunStartedPoint, error) {
+	var body RunStartedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRunStartedPoint overwrites any union data inside the MetricEvent_Point as the provided RunStartedPoint
+func (t *MetricEvent_Point) FromRunStartedPoint(v RunStartedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"run.started"}`))
+	t.union = b
+	return err
+}
+
+// MergeRunStartedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided RunStartedPoint
+func (t *MetricEvent_Point) MergeRunStartedPoint(v RunStartedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"run.started"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRunPhaseChangedPoint returns the union data inside the MetricEvent_Point as a RunPhaseChangedPoint
+func (t MetricEvent_Point) AsRunPhaseChangedPoint() (RunPhaseChangedPoint, error) {
+	var body RunPhaseChangedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRunPhaseChangedPoint overwrites any union data inside the MetricEvent_Point as the provided RunPhaseChangedPoint
+func (t *MetricEvent_Point) FromRunPhaseChangedPoint(v RunPhaseChangedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"run.phase_changed"}`))
+	t.union = b
+	return err
+}
+
+// MergeRunPhaseChangedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided RunPhaseChangedPoint
+func (t *MetricEvent_Point) MergeRunPhaseChangedPoint(v RunPhaseChangedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"run.phase_changed"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRunEndedPoint returns the union data inside the MetricEvent_Point as a RunEndedPoint
+func (t MetricEvent_Point) AsRunEndedPoint() (RunEndedPoint, error) {
+	var body RunEndedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRunEndedPoint overwrites any union data inside the MetricEvent_Point as the provided RunEndedPoint
+func (t *MetricEvent_Point) FromRunEndedPoint(v RunEndedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"run.ended"}`))
+	t.union = b
+	return err
+}
+
+// MergeRunEndedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided RunEndedPoint
+func (t *MetricEvent_Point) MergeRunEndedPoint(v RunEndedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"run.ended"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsModuleCompletedPoint returns the union data inside the MetricEvent_Point as a ModuleCompletedPoint
+func (t MetricEvent_Point) AsModuleCompletedPoint() (ModuleCompletedPoint, error) {
+	var body ModuleCompletedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromModuleCompletedPoint overwrites any union data inside the MetricEvent_Point as the provided ModuleCompletedPoint
+func (t *MetricEvent_Point) FromModuleCompletedPoint(v ModuleCompletedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"module.completed"}`))
+	t.union = b
+	return err
+}
+
+// MergeModuleCompletedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided ModuleCompletedPoint
+func (t *MetricEvent_Point) MergeModuleCompletedPoint(v ModuleCompletedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"module.completed"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsChaosIncidentFiredPoint returns the union data inside the MetricEvent_Point as a ChaosIncidentFiredPoint
+func (t MetricEvent_Point) AsChaosIncidentFiredPoint() (ChaosIncidentFiredPoint, error) {
+	var body ChaosIncidentFiredPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChaosIncidentFiredPoint overwrites any union data inside the MetricEvent_Point as the provided ChaosIncidentFiredPoint
+func (t *MetricEvent_Point) FromChaosIncidentFiredPoint(v ChaosIncidentFiredPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"chaos.incident_fired"}`))
+	t.union = b
+	return err
+}
+
+// MergeChaosIncidentFiredPoint performs a merge with any union data inside the MetricEvent_Point, using the provided ChaosIncidentFiredPoint
+func (t *MetricEvent_Point) MergeChaosIncidentFiredPoint(v ChaosIncidentFiredPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"chaos.incident_fired"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsChaosIncidentContainedPoint returns the union data inside the MetricEvent_Point as a ChaosIncidentContainedPoint
+func (t MetricEvent_Point) AsChaosIncidentContainedPoint() (ChaosIncidentContainedPoint, error) {
+	var body ChaosIncidentContainedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChaosIncidentContainedPoint overwrites any union data inside the MetricEvent_Point as the provided ChaosIncidentContainedPoint
+func (t *MetricEvent_Point) FromChaosIncidentContainedPoint(v ChaosIncidentContainedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"chaos.incident_contained"}`))
+	t.union = b
+	return err
+}
+
+// MergeChaosIncidentContainedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided ChaosIncidentContainedPoint
+func (t *MetricEvent_Point) MergeChaosIncidentContainedPoint(v ChaosIncidentContainedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"chaos.incident_contained"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGooseDefeatedPoint returns the union data inside the MetricEvent_Point as a GooseDefeatedPoint
+func (t MetricEvent_Point) AsGooseDefeatedPoint() (GooseDefeatedPoint, error) {
+	var body GooseDefeatedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGooseDefeatedPoint overwrites any union data inside the MetricEvent_Point as the provided GooseDefeatedPoint
+func (t *MetricEvent_Point) FromGooseDefeatedPoint(v GooseDefeatedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"goose.defeated"}`))
+	t.union = b
+	return err
+}
+
+// MergeGooseDefeatedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided GooseDefeatedPoint
+func (t *MetricEvent_Point) MergeGooseDefeatedPoint(v GooseDefeatedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"goose.defeated"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDeclarationMadePoint returns the union data inside the MetricEvent_Point as a DeclarationMadePoint
+func (t MetricEvent_Point) AsDeclarationMadePoint() (DeclarationMadePoint, error) {
+	var body DeclarationMadePoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDeclarationMadePoint overwrites any union data inside the MetricEvent_Point as the provided DeclarationMadePoint
+func (t *MetricEvent_Point) FromDeclarationMadePoint(v DeclarationMadePoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"declaration.made"}`))
+	t.union = b
+	return err
+}
+
+// MergeDeclarationMadePoint performs a merge with any union data inside the MetricEvent_Point, using the provided DeclarationMadePoint
+func (t *MetricEvent_Point) MergeDeclarationMadePoint(v DeclarationMadePoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"declaration.made"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsHintRequestedPoint returns the union data inside the MetricEvent_Point as a HintRequestedPoint
+func (t MetricEvent_Point) AsHintRequestedPoint() (HintRequestedPoint, error) {
+	var body HintRequestedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHintRequestedPoint overwrites any union data inside the MetricEvent_Point as the provided HintRequestedPoint
+func (t *MetricEvent_Point) FromHintRequestedPoint(v HintRequestedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"hint.requested"}`))
+	t.union = b
+	return err
+}
+
+// MergeHintRequestedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided HintRequestedPoint
+func (t *MetricEvent_Point) MergeHintRequestedPoint(v HintRequestedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"hint.requested"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsHonkCalledPoint returns the union data inside the MetricEvent_Point as a HonkCalledPoint
+func (t MetricEvent_Point) AsHonkCalledPoint() (HonkCalledPoint, error) {
+	var body HonkCalledPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHonkCalledPoint overwrites any union data inside the MetricEvent_Point as the provided HonkCalledPoint
+func (t *MetricEvent_Point) FromHonkCalledPoint(v HonkCalledPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"honk.called"}`))
+	t.union = b
+	return err
+}
+
+// MergeHonkCalledPoint performs a merge with any union data inside the MetricEvent_Point, using the provided HonkCalledPoint
+func (t *MetricEvent_Point) MergeHonkCalledPoint(v HonkCalledPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"honk.called"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsHonkAnsweredPoint returns the union data inside the MetricEvent_Point as a HonkAnsweredPoint
+func (t MetricEvent_Point) AsHonkAnsweredPoint() (HonkAnsweredPoint, error) {
+	var body HonkAnsweredPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHonkAnsweredPoint overwrites any union data inside the MetricEvent_Point as the provided HonkAnsweredPoint
+func (t *MetricEvent_Point) FromHonkAnsweredPoint(v HonkAnsweredPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"honk.answered"}`))
+	t.union = b
+	return err
+}
+
+// MergeHonkAnsweredPoint performs a merge with any union data inside the MetricEvent_Point, using the provided HonkAnsweredPoint
+func (t *MetricEvent_Point) MergeHonkAnsweredPoint(v HonkAnsweredPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"honk.answered"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAbilityActivatedPoint returns the union data inside the MetricEvent_Point as a AbilityActivatedPoint
+func (t MetricEvent_Point) AsAbilityActivatedPoint() (AbilityActivatedPoint, error) {
+	var body AbilityActivatedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAbilityActivatedPoint overwrites any union data inside the MetricEvent_Point as the provided AbilityActivatedPoint
+func (t *MetricEvent_Point) FromAbilityActivatedPoint(v AbilityActivatedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"ability.activated"}`))
+	t.union = b
+	return err
+}
+
+// MergeAbilityActivatedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided AbilityActivatedPoint
+func (t *MetricEvent_Point) MergeAbilityActivatedPoint(v AbilityActivatedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"ability.activated"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInterferenceFlaggedPoint returns the union data inside the MetricEvent_Point as a InterferenceFlaggedPoint
+func (t MetricEvent_Point) AsInterferenceFlaggedPoint() (InterferenceFlaggedPoint, error) {
+	var body InterferenceFlaggedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInterferenceFlaggedPoint overwrites any union data inside the MetricEvent_Point as the provided InterferenceFlaggedPoint
+func (t *MetricEvent_Point) FromInterferenceFlaggedPoint(v InterferenceFlaggedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"interference.flagged"}`))
+	t.union = b
+	return err
+}
+
+// MergeInterferenceFlaggedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided InterferenceFlaggedPoint
+func (t *MetricEvent_Point) MergeInterferenceFlaggedPoint(v InterferenceFlaggedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"interference.flagged"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsResetPerformedPoint returns the union data inside the MetricEvent_Point as a ResetPerformedPoint
+func (t MetricEvent_Point) AsResetPerformedPoint() (ResetPerformedPoint, error) {
+	var body ResetPerformedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResetPerformedPoint overwrites any union data inside the MetricEvent_Point as the provided ResetPerformedPoint
+func (t *MetricEvent_Point) FromResetPerformedPoint(v ResetPerformedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"reset.performed"}`))
+	t.union = b
+	return err
+}
+
+// MergeResetPerformedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided ResetPerformedPoint
+func (t *MetricEvent_Point) MergeResetPerformedPoint(v ResetPerformedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"reset.performed"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBadgeAwardedPoint returns the union data inside the MetricEvent_Point as a BadgeAwardedPoint
+func (t MetricEvent_Point) AsBadgeAwardedPoint() (BadgeAwardedPoint, error) {
+	var body BadgeAwardedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBadgeAwardedPoint overwrites any union data inside the MetricEvent_Point as the provided BadgeAwardedPoint
+func (t *MetricEvent_Point) FromBadgeAwardedPoint(v BadgeAwardedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"badge.awarded"}`))
+	t.union = b
+	return err
+}
+
+// MergeBadgeAwardedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided BadgeAwardedPoint
+func (t *MetricEvent_Point) MergeBadgeAwardedPoint(v BadgeAwardedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"badge.awarded"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsQuizCompletedPoint returns the union data inside the MetricEvent_Point as a QuizCompletedPoint
+func (t MetricEvent_Point) AsQuizCompletedPoint() (QuizCompletedPoint, error) {
+	var body QuizCompletedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromQuizCompletedPoint overwrites any union data inside the MetricEvent_Point as the provided QuizCompletedPoint
+func (t *MetricEvent_Point) FromQuizCompletedPoint(v QuizCompletedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"quiz.completed"}`))
+	t.union = b
+	return err
+}
+
+// MergeQuizCompletedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided QuizCompletedPoint
+func (t *MetricEvent_Point) MergeQuizCompletedPoint(v QuizCompletedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"quiz.completed"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComprehensionCheckPassedPoint returns the union data inside the MetricEvent_Point as a ComprehensionCheckPassedPoint
+func (t MetricEvent_Point) AsComprehensionCheckPassedPoint() (ComprehensionCheckPassedPoint, error) {
+	var body ComprehensionCheckPassedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComprehensionCheckPassedPoint overwrites any union data inside the MetricEvent_Point as the provided ComprehensionCheckPassedPoint
+func (t *MetricEvent_Point) FromComprehensionCheckPassedPoint(v ComprehensionCheckPassedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"comprehension.check_passed"}`))
+	t.union = b
+	return err
+}
+
+// MergeComprehensionCheckPassedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided ComprehensionCheckPassedPoint
+func (t *MetricEvent_Point) MergeComprehensionCheckPassedPoint(v ComprehensionCheckPassedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"comprehension.check_passed"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMentorshipFormedPoint returns the union data inside the MetricEvent_Point as a MentorshipFormedPoint
+func (t MetricEvent_Point) AsMentorshipFormedPoint() (MentorshipFormedPoint, error) {
+	var body MentorshipFormedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMentorshipFormedPoint overwrites any union data inside the MetricEvent_Point as the provided MentorshipFormedPoint
+func (t *MetricEvent_Point) FromMentorshipFormedPoint(v MentorshipFormedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"mentorship.formed"}`))
+	t.union = b
+	return err
+}
+
+// MergeMentorshipFormedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided MentorshipFormedPoint
+func (t *MetricEvent_Point) MergeMentorshipFormedPoint(v MentorshipFormedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"mentorship.formed"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMentorshipHandoffPoint returns the union data inside the MetricEvent_Point as a MentorshipHandoffPoint
+func (t MetricEvent_Point) AsMentorshipHandoffPoint() (MentorshipHandoffPoint, error) {
+	var body MentorshipHandoffPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMentorshipHandoffPoint overwrites any union data inside the MetricEvent_Point as the provided MentorshipHandoffPoint
+func (t *MetricEvent_Point) FromMentorshipHandoffPoint(v MentorshipHandoffPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"mentorship.handoff"}`))
+	t.union = b
+	return err
+}
+
+// MergeMentorshipHandoffPoint performs a merge with any union data inside the MetricEvent_Point, using the provided MentorshipHandoffPoint
+func (t *MetricEvent_Point) MergeMentorshipHandoffPoint(v MentorshipHandoffPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"mentorship.handoff"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsConceptDemonstratedPoint returns the union data inside the MetricEvent_Point as a ConceptDemonstratedPoint
+func (t MetricEvent_Point) AsConceptDemonstratedPoint() (ConceptDemonstratedPoint, error) {
+	var body ConceptDemonstratedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromConceptDemonstratedPoint overwrites any union data inside the MetricEvent_Point as the provided ConceptDemonstratedPoint
+func (t *MetricEvent_Point) FromConceptDemonstratedPoint(v ConceptDemonstratedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"concept.demonstrated"}`))
+	t.union = b
+	return err
+}
+
+// MergeConceptDemonstratedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided ConceptDemonstratedPoint
+func (t *MetricEvent_Point) MergeConceptDemonstratedPoint(v ConceptDemonstratedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"concept.demonstrated"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUnlockAchievedPoint returns the union data inside the MetricEvent_Point as a UnlockAchievedPoint
+func (t MetricEvent_Point) AsUnlockAchievedPoint() (UnlockAchievedPoint, error) {
+	var body UnlockAchievedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUnlockAchievedPoint overwrites any union data inside the MetricEvent_Point as the provided UnlockAchievedPoint
+func (t *MetricEvent_Point) FromUnlockAchievedPoint(v UnlockAchievedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"unlock.achieved"}`))
+	t.union = b
+	return err
+}
+
+// MergeUnlockAchievedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided UnlockAchievedPoint
+func (t *MetricEvent_Point) MergeUnlockAchievedPoint(v UnlockAchievedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"unlock.achieved"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOperatorSetupPoint returns the union data inside the MetricEvent_Point as a OperatorSetupPoint
+func (t MetricEvent_Point) AsOperatorSetupPoint() (OperatorSetupPoint, error) {
+	var body OperatorSetupPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOperatorSetupPoint overwrites any union data inside the MetricEvent_Point as the provided OperatorSetupPoint
+func (t *MetricEvent_Point) FromOperatorSetupPoint(v OperatorSetupPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"operator.setup"}`))
+	t.union = b
+	return err
+}
+
+// MergeOperatorSetupPoint performs a merge with any union data inside the MetricEvent_Point, using the provided OperatorSetupPoint
+func (t *MetricEvent_Point) MergeOperatorSetupPoint(v OperatorSetupPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"operator.setup"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCliSessionJoinPoint returns the union data inside the MetricEvent_Point as a CliSessionJoinPoint
+func (t MetricEvent_Point) AsCliSessionJoinPoint() (CliSessionJoinPoint, error) {
+	var body CliSessionJoinPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCliSessionJoinPoint overwrites any union data inside the MetricEvent_Point as the provided CliSessionJoinPoint
+func (t *MetricEvent_Point) FromCliSessionJoinPoint(v CliSessionJoinPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"cli.session_join"}`))
+	t.union = b
+	return err
+}
+
+// MergeCliSessionJoinPoint performs a merge with any union data inside the MetricEvent_Point, using the provided CliSessionJoinPoint
+func (t *MetricEvent_Point) MergeCliSessionJoinPoint(v CliSessionJoinPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"cli.session_join"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsReadinessCompletedPoint returns the union data inside the MetricEvent_Point as a ReadinessCompletedPoint
+func (t MetricEvent_Point) AsReadinessCompletedPoint() (ReadinessCompletedPoint, error) {
+	var body ReadinessCompletedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromReadinessCompletedPoint overwrites any union data inside the MetricEvent_Point as the provided ReadinessCompletedPoint
+func (t *MetricEvent_Point) FromReadinessCompletedPoint(v ReadinessCompletedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"readiness.completed"}`))
+	t.union = b
+	return err
+}
+
+// MergeReadinessCompletedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided ReadinessCompletedPoint
+func (t *MetricEvent_Point) MergeReadinessCompletedPoint(v ReadinessCompletedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"readiness.completed"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsProvisioningCompletedPoint returns the union data inside the MetricEvent_Point as a ProvisioningCompletedPoint
+func (t MetricEvent_Point) AsProvisioningCompletedPoint() (ProvisioningCompletedPoint, error) {
+	var body ProvisioningCompletedPoint
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromProvisioningCompletedPoint overwrites any union data inside the MetricEvent_Point as the provided ProvisioningCompletedPoint
+func (t *MetricEvent_Point) FromProvisioningCompletedPoint(v ProvisioningCompletedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"provisioning.completed"}`))
+	t.union = b
+	return err
+}
+
+// MergeProvisioningCompletedPoint performs a merge with any union data inside the MetricEvent_Point, using the provided ProvisioningCompletedPoint
+func (t *MetricEvent_Point) MergeProvisioningCompletedPoint(v ProvisioningCompletedPoint) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"name":"provisioning.completed"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t MetricEvent_Point) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"name"`
+	}
+	err := runtime.JSONUnmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t MetricEvent_Point) ValueByDiscriminator() (any, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "ability.activated":
+		return t.AsAbilityActivatedPoint()
+	case "badge.awarded":
+		return t.AsBadgeAwardedPoint()
+	case "chaos.incident_contained":
+		return t.AsChaosIncidentContainedPoint()
+	case "chaos.incident_fired":
+		return t.AsChaosIncidentFiredPoint()
+	case "cli.session_join":
+		return t.AsCliSessionJoinPoint()
+	case "comprehension.check_passed":
+		return t.AsComprehensionCheckPassedPoint()
+	case "concept.demonstrated":
+		return t.AsConceptDemonstratedPoint()
+	case "declaration.made":
+		return t.AsDeclarationMadePoint()
+	case "goose.defeated":
+		return t.AsGooseDefeatedPoint()
+	case "hint.requested":
+		return t.AsHintRequestedPoint()
+	case "honk.answered":
+		return t.AsHonkAnsweredPoint()
+	case "honk.called":
+		return t.AsHonkCalledPoint()
+	case "interference.flagged":
+		return t.AsInterferenceFlaggedPoint()
+	case "mentorship.formed":
+		return t.AsMentorshipFormedPoint()
+	case "mentorship.handoff":
+		return t.AsMentorshipHandoffPoint()
+	case "module.completed":
+		return t.AsModuleCompletedPoint()
+	case "operator.setup":
+		return t.AsOperatorSetupPoint()
+	case "provisioning.completed":
+		return t.AsProvisioningCompletedPoint()
+	case "quiz.completed":
+		return t.AsQuizCompletedPoint()
+	case "readiness.completed":
+		return t.AsReadinessCompletedPoint()
+	case "reset.performed":
+		return t.AsResetPerformedPoint()
+	case "run.ended":
+		return t.AsRunEndedPoint()
+	case "run.phase_changed":
+		return t.AsRunPhaseChangedPoint()
+	case "run.started":
+		return t.AsRunStartedPoint()
+	case "session.created":
+		return t.AsSessionCreatedPoint()
+	case "session.ended":
+		return t.AsSessionEndedPoint()
+	case "unlock.achieved":
+		return t.AsUnlockAchievedPoint()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t MetricEvent_Point) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *MetricEvent_Point) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -5046,6 +10129,13 @@ type ClientInterface interface {
 	// Corresponds with GET /auth/oidc/login (the `OidcLogin` operationId).
 	OidcLogin(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// RefreshToken Rotate the presented bearer token
+	//
+	// Player tokens expire; refresh before expiry for seamless long sessions.
+	//
+	// Corresponds with POST /auth/refresh (the `RefreshToken` operationId).
+	RefreshToken(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RevokeToken Revoke the presented token
 	//
 	// Corresponds with DELETE /auth/token (the `RevokeToken` operationId).
@@ -5076,6 +10166,65 @@ type ClientInterface interface {
 	// Corresponds with GET /badges (the `ListBadges` operationId).
 	ListBadges(ctx context.Context, params *ListBadgesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListCampaigns Campaign catalog across content sources
+	//
+	// Corresponds with GET /campaigns (the `ListCampaigns` operationId).
+	ListCampaigns(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCampaign Campaign declaration — chapters, recurring cast, capstone flag
+	//
+	// Corresponds with GET /campaigns/{slug} (the `GetCampaign` operationId).
+	GetCampaign(ctx context.Context, slug CampaignSlug, params *GetCampaignParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCampaignStandings Campaign totals that decide the arc's ending
+	//
+	// Corresponds with GET /campaigns/{slug}/standings (the `GetCampaignStandings` operationId).
+	GetCampaignStandings(ctx context.Context, slug CampaignSlug, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCampaignState The arc's memory in this session
+	//
+	// Current chapter, scars, standings, plot threads, cliffhanger (FR-38).
+	//
+	// Corresponds with GET /campaigns/{slug}/state (the `GetCampaignState` operationId).
+	GetCampaignState(ctx context.Context, slug CampaignSlug, params *GetCampaignStateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdvanceCampaignWithBody Move the arc to its next chapter (host)
+	//
+	// Between runs/days; optionally saves a cliffhanger with the transition.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /campaigns/{slug}/state/advance (the `AdvanceCampaign` operationId).
+	AdvanceCampaignWithBody(ctx context.Context, slug CampaignSlug, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdvanceCampaign Move the arc to its next chapter (host)
+	//
+	// Between runs/days; optionally saves a cliffhanger with the transition.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /campaigns/{slug}/state/advance (the `AdvanceCampaign` operationId).
+	AdvanceCampaign(ctx context.Context, slug CampaignSlug, body AdvanceCampaignJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ExportCampaignState Export campaign continuity for local persistence
+	//
+	// The background process merges this into the local profile so epics
+	// survive session teardown (FR-84 pattern); import via the next
+	// session's run resume / campaign state.
+	//
+	// Corresponds with GET /campaigns/{slug}/state/export (the `ExportCampaignState` operationId).
+	ExportCampaignState(ctx context.Context, slug CampaignSlug, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListChaosPacks Chaos incident packs across content sources
+	//
+	// Corresponds with GET /chaos/packs (the `ListChaosPacks` operationId).
+	ListChaosPacks(ctx context.Context, params *ListChaosPacksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetChaosPack One pack with its incident definitions
+	//
+	// Corresponds with GET /chaos/packs/{slug} (the `GetChaosPack` operationId).
+	GetChaosPack(ctx context.Context, slug ChaosPackSlug, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListClusterInventory Resources inside the isolated play area
 	//
 	// Corresponds with GET /cluster/inventory (the `ListClusterInventory` operationId).
@@ -5102,6 +10251,11 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /cluster/vitals (the `GetClusterVitals` operationId).
 	GetClusterVitals(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVitalsHistory Downsampled vitals time series for charts
+	//
+	// Corresponds with GET /cluster/vitals/history (the `GetVitalsHistory` operationId).
+	GetVitalsHistory(ctx context.Context, params *GetVitalsHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListCompanies Example companies
 	//
@@ -5148,6 +10302,26 @@ type ClientInterface interface {
 	// Corresponds with POST /content/sources/{sourceId}/sync (the `SyncContentSource` operationId).
 	SyncContentSource(ctx context.Context, sourceId SourceId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ValidateContentWithBody Validate a content repository (host / author)
+	//
+	// The same validation used on source sync (FR-99), exposed pre-publish
+	// for community authors.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /content/validate (the `ValidateContent` operationId).
+	ValidateContentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ValidateContent Validate a content repository (host / author)
+	//
+	// The same validation used on source sync (FR-99), exposed pre-publish
+	// for community authors.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /content/validate (the `ValidateContent` operationId).
+	ValidateContent(ctx context.Context, body ValidateContentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// StreamEvents Live game events (server-sent events)
 	//
 	// One stream per session (FR-53). Each SSE message's `data:` is a JSON
@@ -5163,10 +10337,153 @@ type ClientInterface interface {
 	// Corresponds with GET /events (the `StreamEvents` operationId).
 	StreamEvents(ctx context.Context, params *StreamEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListFlocks The flocks at this table
+	//
+	// Corresponds with GET /flocks (the `ListFlocks` operationId).
+	ListFlocks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateFlockWithBody Create a flock (host)
+	//
+	// Gatherings form many flocks; solo/casual sessions use the implicit default flock.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /flocks (the `CreateFlock` operationId).
+	CreateFlockWithBody(ctx context.Context, params *CreateFlockParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateFlock Create a flock (host)
+	//
+	// Gatherings form many flocks; solo/casual sessions use the implicit default flock.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /flocks (the `CreateFlock` operationId).
+	CreateFlock(ctx context.Context, params *CreateFlockParams, body CreateFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DissolveFlock Dissolve a flock (host)
+	//
+	// Members return to the default flock; an active run must be ended first.
+	//
+	// Corresponds with DELETE /flocks/{flockId} (the `DissolveFlock` operationId).
+	DissolveFlock(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetFlock One flock — seats, territory, active run
+	//
+	// Corresponds with GET /flocks/{flockId} (the `GetFlock` operationId).
+	GetFlock(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateFlockWithBody Rename or re-territory a flock (host)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /flocks/{flockId} (the `UpdateFlock` operationId).
+	UpdateFlockWithBody(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateFlock Rename or re-territory a flock (host)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /flocks/{flockId} (the `UpdateFlock` operationId).
+	UpdateFlock(ctx context.Context, flockId FlockId, body UpdateFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetFlockGeese The flock's 3D goose avatar states
+	//
+	// Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+	//
+	// Corresponds with GET /flocks/{flockId}/geese (the `GetFlockGeese` operationId).
+	GetFlockGeese(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallHonkWithBody Call for aid — the honk (gathering rule 4)
+	//
+	// Any flock can honk; answering is scored teamwork.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /flocks/{flockId}/honks (the `CallHonk` operationId).
+	CallHonkWithBody(ctx context.Context, flockId FlockId, params *CallHonkParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallHonk Call for aid — the honk (gathering rule 4)
+	//
+	// Any flock can honk; answering is scored teamwork.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /flocks/{flockId}/honks (the `CallHonk` operationId).
+	CallHonk(ctx context.Context, flockId FlockId, params *CallHonkParams, body CallHonkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddFlockMemberWithBody Move a player into this flock (host)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /flocks/{flockId}/members (the `AddFlockMember` operationId).
+	AddFlockMemberWithBody(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddFlockMember Move a player into this flock (host)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /flocks/{flockId}/members (the `AddFlockMember` operationId).
+	AddFlockMember(ctx context.Context, flockId FlockId, body AddFlockMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveFlockMember Remove a player from this flock (host)
+	//
+	// The player returns to the default flock.
+	//
+	// Corresponds with DELETE /flocks/{flockId}/members/{playerId} (the `RemoveFlockMember` operationId).
+	RemoveFlockMember(ctx context.Context, flockId FlockId, playerId PlayerId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PenalizeFlockWithBody Issue a host penalty (gathering rule 6)
+	//
+	// For repeated deliberate interference; accidents are not crimes.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /flocks/{flockId}/penalties (the `PenalizeFlock` operationId).
+	PenalizeFlockWithBody(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PenalizeFlock Issue a host penalty (gathering rule 6)
+	//
+	// For repeated deliberate interference; accidents are not crimes.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /flocks/{flockId}/penalties (the `PenalizeFlock` operationId).
+	PenalizeFlock(ctx context.Context, flockId FlockId, body PenalizeFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetHealth Liveness probe of the goose-operator
 	//
 	// Corresponds with GET /healthz (the `GetHealth` operationId).
 	GetHealth(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListHonks Open and recent honks across the session
+	//
+	// Corresponds with GET /honks (the `ListHonks` operationId).
+	ListHonks(ctx context.Context, params *ListHonksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AnswerHonkWithBody Answer a honk with another flock
+	//
+	// Mutual aid is scored; cross-flock mentoring counts double (rule 5).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /honks/{honkId}/answer (the `AnswerHonk` operationId).
+	AnswerHonkWithBody(ctx context.Context, honkId HonkId, params *AnswerHonkParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AnswerHonk Answer a honk with another flock
+	//
+	// Mutual aid is scored; cross-flock mentoring counts double (rule 5).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /honks/{honkId}/answer (the `AnswerHonk` operationId).
+	AnswerHonk(ctx context.Context, honkId HonkId, params *AnswerHonkParams, body AnswerHonkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetHostDashboard The host's full overview (host)
+	//
+	// Every flock and run, chaos budgets, struggling players, pending decisions.
+	//
+	// Corresponds with GET /host/dashboard (the `GetHostDashboard` operationId).
+	GetHostDashboard(ctx context.Context, params *GetHostDashboardParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetLeaderboard Session or local leaderboard
 	//
@@ -5175,6 +10492,52 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /leaderboard (the `GetLeaderboard` operationId).
 	GetLeaderboard(ctx context.Context, params *GetLeaderboardParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ValidateLocalContentWithBody Validate local content authoring (CLI 'goose content validate')
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /local/content/validate (the `ValidateLocalContent` operationId).
+	ValidateLocalContentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ValidateLocalContent Validate local content authoring (CLI 'goose content validate')
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /local/content/validate (the `ValidateLocalContent` operationId).
+	ValidateLocalContent(ctx context.Context, body ValidateLocalContentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UndeployOperator Remove the operator from the cluster
+	//
+	// BYO clusters keep running; provisioned clusters are disposed separately.
+	//
+	// Corresponds with DELETE /local/operator (the `UndeployOperator` operationId).
+	UndeployOperator(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetLocalOperator Inspect the deployed operator (CLI 'goose operator inspect')
+	//
+	// Corresponds with GET /local/operator (the `GetLocalOperator` operationId).
+	GetLocalOperator(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeployOperatorWithBody Deploy the goose-operator into a cluster (FR-3)
+	//
+	// BYO requires the explicit disposable-cluster confirmation (FR-9,
+	// NFR-3); the metrics forced choice must be answered (FR-52).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /local/operator/deploy (the `DeployOperator` operationId).
+	DeployOperatorWithBody(ctx context.Context, params *DeployOperatorParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeployOperator Deploy the goose-operator into a cluster (FR-3)
+	//
+	// BYO requires the explicit disposable-cluster confirmation (FR-9,
+	// NFR-3); the metrics forced choice must be answered (FR-52).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /local/operator/deploy (the `DeployOperator` operationId).
+	DeployOperator(ctx context.Context, params *DeployOperatorParams, body DeployOperatorJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteLocalProfile Delete local data
 	//
@@ -5204,6 +10567,63 @@ type ClientInterface interface {
 	// Corresponds with PUT /local/profile (the `UpdateLocalProfile` operationId).
 	UpdateLocalProfile(ctx context.Context, body UpdateLocalProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ExportLocalProfile Full local data export (FR-90)
+	//
+	// Keychain tokens excluded.
+	//
+	// Corresponds with GET /local/profile/export (the `ExportLocalProfile` operationId).
+	ExportLocalProfile(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProvisionClusterWithBody Provision the disposable cluster
+	//
+	// Pulumi Automation API in the CLI (FR-112); Ubuntu VMs + kubeadm
+	// (FR-80). The provider token is read from the OS keychain (FR-89).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /local/provision (the `ProvisionCluster` operationId).
+	ProvisionClusterWithBody(ctx context.Context, params *ProvisionClusterParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ProvisionCluster Provision the disposable cluster
+	//
+	// Pulumi Automation API in the CLI (FR-112); Ubuntu VMs + kubeadm
+	// (FR-80). The provider token is read from the OS keychain (FR-89).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /local/provision (the `ProvisionCluster` operationId).
+	ProvisionCluster(ctx context.Context, params *ProvisionClusterParams, body ProvisionClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetProvisionJob Provisioning job progress
+	//
+	// Corresponds with GET /local/provision/jobs/{jobId} (the `GetProvisionJob` operationId).
+	GetProvisionJob(ctx context.Context, jobId JobId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DestroyProvisionedCluster Dispose the provisioned cluster
+	//
+	// The cluster is expendable (FR-13); ending a session does this automatically (FR-78).
+	//
+	// Corresponds with POST /local/provision/jobs/{jobId}/destroy (the `DestroyProvisionedCluster` operationId).
+	DestroyProvisionedCluster(ctx context.Context, jobId JobId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewProvisioningWithBody Pulumi preview of the disposable cluster
+	//
+	// Shows VMs, network, and estimated cost before the player commits (FR-79/112).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /local/provision/preview (the `PreviewProvisioning` operationId).
+	PreviewProvisioningWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PreviewProvisioning Pulumi preview of the disposable cluster
+	//
+	// Shows VMs, network, and estimated cost before the player commits (FR-79/112).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /local/provision/preview (the `PreviewProvisioning` operationId).
+	PreviewProvisioning(ctx context.Context, body PreviewProvisioningJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetLocalReadiness Last local readiness report
 	//
 	// goose checks locally that the player is ready before play (FR-6/82):
@@ -5229,6 +10649,55 @@ type ClientInterface interface {
 	// Corresponds with GET /local/state (the `GetLocalState` operationId).
 	GetLocalState(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListMentorships Active mentorships visible to me
+	//
+	// Corresponds with GET /mentorships (the `ListMentorships` operationId).
+	ListMentorships(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FormMentorshipWithBody Pair with a learner (FR-73)
+	//
+	// Both benefit; cross-flock mentoring counts double at gatherings.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /mentorships (the `FormMentorship` operationId).
+	FormMentorshipWithBody(ctx context.Context, params *FormMentorshipParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FormMentorship Pair with a learner (FR-73)
+	//
+	// Both benefit; cross-flock mentoring counts double at gatherings.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /mentorships (the `FormMentorship` operationId).
+	FormMentorship(ctx context.Context, params *FormMentorshipParams, body FormMentorshipJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EndMentorship End a mentorship
+	//
+	// Corresponds with DELETE /mentorships/{mentorshipId} (the `EndMentorship` operationId).
+	EndMentorship(ctx context.Context, mentorshipId MentorshipId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HandoffTaskWithBody Hand a task to the learner — a verified mentoring act
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /mentorships/{mentorshipId}/handoff (the `HandoffTask` operationId).
+	HandoffTaskWithBody(ctx context.Context, mentorshipId MentorshipId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HandoffTask Hand a task to the learner — a verified mentoring act
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /mentorships/{mentorshipId}/handoff (the `HandoffTask` operationId).
+	HandoffTask(ctx context.Context, mentorshipId MentorshipId, body HandoffTaskJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMetricsCatalog Public catalog of every metric point
+	//
+	// Transparency — what may be sent, per category (FR-52). Consent stays binary.
+	//
+	// Corresponds with GET /metrics/catalog (the `GetMetricsCatalog` operationId).
+	GetMetricsCatalog(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetMetricsConsent Current metrics consent state
 	//
 	// Corresponds with GET /metrics/consent (the `GetMetricsConsent` operationId).
@@ -5253,6 +10722,29 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /metrics/consent (the `SetMetricsConsent` operationId).
 	SetMetricsConsent(ctx context.Context, body SetMetricsConsentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMetricsDestination Current collector destination (host)
+	//
+	// Corresponds with GET /metrics/destination (the `GetMetricsDestination` operationId).
+	GetMetricsDestination(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetMetricsDestinationWithBody Re-plug the metrics destination (host/owner)
+	//
+	// FR-52 pluggable destination, runtime-configurable; consent still gates sending.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /metrics/destination (the `SetMetricsDestination` operationId).
+	SetMetricsDestinationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetMetricsDestination Re-plug the metrics destination (host/owner)
+	//
+	// FR-52 pluggable destination, runtime-configurable; consent still gates sending.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /metrics/destination (the `SetMetricsDestination` operationId).
+	SetMetricsDestination(ctx context.Context, body SetMetricsDestinationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// IngestMetricsWithBody Reference collector ingest endpoint
 	//
@@ -5333,6 +10825,33 @@ type ClientInterface interface {
 	// Corresponds with PATCH /players/me (the `UpdateMe` operationId).
 	UpdateMe(ctx context.Context, body UpdateMeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListMyAbilities My role-granted abilities and uses left
+	//
+	// Corresponds with GET /players/me/abilities (the `ListMyAbilities` operationId).
+	ListMyAbilities(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActivateAbilityWithBody Activate a role ability (FR-68)
+	//
+	// Reports return forensics, favors a narrator line, interventions an
+	// engine effect, shortcuts a guided helper. Usage is public evidence;
+	// results are private.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /players/me/abilities/{abilityId}/activate (the `ActivateAbility` operationId).
+	ActivateAbilityWithBody(ctx context.Context, abilityId AbilityId, params *ActivateAbilityParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ActivateAbility Activate a role ability (FR-68)
+	//
+	// Reports return forensics, favors a narrator line, interventions an
+	// engine effect, shortcuts a guided helper. Usage is public evidence;
+	// results are private.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /players/me/abilities/{abilityId}/activate (the `ActivateAbility` operationId).
+	ActivateAbility(ctx context.Context, abilityId AbilityId, params *ActivateAbilityParams, body ActivateAbilityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetMyBriefing My private role briefing and whispers
 	//
 	// Asymmetric role information (FR-69).
@@ -5347,6 +10866,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /players/me/career (the `ExportMyProgression` operationId).
 	ExportMyProgression(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ExportMyData Export everything the operator holds about me
+	//
+	// Complements deletion (FR-90); tokens and other players' secrets excluded.
+	//
+	// Corresponds with GET /players/me/export (the `ExportMyData` operationId).
+	ExportMyData(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RequestRoleSwapWithBody Request a role swap
 	//
@@ -5367,6 +10893,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /players/me/role-request (the `RequestRoleSwap` operationId).
 	RequestRoleSwap(ctx context.Context, body RequestRoleSwapJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ClaimSecretProgressWithBody Claim progress on my secret objective (saboteur)
+	//
+	// Monitoring verifies where possible; declarations alone never earn points (FR-31).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /players/me/secret-objectives/{objectiveId}/progress (the `ClaimSecretProgress` operationId).
+	ClaimSecretProgressWithBody(ctx context.Context, objectiveId ObjectiveId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ClaimSecretProgress Claim progress on my secret objective (saboteur)
+	//
+	// Monitoring verifies where possible; declarations alone never earn points (FR-31).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /players/me/secret-objectives/{objectiveId}/progress (the `ClaimSecretProgress` operationId).
+	ClaimSecretProgress(ctx context.Context, objectiveId ObjectiveId, body ClaimSecretProgressJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListRoleRequests Pending role swap requests (host)
 	//
@@ -5398,6 +10942,20 @@ type ClientInterface interface {
 	// Corresponds with PUT /players/{playerId}/role (the `SetPlayerRole` operationId).
 	SetPlayerRole(ctx context.Context, playerId PlayerId, body SetPlayerRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// KickPlayer Release a player's seat (host)
+	//
+	// Kicks the player and frees the seat; progression stays exportable until deleted.
+	//
+	// Corresponds with DELETE /players/{playerId}/seat (the `KickPlayer` operationId).
+	KickPlayer(ctx context.Context, playerId PlayerId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetReadiness Readiness probe — ready to serve the game
+	//
+	// Distinct from /healthz liveness; checks cluster access and game state.
+	//
+	// Corresponds with GET /readyz (the `GetReadiness` operationId).
+	GetReadiness(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListRoles The launch role roster
 	//
 	// RBAC templates, abilities, information, appearance (FR-23/67–69).
@@ -5420,7 +10978,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /runs (the `StartRun` operationId).
-	StartRunWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	StartRunWithBody(ctx context.Context, params *StartRunParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StartRun Start a module run (host)
 	//
@@ -5432,7 +10990,34 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /runs (the `StartRun` operationId).
-	StartRun(ctx context.Context, body StartRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	StartRun(ctx context.Context, params *StartRunParams, body StartRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CompareRuns Compare parallel runs side by side
+	//
+	// Parallel runs play in separate sessions; comparison uses runs known to this session or imported results.
+	//
+	// Corresponds with GET /runs/compare (the `CompareRuns` operationId).
+	CompareRuns(ctx context.Context, params *CompareRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResumeRunFromSnapshotWithBody Restore an epic run into this session (host)
+	//
+	// Resumes a snapshot-exported run (e.g. yesterday's capstone day) on a
+	// fresh cluster; narrative scars restage, live cluster state never carries.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /runs/resume (the `ResumeRunFromSnapshot` operationId).
+	ResumeRunFromSnapshotWithBody(ctx context.Context, params *ResumeRunFromSnapshotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResumeRunFromSnapshot Restore an epic run into this session (host)
+	//
+	// Resumes a snapshot-exported run (e.g. yesterday's capstone day) on a
+	// fresh cluster; narrative scars restage, live cluster state never carries.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /runs/resume (the `ResumeRunFromSnapshot` operationId).
+	ResumeRunFromSnapshot(ctx context.Context, params *ResumeRunFromSnapshotParams, body ResumeRunFromSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRun Full run state
 	//
@@ -5456,6 +11041,11 @@ type ClientInterface interface {
 	// Corresponds with POST /runs/{runId}/advance (the `AdvanceRun` operationId).
 	AdvanceRun(ctx context.Context, runId RunId, body AdvanceRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListChaosAlerts Chaos alert feed — the stage ticker / player alert tray
+	//
+	// Corresponds with GET /runs/{runId}/alerts (the `ListChaosAlerts` operationId).
+	ListChaosAlerts(ctx context.Context, runId RunId, params *ListChaosAlertsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AssistFlockWithBody Help a struggling flock (host)
 	//
 	// Delivers extra hints or a narrator nudge (FR-49).
@@ -5474,6 +11064,24 @@ type ClientInterface interface {
 	// Corresponds with POST /runs/{runId}/assist (the `AssistFlock` operationId).
 	AssistFlock(ctx context.Context, runId RunId, body AssistFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// InjectBeatWithBody Improvise a narrator beat (host)
+	//
+	// FR-47 — override beats, play the goose, improvise. Replay-logged.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /runs/{runId}/beats (the `InjectBeat` operationId).
+	InjectBeatWithBody(ctx context.Context, runId RunId, params *InjectBeatParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// InjectBeat Improvise a narrator beat (host)
+	//
+	// FR-47 — override beats, play the goose, improvise. Replay-logged.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /runs/{runId}/beats (the `InjectBeat` operationId).
+	InjectBeat(ctx context.Context, runId RunId, params *InjectBeatParams, body InjectBeatJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// TuneChaosWithBody Tune the chaos budget, tier, or director (host)
 	//
 	// Takes any type of body and a specified content type.
@@ -5487,6 +11095,42 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /runs/{runId}/chaos (the `TuneChaos` operationId).
 	TuneChaos(ctx context.Context, runId RunId, body TuneChaosJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FireManualIncidentWithBody Play the goose — fire an incident manually (host)
+	//
+	// FR-47 host improvisation; replay-logged and broadcast on SSE.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /runs/{runId}/chaos/incidents (the `FireManualIncident` operationId).
+	FireManualIncidentWithBody(ctx context.Context, runId RunId, params *FireManualIncidentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FireManualIncident Play the goose — fire an incident manually (host)
+	//
+	// FR-47 host improvisation; replay-logged and broadcast on SSE.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /runs/{runId}/chaos/incidents (the `FireManualIncident` operationId).
+	FireManualIncident(ctx context.Context, runId RunId, params *FireManualIncidentParams, body FireManualIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SaveCliffhangerWithBody End the capstone day on a cliffhanger (host)
+	//
+	// Pauses the mega-run and saves the cliffhanger into campaign state until tomorrow's resume.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /runs/{runId}/cliffhanger (the `SaveCliffhanger` operationId).
+	SaveCliffhangerWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SaveCliffhanger End the capstone day on a cliffhanger (host)
+	//
+	// Pauses the mega-run and saves the cliffhanger into campaign state until tomorrow's resume.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /runs/{runId}/cliffhanger (the `SaveCliffhanger` operationId).
+	SaveCliffhanger(ctx context.Context, runId RunId, body SaveCliffhangerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDebrief Debrief report, per flock or per player (JSON or Markdown)
 	//
@@ -5508,7 +11152,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /runs/{runId}/declarations (the `CreateDeclaration` operationId).
-	CreateDeclarationWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateDeclarationWithBody(ctx context.Context, runId RunId, params *CreateDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateDeclaration Declare a finding, deduction, accusation, or choice
 	//
@@ -5518,7 +11162,30 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /runs/{runId}/declarations (the `CreateDeclaration` operationId).
-	CreateDeclaration(ctx context.Context, runId RunId, body CreateDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateDeclaration(ctx context.Context, runId RunId, params *CreateDeclarationParams, body CreateDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListFeedback Feedback for this run
+	//
+	// Corresponds with GET /runs/{runId}/feedback (the `ListFeedback` operationId).
+	ListFeedback(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GiveFeedbackWithBody Instructor feedback (instructor or host token)
+	//
+	// Part of learning evidence (FR-51); instructors are otherwise read-only.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /runs/{runId}/feedback (the `GiveFeedback` operationId).
+	GiveFeedbackWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GiveFeedback Instructor feedback (instructor or host token)
+	//
+	// Part of learning evidence (FR-51); instructors are otherwise read-only.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /runs/{runId}/feedback (the `GiveFeedback` operationId).
+	GiveFeedback(ctx context.Context, runId RunId, body GiveFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListHints Hints received so far
 	//
@@ -5562,6 +11229,31 @@ type ClientInterface interface {
 	// Corresponds with POST /runs/{runId}/messages (the `PostMessage` operationId).
 	PostMessage(ctx context.Context, runId RunId, body PostMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteMessage Remove a table-talk message (host)
+	//
+	// Tombstoned — the replay keeps the fact, the text is cleared.
+	//
+	// Corresponds with DELETE /runs/{runId}/messages/{messageId} (the `DeleteMessage` operationId).
+	DeleteMessage(ctx context.Context, runId RunId, messageId MessageId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MutePlayerWithBody Mute a player in table talk (host)
+	//
+	// Accusations and votes are unaffected.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
+	MutePlayerWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MutePlayer Mute a player in table talk (host)
+	//
+	// Accusations and votes are unaffected.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
+	MutePlayer(ctx context.Context, runId RunId, body MutePlayerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListObjectives Live objective tracker
 	//
 	// Secret objectives appear only for the owning player or the host.
@@ -5581,6 +11273,31 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /runs/{runId}/pause (the `PauseRun` operationId).
 	PauseRun(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetQuiz Optional pre/post quiz or debrief comprehension checks (FR-51)
+	//
+	// Questions without answers; modules declare whether quizzes exist.
+	//
+	// Corresponds with GET /runs/{runId}/quiz (the `GetQuiz` operationId).
+	GetQuiz(ctx context.Context, runId RunId, params *GetQuizParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubmitQuizAnswersWithBody Submit quiz answers
+	//
+	// Scores into learning evidence and badge progress — never a hard fail.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /runs/{runId}/quiz/answers (the `SubmitQuizAnswers` operationId).
+	SubmitQuizAnswersWithBody(ctx context.Context, runId RunId, params *SubmitQuizAnswersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubmitQuizAnswers Submit quiz answers
+	//
+	// Scores into learning evidence and badge progress — never a hard fail.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /runs/{runId}/quiz/answers (the `SubmitQuizAnswers` operationId).
+	SubmitQuizAnswers(ctx context.Context, runId RunId, params *SubmitQuizAnswersParams, body SubmitQuizAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetReplay Reconstructable replay audit trail
 	//
@@ -5609,6 +11326,13 @@ type ClientInterface interface {
 	// Corresponds with POST /runs/{runId}/reveal (the `RevealSaboteur` operationId).
 	RevealSaboteur(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetSabotageReport Damage vs evidence vs suspicion (FR-27)
+	//
+	// Host-visible during play; public once the reveal has happened.
+	//
+	// Corresponds with GET /runs/{runId}/sabotage-report (the `GetSabotageReport` operationId).
+	GetSabotageReport(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetScoreboard Live scoreboard — flock and per-player
 	//
 	// Six dimensions, each 0–100, module-weighted (FR-30/70).
@@ -5634,10 +11358,43 @@ type ClientInterface interface {
 	// Corresponds with PATCH /runs/{runId}/scores/{playerId} (the `AdjudicateScore` operationId).
 	AdjudicateScore(ctx context.Context, runId RunId, playerId PlayerId, body AdjudicateScoreJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SnapshotRun Export full resumable run state (host)
+	//
+	// Multi-day epics — the capstone saga survives teardown via snapshots (FR-38/107).
+	//
+	// Corresponds with GET /runs/{runId}/snapshot (the `SnapshotRun` operationId).
+	SnapshotRun(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetStoryState Current story state — beat, narration, narrator mood
 	//
 	// Corresponds with GET /runs/{runId}/story (the `GetStoryState` operationId).
 	GetStoryState(ctx context.Context, runId RunId, params *GetStoryStateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetTrail Monitoring-attributed action trail
+	//
+	// Who did what (FR-28/32). Gatherings: attribution visible. Race
+	// frames: actors hidden live — unmask entries with evidence during play.
+	//
+	// Corresponds with GET /runs/{runId}/trail (the `GetTrail` operationId).
+	GetTrail(ctx context.Context, runId RunId, params *GetTrailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnmaskTrailEntryWithBody Deduce who performed a hidden trail entry (race frames)
+	//
+	// Correct unmasking scores; the trail stays public — only the actor was hidden.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /runs/{runId}/trail/{seq}/unmask (the `UnmaskTrailEntry` operationId).
+	UnmaskTrailEntryWithBody(ctx context.Context, runId RunId, seq TrailSeq, params *UnmaskTrailEntryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UnmaskTrailEntry Deduce who performed a hidden trail entry (race frames)
+	//
+	// Correct unmasking scores; the trail stays public — only the actor was hidden.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /runs/{runId}/trail/{seq}/unmask (the `UnmaskTrailEntry` operationId).
+	UnmaskTrailEntry(ctx context.Context, runId RunId, seq TrailSeq, params *UnmaskTrailEntryParams, body UnmaskTrailEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetVoteTally Current accusation tally
 	//
@@ -5649,14 +11406,19 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /runs/{runId}/votes (the `CastVote` operationId).
-	CastVoteWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CastVoteWithBody(ctx context.Context, runId RunId, params *CastVoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CastVote Cast an accusation vote (hidden-saboteur endgame)
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /runs/{runId}/votes (the `CastVote` operationId).
-	CastVote(ctx context.Context, runId RunId, body CastVoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CastVote(ctx context.Context, runId RunId, params *CastVoteParams, body CastVoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListScoringVariants Alternative scoring rules (FR-45)
+	//
+	// Corresponds with GET /scoring/variants (the `ListScoringVariants` operationId).
+	ListScoringVariants(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSession Current session state
 	//
@@ -5688,6 +11450,47 @@ type ClientInterface interface {
 	// Corresponds with POST /session/end (the `EndSession` operationId).
 	EndSession(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListFlags Interference flags (host)
+	//
+	// Monitoring-flagged meddling; the host separates accident from grief.
+	//
+	// Corresponds with GET /session/flags (the `ListFlags` operationId).
+	ListFlags(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TransferHostWithBody Hand the wheel to another player (host)
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /session/host (the `TransferHost` operationId).
+	TransferHostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TransferHost Hand the wheel to another player (host)
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /session/host (the `TransferHost` operationId).
+	TransferHost(ctx context.Context, body TransferHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RotateJoinCode Rotate a leaked join code (host)
+	//
+	// Existing tokens keep working; only new joins need the new code.
+	//
+	// Corresponds with POST /session/join-code/rotate (the `RotateJoinCode` operationId).
+	RotateJoinCode(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListSkins Settings & narrative skins for modules (FR-45)
+	//
+	// Corresponds with GET /skins (the `ListSkins` operationId).
+	ListSkins(ctx context.Context, params *ListSkinsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetStageDashboard One aggregate for goose-stage
+	//
+	// Everything the big TV shows in a single read-only request; SSE keeps
+	// it live. Supports ?view=compact and ?fields= (NFR-1) and ETag caching.
+	//
+	// Corresponds with GET /stage/dashboard (the `GetStageDashboard` operationId).
+	GetStageDashboard(ctx context.Context, params *GetStageDashboardParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ApplyStagingWithBody Stage the module into the play area (host)
 	//
 	// Requires the preview's confirmation token. Staging stays inside the
@@ -5697,7 +11500,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /staging/apply (the `ApplyStaging` operationId).
-	ApplyStagingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyStagingWithBody(ctx context.Context, params *ApplyStagingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApplyStaging Stage the module into the play area (host)
 	//
@@ -5708,7 +11511,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /staging/apply (the `ApplyStaging` operationId).
-	ApplyStaging(ctx context.Context, body ApplyStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyStaging(ctx context.Context, params *ApplyStagingParams, body ApplyStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetStagingJob Staging job status
 	//
@@ -5736,6 +11539,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /staging/preview (the `PreviewStaging` operationId).
 	PreviewStaging(ctx context.Context, body PreviewStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVersion Operator version and API compatibility
+	//
+	// Public; the CLI checks compatibility before play (FR-82).
+	//
+	// Corresponds with GET /version (the `GetVersion` operationId).
+	GetVersion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // GetAuthConfig Public auth configuration of this operator
@@ -5867,6 +11677,23 @@ func (c *Client) OidcLogin(ctx context.Context, reqEditors ...RequestEditorFn) (
 	return c.Client.Do(req)
 }
 
+// RefreshToken Rotate the presented bearer token
+//
+// Player tokens expire; refresh before expiry for seamless long sessions.
+//
+// Corresponds with POST /auth/refresh (the `RefreshToken` operationId).
+func (c *Client) RefreshToken(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRefreshTokenRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RevokeToken Revoke the presented token
 //
 // Corresponds with DELETE /auth/token (the `RevokeToken` operationId).
@@ -5937,6 +11764,155 @@ func (c *Client) ListBadges(ctx context.Context, params *ListBadgesParams, reqEd
 	return c.Client.Do(req)
 }
 
+// ListCampaigns Campaign catalog across content sources
+//
+// Corresponds with GET /campaigns (the `ListCampaigns` operationId).
+func (c *Client) ListCampaigns(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListCampaignsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetCampaign Campaign declaration — chapters, recurring cast, capstone flag
+//
+// Corresponds with GET /campaigns/{slug} (the `GetCampaign` operationId).
+func (c *Client) GetCampaign(ctx context.Context, slug CampaignSlug, params *GetCampaignParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCampaignRequest(c.Server, slug, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetCampaignStandings Campaign totals that decide the arc's ending
+//
+// Corresponds with GET /campaigns/{slug}/standings (the `GetCampaignStandings` operationId).
+func (c *Client) GetCampaignStandings(ctx context.Context, slug CampaignSlug, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCampaignStandingsRequest(c.Server, slug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetCampaignState The arc's memory in this session
+//
+// Current chapter, scars, standings, plot threads, cliffhanger (FR-38).
+//
+// Corresponds with GET /campaigns/{slug}/state (the `GetCampaignState` operationId).
+func (c *Client) GetCampaignState(ctx context.Context, slug CampaignSlug, params *GetCampaignStateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCampaignStateRequest(c.Server, slug, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdvanceCampaignWithBody Move the arc to its next chapter (host)
+//
+// Between runs/days; optionally saves a cliffhanger with the transition.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /campaigns/{slug}/state/advance (the `AdvanceCampaign` operationId).
+func (c *Client) AdvanceCampaignWithBody(ctx context.Context, slug CampaignSlug, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdvanceCampaignRequestWithBody(c.Server, slug, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdvanceCampaign Move the arc to its next chapter (host)
+//
+// Between runs/days; optionally saves a cliffhanger with the transition.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /campaigns/{slug}/state/advance (the `AdvanceCampaign` operationId).
+func (c *Client) AdvanceCampaign(ctx context.Context, slug CampaignSlug, body AdvanceCampaignJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdvanceCampaignRequest(c.Server, slug, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ExportCampaignState Export campaign continuity for local persistence
+//
+// The background process merges this into the local profile so epics
+// survive session teardown (FR-84 pattern); import via the next
+// session's run resume / campaign state.
+//
+// Corresponds with GET /campaigns/{slug}/state/export (the `ExportCampaignState` operationId).
+func (c *Client) ExportCampaignState(ctx context.Context, slug CampaignSlug, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportCampaignStateRequest(c.Server, slug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListChaosPacks Chaos incident packs across content sources
+//
+// Corresponds with GET /chaos/packs (the `ListChaosPacks` operationId).
+func (c *Client) ListChaosPacks(ctx context.Context, params *ListChaosPacksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListChaosPacksRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetChaosPack One pack with its incident definitions
+//
+// Corresponds with GET /chaos/packs/{slug} (the `GetChaosPack` operationId).
+func (c *Client) GetChaosPack(ctx context.Context, slug ChaosPackSlug, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetChaosPackRequest(c.Server, slug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListClusterInventory Resources inside the isolated play area
 //
 // Corresponds with GET /cluster/inventory (the `ListClusterInventory` operationId).
@@ -5994,6 +11970,21 @@ func (c *Client) ResetCluster(ctx context.Context, reqEditors ...RequestEditorFn
 // Corresponds with GET /cluster/vitals (the `GetClusterVitals` operationId).
 func (c *Client) GetClusterVitals(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetClusterVitalsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetVitalsHistory Downsampled vitals time series for charts
+//
+// Corresponds with GET /cluster/vitals/history (the `GetVitalsHistory` operationId).
+func (c *Client) GetVitalsHistory(ctx context.Context, params *GetVitalsHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVitalsHistoryRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6119,6 +12110,46 @@ func (c *Client) SyncContentSource(ctx context.Context, sourceId SourceId, reqEd
 	return c.Client.Do(req)
 }
 
+// ValidateContentWithBody Validate a content repository (host / author)
+//
+// The same validation used on source sync (FR-99), exposed pre-publish
+// for community authors.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /content/validate (the `ValidateContent` operationId).
+func (c *Client) ValidateContentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewValidateContentRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ValidateContent Validate a content repository (host / author)
+//
+// The same validation used on source sync (FR-99), exposed pre-publish
+// for community authors.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /content/validate (the `ValidateContent` operationId).
+func (c *Client) ValidateContent(ctx context.Context, body ValidateContentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewValidateContentRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // StreamEvents Live game events (server-sent events)
 //
 // One stream per session (FR-53). Each SSE message's `data:` is a JSON
@@ -6144,11 +12175,344 @@ func (c *Client) StreamEvents(ctx context.Context, params *StreamEventsParams, r
 	return c.Client.Do(req)
 }
 
+// ListFlocks The flocks at this table
+//
+// Corresponds with GET /flocks (the `ListFlocks` operationId).
+func (c *Client) ListFlocks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListFlocksRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateFlockWithBody Create a flock (host)
+//
+// Gatherings form many flocks; solo/casual sessions use the implicit default flock.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /flocks (the `CreateFlock` operationId).
+func (c *Client) CreateFlockWithBody(ctx context.Context, params *CreateFlockParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateFlockRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateFlock Create a flock (host)
+//
+// Gatherings form many flocks; solo/casual sessions use the implicit default flock.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /flocks (the `CreateFlock` operationId).
+func (c *Client) CreateFlock(ctx context.Context, params *CreateFlockParams, body CreateFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateFlockRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DissolveFlock Dissolve a flock (host)
+//
+// Members return to the default flock; an active run must be ended first.
+//
+// Corresponds with DELETE /flocks/{flockId} (the `DissolveFlock` operationId).
+func (c *Client) DissolveFlock(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDissolveFlockRequest(c.Server, flockId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetFlock One flock — seats, territory, active run
+//
+// Corresponds with GET /flocks/{flockId} (the `GetFlock` operationId).
+func (c *Client) GetFlock(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetFlockRequest(c.Server, flockId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateFlockWithBody Rename or re-territory a flock (host)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /flocks/{flockId} (the `UpdateFlock` operationId).
+func (c *Client) UpdateFlockWithBody(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateFlockRequestWithBody(c.Server, flockId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateFlock Rename or re-territory a flock (host)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /flocks/{flockId} (the `UpdateFlock` operationId).
+func (c *Client) UpdateFlock(ctx context.Context, flockId FlockId, body UpdateFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateFlockRequest(c.Server, flockId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetFlockGeese The flock's 3D goose avatar states
+//
+// Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+//
+// Corresponds with GET /flocks/{flockId}/geese (the `GetFlockGeese` operationId).
+func (c *Client) GetFlockGeese(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetFlockGeeseRequest(c.Server, flockId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallHonkWithBody Call for aid — the honk (gathering rule 4)
+//
+// Any flock can honk; answering is scored teamwork.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /flocks/{flockId}/honks (the `CallHonk` operationId).
+func (c *Client) CallHonkWithBody(ctx context.Context, flockId FlockId, params *CallHonkParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallHonkRequestWithBody(c.Server, flockId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CallHonk Call for aid — the honk (gathering rule 4)
+//
+// Any flock can honk; answering is scored teamwork.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /flocks/{flockId}/honks (the `CallHonk` operationId).
+func (c *Client) CallHonk(ctx context.Context, flockId FlockId, params *CallHonkParams, body CallHonkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallHonkRequest(c.Server, flockId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddFlockMemberWithBody Move a player into this flock (host)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /flocks/{flockId}/members (the `AddFlockMember` operationId).
+func (c *Client) AddFlockMemberWithBody(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddFlockMemberRequestWithBody(c.Server, flockId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddFlockMember Move a player into this flock (host)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /flocks/{flockId}/members (the `AddFlockMember` operationId).
+func (c *Client) AddFlockMember(ctx context.Context, flockId FlockId, body AddFlockMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddFlockMemberRequest(c.Server, flockId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveFlockMember Remove a player from this flock (host)
+//
+// The player returns to the default flock.
+//
+// Corresponds with DELETE /flocks/{flockId}/members/{playerId} (the `RemoveFlockMember` operationId).
+func (c *Client) RemoveFlockMember(ctx context.Context, flockId FlockId, playerId PlayerId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveFlockMemberRequest(c.Server, flockId, playerId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PenalizeFlockWithBody Issue a host penalty (gathering rule 6)
+//
+// For repeated deliberate interference; accidents are not crimes.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /flocks/{flockId}/penalties (the `PenalizeFlock` operationId).
+func (c *Client) PenalizeFlockWithBody(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPenalizeFlockRequestWithBody(c.Server, flockId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PenalizeFlock Issue a host penalty (gathering rule 6)
+//
+// For repeated deliberate interference; accidents are not crimes.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /flocks/{flockId}/penalties (the `PenalizeFlock` operationId).
+func (c *Client) PenalizeFlock(ctx context.Context, flockId FlockId, body PenalizeFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPenalizeFlockRequest(c.Server, flockId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetHealth Liveness probe of the goose-operator
 //
 // Corresponds with GET /healthz (the `GetHealth` operationId).
 func (c *Client) GetHealth(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetHealthRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListHonks Open and recent honks across the session
+//
+// Corresponds with GET /honks (the `ListHonks` operationId).
+func (c *Client) ListHonks(ctx context.Context, params *ListHonksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListHonksRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AnswerHonkWithBody Answer a honk with another flock
+//
+// Mutual aid is scored; cross-flock mentoring counts double (rule 5).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /honks/{honkId}/answer (the `AnswerHonk` operationId).
+func (c *Client) AnswerHonkWithBody(ctx context.Context, honkId HonkId, params *AnswerHonkParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAnswerHonkRequestWithBody(c.Server, honkId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AnswerHonk Answer a honk with another flock
+//
+// Mutual aid is scored; cross-flock mentoring counts double (rule 5).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /honks/{honkId}/answer (the `AnswerHonk` operationId).
+func (c *Client) AnswerHonk(ctx context.Context, honkId HonkId, params *AnswerHonkParams, body AnswerHonkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAnswerHonkRequest(c.Server, honkId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetHostDashboard The host's full overview (host)
+//
+// Every flock and run, chaos budgets, struggling players, pending decisions.
+//
+// Corresponds with GET /host/dashboard (the `GetHostDashboard` operationId).
+func (c *Client) GetHostDashboard(ctx context.Context, params *GetHostDashboardParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetHostDashboardRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6167,6 +12531,112 @@ func (c *Client) GetHealth(ctx context.Context, reqEditors ...RequestEditorFn) (
 // Corresponds with GET /leaderboard (the `GetLeaderboard` operationId).
 func (c *Client) GetLeaderboard(ctx context.Context, params *GetLeaderboardParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLeaderboardRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ValidateLocalContentWithBody Validate local content authoring (CLI 'goose content validate')
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /local/content/validate (the `ValidateLocalContent` operationId).
+func (c *Client) ValidateLocalContentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewValidateLocalContentRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ValidateLocalContent Validate local content authoring (CLI 'goose content validate')
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /local/content/validate (the `ValidateLocalContent` operationId).
+func (c *Client) ValidateLocalContent(ctx context.Context, body ValidateLocalContentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewValidateLocalContentRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UndeployOperator Remove the operator from the cluster
+//
+// BYO clusters keep running; provisioned clusters are disposed separately.
+//
+// Corresponds with DELETE /local/operator (the `UndeployOperator` operationId).
+func (c *Client) UndeployOperator(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUndeployOperatorRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetLocalOperator Inspect the deployed operator (CLI 'goose operator inspect')
+//
+// Corresponds with GET /local/operator (the `GetLocalOperator` operationId).
+func (c *Client) GetLocalOperator(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetLocalOperatorRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeployOperatorWithBody Deploy the goose-operator into a cluster (FR-3)
+//
+// BYO requires the explicit disposable-cluster confirmation (FR-9,
+// NFR-3); the metrics forced choice must be answered (FR-52).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /local/operator/deploy (the `DeployOperator` operationId).
+func (c *Client) DeployOperatorWithBody(ctx context.Context, params *DeployOperatorParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeployOperatorRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeployOperator Deploy the goose-operator into a cluster (FR-3)
+//
+// BYO requires the explicit disposable-cluster confirmation (FR-9,
+// NFR-3); the metrics forced choice must be answered (FR-52).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /local/operator/deploy (the `DeployOperator` operationId).
+func (c *Client) DeployOperator(ctx context.Context, params *DeployOperatorParams, body DeployOperatorJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeployOperatorRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6245,6 +12715,133 @@ func (c *Client) UpdateLocalProfile(ctx context.Context, body UpdateLocalProfile
 	return c.Client.Do(req)
 }
 
+// ExportLocalProfile Full local data export (FR-90)
+//
+// Keychain tokens excluded.
+//
+// Corresponds with GET /local/profile/export (the `ExportLocalProfile` operationId).
+func (c *Client) ExportLocalProfile(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportLocalProfileRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProvisionClusterWithBody Provision the disposable cluster
+//
+// Pulumi Automation API in the CLI (FR-112); Ubuntu VMs + kubeadm
+// (FR-80). The provider token is read from the OS keychain (FR-89).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /local/provision (the `ProvisionCluster` operationId).
+func (c *Client) ProvisionClusterWithBody(ctx context.Context, params *ProvisionClusterParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProvisionClusterRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ProvisionCluster Provision the disposable cluster
+//
+// Pulumi Automation API in the CLI (FR-112); Ubuntu VMs + kubeadm
+// (FR-80). The provider token is read from the OS keychain (FR-89).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /local/provision (the `ProvisionCluster` operationId).
+func (c *Client) ProvisionCluster(ctx context.Context, params *ProvisionClusterParams, body ProvisionClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProvisionClusterRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetProvisionJob Provisioning job progress
+//
+// Corresponds with GET /local/provision/jobs/{jobId} (the `GetProvisionJob` operationId).
+func (c *Client) GetProvisionJob(ctx context.Context, jobId JobId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetProvisionJobRequest(c.Server, jobId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DestroyProvisionedCluster Dispose the provisioned cluster
+//
+// The cluster is expendable (FR-13); ending a session does this automatically (FR-78).
+//
+// Corresponds with POST /local/provision/jobs/{jobId}/destroy (the `DestroyProvisionedCluster` operationId).
+func (c *Client) DestroyProvisionedCluster(ctx context.Context, jobId JobId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDestroyProvisionedClusterRequest(c.Server, jobId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewProvisioningWithBody Pulumi preview of the disposable cluster
+//
+// Shows VMs, network, and estimated cost before the player commits (FR-79/112).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /local/provision/preview (the `PreviewProvisioning` operationId).
+func (c *Client) PreviewProvisioningWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewProvisioningRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PreviewProvisioning Pulumi preview of the disposable cluster
+//
+// Shows VMs, network, and estimated cost before the player commits (FR-79/112).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /local/provision/preview (the `PreviewProvisioning` operationId).
+func (c *Client) PreviewProvisioning(ctx context.Context, body PreviewProvisioningJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPreviewProvisioningRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetLocalReadiness Last local readiness report
 //
 // goose checks locally that the player is ready before play (FR-6/82):
@@ -6310,6 +12907,125 @@ func (c *Client) GetLocalState(ctx context.Context, reqEditors ...RequestEditorF
 	return c.Client.Do(req)
 }
 
+// ListMentorships Active mentorships visible to me
+//
+// Corresponds with GET /mentorships (the `ListMentorships` operationId).
+func (c *Client) ListMentorships(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMentorshipsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FormMentorshipWithBody Pair with a learner (FR-73)
+//
+// Both benefit; cross-flock mentoring counts double at gatherings.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /mentorships (the `FormMentorship` operationId).
+func (c *Client) FormMentorshipWithBody(ctx context.Context, params *FormMentorshipParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFormMentorshipRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FormMentorship Pair with a learner (FR-73)
+//
+// Both benefit; cross-flock mentoring counts double at gatherings.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /mentorships (the `FormMentorship` operationId).
+func (c *Client) FormMentorship(ctx context.Context, params *FormMentorshipParams, body FormMentorshipJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFormMentorshipRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EndMentorship End a mentorship
+//
+// Corresponds with DELETE /mentorships/{mentorshipId} (the `EndMentorship` operationId).
+func (c *Client) EndMentorship(ctx context.Context, mentorshipId MentorshipId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEndMentorshipRequest(c.Server, mentorshipId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HandoffTaskWithBody Hand a task to the learner — a verified mentoring act
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /mentorships/{mentorshipId}/handoff (the `HandoffTask` operationId).
+func (c *Client) HandoffTaskWithBody(ctx context.Context, mentorshipId MentorshipId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHandoffTaskRequestWithBody(c.Server, mentorshipId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HandoffTask Hand a task to the learner — a verified mentoring act
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /mentorships/{mentorshipId}/handoff (the `HandoffTask` operationId).
+func (c *Client) HandoffTask(ctx context.Context, mentorshipId MentorshipId, body HandoffTaskJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHandoffTaskRequest(c.Server, mentorshipId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMetricsCatalog Public catalog of every metric point
+//
+// Transparency — what may be sent, per category (FR-52). Consent stays binary.
+//
+// Corresponds with GET /metrics/catalog (the `GetMetricsCatalog` operationId).
+func (c *Client) GetMetricsCatalog(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMetricsCatalogRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetMetricsConsent Current metrics consent state
 //
 // Corresponds with GET /metrics/consent (the `GetMetricsConsent` operationId).
@@ -6355,6 +13071,59 @@ func (c *Client) SetMetricsConsentWithBody(ctx context.Context, contentType stri
 // Corresponds with PUT /metrics/consent (the `SetMetricsConsent` operationId).
 func (c *Client) SetMetricsConsent(ctx context.Context, body SetMetricsConsentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetMetricsConsentRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMetricsDestination Current collector destination (host)
+//
+// Corresponds with GET /metrics/destination (the `GetMetricsDestination` operationId).
+func (c *Client) GetMetricsDestination(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMetricsDestinationRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetMetricsDestinationWithBody Re-plug the metrics destination (host/owner)
+//
+// FR-52 pluggable destination, runtime-configurable; consent still gates sending.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /metrics/destination (the `SetMetricsDestination` operationId).
+func (c *Client) SetMetricsDestinationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetMetricsDestinationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetMetricsDestination Re-plug the metrics destination (host/owner)
+//
+// FR-52 pluggable destination, runtime-configurable; consent still gates sending.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /metrics/destination (the `SetMetricsDestination` operationId).
+func (c *Client) SetMetricsDestination(ctx context.Context, body SetMetricsDestinationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetMetricsDestinationRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6544,6 +13313,63 @@ func (c *Client) UpdateMe(ctx context.Context, body UpdateMeJSONRequestBody, req
 	return c.Client.Do(req)
 }
 
+// ListMyAbilities My role-granted abilities and uses left
+//
+// Corresponds with GET /players/me/abilities (the `ListMyAbilities` operationId).
+func (c *Client) ListMyAbilities(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMyAbilitiesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActivateAbilityWithBody Activate a role ability (FR-68)
+//
+// Reports return forensics, favors a narrator line, interventions an
+// engine effect, shortcuts a guided helper. Usage is public evidence;
+// results are private.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /players/me/abilities/{abilityId}/activate (the `ActivateAbility` operationId).
+func (c *Client) ActivateAbilityWithBody(ctx context.Context, abilityId AbilityId, params *ActivateAbilityParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActivateAbilityRequestWithBody(c.Server, abilityId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ActivateAbility Activate a role ability (FR-68)
+//
+// Reports return forensics, favors a narrator line, interventions an
+// engine effect, shortcuts a guided helper. Usage is public evidence;
+// results are private.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /players/me/abilities/{abilityId}/activate (the `ActivateAbility` operationId).
+func (c *Client) ActivateAbility(ctx context.Context, abilityId AbilityId, params *ActivateAbilityParams, body ActivateAbilityJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewActivateAbilityRequest(c.Server, abilityId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetMyBriefing My private role briefing and whispers
 //
 // Asymmetric role information (FR-69).
@@ -6569,6 +13395,23 @@ func (c *Client) GetMyBriefing(ctx context.Context, params *GetMyBriefingParams,
 // Corresponds with GET /players/me/career (the `ExportMyProgression` operationId).
 func (c *Client) ExportMyProgression(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExportMyProgressionRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ExportMyData Export everything the operator holds about me
+//
+// Complements deletion (FR-90); tokens and other players' secrets excluded.
+//
+// Corresponds with GET /players/me/export (the `ExportMyData` operationId).
+func (c *Client) ExportMyData(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewExportMyDataRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -6609,6 +13452,44 @@ func (c *Client) RequestRoleSwapWithBody(ctx context.Context, contentType string
 // Corresponds with POST /players/me/role-request (the `RequestRoleSwap` operationId).
 func (c *Client) RequestRoleSwap(ctx context.Context, body RequestRoleSwapJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRequestRoleSwapRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ClaimSecretProgressWithBody Claim progress on my secret objective (saboteur)
+//
+// Monitoring verifies where possible; declarations alone never earn points (FR-31).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /players/me/secret-objectives/{objectiveId}/progress (the `ClaimSecretProgress` operationId).
+func (c *Client) ClaimSecretProgressWithBody(ctx context.Context, objectiveId ObjectiveId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewClaimSecretProgressRequestWithBody(c.Server, objectiveId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ClaimSecretProgress Claim progress on my secret objective (saboteur)
+//
+// Monitoring verifies where possible; declarations alone never earn points (FR-31).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /players/me/secret-objectives/{objectiveId}/progress (the `ClaimSecretProgress` operationId).
+func (c *Client) ClaimSecretProgress(ctx context.Context, objectiveId ObjectiveId, body ClaimSecretProgressJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewClaimSecretProgressRequest(c.Server, objectiveId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6689,6 +13570,40 @@ func (c *Client) SetPlayerRole(ctx context.Context, playerId PlayerId, body SetP
 	return c.Client.Do(req)
 }
 
+// KickPlayer Release a player's seat (host)
+//
+// Kicks the player and frees the seat; progression stays exportable until deleted.
+//
+// Corresponds with DELETE /players/{playerId}/seat (the `KickPlayer` operationId).
+func (c *Client) KickPlayer(ctx context.Context, playerId PlayerId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKickPlayerRequest(c.Server, playerId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetReadiness Readiness probe — ready to serve the game
+//
+// Distinct from /healthz liveness; checks cluster access and game state.
+//
+// Corresponds with GET /readyz (the `GetReadiness` operationId).
+func (c *Client) GetReadiness(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReadinessRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListRoles The launch role roster
 //
 // RBAC templates, abilities, information, appearance (FR-23/67–69).
@@ -6731,8 +13646,8 @@ func (c *Client) ListRuns(ctx context.Context, params *ListRunsParams, reqEditor
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /runs (the `StartRun` operationId).
-func (c *Client) StartRunWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStartRunRequestWithBody(c.Server, contentType, body)
+func (c *Client) StartRunWithBody(ctx context.Context, params *StartRunParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartRunRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6753,8 +13668,65 @@ func (c *Client) StartRunWithBody(ctx context.Context, contentType string, body 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /runs (the `StartRun` operationId).
-func (c *Client) StartRun(ctx context.Context, body StartRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStartRunRequest(c.Server, body)
+func (c *Client) StartRun(ctx context.Context, params *StartRunParams, body StartRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStartRunRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CompareRuns Compare parallel runs side by side
+//
+// Parallel runs play in separate sessions; comparison uses runs known to this session or imported results.
+//
+// Corresponds with GET /runs/compare (the `CompareRuns` operationId).
+func (c *Client) CompareRuns(ctx context.Context, params *CompareRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCompareRunsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResumeRunFromSnapshotWithBody Restore an epic run into this session (host)
+//
+// Resumes a snapshot-exported run (e.g. yesterday's capstone day) on a
+// fresh cluster; narrative scars restage, live cluster state never carries.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /runs/resume (the `ResumeRunFromSnapshot` operationId).
+func (c *Client) ResumeRunFromSnapshotWithBody(ctx context.Context, params *ResumeRunFromSnapshotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResumeRunFromSnapshotRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ResumeRunFromSnapshot Restore an epic run into this session (host)
+//
+// Resumes a snapshot-exported run (e.g. yesterday's capstone day) on a
+// fresh cluster; narrative scars restage, live cluster state never carries.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /runs/resume (the `ResumeRunFromSnapshot` operationId).
+func (c *Client) ResumeRunFromSnapshot(ctx context.Context, params *ResumeRunFromSnapshotParams, body ResumeRunFromSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResumeRunFromSnapshotRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6817,6 +13789,21 @@ func (c *Client) AdvanceRun(ctx context.Context, runId RunId, body AdvanceRunJSO
 	return c.Client.Do(req)
 }
 
+// ListChaosAlerts Chaos alert feed — the stage ticker / player alert tray
+//
+// Corresponds with GET /runs/{runId}/alerts (the `ListChaosAlerts` operationId).
+func (c *Client) ListChaosAlerts(ctx context.Context, runId RunId, params *ListChaosAlertsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListChaosAlertsRequest(c.Server, runId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AssistFlockWithBody Help a struggling flock (host)
 //
 // Delivers extra hints or a narrator nudge (FR-49).
@@ -6855,6 +13842,44 @@ func (c *Client) AssistFlock(ctx context.Context, runId RunId, body AssistFlockJ
 	return c.Client.Do(req)
 }
 
+// InjectBeatWithBody Improvise a narrator beat (host)
+//
+// FR-47 — override beats, play the goose, improvise. Replay-logged.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /runs/{runId}/beats (the `InjectBeat` operationId).
+func (c *Client) InjectBeatWithBody(ctx context.Context, runId RunId, params *InjectBeatParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInjectBeatRequestWithBody(c.Server, runId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// InjectBeat Improvise a narrator beat (host)
+//
+// FR-47 — override beats, play the goose, improvise. Replay-logged.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /runs/{runId}/beats (the `InjectBeat` operationId).
+func (c *Client) InjectBeat(ctx context.Context, runId RunId, params *InjectBeatParams, body InjectBeatJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInjectBeatRequest(c.Server, runId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // TuneChaosWithBody Tune the chaos budget, tier, or director (host)
 //
 // Takes any type of body and a specified content type.
@@ -6879,6 +13904,82 @@ func (c *Client) TuneChaosWithBody(ctx context.Context, runId RunId, contentType
 // Corresponds with POST /runs/{runId}/chaos (the `TuneChaos` operationId).
 func (c *Client) TuneChaos(ctx context.Context, runId RunId, body TuneChaosJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTuneChaosRequest(c.Server, runId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FireManualIncidentWithBody Play the goose — fire an incident manually (host)
+//
+// FR-47 host improvisation; replay-logged and broadcast on SSE.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /runs/{runId}/chaos/incidents (the `FireManualIncident` operationId).
+func (c *Client) FireManualIncidentWithBody(ctx context.Context, runId RunId, params *FireManualIncidentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFireManualIncidentRequestWithBody(c.Server, runId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// FireManualIncident Play the goose — fire an incident manually (host)
+//
+// FR-47 host improvisation; replay-logged and broadcast on SSE.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /runs/{runId}/chaos/incidents (the `FireManualIncident` operationId).
+func (c *Client) FireManualIncident(ctx context.Context, runId RunId, params *FireManualIncidentParams, body FireManualIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFireManualIncidentRequest(c.Server, runId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SaveCliffhangerWithBody End the capstone day on a cliffhanger (host)
+//
+// Pauses the mega-run and saves the cliffhanger into campaign state until tomorrow's resume.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /runs/{runId}/cliffhanger (the `SaveCliffhanger` operationId).
+func (c *Client) SaveCliffhangerWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSaveCliffhangerRequestWithBody(c.Server, runId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SaveCliffhanger End the capstone day on a cliffhanger (host)
+//
+// Pauses the mega-run and saves the cliffhanger into campaign state until tomorrow's resume.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /runs/{runId}/cliffhanger (the `SaveCliffhanger` operationId).
+func (c *Client) SaveCliffhanger(ctx context.Context, runId RunId, body SaveCliffhangerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSaveCliffhangerRequest(c.Server, runId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6929,8 +14030,8 @@ func (c *Client) ListDeclarations(ctx context.Context, runId RunId, params *List
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /runs/{runId}/declarations (the `CreateDeclaration` operationId).
-func (c *Client) CreateDeclarationWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDeclarationRequestWithBody(c.Server, runId, contentType, body)
+func (c *Client) CreateDeclarationWithBody(ctx context.Context, runId RunId, params *CreateDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDeclarationRequestWithBody(c.Server, runId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6949,8 +14050,61 @@ func (c *Client) CreateDeclarationWithBody(ctx context.Context, runId RunId, con
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /runs/{runId}/declarations (the `CreateDeclaration` operationId).
-func (c *Client) CreateDeclaration(ctx context.Context, runId RunId, body CreateDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDeclarationRequest(c.Server, runId, body)
+func (c *Client) CreateDeclaration(ctx context.Context, runId RunId, params *CreateDeclarationParams, body CreateDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDeclarationRequest(c.Server, runId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListFeedback Feedback for this run
+//
+// Corresponds with GET /runs/{runId}/feedback (the `ListFeedback` operationId).
+func (c *Client) ListFeedback(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListFeedbackRequest(c.Server, runId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GiveFeedbackWithBody Instructor feedback (instructor or host token)
+//
+// Part of learning evidence (FR-51); instructors are otherwise read-only.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /runs/{runId}/feedback (the `GiveFeedback` operationId).
+func (c *Client) GiveFeedbackWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGiveFeedbackRequestWithBody(c.Server, runId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GiveFeedback Instructor feedback (instructor or host token)
+//
+// Part of learning evidence (FR-51); instructors are otherwise read-only.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /runs/{runId}/feedback (the `GiveFeedback` operationId).
+func (c *Client) GiveFeedback(ctx context.Context, runId RunId, body GiveFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGiveFeedbackRequest(c.Server, runId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7063,6 +14217,61 @@ func (c *Client) PostMessage(ctx context.Context, runId RunId, body PostMessageJ
 	return c.Client.Do(req)
 }
 
+// DeleteMessage Remove a table-talk message (host)
+//
+// Tombstoned — the replay keeps the fact, the text is cleared.
+//
+// Corresponds with DELETE /runs/{runId}/messages/{messageId} (the `DeleteMessage` operationId).
+func (c *Client) DeleteMessage(ctx context.Context, runId RunId, messageId MessageId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteMessageRequest(c.Server, runId, messageId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MutePlayerWithBody Mute a player in table talk (host)
+//
+// Accusations and votes are unaffected.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
+func (c *Client) MutePlayerWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMutePlayerRequestWithBody(c.Server, runId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MutePlayer Mute a player in table talk (host)
+//
+// Accusations and votes are unaffected.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
+func (c *Client) MutePlayer(ctx context.Context, runId RunId, body MutePlayerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMutePlayerRequest(c.Server, runId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListObjectives Live objective tracker
 //
 // Secret objectives appear only for the owning player or the host.
@@ -7103,6 +14312,61 @@ func (c *Client) GetObjective(ctx context.Context, runId RunId, objectiveId Obje
 // Corresponds with POST /runs/{runId}/pause (the `PauseRun` operationId).
 func (c *Client) PauseRun(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPauseRunRequest(c.Server, runId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetQuiz Optional pre/post quiz or debrief comprehension checks (FR-51)
+//
+// Questions without answers; modules declare whether quizzes exist.
+//
+// Corresponds with GET /runs/{runId}/quiz (the `GetQuiz` operationId).
+func (c *Client) GetQuiz(ctx context.Context, runId RunId, params *GetQuizParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetQuizRequest(c.Server, runId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubmitQuizAnswersWithBody Submit quiz answers
+//
+// Scores into learning evidence and badge progress — never a hard fail.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /runs/{runId}/quiz/answers (the `SubmitQuizAnswers` operationId).
+func (c *Client) SubmitQuizAnswersWithBody(ctx context.Context, runId RunId, params *SubmitQuizAnswersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubmitQuizAnswersRequestWithBody(c.Server, runId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubmitQuizAnswers Submit quiz answers
+//
+// Scores into learning evidence and badge progress — never a hard fail.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /runs/{runId}/quiz/answers (the `SubmitQuizAnswers` operationId).
+func (c *Client) SubmitQuizAnswers(ctx context.Context, runId RunId, params *SubmitQuizAnswersParams, body SubmitQuizAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubmitQuizAnswersRequest(c.Server, runId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7180,6 +14444,23 @@ func (c *Client) RevealSaboteur(ctx context.Context, runId RunId, reqEditors ...
 	return c.Client.Do(req)
 }
 
+// GetSabotageReport Damage vs evidence vs suspicion (FR-27)
+//
+// Host-visible during play; public once the reveal has happened.
+//
+// Corresponds with GET /runs/{runId}/sabotage-report (the `GetSabotageReport` operationId).
+func (c *Client) GetSabotageReport(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSabotageReportRequest(c.Server, runId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetScoreboard Live scoreboard — flock and per-player
 //
 // Six dimensions, each 0–100, module-weighted (FR-30/70).
@@ -7235,11 +14516,84 @@ func (c *Client) AdjudicateScore(ctx context.Context, runId RunId, playerId Play
 	return c.Client.Do(req)
 }
 
+// SnapshotRun Export full resumable run state (host)
+//
+// Multi-day epics — the capstone saga survives teardown via snapshots (FR-38/107).
+//
+// Corresponds with GET /runs/{runId}/snapshot (the `SnapshotRun` operationId).
+func (c *Client) SnapshotRun(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSnapshotRunRequest(c.Server, runId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetStoryState Current story state — beat, narration, narrator mood
 //
 // Corresponds with GET /runs/{runId}/story (the `GetStoryState` operationId).
 func (c *Client) GetStoryState(ctx context.Context, runId RunId, params *GetStoryStateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetStoryStateRequest(c.Server, runId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetTrail Monitoring-attributed action trail
+//
+// Who did what (FR-28/32). Gatherings: attribution visible. Race
+// frames: actors hidden live — unmask entries with evidence during play.
+//
+// Corresponds with GET /runs/{runId}/trail (the `GetTrail` operationId).
+func (c *Client) GetTrail(ctx context.Context, runId RunId, params *GetTrailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTrailRequest(c.Server, runId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnmaskTrailEntryWithBody Deduce who performed a hidden trail entry (race frames)
+//
+// Correct unmasking scores; the trail stays public — only the actor was hidden.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /runs/{runId}/trail/{seq}/unmask (the `UnmaskTrailEntry` operationId).
+func (c *Client) UnmaskTrailEntryWithBody(ctx context.Context, runId RunId, seq TrailSeq, params *UnmaskTrailEntryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnmaskTrailEntryRequestWithBody(c.Server, runId, seq, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UnmaskTrailEntry Deduce who performed a hidden trail entry (race frames)
+//
+// Correct unmasking scores; the trail stays public — only the actor was hidden.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /runs/{runId}/trail/{seq}/unmask (the `UnmaskTrailEntry` operationId).
+func (c *Client) UnmaskTrailEntry(ctx context.Context, runId RunId, seq TrailSeq, params *UnmaskTrailEntryParams, body UnmaskTrailEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUnmaskTrailEntryRequest(c.Server, runId, seq, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7270,8 +14624,8 @@ func (c *Client) GetVoteTally(ctx context.Context, runId RunId, reqEditors ...Re
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /runs/{runId}/votes (the `CastVote` operationId).
-func (c *Client) CastVoteWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCastVoteRequestWithBody(c.Server, runId, contentType, body)
+func (c *Client) CastVoteWithBody(ctx context.Context, runId RunId, params *CastVoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCastVoteRequestWithBody(c.Server, runId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7287,8 +14641,23 @@ func (c *Client) CastVoteWithBody(ctx context.Context, runId RunId, contentType 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /runs/{runId}/votes (the `CastVote` operationId).
-func (c *Client) CastVote(ctx context.Context, runId RunId, body CastVoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCastVoteRequest(c.Server, runId, body)
+func (c *Client) CastVote(ctx context.Context, runId RunId, params *CastVoteParams, body CastVoteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCastVoteRequest(c.Server, runId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListScoringVariants Alternative scoring rules (FR-45)
+//
+// Corresponds with GET /scoring/variants (the `ListScoringVariants` operationId).
+func (c *Client) ListScoringVariants(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListScoringVariantsRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -7369,6 +14738,107 @@ func (c *Client) EndSession(ctx context.Context, reqEditors ...RequestEditorFn) 
 	return c.Client.Do(req)
 }
 
+// ListFlags Interference flags (host)
+//
+// Monitoring-flagged meddling; the host separates accident from grief.
+//
+// Corresponds with GET /session/flags (the `ListFlags` operationId).
+func (c *Client) ListFlags(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListFlagsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TransferHostWithBody Hand the wheel to another player (host)
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /session/host (the `TransferHost` operationId).
+func (c *Client) TransferHostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTransferHostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TransferHost Hand the wheel to another player (host)
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /session/host (the `TransferHost` operationId).
+func (c *Client) TransferHost(ctx context.Context, body TransferHostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTransferHostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RotateJoinCode Rotate a leaked join code (host)
+//
+// Existing tokens keep working; only new joins need the new code.
+//
+// Corresponds with POST /session/join-code/rotate (the `RotateJoinCode` operationId).
+func (c *Client) RotateJoinCode(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRotateJoinCodeRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListSkins Settings & narrative skins for modules (FR-45)
+//
+// Corresponds with GET /skins (the `ListSkins` operationId).
+func (c *Client) ListSkins(ctx context.Context, params *ListSkinsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListSkinsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetStageDashboard One aggregate for goose-stage
+//
+// Everything the big TV shows in a single read-only request; SSE keeps
+// it live. Supports ?view=compact and ?fields= (NFR-1) and ETag caching.
+//
+// Corresponds with GET /stage/dashboard (the `GetStageDashboard` operationId).
+func (c *Client) GetStageDashboard(ctx context.Context, params *GetStageDashboardParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetStageDashboardRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ApplyStagingWithBody Stage the module into the play area (host)
 //
 // Requires the preview's confirmation token. Staging stays inside the
@@ -7378,8 +14848,8 @@ func (c *Client) EndSession(ctx context.Context, reqEditors ...RequestEditorFn) 
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /staging/apply (the `ApplyStaging` operationId).
-func (c *Client) ApplyStagingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyStagingRequestWithBody(c.Server, contentType, body)
+func (c *Client) ApplyStagingWithBody(ctx context.Context, params *ApplyStagingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyStagingRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7399,8 +14869,8 @@ func (c *Client) ApplyStagingWithBody(ctx context.Context, contentType string, b
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /staging/apply (the `ApplyStaging` operationId).
-func (c *Client) ApplyStaging(ctx context.Context, body ApplyStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApplyStagingRequest(c.Server, body)
+func (c *Client) ApplyStaging(ctx context.Context, params *ApplyStagingParams, body ApplyStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApplyStagingRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7458,6 +14928,23 @@ func (c *Client) PreviewStagingWithBody(ctx context.Context, contentType string,
 // Corresponds with POST /staging/preview (the `PreviewStaging` operationId).
 func (c *Client) PreviewStaging(ctx context.Context, body PreviewStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPreviewStagingRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetVersion Operator version and API compatibility
+//
+// Public; the CLI checks compatibility before play (FR-82).
+//
+// Corresponds with GET /version (the `GetVersion` operationId).
+func (c *Client) GetVersion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVersionRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -7660,6 +15147,33 @@ func NewOidcLoginRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewRefreshTokenRequest constructs an http.Request for the RefreshToken method
+func NewRefreshTokenRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/auth/refresh"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewRevokeTokenRequest constructs an http.Request for the RevokeToken method
 func NewRevokeTokenRequest(server string) (*http.Request, error) {
 	var err error
@@ -7771,6 +15285,358 @@ func NewListBadgesRequest(server string, params *ListBadgesParams) (*http.Reques
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListCampaignsRequest constructs an http.Request for the ListCampaigns method
+func NewListCampaignsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/campaigns"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetCampaignRequest constructs an http.Request for the GetCampaign method
+func NewGetCampaignRequest(server string, slug CampaignSlug, params *GetCampaignParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/campaigns/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.AcceptLanguage != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Accept-Language", *params.AcceptLanguage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Accept-Language", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetCampaignStandingsRequest constructs an http.Request for the GetCampaignStandings method
+func NewGetCampaignStandingsRequest(server string, slug CampaignSlug) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/campaigns/" + pathParam0 + "/standings"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetCampaignStateRequest constructs an http.Request for the GetCampaignState method
+func NewGetCampaignStateRequest(server string, slug CampaignSlug, params *GetCampaignStateParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/campaigns/" + pathParam0 + "/state"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.AcceptLanguage != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Accept-Language", *params.AcceptLanguage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Accept-Language", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAdvanceCampaignRequest calls the generic AdvanceCampaign builder with application/json body
+func NewAdvanceCampaignRequest(server string, slug CampaignSlug, body AdvanceCampaignJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAdvanceCampaignRequestWithBody(server, slug, "application/json", bodyReader)
+}
+
+// NewAdvanceCampaignRequestWithBody constructs an http.Request for the AdvanceCampaign method, with any body, and a specified content type
+func NewAdvanceCampaignRequestWithBody(server string, slug CampaignSlug, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/campaigns/" + pathParam0 + "/state/advance"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewExportCampaignStateRequest constructs an http.Request for the ExportCampaignState method
+func NewExportCampaignStateRequest(server string, slug CampaignSlug) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/campaigns/" + pathParam0 + "/state/export"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListChaosPacksRequest constructs an http.Request for the ListChaosPacks method
+func NewListChaosPacksRequest(server string, params *ListChaosPacksParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/chaos/packs"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Layer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "layer", *params.Layer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetChaosPackRequest constructs an http.Request for the GetChaosPack method
+func NewGetChaosPackRequest(server string, slug ChaosPackSlug) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/chaos/packs/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -7930,6 +15796,84 @@ func NewGetClusterVitalsRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetVitalsHistoryRequest constructs an http.Request for the GetVitalsHistory method
+func NewGetVitalsHistoryRequest(server string, params *GetVitalsHistoryParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/cluster/vitals/history"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Window != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "window", *params.Window, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Resolution != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resolution", *params.Resolution, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Fields != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "fields", *params.Fields, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -8190,6 +16134,46 @@ func NewSyncContentSourceRequest(server string, sourceId SourceId) (*http.Reques
 	return req, nil
 }
 
+// NewValidateContentRequest calls the generic ValidateContent builder with application/json body
+func NewValidateContentRequest(server string, body ValidateContentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewValidateContentRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewValidateContentRequestWithBody constructs an http.Request for the ValidateContent method, with any body, and a specified content type
+func NewValidateContentRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/content/validate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewStreamEventsRequest constructs an http.Request for the StreamEvents method
 func NewStreamEventsRequest(server string, params *StreamEventsParams) (*http.Request, error) {
 	var err error
@@ -8271,6 +16255,434 @@ func NewStreamEventsRequest(server string, params *StreamEventsParams) (*http.Re
 	return req, nil
 }
 
+// NewListFlocksRequest constructs an http.Request for the ListFlocks method
+func NewListFlocksRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/flocks"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateFlockRequest calls the generic CreateFlock builder with application/json body
+func NewCreateFlockRequest(server string, params *CreateFlockParams, body CreateFlockJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateFlockRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateFlockRequestWithBody constructs an http.Request for the CreateFlock method, with any body, and a specified content type
+func NewCreateFlockRequestWithBody(server string, params *CreateFlockParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/flocks"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDissolveFlockRequest constructs an http.Request for the DissolveFlock method
+func NewDissolveFlockRequest(server string, flockId FlockId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "flockId", flockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/flocks/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetFlockRequest constructs an http.Request for the GetFlock method
+func NewGetFlockRequest(server string, flockId FlockId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "flockId", flockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/flocks/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateFlockRequest calls the generic UpdateFlock builder with application/json body
+func NewUpdateFlockRequest(server string, flockId FlockId, body UpdateFlockJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateFlockRequestWithBody(server, flockId, "application/json", bodyReader)
+}
+
+// NewUpdateFlockRequestWithBody constructs an http.Request for the UpdateFlock method, with any body, and a specified content type
+func NewUpdateFlockRequestWithBody(server string, flockId FlockId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "flockId", flockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/flocks/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetFlockGeeseRequest constructs an http.Request for the GetFlockGeese method
+func NewGetFlockGeeseRequest(server string, flockId FlockId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "flockId", flockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/flocks/" + pathParam0 + "/geese"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCallHonkRequest calls the generic CallHonk builder with application/json body
+func NewCallHonkRequest(server string, flockId FlockId, params *CallHonkParams, body CallHonkJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallHonkRequestWithBody(server, flockId, params, "application/json", bodyReader)
+}
+
+// NewCallHonkRequestWithBody constructs an http.Request for the CallHonk method, with any body, and a specified content type
+func NewCallHonkRequestWithBody(server string, flockId FlockId, params *CallHonkParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "flockId", flockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/flocks/" + pathParam0 + "/honks"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAddFlockMemberRequest calls the generic AddFlockMember builder with application/json body
+func NewAddFlockMemberRequest(server string, flockId FlockId, body AddFlockMemberJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddFlockMemberRequestWithBody(server, flockId, "application/json", bodyReader)
+}
+
+// NewAddFlockMemberRequestWithBody constructs an http.Request for the AddFlockMember method, with any body, and a specified content type
+func NewAddFlockMemberRequestWithBody(server string, flockId FlockId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "flockId", flockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/flocks/" + pathParam0 + "/members"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRemoveFlockMemberRequest constructs an http.Request for the RemoveFlockMember method
+func NewRemoveFlockMemberRequest(server string, flockId FlockId, playerId PlayerId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "flockId", flockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "playerId", playerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/flocks/" + pathParam0 + "/members/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPenalizeFlockRequest calls the generic PenalizeFlock builder with application/json body
+func NewPenalizeFlockRequest(server string, flockId FlockId, body PenalizeFlockJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPenalizeFlockRequestWithBody(server, flockId, "application/json", bodyReader)
+}
+
+// NewPenalizeFlockRequestWithBody constructs an http.Request for the PenalizeFlock method, with any body, and a specified content type
+func NewPenalizeFlockRequestWithBody(server string, flockId FlockId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "flockId", flockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/flocks/" + pathParam0 + "/penalties"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetHealthRequest constructs an http.Request for the GetHealth method
 func NewGetHealthRequest(server string) (*http.Request, error) {
 	var err error
@@ -8293,6 +16705,203 @@ func NewGetHealthRequest(server string) (*http.Request, error) {
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListHonksRequest constructs an http.Request for the ListHonks method
+func NewListHonksRequest(server string, params *ListHonksParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/honks"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAnswerHonkRequest calls the generic AnswerHonk builder with application/json body
+func NewAnswerHonkRequest(server string, honkId HonkId, params *AnswerHonkParams, body AnswerHonkJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAnswerHonkRequestWithBody(server, honkId, params, "application/json", bodyReader)
+}
+
+// NewAnswerHonkRequestWithBody constructs an http.Request for the AnswerHonk method, with any body, and a specified content type
+func NewAnswerHonkRequestWithBody(server string, honkId HonkId, params *AnswerHonkParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "honkId", honkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/honks/" + pathParam0 + "/answer"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetHostDashboardRequest constructs an http.Request for the GetHostDashboard method
+func NewGetHostDashboardRequest(server string, params *GetHostDashboardParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/host/dashboard"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.View != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "view", *params.View, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Fields != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "fields", *params.Fields, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IfNoneMatch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "If-None-Match", *params.IfNoneMatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("If-None-Match", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -8388,6 +16997,155 @@ func NewGetLeaderboardRequest(server string, params *GetLeaderboardParams) (*htt
 	return req, nil
 }
 
+// NewValidateLocalContentRequest calls the generic ValidateLocalContent builder with application/json body
+func NewValidateLocalContentRequest(server string, body ValidateLocalContentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewValidateLocalContentRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewValidateLocalContentRequestWithBody constructs an http.Request for the ValidateLocalContent method, with any body, and a specified content type
+func NewValidateLocalContentRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/local/content/validate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewUndeployOperatorRequest constructs an http.Request for the UndeployOperator method
+func NewUndeployOperatorRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/local/operator"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetLocalOperatorRequest constructs an http.Request for the GetLocalOperator method
+func NewGetLocalOperatorRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/local/operator"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeployOperatorRequest calls the generic DeployOperator builder with application/json body
+func NewDeployOperatorRequest(server string, params *DeployOperatorParams, body DeployOperatorJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDeployOperatorRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewDeployOperatorRequestWithBody constructs an http.Request for the DeployOperator method, with any body, and a specified content type
+func NewDeployOperatorRequestWithBody(server string, params *DeployOperatorParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/local/operator/deploy"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewDeleteLocalProfileRequest constructs an http.Request for the DeleteLocalProfile method
 func NewDeleteLocalProfileRequest(server string) (*http.Request, error) {
 	var err error
@@ -8473,6 +17231,196 @@ func NewUpdateLocalProfileRequestWithBody(server string, contentType string, bod
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewExportLocalProfileRequest constructs an http.Request for the ExportLocalProfile method
+func NewExportLocalProfileRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/local/profile/export"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewProvisionClusterRequest calls the generic ProvisionCluster builder with application/json body
+func NewProvisionClusterRequest(server string, params *ProvisionClusterParams, body ProvisionClusterJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewProvisionClusterRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewProvisionClusterRequestWithBody constructs an http.Request for the ProvisionCluster method, with any body, and a specified content type
+func NewProvisionClusterRequestWithBody(server string, params *ProvisionClusterParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/local/provision"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetProvisionJobRequest constructs an http.Request for the GetProvisionJob method
+func NewGetProvisionJobRequest(server string, jobId JobId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "jobId", jobId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/local/provision/jobs/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDestroyProvisionedClusterRequest constructs an http.Request for the DestroyProvisionedCluster method
+func NewDestroyProvisionedClusterRequest(server string, jobId JobId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "jobId", jobId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/local/provision/jobs/" + pathParam0 + "/destroy"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPreviewProvisioningRequest calls the generic PreviewProvisioning builder with application/json body
+func NewPreviewProvisioningRequest(server string, body PreviewProvisioningJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPreviewProvisioningRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPreviewProvisioningRequestWithBody constructs an http.Request for the PreviewProvisioning method, with any body, and a specified content type
+func NewPreviewProvisioningRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/local/provision/preview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -8590,6 +17538,196 @@ func NewGetLocalStateRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewListMentorshipsRequest constructs an http.Request for the ListMentorships method
+func NewListMentorshipsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/mentorships"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFormMentorshipRequest calls the generic FormMentorship builder with application/json body
+func NewFormMentorshipRequest(server string, params *FormMentorshipParams, body FormMentorshipJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFormMentorshipRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewFormMentorshipRequestWithBody constructs an http.Request for the FormMentorship method, with any body, and a specified content type
+func NewFormMentorshipRequestWithBody(server string, params *FormMentorshipParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/mentorships"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewEndMentorshipRequest constructs an http.Request for the EndMentorship method
+func NewEndMentorshipRequest(server string, mentorshipId MentorshipId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mentorshipId", mentorshipId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/mentorships/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHandoffTaskRequest calls the generic HandoffTask builder with application/json body
+func NewHandoffTaskRequest(server string, mentorshipId MentorshipId, body HandoffTaskJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHandoffTaskRequestWithBody(server, mentorshipId, "application/json", bodyReader)
+}
+
+// NewHandoffTaskRequestWithBody constructs an http.Request for the HandoffTask method, with any body, and a specified content type
+func NewHandoffTaskRequestWithBody(server string, mentorshipId MentorshipId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "mentorshipId", mentorshipId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/mentorships/" + pathParam0 + "/handoff"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetMetricsCatalogRequest constructs an http.Request for the GetMetricsCatalog method
+func NewGetMetricsCatalogRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/metrics/catalog"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetMetricsConsentRequest constructs an http.Request for the GetMetricsConsent method
 func NewGetMetricsConsentRequest(server string) (*http.Request, error) {
 	var err error
@@ -8638,6 +17776,73 @@ func NewSetMetricsConsentRequestWithBody(server string, contentType string, body
 	}
 
 	operationPath := "/metrics/consent"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetMetricsDestinationRequest constructs an http.Request for the GetMetricsDestination method
+func NewGetMetricsDestinationRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/metrics/destination"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetMetricsDestinationRequest calls the generic SetMetricsDestination builder with application/json body
+func NewSetMetricsDestinationRequest(server string, body SetMetricsDestinationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetMetricsDestinationRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSetMetricsDestinationRequestWithBody constructs an http.Request for the SetMetricsDestination method, with any body, and a specified content type
+func NewSetMetricsDestinationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/metrics/destination"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -9026,6 +18231,95 @@ func NewUpdateMeRequestWithBody(server string, contentType string, body io.Reade
 	return req, nil
 }
 
+// NewListMyAbilitiesRequest constructs an http.Request for the ListMyAbilities method
+func NewListMyAbilitiesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/players/me/abilities"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewActivateAbilityRequest calls the generic ActivateAbility builder with application/json body
+func NewActivateAbilityRequest(server string, abilityId AbilityId, params *ActivateAbilityParams, body ActivateAbilityJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewActivateAbilityRequestWithBody(server, abilityId, params, "application/json", bodyReader)
+}
+
+// NewActivateAbilityRequestWithBody constructs an http.Request for the ActivateAbility method, with any body, and a specified content type
+func NewActivateAbilityRequestWithBody(server string, abilityId AbilityId, params *ActivateAbilityParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "abilityId", abilityId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/players/me/abilities/" + pathParam0 + "/activate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetMyBriefingRequest constructs an http.Request for the GetMyBriefing method
 func NewGetMyBriefingRequest(server string, params *GetMyBriefingParams) (*http.Request, error) {
 	var err error
@@ -9095,6 +18389,33 @@ func NewExportMyProgressionRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewExportMyDataRequest constructs an http.Request for the ExportMyData method
+func NewExportMyDataRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/players/me/export"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewRequestRoleSwapRequest calls the generic RequestRoleSwap builder with application/json body
 func NewRequestRoleSwapRequest(server string, body RequestRoleSwapJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -9116,6 +18437,53 @@ func NewRequestRoleSwapRequestWithBody(server string, contentType string, body i
 	}
 
 	operationPath := "/players/me/role-request"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewClaimSecretProgressRequest calls the generic ClaimSecretProgress builder with application/json body
+func NewClaimSecretProgressRequest(server string, objectiveId ObjectiveId, body ClaimSecretProgressJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewClaimSecretProgressRequestWithBody(server, objectiveId, "application/json", bodyReader)
+}
+
+// NewClaimSecretProgressRequestWithBody constructs an http.Request for the ClaimSecretProgress method, with any body, and a specified content type
+func NewClaimSecretProgressRequestWithBody(server string, objectiveId ObjectiveId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "objectiveId", objectiveId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/players/me/secret-objectives/" + pathParam0 + "/progress"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -9243,6 +18611,67 @@ func NewSetPlayerRoleRequestWithBody(server string, playerId PlayerId, contentTy
 	return req, nil
 }
 
+// NewKickPlayerRequest constructs an http.Request for the KickPlayer method
+func NewKickPlayerRequest(server string, playerId PlayerId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "playerId", playerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/players/" + pathParam0 + "/seat"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetReadinessRequest constructs an http.Request for the GetReadiness method
+func NewGetReadinessRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/readyz"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListRolesRequest constructs an http.Request for the ListRoles method
 func NewListRolesRequest(server string) (*http.Request, error) {
 	var err error
@@ -9334,6 +18763,18 @@ func NewListRunsRequest(server string, params *ListRunsParams) (*http.Request, e
 
 		}
 
+		if params.FlockId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "flockId", *params.FlockId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -9349,18 +18790,18 @@ func NewListRunsRequest(server string, params *ListRunsParams) (*http.Request, e
 }
 
 // NewStartRunRequest calls the generic StartRun builder with application/json body
-func NewStartRunRequest(server string, body StartRunJSONRequestBody) (*http.Request, error) {
+func NewStartRunRequest(server string, params *StartRunParams, body StartRunJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewStartRunRequestWithBody(server, "application/json", bodyReader)
+	return NewStartRunRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewStartRunRequestWithBody constructs an http.Request for the StartRun method, with any body, and a specified content type
-func NewStartRunRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewStartRunRequestWithBody(server string, params *StartRunParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -9384,6 +18825,130 @@ func NewStartRunRequestWithBody(server string, contentType string, body io.Reade
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCompareRunsRequest constructs an http.Request for the CompareRuns method
+func NewCompareRunsRequest(server string, params *CompareRunsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/compare"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Ids != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "ids", params.Ids, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewResumeRunFromSnapshotRequest calls the generic ResumeRunFromSnapshot builder with application/json body
+func NewResumeRunFromSnapshotRequest(server string, params *ResumeRunFromSnapshotParams, body ResumeRunFromSnapshotJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewResumeRunFromSnapshotRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewResumeRunFromSnapshotRequestWithBody constructs an http.Request for the ResumeRunFromSnapshot method, with any body, and a specified content type
+func NewResumeRunFromSnapshotRequestWithBody(server string, params *ResumeRunFromSnapshotParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/resume"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -9484,6 +19049,103 @@ func NewAdvanceRunRequestWithBody(server string, runId RunId, contentType string
 	return req, nil
 }
 
+// NewListChaosAlertsRequest constructs an http.Request for the ListChaosAlerts method
+func NewListChaosAlertsRequest(server string, runId RunId, params *ListChaosAlertsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/alerts"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Severity != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "severity", *params.Severity, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewAssistFlockRequest calls the generic AssistFlock builder with application/json body
 func NewAssistFlockRequest(server string, runId RunId, body AssistFlockJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -9531,6 +19193,68 @@ func NewAssistFlockRequestWithBody(server string, runId RunId, contentType strin
 	return req, nil
 }
 
+// NewInjectBeatRequest calls the generic InjectBeat builder with application/json body
+func NewInjectBeatRequest(server string, runId RunId, params *InjectBeatParams, body InjectBeatJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewInjectBeatRequestWithBody(server, runId, params, "application/json", bodyReader)
+}
+
+// NewInjectBeatRequestWithBody constructs an http.Request for the InjectBeat method, with any body, and a specified content type
+func NewInjectBeatRequestWithBody(server string, runId RunId, params *InjectBeatParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/beats"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.AcceptLanguage != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Accept-Language", *params.AcceptLanguage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Accept-Language", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewTuneChaosRequest calls the generic TuneChaos builder with application/json body
 func NewTuneChaosRequest(server string, runId RunId, body TuneChaosJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -9559,6 +19283,115 @@ func NewTuneChaosRequestWithBody(server string, runId RunId, contentType string,
 	}
 
 	operationPath := "/runs/" + pathParam0 + "/chaos"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewFireManualIncidentRequest calls the generic FireManualIncident builder with application/json body
+func NewFireManualIncidentRequest(server string, runId RunId, params *FireManualIncidentParams, body FireManualIncidentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewFireManualIncidentRequestWithBody(server, runId, params, "application/json", bodyReader)
+}
+
+// NewFireManualIncidentRequestWithBody constructs an http.Request for the FireManualIncident method, with any body, and a specified content type
+func NewFireManualIncidentRequestWithBody(server string, runId RunId, params *FireManualIncidentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/chaos/incidents"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSaveCliffhangerRequest calls the generic SaveCliffhanger builder with application/json body
+func NewSaveCliffhangerRequest(server string, runId RunId, body SaveCliffhangerJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSaveCliffhangerRequestWithBody(server, runId, "application/json", bodyReader)
+}
+
+// NewSaveCliffhangerRequestWithBody constructs an http.Request for the SaveCliffhanger method, with any body, and a specified content type
+func NewSaveCliffhangerRequestWithBody(server string, runId RunId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/cliffhanger"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -9752,18 +19585,18 @@ func NewListDeclarationsRequest(server string, runId RunId, params *ListDeclarat
 }
 
 // NewCreateDeclarationRequest calls the generic CreateDeclaration builder with application/json body
-func NewCreateDeclarationRequest(server string, runId RunId, body CreateDeclarationJSONRequestBody) (*http.Request, error) {
+func NewCreateDeclarationRequest(server string, runId RunId, params *CreateDeclarationParams, body CreateDeclarationJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateDeclarationRequestWithBody(server, runId, "application/json", bodyReader)
+	return NewCreateDeclarationRequestWithBody(server, runId, params, "application/json", bodyReader)
 }
 
 // NewCreateDeclarationRequestWithBody constructs an http.Request for the CreateDeclaration method, with any body, and a specified content type
-func NewCreateDeclarationRequestWithBody(server string, runId RunId, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateDeclarationRequestWithBody(server string, runId RunId, params *CreateDeclarationParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -9779,6 +19612,102 @@ func NewCreateDeclarationRequestWithBody(server string, runId RunId, contentType
 	}
 
 	operationPath := "/runs/" + pathParam0 + "/declarations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListFeedbackRequest constructs an http.Request for the ListFeedback method
+func NewListFeedbackRequest(server string, runId RunId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/feedback"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGiveFeedbackRequest calls the generic GiveFeedback builder with application/json body
+func NewGiveFeedbackRequest(server string, runId RunId, body GiveFeedbackJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewGiveFeedbackRequestWithBody(server, runId, "application/json", bodyReader)
+}
+
+// NewGiveFeedbackRequestWithBody constructs an http.Request for the GiveFeedback method, with any body, and a specified content type
+func NewGiveFeedbackRequestWithBody(server string, runId RunId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/feedback"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -10014,6 +19943,94 @@ func NewPostMessageRequestWithBody(server string, runId RunId, contentType strin
 	return req, nil
 }
 
+// NewDeleteMessageRequest constructs an http.Request for the DeleteMessage method
+func NewDeleteMessageRequest(server string, runId RunId, messageId MessageId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "messageId", messageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/messages/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewMutePlayerRequest calls the generic MutePlayer builder with application/json body
+func NewMutePlayerRequest(server string, runId RunId, body MutePlayerJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMutePlayerRequestWithBody(server, runId, "application/json", bodyReader)
+}
+
+// NewMutePlayerRequestWithBody constructs an http.Request for the MutePlayer method, with any body, and a specified content type
+func NewMutePlayerRequestWithBody(server string, runId RunId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/mute"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListObjectivesRequest constructs an http.Request for the ListObjectives method
 func NewListObjectivesRequest(server string, runId RunId, params *ListObjectivesParams) (*http.Request, error) {
 	var err error
@@ -10038,6 +20055,33 @@ func NewListObjectivesRequest(server string, runId RunId, params *ListObjectives
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -10148,6 +20192,140 @@ func NewPauseRunRequest(server string, runId RunId) (*http.Request, error) {
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetQuizRequest constructs an http.Request for the GetQuiz method
+func NewGetQuizRequest(server string, runId RunId, params *GetQuizParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/quiz"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "phase", params.Phase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.AcceptLanguage != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Accept-Language", *params.AcceptLanguage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Accept-Language", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSubmitQuizAnswersRequest calls the generic SubmitQuizAnswers builder with application/json body
+func NewSubmitQuizAnswersRequest(server string, runId RunId, params *SubmitQuizAnswersParams, body SubmitQuizAnswersJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSubmitQuizAnswersRequestWithBody(server, runId, params, "application/json", bodyReader)
+}
+
+// NewSubmitQuizAnswersRequestWithBody constructs an http.Request for the SubmitQuizAnswers method, with any body, and a specified content type
+func NewSubmitQuizAnswersRequestWithBody(server string, runId RunId, params *SubmitQuizAnswersParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/quiz/answers"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -10328,6 +20506,40 @@ func NewRevealSaboteurRequest(server string, runId RunId) (*http.Request, error)
 	return req, nil
 }
 
+// NewGetSabotageReportRequest constructs an http.Request for the GetSabotageReport method
+func NewGetSabotageReportRequest(server string, runId RunId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/sabotage-report"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetScoreboardRequest constructs an http.Request for the GetScoreboard method
 func NewGetScoreboardRequest(server string, runId RunId) (*http.Request, error) {
 	var err error
@@ -10416,6 +20628,40 @@ func NewAdjudicateScoreRequestWithBody(server string, runId RunId, playerId Play
 	return req, nil
 }
 
+// NewSnapshotRunRequest constructs an http.Request for the SnapshotRun method
+func NewSnapshotRunRequest(server string, runId RunId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/snapshot"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetStoryStateRequest constructs an http.Request for the GetStoryState method
 func NewGetStoryStateRequest(server string, runId RunId, params *GetStoryStateParams) (*http.Request, error) {
 	var err error
@@ -10465,6 +20711,148 @@ func NewGetStoryStateRequest(server string, runId RunId, params *GetStoryStatePa
 	return req, nil
 }
 
+// NewGetTrailRequest constructs an http.Request for the GetTrail method
+func NewGetTrailRequest(server string, runId RunId, params *GetTrailParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/trail"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUnmaskTrailEntryRequest calls the generic UnmaskTrailEntry builder with application/json body
+func NewUnmaskTrailEntryRequest(server string, runId RunId, seq TrailSeq, params *UnmaskTrailEntryParams, body UnmaskTrailEntryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUnmaskTrailEntryRequestWithBody(server, runId, seq, params, "application/json", bodyReader)
+}
+
+// NewUnmaskTrailEntryRequestWithBody constructs an http.Request for the UnmaskTrailEntry method, with any body, and a specified content type
+func NewUnmaskTrailEntryRequestWithBody(server string, runId RunId, seq TrailSeq, params *UnmaskTrailEntryParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "seq", seq, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/runs/" + pathParam0 + "/trail/" + pathParam1 + "/unmask"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetVoteTallyRequest constructs an http.Request for the GetVoteTally method
 func NewGetVoteTallyRequest(server string, runId RunId) (*http.Request, error) {
 	var err error
@@ -10500,18 +20888,18 @@ func NewGetVoteTallyRequest(server string, runId RunId) (*http.Request, error) {
 }
 
 // NewCastVoteRequest calls the generic CastVote builder with application/json body
-func NewCastVoteRequest(server string, runId RunId, body CastVoteJSONRequestBody) (*http.Request, error) {
+func NewCastVoteRequest(server string, runId RunId, params *CastVoteParams, body CastVoteJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCastVoteRequestWithBody(server, runId, "application/json", bodyReader)
+	return NewCastVoteRequestWithBody(server, runId, params, "application/json", bodyReader)
 }
 
 // NewCastVoteRequestWithBody constructs an http.Request for the CastVote method, with any body, and a specified content type
-func NewCastVoteRequestWithBody(server string, runId RunId, contentType string, body io.Reader) (*http.Request, error) {
+func NewCastVoteRequestWithBody(server string, runId RunId, params *CastVoteParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10542,6 +20930,48 @@ func NewCastVoteRequestWithBody(server string, runId RunId, contentType string, 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListScoringVariantsRequest constructs an http.Request for the ListScoringVariants method
+func NewListScoringVariantsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/scoring/variants"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -10655,19 +21085,259 @@ func NewEndSessionRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
-// NewApplyStagingRequest calls the generic ApplyStaging builder with application/json body
-func NewApplyStagingRequest(server string, body ApplyStagingJSONRequestBody) (*http.Request, error) {
+// NewListFlagsRequest constructs an http.Request for the ListFlags method
+func NewListFlagsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/session/flags"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewTransferHostRequest calls the generic TransferHost builder with application/json body
+func NewTransferHostRequest(server string, body TransferHostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewApplyStagingRequestWithBody(server, "application/json", bodyReader)
+	return NewTransferHostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewTransferHostRequestWithBody constructs an http.Request for the TransferHost method, with any body, and a specified content type
+func NewTransferHostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/session/host"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRotateJoinCodeRequest constructs an http.Request for the RotateJoinCode method
+func NewRotateJoinCodeRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/session/join-code/rotate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListSkinsRequest constructs an http.Request for the ListSkins method
+func NewListSkinsRequest(server string, params *ListSkinsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/skins"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.ModuleSlug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "moduleSlug", *params.ModuleSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetStageDashboardRequest constructs an http.Request for the GetStageDashboard method
+func NewGetStageDashboardRequest(server string, params *GetStageDashboardParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/stage/dashboard"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.View != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "view", *params.View, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Fields != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "fields", *params.Fields, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.AcceptLanguage != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Accept-Language", *params.AcceptLanguage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Accept-Language", headerParam0)
+		}
+
+		if params.IfNoneMatch != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "If-None-Match", *params.IfNoneMatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("If-None-Match", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewApplyStagingRequest calls the generic ApplyStaging builder with application/json body
+func NewApplyStagingRequest(server string, params *ApplyStagingParams, body ApplyStagingJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewApplyStagingRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewApplyStagingRequestWithBody constructs an http.Request for the ApplyStaging method, with any body, and a specified content type
-func NewApplyStagingRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewApplyStagingRequestWithBody(server string, params *ApplyStagingParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -10691,6 +21361,21 @@ func NewApplyStagingRequestWithBody(server string, contentType string, body io.R
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -10765,6 +21450,33 @@ func NewPreviewStagingRequestWithBody(server string, contentType string, body io
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetVersionRequest constructs an http.Request for the GetVersion method
+func NewGetVersionRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/version"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -10878,6 +21590,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /auth/oidc/login (the `OidcLogin` operationId).
 	OidcLoginWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*OidcLoginResponse, error)
 
+	// RefreshTokenWithResponse Rotate the presented bearer token
+	//
+	// Player tokens expire; refresh before expiry for seamless long sessions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /auth/refresh (the `RefreshToken` operationId).
+	RefreshTokenWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RefreshTokenResponse, error)
+
 	// RevokeTokenWithResponse Revoke the presented token
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -10911,6 +21632,79 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /badges (the `ListBadges` operationId).
 	ListBadgesWithResponse(ctx context.Context, params *ListBadgesParams, reqEditors ...RequestEditorFn) (*ListBadgesResponse, error)
+
+	// ListCampaignsWithResponse Campaign catalog across content sources
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /campaigns (the `ListCampaigns` operationId).
+	ListCampaignsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListCampaignsResponse, error)
+
+	// GetCampaignWithResponse Campaign declaration — chapters, recurring cast, capstone flag
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /campaigns/{slug} (the `GetCampaign` operationId).
+	GetCampaignWithResponse(ctx context.Context, slug CampaignSlug, params *GetCampaignParams, reqEditors ...RequestEditorFn) (*GetCampaignResponse, error)
+
+	// GetCampaignStandingsWithResponse Campaign totals that decide the arc's ending
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /campaigns/{slug}/standings (the `GetCampaignStandings` operationId).
+	GetCampaignStandingsWithResponse(ctx context.Context, slug CampaignSlug, reqEditors ...RequestEditorFn) (*GetCampaignStandingsResponse, error)
+
+	// GetCampaignStateWithResponse The arc's memory in this session
+	//
+	// Current chapter, scars, standings, plot threads, cliffhanger (FR-38).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /campaigns/{slug}/state (the `GetCampaignState` operationId).
+	GetCampaignStateWithResponse(ctx context.Context, slug CampaignSlug, params *GetCampaignStateParams, reqEditors ...RequestEditorFn) (*GetCampaignStateResponse, error)
+
+	// AdvanceCampaignWithBodyWithResponse Move the arc to its next chapter (host)
+	//
+	// Between runs/days; optionally saves a cliffhanger with the transition.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /campaigns/{slug}/state/advance (the `AdvanceCampaign` operationId).
+	AdvanceCampaignWithBodyWithResponse(ctx context.Context, slug CampaignSlug, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdvanceCampaignResponse, error)
+
+	// AdvanceCampaignWithResponse Move the arc to its next chapter (host)
+	//
+	// Between runs/days; optionally saves a cliffhanger with the transition.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /campaigns/{slug}/state/advance (the `AdvanceCampaign` operationId).
+	AdvanceCampaignWithResponse(ctx context.Context, slug CampaignSlug, body AdvanceCampaignJSONRequestBody, reqEditors ...RequestEditorFn) (*AdvanceCampaignResponse, error)
+
+	// ExportCampaignStateWithResponse Export campaign continuity for local persistence
+	//
+	// The background process merges this into the local profile so epics
+	// survive session teardown (FR-84 pattern); import via the next
+	// session's run resume / campaign state.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /campaigns/{slug}/state/export (the `ExportCampaignState` operationId).
+	ExportCampaignStateWithResponse(ctx context.Context, slug CampaignSlug, reqEditors ...RequestEditorFn) (*ExportCampaignStateResponse, error)
+
+	// ListChaosPacksWithResponse Chaos incident packs across content sources
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /chaos/packs (the `ListChaosPacks` operationId).
+	ListChaosPacksWithResponse(ctx context.Context, params *ListChaosPacksParams, reqEditors ...RequestEditorFn) (*ListChaosPacksResponse, error)
+
+	// GetChaosPackWithResponse One pack with its incident definitions
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /chaos/packs/{slug} (the `GetChaosPack` operationId).
+	GetChaosPackWithResponse(ctx context.Context, slug ChaosPackSlug, reqEditors ...RequestEditorFn) (*GetChaosPackResponse, error)
 
 	// ListClusterInventoryWithResponse Resources inside the isolated play area
 	//
@@ -10946,6 +21740,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /cluster/vitals (the `GetClusterVitals` operationId).
 	GetClusterVitalsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetClusterVitalsResponse, error)
+
+	// GetVitalsHistoryWithResponse Downsampled vitals time series for charts
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /cluster/vitals/history (the `GetVitalsHistory` operationId).
+	GetVitalsHistoryWithResponse(ctx context.Context, params *GetVitalsHistoryParams, reqEditors ...RequestEditorFn) (*GetVitalsHistoryResponse, error)
 
 	// ListCompaniesWithResponse Example companies
 	//
@@ -11002,6 +21803,26 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /content/sources/{sourceId}/sync (the `SyncContentSource` operationId).
 	SyncContentSourceWithResponse(ctx context.Context, sourceId SourceId, reqEditors ...RequestEditorFn) (*SyncContentSourceResponse, error)
 
+	// ValidateContentWithBodyWithResponse Validate a content repository (host / author)
+	//
+	// The same validation used on source sync (FR-99), exposed pre-publish
+	// for community authors.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /content/validate (the `ValidateContent` operationId).
+	ValidateContentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ValidateContentResponse, error)
+
+	// ValidateContentWithResponse Validate a content repository (host / author)
+	//
+	// The same validation used on source sync (FR-99), exposed pre-publish
+	// for community authors.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /content/validate (the `ValidateContent` operationId).
+	ValidateContentWithResponse(ctx context.Context, body ValidateContentJSONRequestBody, reqEditors ...RequestEditorFn) (*ValidateContentResponse, error)
+
 	// StreamEventsWithResponse Live game events (server-sent events)
 	//
 	// One stream per session (FR-53). Each SSE message's `data:` is a JSON
@@ -11019,12 +21840,169 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /events (the `StreamEvents` operationId).
 	StreamEventsWithResponse(ctx context.Context, params *StreamEventsParams, reqEditors ...RequestEditorFn) (*StreamEventsResponse, error)
 
+	// ListFlocksWithResponse The flocks at this table
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /flocks (the `ListFlocks` operationId).
+	ListFlocksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListFlocksResponse, error)
+
+	// CreateFlockWithBodyWithResponse Create a flock (host)
+	//
+	// Gatherings form many flocks; solo/casual sessions use the implicit default flock.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /flocks (the `CreateFlock` operationId).
+	CreateFlockWithBodyWithResponse(ctx context.Context, params *CreateFlockParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFlockResponse, error)
+
+	// CreateFlockWithResponse Create a flock (host)
+	//
+	// Gatherings form many flocks; solo/casual sessions use the implicit default flock.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /flocks (the `CreateFlock` operationId).
+	CreateFlockWithResponse(ctx context.Context, params *CreateFlockParams, body CreateFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFlockResponse, error)
+
+	// DissolveFlockWithResponse Dissolve a flock (host)
+	//
+	// Members return to the default flock; an active run must be ended first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /flocks/{flockId} (the `DissolveFlock` operationId).
+	DissolveFlockWithResponse(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*DissolveFlockResponse, error)
+
+	// GetFlockWithResponse One flock — seats, territory, active run
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /flocks/{flockId} (the `GetFlock` operationId).
+	GetFlockWithResponse(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*GetFlockResponse, error)
+
+	// UpdateFlockWithBodyWithResponse Rename or re-territory a flock (host)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /flocks/{flockId} (the `UpdateFlock` operationId).
+	UpdateFlockWithBodyWithResponse(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateFlockResponse, error)
+
+	// UpdateFlockWithResponse Rename or re-territory a flock (host)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /flocks/{flockId} (the `UpdateFlock` operationId).
+	UpdateFlockWithResponse(ctx context.Context, flockId FlockId, body UpdateFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateFlockResponse, error)
+
+	// GetFlockGeeseWithResponse The flock's 3D goose avatar states
+	//
+	// Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /flocks/{flockId}/geese (the `GetFlockGeese` operationId).
+	GetFlockGeeseWithResponse(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*GetFlockGeeseResponse, error)
+
+	// CallHonkWithBodyWithResponse Call for aid — the honk (gathering rule 4)
+	//
+	// Any flock can honk; answering is scored teamwork.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /flocks/{flockId}/honks (the `CallHonk` operationId).
+	CallHonkWithBodyWithResponse(ctx context.Context, flockId FlockId, params *CallHonkParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallHonkResponse, error)
+
+	// CallHonkWithResponse Call for aid — the honk (gathering rule 4)
+	//
+	// Any flock can honk; answering is scored teamwork.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /flocks/{flockId}/honks (the `CallHonk` operationId).
+	CallHonkWithResponse(ctx context.Context, flockId FlockId, params *CallHonkParams, body CallHonkJSONRequestBody, reqEditors ...RequestEditorFn) (*CallHonkResponse, error)
+
+	// AddFlockMemberWithBodyWithResponse Move a player into this flock (host)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /flocks/{flockId}/members (the `AddFlockMember` operationId).
+	AddFlockMemberWithBodyWithResponse(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddFlockMemberResponse, error)
+
+	// AddFlockMemberWithResponse Move a player into this flock (host)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /flocks/{flockId}/members (the `AddFlockMember` operationId).
+	AddFlockMemberWithResponse(ctx context.Context, flockId FlockId, body AddFlockMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*AddFlockMemberResponse, error)
+
+	// RemoveFlockMemberWithResponse Remove a player from this flock (host)
+	//
+	// The player returns to the default flock.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /flocks/{flockId}/members/{playerId} (the `RemoveFlockMember` operationId).
+	RemoveFlockMemberWithResponse(ctx context.Context, flockId FlockId, playerId PlayerId, reqEditors ...RequestEditorFn) (*RemoveFlockMemberResponse, error)
+
+	// PenalizeFlockWithBodyWithResponse Issue a host penalty (gathering rule 6)
+	//
+	// For repeated deliberate interference; accidents are not crimes.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /flocks/{flockId}/penalties (the `PenalizeFlock` operationId).
+	PenalizeFlockWithBodyWithResponse(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PenalizeFlockResponse, error)
+
+	// PenalizeFlockWithResponse Issue a host penalty (gathering rule 6)
+	//
+	// For repeated deliberate interference; accidents are not crimes.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /flocks/{flockId}/penalties (the `PenalizeFlock` operationId).
+	PenalizeFlockWithResponse(ctx context.Context, flockId FlockId, body PenalizeFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*PenalizeFlockResponse, error)
+
 	// GetHealthWithResponse Liveness probe of the goose-operator
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /healthz (the `GetHealth` operationId).
 	GetHealthWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetHealthResponse, error)
+
+	// ListHonksWithResponse Open and recent honks across the session
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /honks (the `ListHonks` operationId).
+	ListHonksWithResponse(ctx context.Context, params *ListHonksParams, reqEditors ...RequestEditorFn) (*ListHonksResponse, error)
+
+	// AnswerHonkWithBodyWithResponse Answer a honk with another flock
+	//
+	// Mutual aid is scored; cross-flock mentoring counts double (rule 5).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /honks/{honkId}/answer (the `AnswerHonk` operationId).
+	AnswerHonkWithBodyWithResponse(ctx context.Context, honkId HonkId, params *AnswerHonkParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnswerHonkResponse, error)
+
+	// AnswerHonkWithResponse Answer a honk with another flock
+	//
+	// Mutual aid is scored; cross-flock mentoring counts double (rule 5).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /honks/{honkId}/answer (the `AnswerHonk` operationId).
+	AnswerHonkWithResponse(ctx context.Context, honkId HonkId, params *AnswerHonkParams, body AnswerHonkJSONRequestBody, reqEditors ...RequestEditorFn) (*AnswerHonkResponse, error)
+
+	// GetHostDashboardWithResponse The host's full overview (host)
+	//
+	// Every flock and run, chaos budgets, struggling players, pending decisions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /host/dashboard (the `GetHostDashboard` operationId).
+	GetHostDashboardWithResponse(ctx context.Context, params *GetHostDashboardParams, reqEditors ...RequestEditorFn) (*GetHostDashboardResponse, error)
 
 	// GetLeaderboardWithResponse Session or local leaderboard
 	//
@@ -11035,6 +22013,56 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /leaderboard (the `GetLeaderboard` operationId).
 	GetLeaderboardWithResponse(ctx context.Context, params *GetLeaderboardParams, reqEditors ...RequestEditorFn) (*GetLeaderboardResponse, error)
+
+	// ValidateLocalContentWithBodyWithResponse Validate local content authoring (CLI 'goose content validate')
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /local/content/validate (the `ValidateLocalContent` operationId).
+	ValidateLocalContentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ValidateLocalContentResponse, error)
+
+	// ValidateLocalContentWithResponse Validate local content authoring (CLI 'goose content validate')
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /local/content/validate (the `ValidateLocalContent` operationId).
+	ValidateLocalContentWithResponse(ctx context.Context, body ValidateLocalContentJSONRequestBody, reqEditors ...RequestEditorFn) (*ValidateLocalContentResponse, error)
+
+	// UndeployOperatorWithResponse Remove the operator from the cluster
+	//
+	// BYO clusters keep running; provisioned clusters are disposed separately.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /local/operator (the `UndeployOperator` operationId).
+	UndeployOperatorWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UndeployOperatorResponse, error)
+
+	// GetLocalOperatorWithResponse Inspect the deployed operator (CLI 'goose operator inspect')
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /local/operator (the `GetLocalOperator` operationId).
+	GetLocalOperatorWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetLocalOperatorResponse, error)
+
+	// DeployOperatorWithBodyWithResponse Deploy the goose-operator into a cluster (FR-3)
+	//
+	// BYO requires the explicit disposable-cluster confirmation (FR-9,
+	// NFR-3); the metrics forced choice must be answered (FR-52).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /local/operator/deploy (the `DeployOperator` operationId).
+	DeployOperatorWithBodyWithResponse(ctx context.Context, params *DeployOperatorParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeployOperatorResponse, error)
+
+	// DeployOperatorWithResponse Deploy the goose-operator into a cluster (FR-3)
+	//
+	// BYO requires the explicit disposable-cluster confirmation (FR-9,
+	// NFR-3); the metrics forced choice must be answered (FR-52).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /local/operator/deploy (the `DeployOperator` operationId).
+	DeployOperatorWithResponse(ctx context.Context, params *DeployOperatorParams, body DeployOperatorJSONRequestBody, reqEditors ...RequestEditorFn) (*DeployOperatorResponse, error)
 
 	// DeleteLocalProfileWithResponse Delete local data
 	//
@@ -11067,6 +22095,69 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /local/profile (the `UpdateLocalProfile` operationId).
 	UpdateLocalProfileWithResponse(ctx context.Context, body UpdateLocalProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateLocalProfileResponse, error)
+
+	// ExportLocalProfileWithResponse Full local data export (FR-90)
+	//
+	// Keychain tokens excluded.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /local/profile/export (the `ExportLocalProfile` operationId).
+	ExportLocalProfileWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ExportLocalProfileResponse, error)
+
+	// ProvisionClusterWithBodyWithResponse Provision the disposable cluster
+	//
+	// Pulumi Automation API in the CLI (FR-112); Ubuntu VMs + kubeadm
+	// (FR-80). The provider token is read from the OS keychain (FR-89).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /local/provision (the `ProvisionCluster` operationId).
+	ProvisionClusterWithBodyWithResponse(ctx context.Context, params *ProvisionClusterParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProvisionClusterResponse, error)
+
+	// ProvisionClusterWithResponse Provision the disposable cluster
+	//
+	// Pulumi Automation API in the CLI (FR-112); Ubuntu VMs + kubeadm
+	// (FR-80). The provider token is read from the OS keychain (FR-89).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /local/provision (the `ProvisionCluster` operationId).
+	ProvisionClusterWithResponse(ctx context.Context, params *ProvisionClusterParams, body ProvisionClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*ProvisionClusterResponse, error)
+
+	// GetProvisionJobWithResponse Provisioning job progress
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /local/provision/jobs/{jobId} (the `GetProvisionJob` operationId).
+	GetProvisionJobWithResponse(ctx context.Context, jobId JobId, reqEditors ...RequestEditorFn) (*GetProvisionJobResponse, error)
+
+	// DestroyProvisionedClusterWithResponse Dispose the provisioned cluster
+	//
+	// The cluster is expendable (FR-13); ending a session does this automatically (FR-78).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /local/provision/jobs/{jobId}/destroy (the `DestroyProvisionedCluster` operationId).
+	DestroyProvisionedClusterWithResponse(ctx context.Context, jobId JobId, reqEditors ...RequestEditorFn) (*DestroyProvisionedClusterResponse, error)
+
+	// PreviewProvisioningWithBodyWithResponse Pulumi preview of the disposable cluster
+	//
+	// Shows VMs, network, and estimated cost before the player commits (FR-79/112).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /local/provision/preview (the `PreviewProvisioning` operationId).
+	PreviewProvisioningWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewProvisioningResponse, error)
+
+	// PreviewProvisioningWithResponse Pulumi preview of the disposable cluster
+	//
+	// Shows VMs, network, and estimated cost before the player commits (FR-79/112).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /local/provision/preview (the `PreviewProvisioning` operationId).
+	PreviewProvisioningWithResponse(ctx context.Context, body PreviewProvisioningJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewProvisioningResponse, error)
 
 	// GetLocalReadinessWithResponse Last local readiness report
 	//
@@ -11101,6 +22192,61 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /local/state (the `GetLocalState` operationId).
 	GetLocalStateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetLocalStateResponse, error)
 
+	// ListMentorshipsWithResponse Active mentorships visible to me
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /mentorships (the `ListMentorships` operationId).
+	ListMentorshipsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMentorshipsResponse, error)
+
+	// FormMentorshipWithBodyWithResponse Pair with a learner (FR-73)
+	//
+	// Both benefit; cross-flock mentoring counts double at gatherings.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /mentorships (the `FormMentorship` operationId).
+	FormMentorshipWithBodyWithResponse(ctx context.Context, params *FormMentorshipParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FormMentorshipResponse, error)
+
+	// FormMentorshipWithResponse Pair with a learner (FR-73)
+	//
+	// Both benefit; cross-flock mentoring counts double at gatherings.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /mentorships (the `FormMentorship` operationId).
+	FormMentorshipWithResponse(ctx context.Context, params *FormMentorshipParams, body FormMentorshipJSONRequestBody, reqEditors ...RequestEditorFn) (*FormMentorshipResponse, error)
+
+	// EndMentorshipWithResponse End a mentorship
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /mentorships/{mentorshipId} (the `EndMentorship` operationId).
+	EndMentorshipWithResponse(ctx context.Context, mentorshipId MentorshipId, reqEditors ...RequestEditorFn) (*EndMentorshipResponse, error)
+
+	// HandoffTaskWithBodyWithResponse Hand a task to the learner — a verified mentoring act
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /mentorships/{mentorshipId}/handoff (the `HandoffTask` operationId).
+	HandoffTaskWithBodyWithResponse(ctx context.Context, mentorshipId MentorshipId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HandoffTaskResponse, error)
+
+	// HandoffTaskWithResponse Hand a task to the learner — a verified mentoring act
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /mentorships/{mentorshipId}/handoff (the `HandoffTask` operationId).
+	HandoffTaskWithResponse(ctx context.Context, mentorshipId MentorshipId, body HandoffTaskJSONRequestBody, reqEditors ...RequestEditorFn) (*HandoffTaskResponse, error)
+
+	// GetMetricsCatalogWithResponse Public catalog of every metric point
+	//
+	// Transparency — what may be sent, per category (FR-52). Consent stays binary.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /metrics/catalog (the `GetMetricsCatalog` operationId).
+	GetMetricsCatalogWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMetricsCatalogResponse, error)
+
 	// GetMetricsConsentWithResponse Current metrics consent state
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -11127,6 +22273,31 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /metrics/consent (the `SetMetricsConsent` operationId).
 	SetMetricsConsentWithResponse(ctx context.Context, body SetMetricsConsentJSONRequestBody, reqEditors ...RequestEditorFn) (*SetMetricsConsentResponse, error)
+
+	// GetMetricsDestinationWithResponse Current collector destination (host)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /metrics/destination (the `GetMetricsDestination` operationId).
+	GetMetricsDestinationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMetricsDestinationResponse, error)
+
+	// SetMetricsDestinationWithBodyWithResponse Re-plug the metrics destination (host/owner)
+	//
+	// FR-52 pluggable destination, runtime-configurable; consent still gates sending.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /metrics/destination (the `SetMetricsDestination` operationId).
+	SetMetricsDestinationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetMetricsDestinationResponse, error)
+
+	// SetMetricsDestinationWithResponse Re-plug the metrics destination (host/owner)
+	//
+	// FR-52 pluggable destination, runtime-configurable; consent still gates sending.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /metrics/destination (the `SetMetricsDestination` operationId).
+	SetMetricsDestinationWithResponse(ctx context.Context, body SetMetricsDestinationJSONRequestBody, reqEditors ...RequestEditorFn) (*SetMetricsDestinationResponse, error)
 
 	// IngestMetricsWithBodyWithResponse Reference collector ingest endpoint
 	//
@@ -11219,6 +22390,35 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /players/me (the `UpdateMe` operationId).
 	UpdateMeWithResponse(ctx context.Context, body UpdateMeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMeResponse, error)
 
+	// ListMyAbilitiesWithResponse My role-granted abilities and uses left
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /players/me/abilities (the `ListMyAbilities` operationId).
+	ListMyAbilitiesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyAbilitiesResponse, error)
+
+	// ActivateAbilityWithBodyWithResponse Activate a role ability (FR-68)
+	//
+	// Reports return forensics, favors a narrator line, interventions an
+	// engine effect, shortcuts a guided helper. Usage is public evidence;
+	// results are private.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /players/me/abilities/{abilityId}/activate (the `ActivateAbility` operationId).
+	ActivateAbilityWithBodyWithResponse(ctx context.Context, abilityId AbilityId, params *ActivateAbilityParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActivateAbilityResponse, error)
+
+	// ActivateAbilityWithResponse Activate a role ability (FR-68)
+	//
+	// Reports return forensics, favors a narrator line, interventions an
+	// engine effect, shortcuts a guided helper. Usage is public evidence;
+	// results are private.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /players/me/abilities/{abilityId}/activate (the `ActivateAbility` operationId).
+	ActivateAbilityWithResponse(ctx context.Context, abilityId AbilityId, params *ActivateAbilityParams, body ActivateAbilityJSONRequestBody, reqEditors ...RequestEditorFn) (*ActivateAbilityResponse, error)
+
 	// GetMyBriefingWithResponse My private role briefing and whispers
 	//
 	// Asymmetric role information (FR-69).
@@ -11237,6 +22437,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /players/me/career (the `ExportMyProgression` operationId).
 	ExportMyProgressionWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ExportMyProgressionResponse, error)
+
+	// ExportMyDataWithResponse Export everything the operator holds about me
+	//
+	// Complements deletion (FR-90); tokens and other players' secrets excluded.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /players/me/export (the `ExportMyData` operationId).
+	ExportMyDataWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ExportMyDataResponse, error)
 
 	// RequestRoleSwapWithBodyWithResponse Request a role swap
 	//
@@ -11257,6 +22466,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /players/me/role-request (the `RequestRoleSwap` operationId).
 	RequestRoleSwapWithResponse(ctx context.Context, body RequestRoleSwapJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestRoleSwapResponse, error)
+
+	// ClaimSecretProgressWithBodyWithResponse Claim progress on my secret objective (saboteur)
+	//
+	// Monitoring verifies where possible; declarations alone never earn points (FR-31).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /players/me/secret-objectives/{objectiveId}/progress (the `ClaimSecretProgress` operationId).
+	ClaimSecretProgressWithBodyWithResponse(ctx context.Context, objectiveId ObjectiveId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ClaimSecretProgressResponse, error)
+
+	// ClaimSecretProgressWithResponse Claim progress on my secret objective (saboteur)
+	//
+	// Monitoring verifies where possible; declarations alone never earn points (FR-31).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /players/me/secret-objectives/{objectiveId}/progress (the `ClaimSecretProgress` operationId).
+	ClaimSecretProgressWithResponse(ctx context.Context, objectiveId ObjectiveId, body ClaimSecretProgressJSONRequestBody, reqEditors ...RequestEditorFn) (*ClaimSecretProgressResponse, error)
 
 	// ListRoleRequestsWithResponse Pending role swap requests (host)
 	//
@@ -11292,6 +22519,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /players/{playerId}/role (the `SetPlayerRole` operationId).
 	SetPlayerRoleWithResponse(ctx context.Context, playerId PlayerId, body SetPlayerRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*SetPlayerRoleResponse, error)
 
+	// KickPlayerWithResponse Release a player's seat (host)
+	//
+	// Kicks the player and frees the seat; progression stays exportable until deleted.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /players/{playerId}/seat (the `KickPlayer` operationId).
+	KickPlayerWithResponse(ctx context.Context, playerId PlayerId, reqEditors ...RequestEditorFn) (*KickPlayerResponse, error)
+
+	// GetReadinessWithResponse Readiness probe — ready to serve the game
+	//
+	// Distinct from /healthz liveness; checks cluster access and game state.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /readyz (the `GetReadiness` operationId).
+	GetReadinessWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetReadinessResponse, error)
+
 	// ListRolesWithResponse The launch role roster
 	//
 	// RBAC templates, abilities, information, appearance (FR-23/67–69).
@@ -11318,7 +22563,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /runs (the `StartRun` operationId).
-	StartRunWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartRunResponse, error)
+	StartRunWithBodyWithResponse(ctx context.Context, params *StartRunParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartRunResponse, error)
 
 	// StartRunWithResponse Start a module run (host)
 	//
@@ -11330,7 +22575,36 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /runs (the `StartRun` operationId).
-	StartRunWithResponse(ctx context.Context, body StartRunJSONRequestBody, reqEditors ...RequestEditorFn) (*StartRunResponse, error)
+	StartRunWithResponse(ctx context.Context, params *StartRunParams, body StartRunJSONRequestBody, reqEditors ...RequestEditorFn) (*StartRunResponse, error)
+
+	// CompareRunsWithResponse Compare parallel runs side by side
+	//
+	// Parallel runs play in separate sessions; comparison uses runs known to this session or imported results.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /runs/compare (the `CompareRuns` operationId).
+	CompareRunsWithResponse(ctx context.Context, params *CompareRunsParams, reqEditors ...RequestEditorFn) (*CompareRunsResponse, error)
+
+	// ResumeRunFromSnapshotWithBodyWithResponse Restore an epic run into this session (host)
+	//
+	// Resumes a snapshot-exported run (e.g. yesterday's capstone day) on a
+	// fresh cluster; narrative scars restage, live cluster state never carries.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/resume (the `ResumeRunFromSnapshot` operationId).
+	ResumeRunFromSnapshotWithBodyWithResponse(ctx context.Context, params *ResumeRunFromSnapshotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ResumeRunFromSnapshotResponse, error)
+
+	// ResumeRunFromSnapshotWithResponse Restore an epic run into this session (host)
+	//
+	// Resumes a snapshot-exported run (e.g. yesterday's capstone day) on a
+	// fresh cluster; narrative scars restage, live cluster state never carries.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/resume (the `ResumeRunFromSnapshot` operationId).
+	ResumeRunFromSnapshotWithResponse(ctx context.Context, params *ResumeRunFromSnapshotParams, body ResumeRunFromSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*ResumeRunFromSnapshotResponse, error)
 
 	// GetRunWithResponse Full run state
 	//
@@ -11356,6 +22630,13 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /runs/{runId}/advance (the `AdvanceRun` operationId).
 	AdvanceRunWithResponse(ctx context.Context, runId RunId, body AdvanceRunJSONRequestBody, reqEditors ...RequestEditorFn) (*AdvanceRunResponse, error)
 
+	// ListChaosAlertsWithResponse Chaos alert feed — the stage ticker / player alert tray
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /runs/{runId}/alerts (the `ListChaosAlerts` operationId).
+	ListChaosAlertsWithResponse(ctx context.Context, runId RunId, params *ListChaosAlertsParams, reqEditors ...RequestEditorFn) (*ListChaosAlertsResponse, error)
+
 	// AssistFlockWithBodyWithResponse Help a struggling flock (host)
 	//
 	// Delivers extra hints or a narrator nudge (FR-49).
@@ -11374,6 +22655,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /runs/{runId}/assist (the `AssistFlock` operationId).
 	AssistFlockWithResponse(ctx context.Context, runId RunId, body AssistFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*AssistFlockResponse, error)
 
+	// InjectBeatWithBodyWithResponse Improvise a narrator beat (host)
+	//
+	// FR-47 — override beats, play the goose, improvise. Replay-logged.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/beats (the `InjectBeat` operationId).
+	InjectBeatWithBodyWithResponse(ctx context.Context, runId RunId, params *InjectBeatParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InjectBeatResponse, error)
+
+	// InjectBeatWithResponse Improvise a narrator beat (host)
+	//
+	// FR-47 — override beats, play the goose, improvise. Replay-logged.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/beats (the `InjectBeat` operationId).
+	InjectBeatWithResponse(ctx context.Context, runId RunId, params *InjectBeatParams, body InjectBeatJSONRequestBody, reqEditors ...RequestEditorFn) (*InjectBeatResponse, error)
+
 	// TuneChaosWithBodyWithResponse Tune the chaos budget, tier, or director (host)
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -11387,6 +22686,42 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /runs/{runId}/chaos (the `TuneChaos` operationId).
 	TuneChaosWithResponse(ctx context.Context, runId RunId, body TuneChaosJSONRequestBody, reqEditors ...RequestEditorFn) (*TuneChaosResponse, error)
+
+	// FireManualIncidentWithBodyWithResponse Play the goose — fire an incident manually (host)
+	//
+	// FR-47 host improvisation; replay-logged and broadcast on SSE.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/chaos/incidents (the `FireManualIncident` operationId).
+	FireManualIncidentWithBodyWithResponse(ctx context.Context, runId RunId, params *FireManualIncidentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FireManualIncidentResponse, error)
+
+	// FireManualIncidentWithResponse Play the goose — fire an incident manually (host)
+	//
+	// FR-47 host improvisation; replay-logged and broadcast on SSE.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/chaos/incidents (the `FireManualIncident` operationId).
+	FireManualIncidentWithResponse(ctx context.Context, runId RunId, params *FireManualIncidentParams, body FireManualIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*FireManualIncidentResponse, error)
+
+	// SaveCliffhangerWithBodyWithResponse End the capstone day on a cliffhanger (host)
+	//
+	// Pauses the mega-run and saves the cliffhanger into campaign state until tomorrow's resume.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/cliffhanger (the `SaveCliffhanger` operationId).
+	SaveCliffhangerWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SaveCliffhangerResponse, error)
+
+	// SaveCliffhangerWithResponse End the capstone day on a cliffhanger (host)
+	//
+	// Pauses the mega-run and saves the cliffhanger into campaign state until tomorrow's resume.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/cliffhanger (the `SaveCliffhanger` operationId).
+	SaveCliffhangerWithResponse(ctx context.Context, runId RunId, body SaveCliffhangerJSONRequestBody, reqEditors ...RequestEditorFn) (*SaveCliffhangerResponse, error)
 
 	// GetDebriefWithResponse Debrief report, per flock or per player (JSON or Markdown)
 	//
@@ -11412,7 +22747,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /runs/{runId}/declarations (the `CreateDeclaration` operationId).
-	CreateDeclarationWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDeclarationResponse, error)
+	CreateDeclarationWithBodyWithResponse(ctx context.Context, runId RunId, params *CreateDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDeclarationResponse, error)
 
 	// CreateDeclarationWithResponse Declare a finding, deduction, accusation, or choice
 	//
@@ -11422,7 +22757,32 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /runs/{runId}/declarations (the `CreateDeclaration` operationId).
-	CreateDeclarationWithResponse(ctx context.Context, runId RunId, body CreateDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDeclarationResponse, error)
+	CreateDeclarationWithResponse(ctx context.Context, runId RunId, params *CreateDeclarationParams, body CreateDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDeclarationResponse, error)
+
+	// ListFeedbackWithResponse Feedback for this run
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /runs/{runId}/feedback (the `ListFeedback` operationId).
+	ListFeedbackWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*ListFeedbackResponse, error)
+
+	// GiveFeedbackWithBodyWithResponse Instructor feedback (instructor or host token)
+	//
+	// Part of learning evidence (FR-51); instructors are otherwise read-only.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/feedback (the `GiveFeedback` operationId).
+	GiveFeedbackWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GiveFeedbackResponse, error)
+
+	// GiveFeedbackWithResponse Instructor feedback (instructor or host token)
+	//
+	// Part of learning evidence (FR-51); instructors are otherwise read-only.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/feedback (the `GiveFeedback` operationId).
+	GiveFeedbackWithResponse(ctx context.Context, runId RunId, body GiveFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*GiveFeedbackResponse, error)
 
 	// ListHintsWithResponse Hints received so far
 	//
@@ -11470,6 +22830,33 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /runs/{runId}/messages (the `PostMessage` operationId).
 	PostMessageWithResponse(ctx context.Context, runId RunId, body PostMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*PostMessageResponse, error)
 
+	// DeleteMessageWithResponse Remove a table-talk message (host)
+	//
+	// Tombstoned — the replay keeps the fact, the text is cleared.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /runs/{runId}/messages/{messageId} (the `DeleteMessage` operationId).
+	DeleteMessageWithResponse(ctx context.Context, runId RunId, messageId MessageId, reqEditors ...RequestEditorFn) (*DeleteMessageResponse, error)
+
+	// MutePlayerWithBodyWithResponse Mute a player in table talk (host)
+	//
+	// Accusations and votes are unaffected.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
+	MutePlayerWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MutePlayerResponse, error)
+
+	// MutePlayerWithResponse Mute a player in table talk (host)
+	//
+	// Accusations and votes are unaffected.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
+	MutePlayerWithResponse(ctx context.Context, runId RunId, body MutePlayerJSONRequestBody, reqEditors ...RequestEditorFn) (*MutePlayerResponse, error)
+
 	// ListObjectivesWithResponse Live objective tracker
 	//
 	// Secret objectives appear only for the owning player or the host.
@@ -11495,6 +22882,33 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /runs/{runId}/pause (the `PauseRun` operationId).
 	PauseRunWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*PauseRunResponse, error)
+
+	// GetQuizWithResponse Optional pre/post quiz or debrief comprehension checks (FR-51)
+	//
+	// Questions without answers; modules declare whether quizzes exist.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /runs/{runId}/quiz (the `GetQuiz` operationId).
+	GetQuizWithResponse(ctx context.Context, runId RunId, params *GetQuizParams, reqEditors ...RequestEditorFn) (*GetQuizResponse, error)
+
+	// SubmitQuizAnswersWithBodyWithResponse Submit quiz answers
+	//
+	// Scores into learning evidence and badge progress — never a hard fail.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/quiz/answers (the `SubmitQuizAnswers` operationId).
+	SubmitQuizAnswersWithBodyWithResponse(ctx context.Context, runId RunId, params *SubmitQuizAnswersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitQuizAnswersResponse, error)
+
+	// SubmitQuizAnswersWithResponse Submit quiz answers
+	//
+	// Scores into learning evidence and badge progress — never a hard fail.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/quiz/answers (the `SubmitQuizAnswers` operationId).
+	SubmitQuizAnswersWithResponse(ctx context.Context, runId RunId, params *SubmitQuizAnswersParams, body SubmitQuizAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitQuizAnswersResponse, error)
 
 	// GetReplayWithResponse Reconstructable replay audit trail
 	//
@@ -11531,6 +22945,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /runs/{runId}/reveal (the `RevealSaboteur` operationId).
 	RevealSaboteurWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*RevealSaboteurResponse, error)
 
+	// GetSabotageReportWithResponse Damage vs evidence vs suspicion (FR-27)
+	//
+	// Host-visible during play; public once the reveal has happened.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /runs/{runId}/sabotage-report (the `GetSabotageReport` operationId).
+	GetSabotageReportWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*GetSabotageReportResponse, error)
+
 	// GetScoreboardWithResponse Live scoreboard — flock and per-player
 	//
 	// Six dimensions, each 0–100, module-weighted (FR-30/70).
@@ -11558,12 +22981,49 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /runs/{runId}/scores/{playerId} (the `AdjudicateScore` operationId).
 	AdjudicateScoreWithResponse(ctx context.Context, runId RunId, playerId PlayerId, body AdjudicateScoreJSONRequestBody, reqEditors ...RequestEditorFn) (*AdjudicateScoreResponse, error)
 
+	// SnapshotRunWithResponse Export full resumable run state (host)
+	//
+	// Multi-day epics — the capstone saga survives teardown via snapshots (FR-38/107).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /runs/{runId}/snapshot (the `SnapshotRun` operationId).
+	SnapshotRunWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*SnapshotRunResponse, error)
+
 	// GetStoryStateWithResponse Current story state — beat, narration, narrator mood
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /runs/{runId}/story (the `GetStoryState` operationId).
 	GetStoryStateWithResponse(ctx context.Context, runId RunId, params *GetStoryStateParams, reqEditors ...RequestEditorFn) (*GetStoryStateResponse, error)
+
+	// GetTrailWithResponse Monitoring-attributed action trail
+	//
+	// Who did what (FR-28/32). Gatherings: attribution visible. Race
+	// frames: actors hidden live — unmask entries with evidence during play.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /runs/{runId}/trail (the `GetTrail` operationId).
+	GetTrailWithResponse(ctx context.Context, runId RunId, params *GetTrailParams, reqEditors ...RequestEditorFn) (*GetTrailResponse, error)
+
+	// UnmaskTrailEntryWithBodyWithResponse Deduce who performed a hidden trail entry (race frames)
+	//
+	// Correct unmasking scores; the trail stays public — only the actor was hidden.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/trail/{seq}/unmask (the `UnmaskTrailEntry` operationId).
+	UnmaskTrailEntryWithBodyWithResponse(ctx context.Context, runId RunId, seq TrailSeq, params *UnmaskTrailEntryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnmaskTrailEntryResponse, error)
+
+	// UnmaskTrailEntryWithResponse Deduce who performed a hidden trail entry (race frames)
+	//
+	// Correct unmasking scores; the trail stays public — only the actor was hidden.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /runs/{runId}/trail/{seq}/unmask (the `UnmaskTrailEntry` operationId).
+	UnmaskTrailEntryWithResponse(ctx context.Context, runId RunId, seq TrailSeq, params *UnmaskTrailEntryParams, body UnmaskTrailEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*UnmaskTrailEntryResponse, error)
 
 	// GetVoteTallyWithResponse Current accusation tally
 	//
@@ -11577,14 +23037,21 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /runs/{runId}/votes (the `CastVote` operationId).
-	CastVoteWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CastVoteResponse, error)
+	CastVoteWithBodyWithResponse(ctx context.Context, runId RunId, params *CastVoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CastVoteResponse, error)
 
 	// CastVoteWithResponse Cast an accusation vote (hidden-saboteur endgame)
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /runs/{runId}/votes (the `CastVote` operationId).
-	CastVoteWithResponse(ctx context.Context, runId RunId, body CastVoteJSONRequestBody, reqEditors ...RequestEditorFn) (*CastVoteResponse, error)
+	CastVoteWithResponse(ctx context.Context, runId RunId, params *CastVoteParams, body CastVoteJSONRequestBody, reqEditors ...RequestEditorFn) (*CastVoteResponse, error)
+
+	// ListScoringVariantsWithResponse Alternative scoring rules (FR-45)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /scoring/variants (the `ListScoringVariants` operationId).
+	ListScoringVariantsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScoringVariantsResponse, error)
 
 	// GetSessionWithResponse Current session state
 	//
@@ -11620,6 +23087,55 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /session/end (the `EndSession` operationId).
 	EndSessionWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*EndSessionResponse, error)
 
+	// ListFlagsWithResponse Interference flags (host)
+	//
+	// Monitoring-flagged meddling; the host separates accident from grief.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /session/flags (the `ListFlags` operationId).
+	ListFlagsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListFlagsResponse, error)
+
+	// TransferHostWithBodyWithResponse Hand the wheel to another player (host)
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /session/host (the `TransferHost` operationId).
+	TransferHostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TransferHostResponse, error)
+
+	// TransferHostWithResponse Hand the wheel to another player (host)
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /session/host (the `TransferHost` operationId).
+	TransferHostWithResponse(ctx context.Context, body TransferHostJSONRequestBody, reqEditors ...RequestEditorFn) (*TransferHostResponse, error)
+
+	// RotateJoinCodeWithResponse Rotate a leaked join code (host)
+	//
+	// Existing tokens keep working; only new joins need the new code.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /session/join-code/rotate (the `RotateJoinCode` operationId).
+	RotateJoinCodeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RotateJoinCodeResponse, error)
+
+	// ListSkinsWithResponse Settings & narrative skins for modules (FR-45)
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /skins (the `ListSkins` operationId).
+	ListSkinsWithResponse(ctx context.Context, params *ListSkinsParams, reqEditors ...RequestEditorFn) (*ListSkinsResponse, error)
+
+	// GetStageDashboardWithResponse One aggregate for goose-stage
+	//
+	// Everything the big TV shows in a single read-only request; SSE keeps
+	// it live. Supports ?view=compact and ?fields= (NFR-1) and ETag caching.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /stage/dashboard (the `GetStageDashboard` operationId).
+	GetStageDashboardWithResponse(ctx context.Context, params *GetStageDashboardParams, reqEditors ...RequestEditorFn) (*GetStageDashboardResponse, error)
+
 	// ApplyStagingWithBodyWithResponse Stage the module into the play area (host)
 	//
 	// Requires the preview's confirmation token. Staging stays inside the
@@ -11629,7 +23145,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /staging/apply (the `ApplyStaging` operationId).
-	ApplyStagingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyStagingResponse, error)
+	ApplyStagingWithBodyWithResponse(ctx context.Context, params *ApplyStagingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyStagingResponse, error)
 
 	// ApplyStagingWithResponse Stage the module into the play area (host)
 	//
@@ -11640,7 +23156,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /staging/apply (the `ApplyStaging` operationId).
-	ApplyStagingWithResponse(ctx context.Context, body ApplyStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyStagingResponse, error)
+	ApplyStagingWithResponse(ctx context.Context, params *ApplyStagingParams, body ApplyStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyStagingResponse, error)
 
 	// GetStagingJobWithResponse Staging job status
 	//
@@ -11670,6 +23186,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /staging/preview (the `PreviewStaging` operationId).
 	PreviewStagingWithResponse(ctx context.Context, body PreviewStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewStagingResponse, error)
+
+	// GetVersionWithResponse Operator version and API compatibility
+	//
+	// Public; the CLI checks compatibility before play (FR-82).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /version (the `GetVersion` operationId).
+	GetVersionWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetVersionResponse, error)
 }
 
 type GetAuthConfigResponse struct {
@@ -11975,6 +23500,61 @@ func (r OidcLoginResponse) ContentType() string {
 	return ""
 }
 
+type RefreshTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TokenResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RefreshTokenResponse) GetJSON200() *TokenResponse {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RefreshTokenResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RefreshTokenResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RefreshTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RefreshTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RefreshTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RefreshTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RevokeTokenResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -12141,6 +23721,509 @@ func (r ListBadgesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListBadgesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListCampaignsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CampaignList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListCampaignsResponse) GetJSON200() *CampaignList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListCampaignsResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListCampaignsResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListCampaignsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListCampaignsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListCampaignsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListCampaignsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCampaignResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Campaign
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCampaignResponse) GetJSON200() *Campaign {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetCampaignResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetCampaignResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetCampaignResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCampaignResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCampaignResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCampaignResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCampaignResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCampaignStandingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Standings
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCampaignStandingsResponse) GetJSON200() *Standings {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetCampaignStandingsResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetCampaignStandingsResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetCampaignStandingsResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCampaignStandingsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCampaignStandingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCampaignStandingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCampaignStandingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCampaignStateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CampaignState
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCampaignStateResponse) GetJSON200() *CampaignState {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetCampaignStateResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetCampaignStateResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetCampaignStateResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCampaignStateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCampaignStateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCampaignStateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCampaignStateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AdvanceCampaignResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CampaignState
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdvanceCampaignResponse) GetJSON200() *CampaignState {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AdvanceCampaignResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AdvanceCampaignResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AdvanceCampaignResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AdvanceCampaignResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AdvanceCampaignResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AdvanceCampaignResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AdvanceCampaignResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdvanceCampaignResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdvanceCampaignResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdvanceCampaignResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ExportCampaignStateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CampaignStateExport
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ExportCampaignStateResponse) GetJSON200() *CampaignStateExport {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ExportCampaignStateResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ExportCampaignStateResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ExportCampaignStateResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ExportCampaignStateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportCampaignStateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportCampaignStateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportCampaignStateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListChaosPacksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ChaosPackList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListChaosPacksResponse) GetJSON200() *ChaosPackList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListChaosPacksResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListChaosPacksResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListChaosPacksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListChaosPacksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListChaosPacksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListChaosPacksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetChaosPackResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ChaosPack
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetChaosPackResponse) GetJSON200() *ChaosPack {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetChaosPackResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetChaosPackResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetChaosPackResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetChaosPackResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetChaosPackResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetChaosPackResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetChaosPackResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -12368,6 +24451,68 @@ func (r GetClusterVitalsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetClusterVitalsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetVitalsHistoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VitalsHistory
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetVitalsHistoryResponse) GetJSON200() *VitalsHistory {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetVitalsHistoryResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetVitalsHistoryResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetVitalsHistoryResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetVitalsHistoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVitalsHistoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVitalsHistoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVitalsHistoryResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -12753,6 +24898,75 @@ func (r SyncContentSourceResponse) ContentType() string {
 	return ""
 }
 
+type ValidateContentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ValidationReport
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ValidateContentResponse) GetJSON200() *ValidationReport {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ValidateContentResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ValidateContentResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ValidateContentResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ValidateContentResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ValidateContentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ValidateContentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ValidateContentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ValidateContentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type StreamEventsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -12795,6 +25009,696 @@ func (r StreamEventsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r StreamEventsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListFlocksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FlockList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListFlocksResponse) GetJSON200() *FlockList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListFlocksResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListFlocksResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListFlocksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListFlocksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListFlocksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListFlocksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateFlockResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Flock
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateFlockResponse) GetJSON201() *Flock {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateFlockResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateFlockResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateFlockResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateFlockResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateFlockResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateFlockResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateFlockResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateFlockResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DissolveFlockResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DissolveFlockResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DissolveFlockResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DissolveFlockResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DissolveFlockResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DissolveFlockResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DissolveFlockResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DissolveFlockResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DissolveFlockResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DissolveFlockResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetFlockResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Flock
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetFlockResponse) GetJSON200() *Flock {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetFlockResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetFlockResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetFlockResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetFlockResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetFlockResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetFlockResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetFlockResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateFlockResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Flock
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateFlockResponse) GetJSON200() *Flock {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateFlockResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateFlockResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateFlockResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateFlockResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateFlockResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateFlockResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateFlockResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateFlockResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateFlockResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetFlockGeeseResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GeeseList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetFlockGeeseResponse) GetJSON200() *GeeseList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetFlockGeeseResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetFlockGeeseResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetFlockGeeseResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetFlockGeeseResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetFlockGeeseResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetFlockGeeseResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetFlockGeeseResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CallHonkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Honk
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CallHonkResponse) GetJSON201() *Honk {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CallHonkResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CallHonkResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CallHonkResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CallHonkResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CallHonkResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CallHonkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CallHonkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CallHonkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CallHonkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AddFlockMemberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Flock
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AddFlockMemberResponse) GetJSON200() *Flock {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AddFlockMemberResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AddFlockMemberResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AddFlockMemberResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AddFlockMemberResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AddFlockMemberResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AddFlockMemberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddFlockMemberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddFlockMemberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddFlockMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveFlockMemberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Flock
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RemoveFlockMemberResponse) GetJSON200() *Flock {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RemoveFlockMemberResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RemoveFlockMemberResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RemoveFlockMemberResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RemoveFlockMemberResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveFlockMemberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveFlockMemberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveFlockMemberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveFlockMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PenalizeFlockResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Penalty
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PenalizeFlockResponse) GetJSON201() *Penalty {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PenalizeFlockResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r PenalizeFlockResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PenalizeFlockResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PenalizeFlockResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PenalizeFlockResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PenalizeFlockResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PenalizeFlockResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PenalizeFlockResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PenalizeFlockResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -12847,6 +25751,206 @@ func (r GetHealthResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetHealthResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListHonksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HonkList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListHonksResponse) GetJSON200() *HonkList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListHonksResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListHonksResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListHonksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListHonksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListHonksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListHonksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AnswerHonkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Honk
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AnswerHonkResponse) GetJSON200() *Honk {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AnswerHonkResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AnswerHonkResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AnswerHonkResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AnswerHonkResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AnswerHonkResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AnswerHonkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AnswerHonkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AnswerHonkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AnswerHonkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetHostDashboardResponse200Headers the declared response headers of an HTTP 200 response for GetHostDashboard
+type GetHostDashboardResponse200Headers struct {
+	ETag *string
+}
+
+type GetHostDashboardResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostDashboard
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetHostDashboardResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetHostDashboardResponse) GetJSON200() *HostDashboard {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetHostDashboardResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetHostDashboardResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetHostDashboardResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetHostDashboardResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetHostDashboardResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetHostDashboardResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetHostDashboardResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -12909,6 +26013,219 @@ func (r GetLeaderboardResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetLeaderboardResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ValidateLocalContentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ValidationReport
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ValidateLocalContentResponse) GetJSON200() *ValidationReport {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ValidateLocalContentResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ValidateLocalContentResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ValidateLocalContentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ValidateLocalContentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ValidateLocalContentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ValidateLocalContentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UndeployOperatorResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UndeployOperatorResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UndeployOperatorResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UndeployOperatorResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UndeployOperatorResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UndeployOperatorResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UndeployOperatorResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetLocalOperatorResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OperatorStatus
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetLocalOperatorResponse) GetJSON200() *OperatorStatus {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetLocalOperatorResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetLocalOperatorResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetLocalOperatorResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetLocalOperatorResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetLocalOperatorResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeployOperatorResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *OperatorDeployJob
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r DeployOperatorResponse) GetJSON202() *OperatorDeployJob {
+	return r.JSON202
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeployOperatorResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeployOperatorResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeployOperatorResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeployOperatorResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeployOperatorResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeployOperatorResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeployOperatorResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -13060,6 +26377,288 @@ func (r UpdateLocalProfileResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateLocalProfileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ExportLocalProfileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LocalProfileExport
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ExportLocalProfileResponse) GetJSON200() *LocalProfileExport {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ExportLocalProfileResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ExportLocalProfileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportLocalProfileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportLocalProfileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportLocalProfileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ProvisionClusterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ProvisionJob
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ProvisionClusterResponse) GetJSON202() *ProvisionJob {
+	return r.JSON202
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ProvisionClusterResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ProvisionClusterResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ProvisionClusterResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ProvisionClusterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ProvisionClusterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ProvisionClusterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ProvisionClusterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetProvisionJobResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProvisionJob
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetProvisionJobResponse) GetJSON200() *ProvisionJob {
+	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetProvisionJobResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetProvisionJobResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetProvisionJobResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetProvisionJobResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetProvisionJobResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetProvisionJobResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DestroyProvisionedClusterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ProvisionJob
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r DestroyProvisionedClusterResponse) GetJSON202() *ProvisionJob {
+	return r.JSON202
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DestroyProvisionedClusterResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DestroyProvisionedClusterResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DestroyProvisionedClusterResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DestroyProvisionedClusterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DestroyProvisionedClusterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DestroyProvisionedClusterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DestroyProvisionedClusterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PreviewProvisioningResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProvisionPreview
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PreviewProvisioningResponse) GetJSON200() *ProvisionPreview {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PreviewProvisioningResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PreviewProvisioningResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PreviewProvisioningResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PreviewProvisioningResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PreviewProvisioningResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PreviewProvisioningResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -13258,6 +26857,309 @@ func (r GetLocalStateResponse) ContentType() string {
 	return ""
 }
 
+type ListMentorshipsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MentorshipList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListMentorshipsResponse) GetJSON200() *MentorshipList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListMentorshipsResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListMentorshipsResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListMentorshipsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMentorshipsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMentorshipsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMentorshipsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FormMentorshipResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Mentorship
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r FormMentorshipResponse) GetJSON201() *Mentorship {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r FormMentorshipResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r FormMentorshipResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r FormMentorshipResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r FormMentorshipResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r FormMentorshipResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r FormMentorshipResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FormMentorshipResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FormMentorshipResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FormMentorshipResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EndMentorshipResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EndMentorshipResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EndMentorshipResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EndMentorshipResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EndMentorshipResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EndMentorshipResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EndMentorshipResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EndMentorshipResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HandoffTaskResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Mentorship
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HandoffTaskResponse) GetJSON200() *Mentorship {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r HandoffTaskResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HandoffTaskResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HandoffTaskResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HandoffTaskResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HandoffTaskResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HandoffTaskResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HandoffTaskResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HandoffTaskResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMetricsCatalogResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MetricsCatalog
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMetricsCatalogResponse) GetJSON200() *MetricsCatalog {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMetricsCatalogResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMetricsCatalogResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMetricsCatalogResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMetricsCatalogResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMetricsCatalogResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetMetricsConsentResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -13376,6 +27278,137 @@ func (r SetMetricsConsentResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SetMetricsConsentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMetricsDestinationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MetricsDestination
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMetricsDestinationResponse) GetJSON200() *MetricsDestination {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMetricsDestinationResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMetricsDestinationResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMetricsDestinationResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMetricsDestinationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMetricsDestinationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMetricsDestinationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMetricsDestinationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetMetricsDestinationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MetricsDestination
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetMetricsDestinationResponse) GetJSON200() *MetricsDestination {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SetMetricsDestinationResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SetMetricsDestinationResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SetMetricsDestinationResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SetMetricsDestinationResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SetMetricsDestinationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetMetricsDestinationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetMetricsDestinationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetMetricsDestinationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -13864,6 +27897,144 @@ func (r UpdateMeResponse) ContentType() string {
 	return ""
 }
 
+type ListMyAbilitiesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AbilityGrantList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListMyAbilitiesResponse) GetJSON200() *AbilityGrantList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListMyAbilitiesResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListMyAbilitiesResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListMyAbilitiesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMyAbilitiesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMyAbilitiesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMyAbilitiesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActivateAbilityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AbilityResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActivateAbilityResponse) GetJSON200() *AbilityResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ActivateAbilityResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ActivateAbilityResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ActivateAbilityResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ActivateAbilityResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ActivateAbilityResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ActivateAbilityResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ActivateAbilityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ActivateAbilityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ActivateAbilityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ActivateAbilityResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetMyBriefingResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -13981,6 +28152,61 @@ func (r ExportMyProgressionResponse) ContentType() string {
 	return ""
 }
 
+type ExportMyDataResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PlayerExport
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ExportMyDataResponse) GetJSON200() *PlayerExport {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ExportMyDataResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ExportMyDataResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ExportMyDataResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ExportMyDataResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ExportMyDataResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ExportMyDataResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RequestRoleSwapResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -14044,6 +28270,82 @@ func (r RequestRoleSwapResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RequestRoleSwapResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ClaimSecretProgressResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SecretObjective
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ClaimSecretProgressResponse) GetJSON200() *SecretObjective {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ClaimSecretProgressResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ClaimSecretProgressResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ClaimSecretProgressResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ClaimSecretProgressResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ClaimSecretProgressResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ClaimSecretProgressResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ClaimSecretProgressResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ClaimSecretProgressResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ClaimSecretProgressResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -14250,6 +28552,120 @@ func (r SetPlayerRoleResponse) ContentType() string {
 	return ""
 }
 
+type KickPlayerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r KickPlayerResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r KickPlayerResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r KickPlayerResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r KickPlayerResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r KickPlayerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r KickPlayerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KickPlayerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r KickPlayerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetReadinessResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Status GetReadiness200JSONResponseBodyStatus `json:"status"`
+	}
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetReadinessResponse) GetJSON200() *struct {
+	Status GetReadiness200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetReadinessResponse) GetJSON503() *Error {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetReadinessResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReadinessResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReadinessResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetReadinessResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListRolesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -14443,6 +28859,151 @@ func (r StartRunResponse) ContentType() string {
 	return ""
 }
 
+type CompareRunsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RunCompare
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CompareRunsResponse) GetJSON200() *RunCompare {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CompareRunsResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CompareRunsResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CompareRunsResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CompareRunsResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CompareRunsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CompareRunsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CompareRunsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CompareRunsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ResumeRunFromSnapshotResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Run
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ResumeRunFromSnapshotResponse) GetJSON201() *Run {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ResumeRunFromSnapshotResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ResumeRunFromSnapshotResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ResumeRunFromSnapshotResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ResumeRunFromSnapshotResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ResumeRunFromSnapshotResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ResumeRunFromSnapshotResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ResumeRunFromSnapshotResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResumeRunFromSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ResumeRunFromSnapshotResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetRunResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -14588,6 +29149,68 @@ func (r AdvanceRunResponse) ContentType() string {
 	return ""
 }
 
+type ListChaosAlertsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AlertList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListChaosAlertsResponse) GetJSON200() *AlertList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListChaosAlertsResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListChaosAlertsResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListChaosAlertsResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListChaosAlertsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListChaosAlertsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListChaosAlertsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListChaosAlertsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AssistFlockResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -14651,6 +29274,82 @@ func (r AssistFlockResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AssistFlockResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type InjectBeatResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Beat
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r InjectBeatResponse) GetJSON201() *Beat {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r InjectBeatResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r InjectBeatResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r InjectBeatResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r InjectBeatResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r InjectBeatResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r InjectBeatResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r InjectBeatResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InjectBeatResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r InjectBeatResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -14727,6 +29426,165 @@ func (r TuneChaosResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r TuneChaosResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type FireManualIncidentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ChaosAlert
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r FireManualIncidentResponse) GetJSON202() *ChaosAlert {
+	return r.JSON202
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r FireManualIncidentResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r FireManualIncidentResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r FireManualIncidentResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r FireManualIncidentResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r FireManualIncidentResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r FireManualIncidentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r FireManualIncidentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FireManualIncidentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r FireManualIncidentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SaveCliffhangerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Run
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SaveCliffhangerResponse) GetJSON200() *Run {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SaveCliffhangerResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SaveCliffhangerResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SaveCliffhangerResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SaveCliffhangerResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SaveCliffhangerResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SaveCliffhangerResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SaveCliffhangerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SaveCliffhangerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SaveCliffhangerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SaveCliffhangerResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -14934,6 +29792,144 @@ func (r CreateDeclarationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateDeclarationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListFeedbackResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListFeedbackResponse) GetJSON200() *FeedbackList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListFeedbackResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListFeedbackResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListFeedbackResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListFeedbackResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListFeedbackResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListFeedbackResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListFeedbackResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GiveFeedbackResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Feedback
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r GiveFeedbackResponse) GetJSON201() *Feedback {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GiveFeedbackResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GiveFeedbackResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GiveFeedbackResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GiveFeedbackResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GiveFeedbackResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GiveFeedbackResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GiveFeedbackResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GiveFeedbackResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GiveFeedbackResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -15209,6 +30205,144 @@ func (r PostMessageResponse) ContentType() string {
 	return ""
 }
 
+type DeleteMessageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteMessageResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteMessageResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteMessageResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteMessageResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteMessageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteMessageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteMessageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteMessageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MutePlayerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Player
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MutePlayerResponse) GetJSON200() *Player {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r MutePlayerResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r MutePlayerResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r MutePlayerResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r MutePlayerResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r MutePlayerResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r MutePlayerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MutePlayerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MutePlayerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MutePlayerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListObjectivesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -15403,6 +30537,144 @@ func (r PauseRunResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PauseRunResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetQuizResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Quiz
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetQuizResponse) GetJSON200() *Quiz {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetQuizResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetQuizResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetQuizResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetQuizResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetQuizResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetQuizResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetQuizResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SubmitQuizAnswersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *QuizResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SubmitQuizAnswersResponse) GetJSON200() *QuizResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SubmitQuizAnswersResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SubmitQuizAnswersResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SubmitQuizAnswersResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SubmitQuizAnswersResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SubmitQuizAnswersResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SubmitQuizAnswersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SubmitQuizAnswersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SubmitQuizAnswersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SubmitQuizAnswersResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -15692,6 +30964,75 @@ func (r RevealSaboteurResponse) ContentType() string {
 	return ""
 }
 
+type GetSabotageReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SabotageReport
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetSabotageReportResponse) GetJSON200() *SabotageReport {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetSabotageReportResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetSabotageReportResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetSabotageReportResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetSabotageReportResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSabotageReportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSabotageReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSabotageReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSabotageReportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetScoreboardResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -15830,6 +31171,75 @@ func (r AdjudicateScoreResponse) ContentType() string {
 	return ""
 }
 
+type SnapshotRunResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RunSnapshot
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SnapshotRunResponse) GetJSON200() *RunSnapshot {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SnapshotRunResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SnapshotRunResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SnapshotRunResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SnapshotRunResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SnapshotRunResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SnapshotRunResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SnapshotRunResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SnapshotRunResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetStoryStateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -15886,6 +31296,144 @@ func (r GetStoryStateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetStoryStateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetTrailResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Trail
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTrailResponse) GetJSON200() *Trail {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetTrailResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetTrailResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetTrailResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTrailResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTrailResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTrailResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTrailResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UnmaskTrailEntryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UnmaskResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UnmaskTrailEntryResponse) GetJSON200() *UnmaskResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UnmaskTrailEntryResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UnmaskTrailEntryResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UnmaskTrailEntryResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UnmaskTrailEntryResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UnmaskTrailEntryResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UnmaskTrailEntryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnmaskTrailEntryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnmaskTrailEntryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnmaskTrailEntryResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -16024,6 +31572,61 @@ func (r CastVoteResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CastVoteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListScoringVariantsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ScoringVariantList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListScoringVariantsResponse) GetJSON200() *ScoringVariantList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListScoringVariantsResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListScoringVariantsResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListScoringVariantsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListScoringVariantsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListScoringVariantsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListScoringVariantsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -16210,6 +31813,323 @@ func (r EndSessionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EndSessionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListFlagsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FlagList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListFlagsResponse) GetJSON200() *FlagList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListFlagsResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListFlagsResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListFlagsResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListFlagsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListFlagsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListFlagsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListFlagsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TransferHostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TokenResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TransferHostResponse) GetJSON200() *TokenResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r TransferHostResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r TransferHostResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r TransferHostResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r TransferHostResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r TransferHostResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r TransferHostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TransferHostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TransferHostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TransferHostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RotateJoinCodeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *JoinCodeResult
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RotateJoinCodeResponse) GetJSON200() *JoinCodeResult {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RotateJoinCodeResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RotateJoinCodeResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RotateJoinCodeResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RotateJoinCodeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RotateJoinCodeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RotateJoinCodeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RotateJoinCodeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListSkinsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SkinList
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSkinsResponse) GetJSON200() *SkinList {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListSkinsResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListSkinsResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListSkinsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSkinsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSkinsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListSkinsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetStageDashboardResponse200Headers the declared response headers of an HTTP 200 response for GetStageDashboard
+type GetStageDashboardResponse200Headers struct {
+	ETag *string
+}
+
+type GetStageDashboardResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *StageDashboard
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetStageDashboardResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetStageDashboardResponse) GetJSON200() *StageDashboard {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetStageDashboardResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetStageDashboardResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetStageDashboardResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetStageDashboardResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetStageDashboardResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetStageDashboardResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -16430,6 +32350,64 @@ func (r PreviewStagingResponse) ContentType() string {
 	return ""
 }
 
+type GetVersionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// ApiVersion The OpenAPI info.version this operator serves.
+		ApiVersion string  `json:"apiVersion"`
+		Commit     *string `json:"commit,omitempty"`
+		Version    string  `json:"version"`
+	}
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetVersionResponse) GetJSON200() *struct {
+	// ApiVersion The OpenAPI info.version this operator serves.
+	ApiVersion string  `json:"apiVersion"`
+	Commit     *string `json:"commit,omitempty"`
+	Version    string  `json:"version"`
+} {
+	return r.JSON200
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetVersionResponse) GetJSON500() *InternalError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetVersionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVersionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVersionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVersionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // GetAuthConfigWithResponse Public auth configuration of this operator
 //
 // Tells the join screen whether identity is local or OIDC (FR-83).
@@ -16537,6 +32515,21 @@ func (c *ClientWithResponses) OidcLoginWithResponse(ctx context.Context, reqEdit
 	return ParseOidcLoginResponse(rsp)
 }
 
+// RefreshTokenWithResponse Rotate the presented bearer token
+//
+// Player tokens expire; refresh before expiry for seamless long sessions.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /auth/refresh (the `RefreshToken` operationId).
+func (c *ClientWithResponses) RefreshTokenWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RefreshTokenResponse, error) {
+	rsp, err := c.RefreshToken(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRefreshTokenResponse(rsp)
+}
+
 // RevokeTokenWithResponse Revoke the presented token
 //
 // Returns a wrapper object for the known response body format(s).
@@ -16593,6 +32586,133 @@ func (c *ClientWithResponses) ListBadgesWithResponse(ctx context.Context, params
 		return nil, err
 	}
 	return ParseListBadgesResponse(rsp)
+}
+
+// ListCampaignsWithResponse Campaign catalog across content sources
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /campaigns (the `ListCampaigns` operationId).
+func (c *ClientWithResponses) ListCampaignsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListCampaignsResponse, error) {
+	rsp, err := c.ListCampaigns(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListCampaignsResponse(rsp)
+}
+
+// GetCampaignWithResponse Campaign declaration — chapters, recurring cast, capstone flag
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /campaigns/{slug} (the `GetCampaign` operationId).
+func (c *ClientWithResponses) GetCampaignWithResponse(ctx context.Context, slug CampaignSlug, params *GetCampaignParams, reqEditors ...RequestEditorFn) (*GetCampaignResponse, error) {
+	rsp, err := c.GetCampaign(ctx, slug, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCampaignResponse(rsp)
+}
+
+// GetCampaignStandingsWithResponse Campaign totals that decide the arc's ending
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /campaigns/{slug}/standings (the `GetCampaignStandings` operationId).
+func (c *ClientWithResponses) GetCampaignStandingsWithResponse(ctx context.Context, slug CampaignSlug, reqEditors ...RequestEditorFn) (*GetCampaignStandingsResponse, error) {
+	rsp, err := c.GetCampaignStandings(ctx, slug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCampaignStandingsResponse(rsp)
+}
+
+// GetCampaignStateWithResponse The arc's memory in this session
+//
+// Current chapter, scars, standings, plot threads, cliffhanger (FR-38).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /campaigns/{slug}/state (the `GetCampaignState` operationId).
+func (c *ClientWithResponses) GetCampaignStateWithResponse(ctx context.Context, slug CampaignSlug, params *GetCampaignStateParams, reqEditors ...RequestEditorFn) (*GetCampaignStateResponse, error) {
+	rsp, err := c.GetCampaignState(ctx, slug, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCampaignStateResponse(rsp)
+}
+
+// AdvanceCampaignWithBodyWithResponse Move the arc to its next chapter (host)
+//
+// Between runs/days; optionally saves a cliffhanger with the transition.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /campaigns/{slug}/state/advance (the `AdvanceCampaign` operationId).
+func (c *ClientWithResponses) AdvanceCampaignWithBodyWithResponse(ctx context.Context, slug CampaignSlug, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AdvanceCampaignResponse, error) {
+	rsp, err := c.AdvanceCampaignWithBody(ctx, slug, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdvanceCampaignResponse(rsp)
+}
+
+// AdvanceCampaignWithResponse Move the arc to its next chapter (host)
+//
+// Between runs/days; optionally saves a cliffhanger with the transition.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /campaigns/{slug}/state/advance (the `AdvanceCampaign` operationId).
+func (c *ClientWithResponses) AdvanceCampaignWithResponse(ctx context.Context, slug CampaignSlug, body AdvanceCampaignJSONRequestBody, reqEditors ...RequestEditorFn) (*AdvanceCampaignResponse, error) {
+	rsp, err := c.AdvanceCampaign(ctx, slug, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdvanceCampaignResponse(rsp)
+}
+
+// ExportCampaignStateWithResponse Export campaign continuity for local persistence
+//
+// The background process merges this into the local profile so epics
+// survive session teardown (FR-84 pattern); import via the next
+// session's run resume / campaign state.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /campaigns/{slug}/state/export (the `ExportCampaignState` operationId).
+func (c *ClientWithResponses) ExportCampaignStateWithResponse(ctx context.Context, slug CampaignSlug, reqEditors ...RequestEditorFn) (*ExportCampaignStateResponse, error) {
+	rsp, err := c.ExportCampaignState(ctx, slug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportCampaignStateResponse(rsp)
+}
+
+// ListChaosPacksWithResponse Chaos incident packs across content sources
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /chaos/packs (the `ListChaosPacks` operationId).
+func (c *ClientWithResponses) ListChaosPacksWithResponse(ctx context.Context, params *ListChaosPacksParams, reqEditors ...RequestEditorFn) (*ListChaosPacksResponse, error) {
+	rsp, err := c.ListChaosPacks(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListChaosPacksResponse(rsp)
+}
+
+// GetChaosPackWithResponse One pack with its incident definitions
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /chaos/packs/{slug} (the `GetChaosPack` operationId).
+func (c *ClientWithResponses) GetChaosPackWithResponse(ctx context.Context, slug ChaosPackSlug, reqEditors ...RequestEditorFn) (*GetChaosPackResponse, error) {
+	rsp, err := c.GetChaosPack(ctx, slug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetChaosPackResponse(rsp)
 }
 
 // ListClusterInventoryWithResponse Resources inside the isolated play area
@@ -16652,6 +32772,19 @@ func (c *ClientWithResponses) GetClusterVitalsWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseGetClusterVitalsResponse(rsp)
+}
+
+// GetVitalsHistoryWithResponse Downsampled vitals time series for charts
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /cluster/vitals/history (the `GetVitalsHistory` operationId).
+func (c *ClientWithResponses) GetVitalsHistoryWithResponse(ctx context.Context, params *GetVitalsHistoryParams, reqEditors ...RequestEditorFn) (*GetVitalsHistoryResponse, error) {
+	rsp, err := c.GetVitalsHistory(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVitalsHistoryResponse(rsp)
 }
 
 // ListCompaniesWithResponse Example companies
@@ -16751,6 +32884,38 @@ func (c *ClientWithResponses) SyncContentSourceWithResponse(ctx context.Context,
 	return ParseSyncContentSourceResponse(rsp)
 }
 
+// ValidateContentWithBodyWithResponse Validate a content repository (host / author)
+//
+// The same validation used on source sync (FR-99), exposed pre-publish
+// for community authors.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /content/validate (the `ValidateContent` operationId).
+func (c *ClientWithResponses) ValidateContentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ValidateContentResponse, error) {
+	rsp, err := c.ValidateContentWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseValidateContentResponse(rsp)
+}
+
+// ValidateContentWithResponse Validate a content repository (host / author)
+//
+// The same validation used on source sync (FR-99), exposed pre-publish
+// for community authors.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /content/validate (the `ValidateContent` operationId).
+func (c *ClientWithResponses) ValidateContentWithResponse(ctx context.Context, body ValidateContentJSONRequestBody, reqEditors ...RequestEditorFn) (*ValidateContentResponse, error) {
+	rsp, err := c.ValidateContent(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseValidateContentResponse(rsp)
+}
+
 // StreamEventsWithResponse Live game events (server-sent events)
 //
 // One stream per session (FR-53). Each SSE message's `data:` is a JSON
@@ -16774,6 +32939,219 @@ func (c *ClientWithResponses) StreamEventsWithResponse(ctx context.Context, para
 	return ParseStreamEventsResponse(rsp)
 }
 
+// ListFlocksWithResponse The flocks at this table
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /flocks (the `ListFlocks` operationId).
+func (c *ClientWithResponses) ListFlocksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListFlocksResponse, error) {
+	rsp, err := c.ListFlocks(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListFlocksResponse(rsp)
+}
+
+// CreateFlockWithBodyWithResponse Create a flock (host)
+//
+// Gatherings form many flocks; solo/casual sessions use the implicit default flock.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /flocks (the `CreateFlock` operationId).
+func (c *ClientWithResponses) CreateFlockWithBodyWithResponse(ctx context.Context, params *CreateFlockParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFlockResponse, error) {
+	rsp, err := c.CreateFlockWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateFlockResponse(rsp)
+}
+
+// CreateFlockWithResponse Create a flock (host)
+//
+// Gatherings form many flocks; solo/casual sessions use the implicit default flock.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /flocks (the `CreateFlock` operationId).
+func (c *ClientWithResponses) CreateFlockWithResponse(ctx context.Context, params *CreateFlockParams, body CreateFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFlockResponse, error) {
+	rsp, err := c.CreateFlock(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateFlockResponse(rsp)
+}
+
+// DissolveFlockWithResponse Dissolve a flock (host)
+//
+// Members return to the default flock; an active run must be ended first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /flocks/{flockId} (the `DissolveFlock` operationId).
+func (c *ClientWithResponses) DissolveFlockWithResponse(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*DissolveFlockResponse, error) {
+	rsp, err := c.DissolveFlock(ctx, flockId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDissolveFlockResponse(rsp)
+}
+
+// GetFlockWithResponse One flock — seats, territory, active run
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /flocks/{flockId} (the `GetFlock` operationId).
+func (c *ClientWithResponses) GetFlockWithResponse(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*GetFlockResponse, error) {
+	rsp, err := c.GetFlock(ctx, flockId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetFlockResponse(rsp)
+}
+
+// UpdateFlockWithBodyWithResponse Rename or re-territory a flock (host)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /flocks/{flockId} (the `UpdateFlock` operationId).
+func (c *ClientWithResponses) UpdateFlockWithBodyWithResponse(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateFlockResponse, error) {
+	rsp, err := c.UpdateFlockWithBody(ctx, flockId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateFlockResponse(rsp)
+}
+
+// UpdateFlockWithResponse Rename or re-territory a flock (host)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /flocks/{flockId} (the `UpdateFlock` operationId).
+func (c *ClientWithResponses) UpdateFlockWithResponse(ctx context.Context, flockId FlockId, body UpdateFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateFlockResponse, error) {
+	rsp, err := c.UpdateFlock(ctx, flockId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateFlockResponse(rsp)
+}
+
+// GetFlockGeeseWithResponse The flock's 3D goose avatar states
+//
+// Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /flocks/{flockId}/geese (the `GetFlockGeese` operationId).
+func (c *ClientWithResponses) GetFlockGeeseWithResponse(ctx context.Context, flockId FlockId, reqEditors ...RequestEditorFn) (*GetFlockGeeseResponse, error) {
+	rsp, err := c.GetFlockGeese(ctx, flockId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetFlockGeeseResponse(rsp)
+}
+
+// CallHonkWithBodyWithResponse Call for aid — the honk (gathering rule 4)
+//
+// Any flock can honk; answering is scored teamwork.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /flocks/{flockId}/honks (the `CallHonk` operationId).
+func (c *ClientWithResponses) CallHonkWithBodyWithResponse(ctx context.Context, flockId FlockId, params *CallHonkParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CallHonkResponse, error) {
+	rsp, err := c.CallHonkWithBody(ctx, flockId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallHonkResponse(rsp)
+}
+
+// CallHonkWithResponse Call for aid — the honk (gathering rule 4)
+//
+// Any flock can honk; answering is scored teamwork.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /flocks/{flockId}/honks (the `CallHonk` operationId).
+func (c *ClientWithResponses) CallHonkWithResponse(ctx context.Context, flockId FlockId, params *CallHonkParams, body CallHonkJSONRequestBody, reqEditors ...RequestEditorFn) (*CallHonkResponse, error) {
+	rsp, err := c.CallHonk(ctx, flockId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCallHonkResponse(rsp)
+}
+
+// AddFlockMemberWithBodyWithResponse Move a player into this flock (host)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /flocks/{flockId}/members (the `AddFlockMember` operationId).
+func (c *ClientWithResponses) AddFlockMemberWithBodyWithResponse(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddFlockMemberResponse, error) {
+	rsp, err := c.AddFlockMemberWithBody(ctx, flockId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddFlockMemberResponse(rsp)
+}
+
+// AddFlockMemberWithResponse Move a player into this flock (host)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /flocks/{flockId}/members (the `AddFlockMember` operationId).
+func (c *ClientWithResponses) AddFlockMemberWithResponse(ctx context.Context, flockId FlockId, body AddFlockMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*AddFlockMemberResponse, error) {
+	rsp, err := c.AddFlockMember(ctx, flockId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddFlockMemberResponse(rsp)
+}
+
+// RemoveFlockMemberWithResponse Remove a player from this flock (host)
+//
+// The player returns to the default flock.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /flocks/{flockId}/members/{playerId} (the `RemoveFlockMember` operationId).
+func (c *ClientWithResponses) RemoveFlockMemberWithResponse(ctx context.Context, flockId FlockId, playerId PlayerId, reqEditors ...RequestEditorFn) (*RemoveFlockMemberResponse, error) {
+	rsp, err := c.RemoveFlockMember(ctx, flockId, playerId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveFlockMemberResponse(rsp)
+}
+
+// PenalizeFlockWithBodyWithResponse Issue a host penalty (gathering rule 6)
+//
+// For repeated deliberate interference; accidents are not crimes.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /flocks/{flockId}/penalties (the `PenalizeFlock` operationId).
+func (c *ClientWithResponses) PenalizeFlockWithBodyWithResponse(ctx context.Context, flockId FlockId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PenalizeFlockResponse, error) {
+	rsp, err := c.PenalizeFlockWithBody(ctx, flockId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePenalizeFlockResponse(rsp)
+}
+
+// PenalizeFlockWithResponse Issue a host penalty (gathering rule 6)
+//
+// For repeated deliberate interference; accidents are not crimes.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /flocks/{flockId}/penalties (the `PenalizeFlock` operationId).
+func (c *ClientWithResponses) PenalizeFlockWithResponse(ctx context.Context, flockId FlockId, body PenalizeFlockJSONRequestBody, reqEditors ...RequestEditorFn) (*PenalizeFlockResponse, error) {
+	rsp, err := c.PenalizeFlock(ctx, flockId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePenalizeFlockResponse(rsp)
+}
+
 // GetHealthWithResponse Liveness probe of the goose-operator
 //
 // Returns a wrapper object for the known response body format(s).
@@ -16785,6 +33163,64 @@ func (c *ClientWithResponses) GetHealthWithResponse(ctx context.Context, reqEdit
 		return nil, err
 	}
 	return ParseGetHealthResponse(rsp)
+}
+
+// ListHonksWithResponse Open and recent honks across the session
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /honks (the `ListHonks` operationId).
+func (c *ClientWithResponses) ListHonksWithResponse(ctx context.Context, params *ListHonksParams, reqEditors ...RequestEditorFn) (*ListHonksResponse, error) {
+	rsp, err := c.ListHonks(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListHonksResponse(rsp)
+}
+
+// AnswerHonkWithBodyWithResponse Answer a honk with another flock
+//
+// Mutual aid is scored; cross-flock mentoring counts double (rule 5).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /honks/{honkId}/answer (the `AnswerHonk` operationId).
+func (c *ClientWithResponses) AnswerHonkWithBodyWithResponse(ctx context.Context, honkId HonkId, params *AnswerHonkParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnswerHonkResponse, error) {
+	rsp, err := c.AnswerHonkWithBody(ctx, honkId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAnswerHonkResponse(rsp)
+}
+
+// AnswerHonkWithResponse Answer a honk with another flock
+//
+// Mutual aid is scored; cross-flock mentoring counts double (rule 5).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /honks/{honkId}/answer (the `AnswerHonk` operationId).
+func (c *ClientWithResponses) AnswerHonkWithResponse(ctx context.Context, honkId HonkId, params *AnswerHonkParams, body AnswerHonkJSONRequestBody, reqEditors ...RequestEditorFn) (*AnswerHonkResponse, error) {
+	rsp, err := c.AnswerHonk(ctx, honkId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAnswerHonkResponse(rsp)
+}
+
+// GetHostDashboardWithResponse The host's full overview (host)
+//
+// Every flock and run, chaos budgets, struggling players, pending decisions.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /host/dashboard (the `GetHostDashboard` operationId).
+func (c *ClientWithResponses) GetHostDashboardWithResponse(ctx context.Context, params *GetHostDashboardParams, reqEditors ...RequestEditorFn) (*GetHostDashboardResponse, error) {
+	rsp, err := c.GetHostDashboard(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetHostDashboardResponse(rsp)
 }
 
 // GetLeaderboardWithResponse Session or local leaderboard
@@ -16801,6 +33237,92 @@ func (c *ClientWithResponses) GetLeaderboardWithResponse(ctx context.Context, pa
 		return nil, err
 	}
 	return ParseGetLeaderboardResponse(rsp)
+}
+
+// ValidateLocalContentWithBodyWithResponse Validate local content authoring (CLI 'goose content validate')
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /local/content/validate (the `ValidateLocalContent` operationId).
+func (c *ClientWithResponses) ValidateLocalContentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ValidateLocalContentResponse, error) {
+	rsp, err := c.ValidateLocalContentWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseValidateLocalContentResponse(rsp)
+}
+
+// ValidateLocalContentWithResponse Validate local content authoring (CLI 'goose content validate')
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /local/content/validate (the `ValidateLocalContent` operationId).
+func (c *ClientWithResponses) ValidateLocalContentWithResponse(ctx context.Context, body ValidateLocalContentJSONRequestBody, reqEditors ...RequestEditorFn) (*ValidateLocalContentResponse, error) {
+	rsp, err := c.ValidateLocalContent(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseValidateLocalContentResponse(rsp)
+}
+
+// UndeployOperatorWithResponse Remove the operator from the cluster
+//
+// BYO clusters keep running; provisioned clusters are disposed separately.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /local/operator (the `UndeployOperator` operationId).
+func (c *ClientWithResponses) UndeployOperatorWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*UndeployOperatorResponse, error) {
+	rsp, err := c.UndeployOperator(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUndeployOperatorResponse(rsp)
+}
+
+// GetLocalOperatorWithResponse Inspect the deployed operator (CLI 'goose operator inspect')
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /local/operator (the `GetLocalOperator` operationId).
+func (c *ClientWithResponses) GetLocalOperatorWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetLocalOperatorResponse, error) {
+	rsp, err := c.GetLocalOperator(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetLocalOperatorResponse(rsp)
+}
+
+// DeployOperatorWithBodyWithResponse Deploy the goose-operator into a cluster (FR-3)
+//
+// BYO requires the explicit disposable-cluster confirmation (FR-9,
+// NFR-3); the metrics forced choice must be answered (FR-52).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /local/operator/deploy (the `DeployOperator` operationId).
+func (c *ClientWithResponses) DeployOperatorWithBodyWithResponse(ctx context.Context, params *DeployOperatorParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeployOperatorResponse, error) {
+	rsp, err := c.DeployOperatorWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeployOperatorResponse(rsp)
+}
+
+// DeployOperatorWithResponse Deploy the goose-operator into a cluster (FR-3)
+//
+// BYO requires the explicit disposable-cluster confirmation (FR-9,
+// NFR-3); the metrics forced choice must be answered (FR-52).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /local/operator/deploy (the `DeployOperator` operationId).
+func (c *ClientWithResponses) DeployOperatorWithResponse(ctx context.Context, params *DeployOperatorParams, body DeployOperatorJSONRequestBody, reqEditors ...RequestEditorFn) (*DeployOperatorResponse, error) {
+	rsp, err := c.DeployOperator(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeployOperatorResponse(rsp)
 }
 
 // DeleteLocalProfileWithResponse Delete local data
@@ -16857,6 +33379,111 @@ func (c *ClientWithResponses) UpdateLocalProfileWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseUpdateLocalProfileResponse(rsp)
+}
+
+// ExportLocalProfileWithResponse Full local data export (FR-90)
+//
+// Keychain tokens excluded.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /local/profile/export (the `ExportLocalProfile` operationId).
+func (c *ClientWithResponses) ExportLocalProfileWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ExportLocalProfileResponse, error) {
+	rsp, err := c.ExportLocalProfile(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportLocalProfileResponse(rsp)
+}
+
+// ProvisionClusterWithBodyWithResponse Provision the disposable cluster
+//
+// Pulumi Automation API in the CLI (FR-112); Ubuntu VMs + kubeadm
+// (FR-80). The provider token is read from the OS keychain (FR-89).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /local/provision (the `ProvisionCluster` operationId).
+func (c *ClientWithResponses) ProvisionClusterWithBodyWithResponse(ctx context.Context, params *ProvisionClusterParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ProvisionClusterResponse, error) {
+	rsp, err := c.ProvisionClusterWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProvisionClusterResponse(rsp)
+}
+
+// ProvisionClusterWithResponse Provision the disposable cluster
+//
+// Pulumi Automation API in the CLI (FR-112); Ubuntu VMs + kubeadm
+// (FR-80). The provider token is read from the OS keychain (FR-89).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /local/provision (the `ProvisionCluster` operationId).
+func (c *ClientWithResponses) ProvisionClusterWithResponse(ctx context.Context, params *ProvisionClusterParams, body ProvisionClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*ProvisionClusterResponse, error) {
+	rsp, err := c.ProvisionCluster(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseProvisionClusterResponse(rsp)
+}
+
+// GetProvisionJobWithResponse Provisioning job progress
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /local/provision/jobs/{jobId} (the `GetProvisionJob` operationId).
+func (c *ClientWithResponses) GetProvisionJobWithResponse(ctx context.Context, jobId JobId, reqEditors ...RequestEditorFn) (*GetProvisionJobResponse, error) {
+	rsp, err := c.GetProvisionJob(ctx, jobId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProvisionJobResponse(rsp)
+}
+
+// DestroyProvisionedClusterWithResponse Dispose the provisioned cluster
+//
+// The cluster is expendable (FR-13); ending a session does this automatically (FR-78).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /local/provision/jobs/{jobId}/destroy (the `DestroyProvisionedCluster` operationId).
+func (c *ClientWithResponses) DestroyProvisionedClusterWithResponse(ctx context.Context, jobId JobId, reqEditors ...RequestEditorFn) (*DestroyProvisionedClusterResponse, error) {
+	rsp, err := c.DestroyProvisionedCluster(ctx, jobId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDestroyProvisionedClusterResponse(rsp)
+}
+
+// PreviewProvisioningWithBodyWithResponse Pulumi preview of the disposable cluster
+//
+// Shows VMs, network, and estimated cost before the player commits (FR-79/112).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /local/provision/preview (the `PreviewProvisioning` operationId).
+func (c *ClientWithResponses) PreviewProvisioningWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PreviewProvisioningResponse, error) {
+	rsp, err := c.PreviewProvisioningWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewProvisioningResponse(rsp)
+}
+
+// PreviewProvisioningWithResponse Pulumi preview of the disposable cluster
+//
+// Shows VMs, network, and estimated cost before the player commits (FR-79/112).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /local/provision/preview (the `PreviewProvisioning` operationId).
+func (c *ClientWithResponses) PreviewProvisioningWithResponse(ctx context.Context, body PreviewProvisioningJSONRequestBody, reqEditors ...RequestEditorFn) (*PreviewProvisioningResponse, error) {
+	rsp, err := c.PreviewProvisioning(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePreviewProvisioningResponse(rsp)
 }
 
 // GetLocalReadinessWithResponse Last local readiness report
@@ -16916,6 +33543,103 @@ func (c *ClientWithResponses) GetLocalStateWithResponse(ctx context.Context, req
 	return ParseGetLocalStateResponse(rsp)
 }
 
+// ListMentorshipsWithResponse Active mentorships visible to me
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /mentorships (the `ListMentorships` operationId).
+func (c *ClientWithResponses) ListMentorshipsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMentorshipsResponse, error) {
+	rsp, err := c.ListMentorships(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMentorshipsResponse(rsp)
+}
+
+// FormMentorshipWithBodyWithResponse Pair with a learner (FR-73)
+//
+// Both benefit; cross-flock mentoring counts double at gatherings.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /mentorships (the `FormMentorship` operationId).
+func (c *ClientWithResponses) FormMentorshipWithBodyWithResponse(ctx context.Context, params *FormMentorshipParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FormMentorshipResponse, error) {
+	rsp, err := c.FormMentorshipWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFormMentorshipResponse(rsp)
+}
+
+// FormMentorshipWithResponse Pair with a learner (FR-73)
+//
+// Both benefit; cross-flock mentoring counts double at gatherings.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /mentorships (the `FormMentorship` operationId).
+func (c *ClientWithResponses) FormMentorshipWithResponse(ctx context.Context, params *FormMentorshipParams, body FormMentorshipJSONRequestBody, reqEditors ...RequestEditorFn) (*FormMentorshipResponse, error) {
+	rsp, err := c.FormMentorship(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFormMentorshipResponse(rsp)
+}
+
+// EndMentorshipWithResponse End a mentorship
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /mentorships/{mentorshipId} (the `EndMentorship` operationId).
+func (c *ClientWithResponses) EndMentorshipWithResponse(ctx context.Context, mentorshipId MentorshipId, reqEditors ...RequestEditorFn) (*EndMentorshipResponse, error) {
+	rsp, err := c.EndMentorship(ctx, mentorshipId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEndMentorshipResponse(rsp)
+}
+
+// HandoffTaskWithBodyWithResponse Hand a task to the learner — a verified mentoring act
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /mentorships/{mentorshipId}/handoff (the `HandoffTask` operationId).
+func (c *ClientWithResponses) HandoffTaskWithBodyWithResponse(ctx context.Context, mentorshipId MentorshipId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HandoffTaskResponse, error) {
+	rsp, err := c.HandoffTaskWithBody(ctx, mentorshipId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHandoffTaskResponse(rsp)
+}
+
+// HandoffTaskWithResponse Hand a task to the learner — a verified mentoring act
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /mentorships/{mentorshipId}/handoff (the `HandoffTask` operationId).
+func (c *ClientWithResponses) HandoffTaskWithResponse(ctx context.Context, mentorshipId MentorshipId, body HandoffTaskJSONRequestBody, reqEditors ...RequestEditorFn) (*HandoffTaskResponse, error) {
+	rsp, err := c.HandoffTask(ctx, mentorshipId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHandoffTaskResponse(rsp)
+}
+
+// GetMetricsCatalogWithResponse Public catalog of every metric point
+//
+// Transparency — what may be sent, per category (FR-52). Consent stays binary.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /metrics/catalog (the `GetMetricsCatalog` operationId).
+func (c *ClientWithResponses) GetMetricsCatalogWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMetricsCatalogResponse, error) {
+	rsp, err := c.GetMetricsCatalog(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMetricsCatalogResponse(rsp)
+}
+
 // GetMetricsConsentWithResponse Current metrics consent state
 //
 // Returns a wrapper object for the known response body format(s).
@@ -16959,6 +33683,49 @@ func (c *ClientWithResponses) SetMetricsConsentWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseSetMetricsConsentResponse(rsp)
+}
+
+// GetMetricsDestinationWithResponse Current collector destination (host)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /metrics/destination (the `GetMetricsDestination` operationId).
+func (c *ClientWithResponses) GetMetricsDestinationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMetricsDestinationResponse, error) {
+	rsp, err := c.GetMetricsDestination(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMetricsDestinationResponse(rsp)
+}
+
+// SetMetricsDestinationWithBodyWithResponse Re-plug the metrics destination (host/owner)
+//
+// FR-52 pluggable destination, runtime-configurable; consent still gates sending.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /metrics/destination (the `SetMetricsDestination` operationId).
+func (c *ClientWithResponses) SetMetricsDestinationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetMetricsDestinationResponse, error) {
+	rsp, err := c.SetMetricsDestinationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetMetricsDestinationResponse(rsp)
+}
+
+// SetMetricsDestinationWithResponse Re-plug the metrics destination (host/owner)
+//
+// FR-52 pluggable destination, runtime-configurable; consent still gates sending.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /metrics/destination (the `SetMetricsDestination` operationId).
+func (c *ClientWithResponses) SetMetricsDestinationWithResponse(ctx context.Context, body SetMetricsDestinationJSONRequestBody, reqEditors ...RequestEditorFn) (*SetMetricsDestinationResponse, error) {
+	rsp, err := c.SetMetricsDestination(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetMetricsDestinationResponse(rsp)
 }
 
 // IngestMetricsWithBodyWithResponse Reference collector ingest endpoint
@@ -17112,6 +33879,53 @@ func (c *ClientWithResponses) UpdateMeWithResponse(ctx context.Context, body Upd
 	return ParseUpdateMeResponse(rsp)
 }
 
+// ListMyAbilitiesWithResponse My role-granted abilities and uses left
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /players/me/abilities (the `ListMyAbilities` operationId).
+func (c *ClientWithResponses) ListMyAbilitiesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyAbilitiesResponse, error) {
+	rsp, err := c.ListMyAbilities(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMyAbilitiesResponse(rsp)
+}
+
+// ActivateAbilityWithBodyWithResponse Activate a role ability (FR-68)
+//
+// Reports return forensics, favors a narrator line, interventions an
+// engine effect, shortcuts a guided helper. Usage is public evidence;
+// results are private.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /players/me/abilities/{abilityId}/activate (the `ActivateAbility` operationId).
+func (c *ClientWithResponses) ActivateAbilityWithBodyWithResponse(ctx context.Context, abilityId AbilityId, params *ActivateAbilityParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ActivateAbilityResponse, error) {
+	rsp, err := c.ActivateAbilityWithBody(ctx, abilityId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActivateAbilityResponse(rsp)
+}
+
+// ActivateAbilityWithResponse Activate a role ability (FR-68)
+//
+// Reports return forensics, favors a narrator line, interventions an
+// engine effect, shortcuts a guided helper. Usage is public evidence;
+// results are private.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /players/me/abilities/{abilityId}/activate (the `ActivateAbility` operationId).
+func (c *ClientWithResponses) ActivateAbilityWithResponse(ctx context.Context, abilityId AbilityId, params *ActivateAbilityParams, body ActivateAbilityJSONRequestBody, reqEditors ...RequestEditorFn) (*ActivateAbilityResponse, error) {
+	rsp, err := c.ActivateAbility(ctx, abilityId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseActivateAbilityResponse(rsp)
+}
+
 // GetMyBriefingWithResponse My private role briefing and whispers
 //
 // Asymmetric role information (FR-69).
@@ -17141,6 +33955,21 @@ func (c *ClientWithResponses) ExportMyProgressionWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseExportMyProgressionResponse(rsp)
+}
+
+// ExportMyDataWithResponse Export everything the operator holds about me
+//
+// Complements deletion (FR-90); tokens and other players' secrets excluded.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /players/me/export (the `ExportMyData` operationId).
+func (c *ClientWithResponses) ExportMyDataWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ExportMyDataResponse, error) {
+	rsp, err := c.ExportMyData(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExportMyDataResponse(rsp)
 }
 
 // RequestRoleSwapWithBodyWithResponse Request a role swap
@@ -17173,6 +34002,36 @@ func (c *ClientWithResponses) RequestRoleSwapWithResponse(ctx context.Context, b
 		return nil, err
 	}
 	return ParseRequestRoleSwapResponse(rsp)
+}
+
+// ClaimSecretProgressWithBodyWithResponse Claim progress on my secret objective (saboteur)
+//
+// Monitoring verifies where possible; declarations alone never earn points (FR-31).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /players/me/secret-objectives/{objectiveId}/progress (the `ClaimSecretProgress` operationId).
+func (c *ClientWithResponses) ClaimSecretProgressWithBodyWithResponse(ctx context.Context, objectiveId ObjectiveId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ClaimSecretProgressResponse, error) {
+	rsp, err := c.ClaimSecretProgressWithBody(ctx, objectiveId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseClaimSecretProgressResponse(rsp)
+}
+
+// ClaimSecretProgressWithResponse Claim progress on my secret objective (saboteur)
+//
+// Monitoring verifies where possible; declarations alone never earn points (FR-31).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /players/me/secret-objectives/{objectiveId}/progress (the `ClaimSecretProgress` operationId).
+func (c *ClientWithResponses) ClaimSecretProgressWithResponse(ctx context.Context, objectiveId ObjectiveId, body ClaimSecretProgressJSONRequestBody, reqEditors ...RequestEditorFn) (*ClaimSecretProgressResponse, error) {
+	rsp, err := c.ClaimSecretProgress(ctx, objectiveId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseClaimSecretProgressResponse(rsp)
 }
 
 // ListRoleRequestsWithResponse Pending role swap requests (host)
@@ -17233,6 +34092,36 @@ func (c *ClientWithResponses) SetPlayerRoleWithResponse(ctx context.Context, pla
 	return ParseSetPlayerRoleResponse(rsp)
 }
 
+// KickPlayerWithResponse Release a player's seat (host)
+//
+// Kicks the player and frees the seat; progression stays exportable until deleted.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /players/{playerId}/seat (the `KickPlayer` operationId).
+func (c *ClientWithResponses) KickPlayerWithResponse(ctx context.Context, playerId PlayerId, reqEditors ...RequestEditorFn) (*KickPlayerResponse, error) {
+	rsp, err := c.KickPlayer(ctx, playerId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKickPlayerResponse(rsp)
+}
+
+// GetReadinessWithResponse Readiness probe — ready to serve the game
+//
+// Distinct from /healthz liveness; checks cluster access and game state.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /readyz (the `GetReadiness` operationId).
+func (c *ClientWithResponses) GetReadinessWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetReadinessResponse, error) {
+	rsp, err := c.GetReadiness(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReadinessResponse(rsp)
+}
+
 // ListRolesWithResponse The launch role roster
 //
 // RBAC templates, abilities, information, appearance (FR-23/67–69).
@@ -17271,8 +34160,8 @@ func (c *ClientWithResponses) ListRunsWithResponse(ctx context.Context, params *
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /runs (the `StartRun` operationId).
-func (c *ClientWithResponses) StartRunWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartRunResponse, error) {
-	rsp, err := c.StartRunWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) StartRunWithBodyWithResponse(ctx context.Context, params *StartRunParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartRunResponse, error) {
+	rsp, err := c.StartRunWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17289,12 +34178,59 @@ func (c *ClientWithResponses) StartRunWithBodyWithResponse(ctx context.Context, 
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /runs (the `StartRun` operationId).
-func (c *ClientWithResponses) StartRunWithResponse(ctx context.Context, body StartRunJSONRequestBody, reqEditors ...RequestEditorFn) (*StartRunResponse, error) {
-	rsp, err := c.StartRun(ctx, body, reqEditors...)
+func (c *ClientWithResponses) StartRunWithResponse(ctx context.Context, params *StartRunParams, body StartRunJSONRequestBody, reqEditors ...RequestEditorFn) (*StartRunResponse, error) {
+	rsp, err := c.StartRun(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseStartRunResponse(rsp)
+}
+
+// CompareRunsWithResponse Compare parallel runs side by side
+//
+// Parallel runs play in separate sessions; comparison uses runs known to this session or imported results.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /runs/compare (the `CompareRuns` operationId).
+func (c *ClientWithResponses) CompareRunsWithResponse(ctx context.Context, params *CompareRunsParams, reqEditors ...RequestEditorFn) (*CompareRunsResponse, error) {
+	rsp, err := c.CompareRuns(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCompareRunsResponse(rsp)
+}
+
+// ResumeRunFromSnapshotWithBodyWithResponse Restore an epic run into this session (host)
+//
+// Resumes a snapshot-exported run (e.g. yesterday's capstone day) on a
+// fresh cluster; narrative scars restage, live cluster state never carries.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/resume (the `ResumeRunFromSnapshot` operationId).
+func (c *ClientWithResponses) ResumeRunFromSnapshotWithBodyWithResponse(ctx context.Context, params *ResumeRunFromSnapshotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ResumeRunFromSnapshotResponse, error) {
+	rsp, err := c.ResumeRunFromSnapshotWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResumeRunFromSnapshotResponse(rsp)
+}
+
+// ResumeRunFromSnapshotWithResponse Restore an epic run into this session (host)
+//
+// Resumes a snapshot-exported run (e.g. yesterday's capstone day) on a
+// fresh cluster; narrative scars restage, live cluster state never carries.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/resume (the `ResumeRunFromSnapshot` operationId).
+func (c *ClientWithResponses) ResumeRunFromSnapshotWithResponse(ctx context.Context, params *ResumeRunFromSnapshotParams, body ResumeRunFromSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*ResumeRunFromSnapshotResponse, error) {
+	rsp, err := c.ResumeRunFromSnapshot(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResumeRunFromSnapshotResponse(rsp)
 }
 
 // GetRunWithResponse Full run state
@@ -17339,6 +34275,19 @@ func (c *ClientWithResponses) AdvanceRunWithResponse(ctx context.Context, runId 
 	return ParseAdvanceRunResponse(rsp)
 }
 
+// ListChaosAlertsWithResponse Chaos alert feed — the stage ticker / player alert tray
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /runs/{runId}/alerts (the `ListChaosAlerts` operationId).
+func (c *ClientWithResponses) ListChaosAlertsWithResponse(ctx context.Context, runId RunId, params *ListChaosAlertsParams, reqEditors ...RequestEditorFn) (*ListChaosAlertsResponse, error) {
+	rsp, err := c.ListChaosAlerts(ctx, runId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListChaosAlertsResponse(rsp)
+}
+
 // AssistFlockWithBodyWithResponse Help a struggling flock (host)
 //
 // Delivers extra hints or a narrator nudge (FR-49).
@@ -17369,6 +34318,36 @@ func (c *ClientWithResponses) AssistFlockWithResponse(ctx context.Context, runId
 	return ParseAssistFlockResponse(rsp)
 }
 
+// InjectBeatWithBodyWithResponse Improvise a narrator beat (host)
+//
+// FR-47 — override beats, play the goose, improvise. Replay-logged.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/beats (the `InjectBeat` operationId).
+func (c *ClientWithResponses) InjectBeatWithBodyWithResponse(ctx context.Context, runId RunId, params *InjectBeatParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InjectBeatResponse, error) {
+	rsp, err := c.InjectBeatWithBody(ctx, runId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInjectBeatResponse(rsp)
+}
+
+// InjectBeatWithResponse Improvise a narrator beat (host)
+//
+// FR-47 — override beats, play the goose, improvise. Replay-logged.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/beats (the `InjectBeat` operationId).
+func (c *ClientWithResponses) InjectBeatWithResponse(ctx context.Context, runId RunId, params *InjectBeatParams, body InjectBeatJSONRequestBody, reqEditors ...RequestEditorFn) (*InjectBeatResponse, error) {
+	rsp, err := c.InjectBeat(ctx, runId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInjectBeatResponse(rsp)
+}
+
 // TuneChaosWithBodyWithResponse Tune the chaos budget, tier, or director (host)
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -17393,6 +34372,66 @@ func (c *ClientWithResponses) TuneChaosWithResponse(ctx context.Context, runId R
 		return nil, err
 	}
 	return ParseTuneChaosResponse(rsp)
+}
+
+// FireManualIncidentWithBodyWithResponse Play the goose — fire an incident manually (host)
+//
+// FR-47 host improvisation; replay-logged and broadcast on SSE.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/chaos/incidents (the `FireManualIncident` operationId).
+func (c *ClientWithResponses) FireManualIncidentWithBodyWithResponse(ctx context.Context, runId RunId, params *FireManualIncidentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*FireManualIncidentResponse, error) {
+	rsp, err := c.FireManualIncidentWithBody(ctx, runId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFireManualIncidentResponse(rsp)
+}
+
+// FireManualIncidentWithResponse Play the goose — fire an incident manually (host)
+//
+// FR-47 host improvisation; replay-logged and broadcast on SSE.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/chaos/incidents (the `FireManualIncident` operationId).
+func (c *ClientWithResponses) FireManualIncidentWithResponse(ctx context.Context, runId RunId, params *FireManualIncidentParams, body FireManualIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*FireManualIncidentResponse, error) {
+	rsp, err := c.FireManualIncident(ctx, runId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFireManualIncidentResponse(rsp)
+}
+
+// SaveCliffhangerWithBodyWithResponse End the capstone day on a cliffhanger (host)
+//
+// Pauses the mega-run and saves the cliffhanger into campaign state until tomorrow's resume.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/cliffhanger (the `SaveCliffhanger` operationId).
+func (c *ClientWithResponses) SaveCliffhangerWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SaveCliffhangerResponse, error) {
+	rsp, err := c.SaveCliffhangerWithBody(ctx, runId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSaveCliffhangerResponse(rsp)
+}
+
+// SaveCliffhangerWithResponse End the capstone day on a cliffhanger (host)
+//
+// Pauses the mega-run and saves the cliffhanger into campaign state until tomorrow's resume.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/cliffhanger (the `SaveCliffhanger` operationId).
+func (c *ClientWithResponses) SaveCliffhangerWithResponse(ctx context.Context, runId RunId, body SaveCliffhangerJSONRequestBody, reqEditors ...RequestEditorFn) (*SaveCliffhangerResponse, error) {
+	rsp, err := c.SaveCliffhanger(ctx, runId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSaveCliffhangerResponse(rsp)
 }
 
 // GetDebriefWithResponse Debrief report, per flock or per player (JSON or Markdown)
@@ -17431,8 +34470,8 @@ func (c *ClientWithResponses) ListDeclarationsWithResponse(ctx context.Context, 
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /runs/{runId}/declarations (the `CreateDeclaration` operationId).
-func (c *ClientWithResponses) CreateDeclarationWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDeclarationResponse, error) {
-	rsp, err := c.CreateDeclarationWithBody(ctx, runId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateDeclarationWithBodyWithResponse(ctx context.Context, runId RunId, params *CreateDeclarationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDeclarationResponse, error) {
+	rsp, err := c.CreateDeclarationWithBody(ctx, runId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17447,12 +34486,55 @@ func (c *ClientWithResponses) CreateDeclarationWithBodyWithResponse(ctx context.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /runs/{runId}/declarations (the `CreateDeclaration` operationId).
-func (c *ClientWithResponses) CreateDeclarationWithResponse(ctx context.Context, runId RunId, body CreateDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDeclarationResponse, error) {
-	rsp, err := c.CreateDeclaration(ctx, runId, body, reqEditors...)
+func (c *ClientWithResponses) CreateDeclarationWithResponse(ctx context.Context, runId RunId, params *CreateDeclarationParams, body CreateDeclarationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDeclarationResponse, error) {
+	rsp, err := c.CreateDeclaration(ctx, runId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreateDeclarationResponse(rsp)
+}
+
+// ListFeedbackWithResponse Feedback for this run
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /runs/{runId}/feedback (the `ListFeedback` operationId).
+func (c *ClientWithResponses) ListFeedbackWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*ListFeedbackResponse, error) {
+	rsp, err := c.ListFeedback(ctx, runId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListFeedbackResponse(rsp)
+}
+
+// GiveFeedbackWithBodyWithResponse Instructor feedback (instructor or host token)
+//
+// Part of learning evidence (FR-51); instructors are otherwise read-only.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/feedback (the `GiveFeedback` operationId).
+func (c *ClientWithResponses) GiveFeedbackWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GiveFeedbackResponse, error) {
+	rsp, err := c.GiveFeedbackWithBody(ctx, runId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGiveFeedbackResponse(rsp)
+}
+
+// GiveFeedbackWithResponse Instructor feedback (instructor or host token)
+//
+// Part of learning evidence (FR-51); instructors are otherwise read-only.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/feedback (the `GiveFeedback` operationId).
+func (c *ClientWithResponses) GiveFeedbackWithResponse(ctx context.Context, runId RunId, body GiveFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*GiveFeedbackResponse, error) {
+	rsp, err := c.GiveFeedback(ctx, runId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGiveFeedbackResponse(rsp)
 }
 
 // ListHintsWithResponse Hints received so far
@@ -17537,6 +34619,51 @@ func (c *ClientWithResponses) PostMessageWithResponse(ctx context.Context, runId
 	return ParsePostMessageResponse(rsp)
 }
 
+// DeleteMessageWithResponse Remove a table-talk message (host)
+//
+// Tombstoned — the replay keeps the fact, the text is cleared.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /runs/{runId}/messages/{messageId} (the `DeleteMessage` operationId).
+func (c *ClientWithResponses) DeleteMessageWithResponse(ctx context.Context, runId RunId, messageId MessageId, reqEditors ...RequestEditorFn) (*DeleteMessageResponse, error) {
+	rsp, err := c.DeleteMessage(ctx, runId, messageId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteMessageResponse(rsp)
+}
+
+// MutePlayerWithBodyWithResponse Mute a player in table talk (host)
+//
+// Accusations and votes are unaffected.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
+func (c *ClientWithResponses) MutePlayerWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MutePlayerResponse, error) {
+	rsp, err := c.MutePlayerWithBody(ctx, runId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMutePlayerResponse(rsp)
+}
+
+// MutePlayerWithResponse Mute a player in table talk (host)
+//
+// Accusations and votes are unaffected.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/mute (the `MutePlayer` operationId).
+func (c *ClientWithResponses) MutePlayerWithResponse(ctx context.Context, runId RunId, body MutePlayerJSONRequestBody, reqEditors ...RequestEditorFn) (*MutePlayerResponse, error) {
+	rsp, err := c.MutePlayer(ctx, runId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMutePlayerResponse(rsp)
+}
+
 // ListObjectivesWithResponse Live objective tracker
 //
 // Secret objectives appear only for the owning player or the host.
@@ -17579,6 +34706,51 @@ func (c *ClientWithResponses) PauseRunWithResponse(ctx context.Context, runId Ru
 		return nil, err
 	}
 	return ParsePauseRunResponse(rsp)
+}
+
+// GetQuizWithResponse Optional pre/post quiz or debrief comprehension checks (FR-51)
+//
+// Questions without answers; modules declare whether quizzes exist.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /runs/{runId}/quiz (the `GetQuiz` operationId).
+func (c *ClientWithResponses) GetQuizWithResponse(ctx context.Context, runId RunId, params *GetQuizParams, reqEditors ...RequestEditorFn) (*GetQuizResponse, error) {
+	rsp, err := c.GetQuiz(ctx, runId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetQuizResponse(rsp)
+}
+
+// SubmitQuizAnswersWithBodyWithResponse Submit quiz answers
+//
+// Scores into learning evidence and badge progress — never a hard fail.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/quiz/answers (the `SubmitQuizAnswers` operationId).
+func (c *ClientWithResponses) SubmitQuizAnswersWithBodyWithResponse(ctx context.Context, runId RunId, params *SubmitQuizAnswersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitQuizAnswersResponse, error) {
+	rsp, err := c.SubmitQuizAnswersWithBody(ctx, runId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubmitQuizAnswersResponse(rsp)
+}
+
+// SubmitQuizAnswersWithResponse Submit quiz answers
+//
+// Scores into learning evidence and badge progress — never a hard fail.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/quiz/answers (the `SubmitQuizAnswers` operationId).
+func (c *ClientWithResponses) SubmitQuizAnswersWithResponse(ctx context.Context, runId RunId, params *SubmitQuizAnswersParams, body SubmitQuizAnswersJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitQuizAnswersResponse, error) {
+	rsp, err := c.SubmitQuizAnswers(ctx, runId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubmitQuizAnswersResponse(rsp)
 }
 
 // GetReplayWithResponse Reconstructable replay audit trail
@@ -17640,6 +34812,21 @@ func (c *ClientWithResponses) RevealSaboteurWithResponse(ctx context.Context, ru
 	return ParseRevealSaboteurResponse(rsp)
 }
 
+// GetSabotageReportWithResponse Damage vs evidence vs suspicion (FR-27)
+//
+// Host-visible during play; public once the reveal has happened.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /runs/{runId}/sabotage-report (the `GetSabotageReport` operationId).
+func (c *ClientWithResponses) GetSabotageReportWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*GetSabotageReportResponse, error) {
+	rsp, err := c.GetSabotageReport(ctx, runId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSabotageReportResponse(rsp)
+}
+
 // GetScoreboardWithResponse Live scoreboard — flock and per-player
 //
 // Six dimensions, each 0–100, module-weighted (FR-30/70).
@@ -17685,6 +34872,21 @@ func (c *ClientWithResponses) AdjudicateScoreWithResponse(ctx context.Context, r
 	return ParseAdjudicateScoreResponse(rsp)
 }
 
+// SnapshotRunWithResponse Export full resumable run state (host)
+//
+// Multi-day epics — the capstone saga survives teardown via snapshots (FR-38/107).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /runs/{runId}/snapshot (the `SnapshotRun` operationId).
+func (c *ClientWithResponses) SnapshotRunWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*SnapshotRunResponse, error) {
+	rsp, err := c.SnapshotRun(ctx, runId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSnapshotRunResponse(rsp)
+}
+
 // GetStoryStateWithResponse Current story state — beat, narration, narrator mood
 //
 // Returns a wrapper object for the known response body format(s).
@@ -17696,6 +34898,52 @@ func (c *ClientWithResponses) GetStoryStateWithResponse(ctx context.Context, run
 		return nil, err
 	}
 	return ParseGetStoryStateResponse(rsp)
+}
+
+// GetTrailWithResponse Monitoring-attributed action trail
+//
+// Who did what (FR-28/32). Gatherings: attribution visible. Race
+// frames: actors hidden live — unmask entries with evidence during play.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /runs/{runId}/trail (the `GetTrail` operationId).
+func (c *ClientWithResponses) GetTrailWithResponse(ctx context.Context, runId RunId, params *GetTrailParams, reqEditors ...RequestEditorFn) (*GetTrailResponse, error) {
+	rsp, err := c.GetTrail(ctx, runId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTrailResponse(rsp)
+}
+
+// UnmaskTrailEntryWithBodyWithResponse Deduce who performed a hidden trail entry (race frames)
+//
+// Correct unmasking scores; the trail stays public — only the actor was hidden.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/trail/{seq}/unmask (the `UnmaskTrailEntry` operationId).
+func (c *ClientWithResponses) UnmaskTrailEntryWithBodyWithResponse(ctx context.Context, runId RunId, seq TrailSeq, params *UnmaskTrailEntryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnmaskTrailEntryResponse, error) {
+	rsp, err := c.UnmaskTrailEntryWithBody(ctx, runId, seq, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnmaskTrailEntryResponse(rsp)
+}
+
+// UnmaskTrailEntryWithResponse Deduce who performed a hidden trail entry (race frames)
+//
+// Correct unmasking scores; the trail stays public — only the actor was hidden.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /runs/{runId}/trail/{seq}/unmask (the `UnmaskTrailEntry` operationId).
+func (c *ClientWithResponses) UnmaskTrailEntryWithResponse(ctx context.Context, runId RunId, seq TrailSeq, params *UnmaskTrailEntryParams, body UnmaskTrailEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*UnmaskTrailEntryResponse, error) {
+	rsp, err := c.UnmaskTrailEntry(ctx, runId, seq, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUnmaskTrailEntryResponse(rsp)
 }
 
 // GetVoteTallyWithResponse Current accusation tally
@@ -17716,8 +34964,8 @@ func (c *ClientWithResponses) GetVoteTallyWithResponse(ctx context.Context, runI
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /runs/{runId}/votes (the `CastVote` operationId).
-func (c *ClientWithResponses) CastVoteWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CastVoteResponse, error) {
-	rsp, err := c.CastVoteWithBody(ctx, runId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CastVoteWithBodyWithResponse(ctx context.Context, runId RunId, params *CastVoteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CastVoteResponse, error) {
+	rsp, err := c.CastVoteWithBody(ctx, runId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17729,12 +34977,25 @@ func (c *ClientWithResponses) CastVoteWithBodyWithResponse(ctx context.Context, 
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /runs/{runId}/votes (the `CastVote` operationId).
-func (c *ClientWithResponses) CastVoteWithResponse(ctx context.Context, runId RunId, body CastVoteJSONRequestBody, reqEditors ...RequestEditorFn) (*CastVoteResponse, error) {
-	rsp, err := c.CastVote(ctx, runId, body, reqEditors...)
+func (c *ClientWithResponses) CastVoteWithResponse(ctx context.Context, runId RunId, params *CastVoteParams, body CastVoteJSONRequestBody, reqEditors ...RequestEditorFn) (*CastVoteResponse, error) {
+	rsp, err := c.CastVote(ctx, runId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCastVoteResponse(rsp)
+}
+
+// ListScoringVariantsWithResponse Alternative scoring rules (FR-45)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /scoring/variants (the `ListScoringVariants` operationId).
+func (c *ClientWithResponses) ListScoringVariantsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScoringVariantsResponse, error) {
+	rsp, err := c.ListScoringVariants(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListScoringVariantsResponse(rsp)
 }
 
 // GetSessionWithResponse Current session state
@@ -17795,6 +35056,91 @@ func (c *ClientWithResponses) EndSessionWithResponse(ctx context.Context, reqEdi
 	return ParseEndSessionResponse(rsp)
 }
 
+// ListFlagsWithResponse Interference flags (host)
+//
+// Monitoring-flagged meddling; the host separates accident from grief.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /session/flags (the `ListFlags` operationId).
+func (c *ClientWithResponses) ListFlagsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListFlagsResponse, error) {
+	rsp, err := c.ListFlags(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListFlagsResponse(rsp)
+}
+
+// TransferHostWithBodyWithResponse Hand the wheel to another player (host)
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /session/host (the `TransferHost` operationId).
+func (c *ClientWithResponses) TransferHostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TransferHostResponse, error) {
+	rsp, err := c.TransferHostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTransferHostResponse(rsp)
+}
+
+// TransferHostWithResponse Hand the wheel to another player (host)
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /session/host (the `TransferHost` operationId).
+func (c *ClientWithResponses) TransferHostWithResponse(ctx context.Context, body TransferHostJSONRequestBody, reqEditors ...RequestEditorFn) (*TransferHostResponse, error) {
+	rsp, err := c.TransferHost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTransferHostResponse(rsp)
+}
+
+// RotateJoinCodeWithResponse Rotate a leaked join code (host)
+//
+// Existing tokens keep working; only new joins need the new code.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /session/join-code/rotate (the `RotateJoinCode` operationId).
+func (c *ClientWithResponses) RotateJoinCodeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*RotateJoinCodeResponse, error) {
+	rsp, err := c.RotateJoinCode(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRotateJoinCodeResponse(rsp)
+}
+
+// ListSkinsWithResponse Settings & narrative skins for modules (FR-45)
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /skins (the `ListSkins` operationId).
+func (c *ClientWithResponses) ListSkinsWithResponse(ctx context.Context, params *ListSkinsParams, reqEditors ...RequestEditorFn) (*ListSkinsResponse, error) {
+	rsp, err := c.ListSkins(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSkinsResponse(rsp)
+}
+
+// GetStageDashboardWithResponse One aggregate for goose-stage
+//
+// Everything the big TV shows in a single read-only request; SSE keeps
+// it live. Supports ?view=compact and ?fields= (NFR-1) and ETag caching.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /stage/dashboard (the `GetStageDashboard` operationId).
+func (c *ClientWithResponses) GetStageDashboardWithResponse(ctx context.Context, params *GetStageDashboardParams, reqEditors ...RequestEditorFn) (*GetStageDashboardResponse, error) {
+	rsp, err := c.GetStageDashboard(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetStageDashboardResponse(rsp)
+}
+
 // ApplyStagingWithBodyWithResponse Stage the module into the play area (host)
 //
 // Requires the preview's confirmation token. Staging stays inside the
@@ -17804,8 +35150,8 @@ func (c *ClientWithResponses) EndSessionWithResponse(ctx context.Context, reqEdi
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /staging/apply (the `ApplyStaging` operationId).
-func (c *ClientWithResponses) ApplyStagingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyStagingResponse, error) {
-	rsp, err := c.ApplyStagingWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) ApplyStagingWithBodyWithResponse(ctx context.Context, params *ApplyStagingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyStagingResponse, error) {
+	rsp, err := c.ApplyStagingWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17821,8 +35167,8 @@ func (c *ClientWithResponses) ApplyStagingWithBodyWithResponse(ctx context.Conte
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /staging/apply (the `ApplyStaging` operationId).
-func (c *ClientWithResponses) ApplyStagingWithResponse(ctx context.Context, body ApplyStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyStagingResponse, error) {
-	rsp, err := c.ApplyStaging(ctx, body, reqEditors...)
+func (c *ClientWithResponses) ApplyStagingWithResponse(ctx context.Context, params *ApplyStagingParams, body ApplyStagingJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyStagingResponse, error) {
+	rsp, err := c.ApplyStaging(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17874,6 +35220,21 @@ func (c *ClientWithResponses) PreviewStagingWithResponse(ctx context.Context, bo
 		return nil, err
 	}
 	return ParsePreviewStagingResponse(rsp)
+}
+
+// GetVersionWithResponse Operator version and API compatibility
+//
+// Public; the CLI checks compatibility before play (FR-82).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /version (the `GetVersion` operationId).
+func (c *ClientWithResponses) GetVersionWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetVersionResponse, error) {
+	rsp, err := c.GetVersion(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVersionResponse(rsp)
 }
 
 // ParseGetAuthConfigResponse parses an HTTP response from a GetAuthConfigWithResponse call
@@ -18110,6 +35471,46 @@ func ParseOidcLoginResponse(rsp *http.Response) (*OidcLoginResponse, error) {
 	return response, nil
 }
 
+// ParseRefreshTokenResponse parses an HTTP response from a RefreshTokenWithResponse call
+func ParseRefreshTokenResponse(rsp *http.Response) (*RefreshTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RefreshTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TokenResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseRevokeTokenResponse parses an HTTP response from a RevokeTokenWithResponse call
 func ParseRevokeTokenResponse(rsp *http.Response) (*RevokeTokenResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -18227,6 +35628,389 @@ func ParseListBadgesResponse(rsp *http.Response) (*ListBadgesResponse, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListCampaignsResponse parses an HTTP response from a ListCampaignsWithResponse call
+func ParseListCampaignsResponse(rsp *http.Response) (*ListCampaignsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListCampaignsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CampaignList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCampaignResponse parses an HTTP response from a GetCampaignWithResponse call
+func ParseGetCampaignResponse(rsp *http.Response) (*GetCampaignResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCampaignResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Campaign
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCampaignStandingsResponse parses an HTTP response from a GetCampaignStandingsWithResponse call
+func ParseGetCampaignStandingsResponse(rsp *http.Response) (*GetCampaignStandingsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCampaignStandingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Standings
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCampaignStateResponse parses an HTTP response from a GetCampaignStateWithResponse call
+func ParseGetCampaignStateResponse(rsp *http.Response) (*GetCampaignStateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCampaignStateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CampaignState
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdvanceCampaignResponse parses an HTTP response from a AdvanceCampaignWithResponse call
+func ParseAdvanceCampaignResponse(rsp *http.Response) (*AdvanceCampaignResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdvanceCampaignResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CampaignState
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseExportCampaignStateResponse parses an HTTP response from a ExportCampaignStateWithResponse call
+func ParseExportCampaignStateResponse(rsp *http.Response) (*ExportCampaignStateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportCampaignStateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CampaignStateExport
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListChaosPacksResponse parses an HTTP response from a ListChaosPacksWithResponse call
+func ParseListChaosPacksResponse(rsp *http.Response) (*ListChaosPacksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListChaosPacksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChaosPackList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetChaosPackResponse parses an HTTP response from a GetChaosPackWithResponse call
+func ParseGetChaosPackResponse(rsp *http.Response) (*GetChaosPackResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetChaosPackResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChaosPack
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -18387,6 +36171,53 @@ func ParseGetClusterVitalsResponse(rsp *http.Response) (*GetClusterVitalsRespons
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetVitalsHistoryResponse parses an HTTP response from a GetVitalsHistoryWithResponse call
+func ParseGetVitalsHistoryResponse(rsp *http.Response) (*GetVitalsHistoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVitalsHistoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VitalsHistory
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Unauthorized
@@ -18699,6 +36530,60 @@ func ParseSyncContentSourceResponse(rsp *http.Response) (*SyncContentSourceRespo
 	return response, nil
 }
 
+// ParseValidateContentResponse parses an HTTP response from a ValidateContentWithResponse call
+func ParseValidateContentResponse(rsp *http.Response) (*ValidateContentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ValidateContentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ValidationReport
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseStreamEventsResponse parses an HTTP response from a StreamEventsWithResponse call
 func ParseStreamEventsResponse(rsp *http.Response) (*StreamEventsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -18719,6 +36604,549 @@ func ParseStreamEventsResponse(rsp *http.Response) (*StreamEventsResponse, error
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListFlocksResponse parses an HTTP response from a ListFlocksWithResponse call
+func ParseListFlocksResponse(rsp *http.Response) (*ListFlocksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFlocksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FlockList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateFlockResponse parses an HTTP response from a CreateFlockWithResponse call
+func ParseCreateFlockResponse(rsp *http.Response) (*CreateFlockResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateFlockResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Flock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDissolveFlockResponse parses an HTTP response from a DissolveFlockWithResponse call
+func ParseDissolveFlockResponse(rsp *http.Response) (*DissolveFlockResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DissolveFlockResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetFlockResponse parses an HTTP response from a GetFlockWithResponse call
+func ParseGetFlockResponse(rsp *http.Response) (*GetFlockResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetFlockResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Flock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateFlockResponse parses an HTTP response from a UpdateFlockWithResponse call
+func ParseUpdateFlockResponse(rsp *http.Response) (*UpdateFlockResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateFlockResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Flock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetFlockGeeseResponse parses an HTTP response from a GetFlockGeeseWithResponse call
+func ParseGetFlockGeeseResponse(rsp *http.Response) (*GetFlockGeeseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetFlockGeeseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GeeseList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCallHonkResponse parses an HTTP response from a CallHonkWithResponse call
+func ParseCallHonkResponse(rsp *http.Response) (*CallHonkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CallHonkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Honk
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAddFlockMemberResponse parses an HTTP response from a AddFlockMemberWithResponse call
+func ParseAddFlockMemberResponse(rsp *http.Response) (*AddFlockMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddFlockMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Flock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveFlockMemberResponse parses an HTTP response from a RemoveFlockMemberWithResponse call
+func ParseRemoveFlockMemberResponse(rsp *http.Response) (*RemoveFlockMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveFlockMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Flock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePenalizeFlockResponse parses an HTTP response from a PenalizeFlockWithResponse call
+func ParsePenalizeFlockResponse(rsp *http.Response) (*PenalizeFlockResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PenalizeFlockResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Penalty
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -18767,6 +37195,170 @@ func ParseGetHealthResponse(rsp *http.Response) (*GetHealthResponse, error) {
 	return response, nil
 }
 
+// ParseListHonksResponse parses an HTTP response from a ListHonksWithResponse call
+func ParseListHonksResponse(rsp *http.Response) (*ListHonksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListHonksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HonkList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAnswerHonkResponse parses an HTTP response from a AnswerHonkWithResponse call
+func ParseAnswerHonkResponse(rsp *http.Response) (*AnswerHonkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AnswerHonkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Honk
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetHostDashboardResponse parses an HTTP response from a GetHostDashboardWithResponse call
+func ParseGetHostDashboardResponse(rsp *http.Response) (*GetHostDashboardResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetHostDashboardResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostDashboard
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 304:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetHostDashboardResponse200Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseGetLeaderboardResponse parses an HTTP response from a GetLeaderboardWithResponse call
 func ParseGetLeaderboardResponse(rsp *http.Response) (*GetLeaderboardResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -18801,6 +37393,162 @@ func ParseGetLeaderboardResponse(rsp *http.Response) (*GetLeaderboardResponse, e
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseValidateLocalContentResponse parses an HTTP response from a ValidateLocalContentWithResponse call
+func ParseValidateLocalContentResponse(rsp *http.Response) (*ValidateLocalContentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ValidateLocalContentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ValidationReport
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUndeployOperatorResponse parses an HTTP response from a UndeployOperatorWithResponse call
+func ParseUndeployOperatorResponse(rsp *http.Response) (*UndeployOperatorResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UndeployOperatorResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 202:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetLocalOperatorResponse parses an HTTP response from a GetLocalOperatorWithResponse call
+func ParseGetLocalOperatorResponse(rsp *http.Response) (*GetLocalOperatorResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetLocalOperatorResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OperatorStatus
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeployOperatorResponse parses an HTTP response from a DeployOperatorWithResponse call
+func ParseDeployOperatorResponse(rsp *http.Response) (*DeployOperatorResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeployOperatorResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest OperatorDeployJob
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -18896,6 +37644,213 @@ func ParseUpdateLocalProfileResponse(rsp *http.Response) (*UpdateLocalProfileRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest LocalProfile
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseExportLocalProfileResponse parses an HTTP response from a ExportLocalProfileWithResponse call
+func ParseExportLocalProfileResponse(rsp *http.Response) (*ExportLocalProfileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportLocalProfileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LocalProfileExport
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseProvisionClusterResponse parses an HTTP response from a ProvisionClusterWithResponse call
+func ParseProvisionClusterResponse(rsp *http.Response) (*ProvisionClusterResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ProvisionClusterResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ProvisionJob
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetProvisionJobResponse parses an HTTP response from a GetProvisionJobWithResponse call
+func ParseGetProvisionJobResponse(rsp *http.Response) (*GetProvisionJobResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProvisionJobResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProvisionJob
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDestroyProvisionedClusterResponse parses an HTTP response from a DestroyProvisionedClusterWithResponse call
+func ParseDestroyProvisionedClusterResponse(rsp *http.Response) (*DestroyProvisionedClusterResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DestroyProvisionedClusterResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ProvisionJob
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePreviewProvisioningResponse parses an HTTP response from a PreviewProvisioningWithResponse call
+func ParsePreviewProvisioningResponse(rsp *http.Response) (*PreviewProvisioningResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PreviewProvisioningResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProvisionPreview
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -19052,6 +38007,237 @@ func ParseGetLocalStateResponse(rsp *http.Response) (*GetLocalStateResponse, err
 	return response, nil
 }
 
+// ParseListMentorshipsResponse parses an HTTP response from a ListMentorshipsWithResponse call
+func ParseListMentorshipsResponse(rsp *http.Response) (*ListMentorshipsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMentorshipsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MentorshipList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFormMentorshipResponse parses an HTTP response from a FormMentorshipWithResponse call
+func ParseFormMentorshipResponse(rsp *http.Response) (*FormMentorshipResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FormMentorshipResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Mentorship
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEndMentorshipResponse parses an HTTP response from a EndMentorshipWithResponse call
+func ParseEndMentorshipResponse(rsp *http.Response) (*EndMentorshipResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EndMentorshipResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHandoffTaskResponse parses an HTTP response from a HandoffTaskWithResponse call
+func ParseHandoffTaskResponse(rsp *http.Response) (*HandoffTaskResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HandoffTaskResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Mentorship
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMetricsCatalogResponse parses an HTTP response from a GetMetricsCatalogWithResponse call
+func ParseGetMetricsCatalogResponse(rsp *http.Response) (*GetMetricsCatalogResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMetricsCatalogResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MetricsCatalog
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetMetricsConsentResponse parses an HTTP response from a GetMetricsConsentWithResponse call
 func ParseGetMetricsConsentResponse(rsp *http.Response) (*GetMetricsConsentResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19108,6 +38294,107 @@ func ParseSetMetricsConsentResponse(rsp *http.Response) (*SetMetricsConsentRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest MetricsConsent
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMetricsDestinationResponse parses an HTTP response from a GetMetricsDestinationWithResponse call
+func ParseGetMetricsDestinationResponse(rsp *http.Response) (*GetMetricsDestinationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMetricsDestinationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MetricsDestination
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetMetricsDestinationResponse parses an HTTP response from a SetMetricsDestinationWithResponse call
+func ParseSetMetricsDestinationResponse(rsp *http.Response) (*SetMetricsDestinationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetMetricsDestinationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MetricsDestination
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -19508,6 +38795,114 @@ func ParseUpdateMeResponse(rsp *http.Response) (*UpdateMeResponse, error) {
 	return response, nil
 }
 
+// ParseListMyAbilitiesResponse parses an HTTP response from a ListMyAbilitiesWithResponse call
+func ParseListMyAbilitiesResponse(rsp *http.Response) (*ListMyAbilitiesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMyAbilitiesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AbilityGrantList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseActivateAbilityResponse parses an HTTP response from a ActivateAbilityWithResponse call
+func ParseActivateAbilityResponse(rsp *http.Response) (*ActivateAbilityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ActivateAbilityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AbilityResult
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetMyBriefingResponse parses an HTTP response from a GetMyBriefingWithResponse call
 func ParseGetMyBriefingResponse(rsp *http.Response) (*GetMyBriefingResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19595,6 +38990,46 @@ func ParseExportMyProgressionResponse(rsp *http.Response) (*ExportMyProgressionR
 	return response, nil
 }
 
+// ParseExportMyDataResponse parses an HTTP response from a ExportMyDataWithResponse call
+func ParseExportMyDataResponse(rsp *http.Response) (*ExportMyDataResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ExportMyDataResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PlayerExport
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseRequestRoleSwapResponse parses an HTTP response from a RequestRoleSwapWithResponse call
 func ParseRequestRoleSwapResponse(rsp *http.Response) (*RequestRoleSwapResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19636,6 +39071,67 @@ func ParseRequestRoleSwapResponse(rsp *http.Response) (*RequestRoleSwapResponse,
 			return nil, err
 		}
 		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseClaimSecretProgressResponse parses an HTTP response from a ClaimSecretProgressWithResponse call
+func ParseClaimSecretProgressResponse(rsp *http.Response) (*ClaimSecretProgressResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ClaimSecretProgressResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SecretObjective
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -19804,6 +39300,91 @@ func ParseSetPlayerRoleResponse(rsp *http.Response) (*SetPlayerRoleResponse, err
 	return response, nil
 }
 
+// ParseKickPlayerResponse parses an HTTP response from a KickPlayerWithResponse call
+func ParseKickPlayerResponse(rsp *http.Response) (*KickPlayerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KickPlayerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetReadinessResponse parses an HTTP response from a GetReadinessWithResponse call
+func ParseGetReadinessResponse(rsp *http.Response) (*GetReadinessResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReadinessResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Status GetReadiness200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListRolesResponse parses an HTTP response from a ListRolesWithResponse call
 func ParseListRolesResponse(rsp *http.Response) (*ListRolesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19900,6 +39481,121 @@ func ParseStartRunResponse(rsp *http.Response) (*StartRunResponse, error) {
 	}
 
 	response := &StartRunResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Run
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCompareRunsResponse parses an HTTP response from a CompareRunsWithResponse call
+func ParseCompareRunsResponse(rsp *http.Response) (*CompareRunsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CompareRunsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RunCompare
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResumeRunFromSnapshotResponse parses an HTTP response from a ResumeRunFromSnapshotWithResponse call
+func ParseResumeRunFromSnapshotResponse(rsp *http.Response) (*ResumeRunFromSnapshotResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResumeRunFromSnapshotResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -20067,6 +39763,53 @@ func ParseAdvanceRunResponse(rsp *http.Response) (*AdvanceRunResponse, error) {
 	return response, nil
 }
 
+// ParseListChaosAlertsResponse parses an HTTP response from a ListChaosAlertsWithResponse call
+func ParseListChaosAlertsResponse(rsp *http.Response) (*ListChaosAlertsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListChaosAlertsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AlertList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAssistFlockResponse parses an HTTP response from a AssistFlockWithResponse call
 func ParseAssistFlockResponse(rsp *http.Response) (*AssistFlockResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -20083,6 +39826,67 @@ func ParseAssistFlockResponse(rsp *http.Response) (*AssistFlockResponse, error) 
 	switch {
 	case rsp.StatusCode == 202:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseInjectBeatResponse parses an HTTP response from a InjectBeatWithResponse call
+func ParseInjectBeatResponse(rsp *http.Response) (*InjectBeatResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &InjectBeatResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Beat
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest BadRequest
@@ -20172,6 +39976,135 @@ func ParseTuneChaosResponse(rsp *http.Response) (*TuneChaosResponse, error) {
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFireManualIncidentResponse parses an HTTP response from a FireManualIncidentWithResponse call
+func ParseFireManualIncidentResponse(rsp *http.Response) (*FireManualIncidentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FireManualIncidentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ChaosAlert
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSaveCliffhangerResponse parses an HTTP response from a SaveCliffhangerWithResponse call
+func ParseSaveCliffhangerResponse(rsp *http.Response) (*SaveCliffhangerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SaveCliffhangerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Run
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -20305,6 +40238,114 @@ func ParseCreateDeclarationResponse(rsp *http.Response) (*CreateDeclarationRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
 		var dest Declaration
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListFeedbackResponse parses an HTTP response from a ListFeedbackWithResponse call
+func ParseListFeedbackResponse(rsp *http.Response) (*ListFeedbackResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFeedbackResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGiveFeedbackResponse parses an HTTP response from a GiveFeedbackWithResponse call
+func ParseGiveFeedbackResponse(rsp *http.Response) (*GiveFeedbackResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GiveFeedbackResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Feedback
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -20559,6 +40600,117 @@ func ParsePostMessageResponse(rsp *http.Response) (*PostMessageResponse, error) 
 	return response, nil
 }
 
+// ParseDeleteMessageResponse parses an HTTP response from a DeleteMessageWithResponse call
+func ParseDeleteMessageResponse(rsp *http.Response) (*DeleteMessageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteMessageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMutePlayerResponse parses an HTTP response from a MutePlayerWithResponse call
+func ParseMutePlayerResponse(rsp *http.Response) (*MutePlayerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MutePlayerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Player
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListObjectivesResponse parses an HTTP response from a ListObjectivesWithResponse call
 func ParseListObjectivesResponse(rsp *http.Response) (*ListObjectivesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -20687,6 +40839,114 @@ func ParsePauseRunResponse(rsp *http.Response) (*PauseRunResponse, error) {
 			return nil, err
 		}
 		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetQuizResponse parses an HTTP response from a GetQuizWithResponse call
+func ParseGetQuizResponse(rsp *http.Response) (*GetQuizResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetQuizResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Quiz
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSubmitQuizAnswersResponse parses an HTTP response from a SubmitQuizAnswersWithResponse call
+func ParseSubmitQuizAnswersResponse(rsp *http.Response) (*SubmitQuizAnswersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubmitQuizAnswersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest QuizResult
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
@@ -20937,6 +41197,60 @@ func ParseRevealSaboteurResponse(rsp *http.Response) (*RevealSaboteurResponse, e
 	return response, nil
 }
 
+// ParseGetSabotageReportResponse parses an HTTP response from a GetSabotageReportWithResponse call
+func ParseGetSabotageReportResponse(rsp *http.Response) (*GetSabotageReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSabotageReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SabotageReport
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetScoreboardResponse parses an HTTP response from a GetScoreboardWithResponse call
 func ParseGetScoreboardResponse(rsp *http.Response) (*GetScoreboardResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -21045,6 +41359,60 @@ func ParseAdjudicateScoreResponse(rsp *http.Response) (*AdjudicateScoreResponse,
 	return response, nil
 }
 
+// ParseSnapshotRunResponse parses an HTTP response from a SnapshotRunWithResponse call
+func ParseSnapshotRunResponse(rsp *http.Response) (*SnapshotRunResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SnapshotRunResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RunSnapshot
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetStoryStateResponse parses an HTTP response from a GetStoryStateWithResponse call
 func ParseGetStoryStateResponse(rsp *http.Response) (*GetStoryStateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -21079,6 +41447,114 @@ func ParseGetStoryStateResponse(rsp *http.Response) (*GetStoryStateResponse, err
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetTrailResponse parses an HTTP response from a GetTrailWithResponse call
+func ParseGetTrailResponse(rsp *http.Response) (*GetTrailResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTrailResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Trail
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUnmaskTrailEntryResponse parses an HTTP response from a UnmaskTrailEntryWithResponse call
+func ParseUnmaskTrailEntryResponse(rsp *http.Response) (*UnmaskTrailEntryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnmaskTrailEntryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UnmaskResult
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -21187,6 +41663,46 @@ func ParseCastVoteResponse(rsp *http.Response) (*CastVoteResponse, error) {
 			return nil, err
 		}
 		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListScoringVariantsResponse parses an HTTP response from a ListScoringVariantsWithResponse call
+func ParseListScoringVariantsResponse(rsp *http.Response) (*ListScoringVariantsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListScoringVariantsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ScoringVariantList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
@@ -21336,6 +41852,257 @@ func ParseEndSessionResponse(rsp *http.Response) (*EndSessionResponse, error) {
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseListFlagsResponse parses an HTTP response from a ListFlagsWithResponse call
+func ParseListFlagsResponse(rsp *http.Response) (*ListFlagsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFlagsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FlagList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTransferHostResponse parses an HTTP response from a TransferHostWithResponse call
+func ParseTransferHostResponse(rsp *http.Response) (*TransferHostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TransferHostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TokenResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRotateJoinCodeResponse parses an HTTP response from a RotateJoinCodeWithResponse call
+func ParseRotateJoinCodeResponse(rsp *http.Response) (*RotateJoinCodeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RotateJoinCodeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest JoinCodeResult
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListSkinsResponse parses an HTTP response from a ListSkinsWithResponse call
+func ParseListSkinsResponse(rsp *http.Response) (*ListSkinsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListSkinsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SkinList
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetStageDashboardResponse parses an HTTP response from a GetStageDashboardWithResponse call
+func ParseGetStageDashboardResponse(rsp *http.Response) (*GetStageDashboardResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetStageDashboardResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest StageDashboard
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 304:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetStageDashboardResponse200Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
@@ -21497,6 +42264,44 @@ func ParsePreviewStagingResponse(rsp *http.Response) (*PreviewStagingResponse, e
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetVersionResponse parses an HTTP response from a GetVersionWithResponse call
+func ParseGetVersionResponse(rsp *http.Response) (*GetVersionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVersionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// ApiVersion The OpenAPI info.version this operator serves.
+			ApiVersion string  `json:"apiVersion"`
+			Commit     *string `json:"commit,omitempty"`
+			Version    string  `json:"version"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError

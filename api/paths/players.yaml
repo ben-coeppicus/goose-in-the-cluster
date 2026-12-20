@@ -240,3 +240,44 @@
         $ref: ../components/responses/common.yaml#/NotFound
       '500':
         $ref: ../components/responses/common.yaml#/InternalError
+
+/players/me/export:
+  get:
+    operationId: exportMyData
+    summary: Export everything the operator holds about me
+    description: Complements deletion (FR-90); tokens and other players' secrets excluded.
+    tags:
+      - players
+    responses:
+      '200':
+        description: Full personal export.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/learning.yaml#/PlayerExport
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/players/{playerId}/seat:
+  delete:
+    operationId: kickPlayer
+    summary: Release a player's seat (host)
+    description: Kicks the player and frees the seat; progression stays exportable until deleted.
+    tags:
+      - players
+    x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/PlayerId
+    responses:
+      '204':
+        description: Seat released.
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '404':
+        $ref: ../components/responses/common.yaml#/NotFound
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

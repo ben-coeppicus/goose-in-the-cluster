@@ -1,0 +1,235 @@
+# Campaigns (FR-37/38): connected story arcs. Continuity lives in the
+# operator during play and exports to local profiles between sessions —
+# never live cluster state. The capstone is one mega-run with day phases.
+
+CampaignSummary:
+  type: object
+  required:
+    - slug
+    - title
+    - chapters
+    - sourceId
+  properties:
+    slug:
+      $ref: common.yaml#/Slug
+    title:
+      type: string
+    tagline:
+      type: string
+    chapters:
+      type: integer
+      minimum: 1
+      description: Module count of the arc (capstone = 4 day-chapters).
+    sourceId:
+      $ref: common.yaml#/ULID
+
+Campaign:
+  allOf:
+    - $ref: '#/CampaignSummary'
+    - type: object
+      required:
+        - description
+        - chapterList
+        - recurringCast
+      properties:
+        description:
+          type: string
+          description: Markdown.
+        chapterList:
+          type: array
+          items:
+            $ref: '#/CampaignChapter'
+        recurringCast:
+          type: array
+          description: Cast member ids appearing across the arc.
+          items:
+            type: string
+        capstone:
+          type: boolean
+          default: false
+          description: True for the 4-day GaggleCorp saga (FR-107).
+
+CampaignChapter:
+  type: object
+  required:
+    - id
+    - moduleSlug
+    - title
+  properties:
+    id:
+      $ref: common.yaml#/Slug
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    title:
+      type: string
+    dayIndex:
+      type: integer
+      minimum: 1
+      description: Capstone day (1–4); absent for ordinary chapters.
+    frame:
+      $ref: common.yaml#/Frame
+    summary:
+      type: string
+
+CampaignState:
+  type: object
+  description: |
+    The arc's memory in this session (FR-38): story & characters, career &
+    unlocks (via profiles), narrative scars, scores & standings.
+  required:
+    - campaignSlug
+    - currentChapterId
+    - scars
+    - standings
+    - plotThreads
+  properties:
+    campaignSlug:
+      $ref: common.yaml#/Slug
+    currentChapterId:
+      $ref: common.yaml#/Slug
+    completedChapterIds:
+      type: array
+      items:
+        $ref: common.yaml#/Slug
+    scars:
+      type: array
+      items:
+        $ref: '#/Scar'
+    standings:
+      $ref: '#/Standings'
+    plotThreads:
+      type: array
+      description: Open narrative threads the fiction remembers.
+      items:
+        type: string
+    cliffhanger:
+      type: string
+      description: The last saved cliffhanger between days/sessions.
+
+Scar:
+  type: object
+  description: |
+    A narrative consequence of a past run, restaged into each new cluster
+    (FR-38). Never live cluster state.
+  required:
+    - id
+    - title
+    - description
+  properties:
+    id:
+      $ref: common.yaml#/Slug
+    originRunId:
+      $ref: common.yaml#/ULID
+    title:
+      type: string
+    description:
+      type: string
+    stagingHints:
+      type: array
+      description: How staging should reflect the scar (authored hints).
+      items:
+        type: string
+
+Standings:
+  type: object
+  description: Campaign totals that decide the arc's ending.
+  required:
+    - entries
+    - updatedAt
+  properties:
+    entries:
+      type: array
+      items:
+        type: object
+        required:
+          - rank
+          - displayName
+          - total
+        properties:
+          rank:
+            type: integer
+            minimum: 1
+          playerId:
+            $ref: common.yaml#/ULID
+          displayName:
+            type: string
+          flockId:
+            $ref: common.yaml#/ULID
+          total:
+            type: number
+          chapterScores:
+            type: array
+            items:
+              type: object
+              required:
+                - chapterId
+                - score
+              properties:
+                chapterId:
+                  $ref: common.yaml#/Slug
+                score:
+                  type: number
+    updatedAt:
+      type: string
+      format: date-time
+
+CampaignAdvanceRequest:
+  type: object
+  description: Host moves the arc to its next chapter (between runs/days).
+  required:
+    - chapterId
+  properties:
+    chapterId:
+      $ref: common.yaml#/Slug
+    cliffhanger:
+      type: string
+      description: Narrative cliffhanger saved with the transition.
+
+CampaignStateExport:
+  type: object
+  description: |
+    Campaign continuity shaped for local persistence (FR-84 pattern):
+    survives session teardown, imports into the next session of the epic.
+  required:
+    - state
+    - exportedAt
+  properties:
+    state:
+      $ref: '#/CampaignState'
+    exportedAt:
+      type: string
+      format: date-time
+
+CampaignList:
+  type: object
+  required:
+    - items
+  properties:
+    items:
+      type: array
+      items:
+        $ref: '#/CampaignSummary'
+
+RunCompare:
+  type: object
+  description: Side-by-side comparison of parallel runs (scores compared).
+  required:
+    - runs
+  properties:
+    runs:
+      type: array
+      items:
+        type: object
+        required:
+          - runId
+          - moduleSlug
+          - scoreboard
+        properties:
+          runId:
+            $ref: common.yaml#/ULID
+          moduleSlug:
+            $ref: common.yaml#/Slug
+          flockName:
+            type: string
+          scoreboard:
+            $ref: objectives.yaml#/Scoreboard

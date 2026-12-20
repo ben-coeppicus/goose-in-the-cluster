@@ -102,3 +102,70 @@
         $ref: ../components/responses/common.yaml#/Unauthorized
       '500':
         $ref: ../components/responses/common.yaml#/InternalError
+
+/metrics/catalog:
+  get:
+    operationId: getMetricsCatalog
+    summary: Public catalog of every metric point
+    description: Transparency — what may be sent, per category (FR-52). Consent stays binary.
+    tags:
+      - metrics
+    security: []
+    responses:
+      '200':
+        description: The point catalog.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/metrics.yaml#/MetricsCatalog
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+
+/metrics/destination:
+  get:
+    operationId: getMetricsDestination
+    summary: Current collector destination (host)
+    tags:
+      - metrics
+    x-principal: host
+    responses:
+      '200':
+        description: Destination configuration.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/metrics.yaml#/MetricsDestination
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError
+  put:
+    operationId: setMetricsDestination
+    summary: Re-plug the metrics destination (host/owner)
+    description: FR-52 pluggable destination, runtime-configurable; consent still gates sending.
+    tags:
+      - metrics
+    x-principal: host
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/metrics.yaml#/MetricsDestination
+    responses:
+      '200':
+        description: Destination updated.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas/metrics.yaml#/MetricsDestination
+      '400':
+        $ref: ../components/responses/common.yaml#/BadRequest
+      '401':
+        $ref: ../components/responses/common.yaml#/Unauthorized
+      '403':
+        $ref: ../components/responses/common.yaml#/Forbidden
+      '500':
+        $ref: ../components/responses/common.yaml#/InternalError

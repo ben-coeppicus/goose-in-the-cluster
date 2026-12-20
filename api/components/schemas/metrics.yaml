@@ -1,6 +1,9 @@
-# Metrics area (FR-52): optional, anonymous-only usage metrics. Forced
-# yes/no choice at operator setup — no default. Destination is pluggable
-# via pkg/metrics collectors.
+# Metrics (FR-52): optional, anonymous-only usage metrics. Forced yes/no
+# choice at operator setup — no default. Destination pluggable (pkg/metrics).
+#
+# The point catalog is typed: MetricEvent is a discriminated union on
+# `name` — 16 gameplay, 7 learning, 4 setup points. No personal identifiers
+# anywhere; sessionRef is a random per-session id, rotated each session.
 
 MetricsConsent:
   type: object
@@ -20,7 +23,7 @@ MetricsConsentRequest:
   type: object
   description: |
     The forced choice. Must be answered yes or no before play begins;
-    `unset` is not an acceptable answer.
+    `unset` is not an acceptable answer. Binary by design (FR-52).
   required:
     - choice
   properties:
@@ -49,6 +52,16 @@ MetricsStatus:
     destination:
       type: string
       description: Where the collector sends; owner-configured.
+    categories:
+      type: array
+      description: Categories the plugged collector actually sends.
+      items:
+        $ref: common.yaml#/MetricCategory
+    samplingRate:
+      type: number
+      minimum: 0
+      maximum: 1
+      description: Owner-configurable sampling; 1 = everything.
     queued:
       type: integer
       minimum: 0
@@ -61,35 +74,170 @@ MetricsStatus:
     lastError:
       type: string
 
+MetricsDestination:
+  type: object
+  description: Owner-pluggable destination (FR-52), runtime-configurable.
+  required:
+    - collector
+  properties:
+    collector:
+      type: string
+      description: Registered pkg/metrics collector name.
+    endpoint:
+      type: string
+      format: uri
+      description: Ingest URL, e.g. the reference POST /metrics/events.
+    keyRef:
+      type: string
+      description: Keychain/config reference for the collector key — never the key itself.
+
+MetricsCatalog:
+  type: object
+  description: |
+    Public transparency catalog: every point that may be sent, its category
+    and property shapes. The typed union below is the machine contract.
+  required:
+    - points
+  properties:
+    points:
+      type: array
+      items:
+        type: object
+        required:
+          - name
+          - category
+          - description
+        properties:
+          name:
+            $ref: '#/MetricName'
+          category:
+            $ref: common.yaml#/MetricCategory
+          description:
+            type: string
+
+MetricName:
+  type: string
+  enum:
+    # gameplay (16)
+    - session.created
+    - session.ended
+    - run.started
+    - run.phase_changed
+    - run.ended
+    - module.completed
+    - chaos.incident_fired
+    - chaos.incident_contained
+    - goose.defeated
+    - declaration.made
+    - hint.requested
+    - honk.called
+    - honk.answered
+    - ability.activated
+    - interference.flagged
+    - reset.performed
+    # learning (7)
+    - badge.awarded
+    - quiz.completed
+    - comprehension.check_passed
+    - mentorship.formed
+    - mentorship.handoff
+    - concept.demonstrated
+    - unlock.achieved
+    # setup & environment (4)
+    - operator.setup
+    - cli.session_join
+    - readiness.completed
+    - provisioning.completed
+
 MetricEvent:
   type: object
   description: |
-    Anonymous only — no personal identifiers (FR-52). May cover gameplay
-    events, learning signals, and setup & environment. `sessionRef` is an
-    opaque per-session random id, never a player identity.
+    One anonymous metric point. Discriminated union on `name`; every point
+    carries `at` and may carry the rotating anonymous `sessionRef`.
   required:
     - name
     - at
   properties:
     name:
-      type: string
-      example: module.completed
+      $ref: '#/MetricName'
     at:
       type: string
       format: date-time
     sessionRef:
       type: string
-      description: Opaque anonymous session reference.
-    properties:
-      type: object
-      additionalProperties: true
+      description: Random per-session id; rotated each session, never linkable to a player.
+    point:
+      oneOf:
+        - $ref: '#/SessionCreatedPoint'
+        - $ref: '#/SessionEndedPoint'
+        - $ref: '#/RunStartedPoint'
+        - $ref: '#/RunPhaseChangedPoint'
+        - $ref: '#/RunEndedPoint'
+        - $ref: '#/ModuleCompletedPoint'
+        - $ref: '#/ChaosIncidentFiredPoint'
+        - $ref: '#/ChaosIncidentContainedPoint'
+        - $ref: '#/GooseDefeatedPoint'
+        - $ref: '#/DeclarationMadePoint'
+        - $ref: '#/HintRequestedPoint'
+        - $ref: '#/HonkCalledPoint'
+        - $ref: '#/HonkAnsweredPoint'
+        - $ref: '#/AbilityActivatedPoint'
+        - $ref: '#/InterferenceFlaggedPoint'
+        - $ref: '#/ResetPerformedPoint'
+        - $ref: '#/BadgeAwardedPoint'
+        - $ref: '#/QuizCompletedPoint'
+        - $ref: '#/ComprehensionCheckPassedPoint'
+        - $ref: '#/MentorshipFormedPoint'
+        - $ref: '#/MentorshipHandoffPoint'
+        - $ref: '#/ConceptDemonstratedPoint'
+        - $ref: '#/UnlockAchievedPoint'
+        - $ref: '#/OperatorSetupPoint'
+        - $ref: '#/CliSessionJoinPoint'
+        - $ref: '#/ReadinessCompletedPoint'
+        - $ref: '#/ProvisioningCompletedPoint'
+      discriminator:
+        propertyName: name
+        mapping:
+          session.created: '#/SessionCreatedPoint'
+          session.ended: '#/SessionEndedPoint'
+          run.started: '#/RunStartedPoint'
+          run.phase_changed: '#/RunPhaseChangedPoint'
+          run.ended: '#/RunEndedPoint'
+          module.completed: '#/ModuleCompletedPoint'
+          chaos.incident_fired: '#/ChaosIncidentFiredPoint'
+          chaos.incident_contained: '#/ChaosIncidentContainedPoint'
+          goose.defeated: '#/GooseDefeatedPoint'
+          declaration.made: '#/DeclarationMadePoint'
+          hint.requested: '#/HintRequestedPoint'
+          honk.called: '#/HonkCalledPoint'
+          honk.answered: '#/HonkAnsweredPoint'
+          ability.activated: '#/AbilityActivatedPoint'
+          interference.flagged: '#/InterferenceFlaggedPoint'
+          reset.performed: '#/ResetPerformedPoint'
+          badge.awarded: '#/BadgeAwardedPoint'
+          quiz.completed: '#/QuizCompletedPoint'
+          comprehension.check_passed: '#/ComprehensionCheckPassedPoint'
+          mentorship.formed: '#/MentorshipFormedPoint'
+          mentorship.handoff: '#/MentorshipHandoffPoint'
+          concept.demonstrated: '#/ConceptDemonstratedPoint'
+          unlock.achieved: '#/UnlockAchievedPoint'
+          operator.setup: '#/OperatorSetupPoint'
+          cli.session_join: '#/CliSessionJoinPoint'
+          readiness.completed: '#/ReadinessCompletedPoint'
+          provisioning.completed: '#/ProvisioningCompletedPoint'
 
 MetricsBatch:
   type: object
+  description: |
+    Idempotent batch: batchId dedups retries (24h). Queued locally, retried
+    with backoff, dropped after TTL — minimal retention (FR-90).
   required:
+    - batchId
     - events
     - sentAt
   properties:
+    batchId:
+      $ref: common.yaml#/ULID
     events:
       type: array
       minItems: 1
@@ -107,3 +255,527 @@ MetricsIngestResult:
     accepted:
       type: integer
       minimum: 0
+    duplicate:
+      type: boolean
+      description: True when the batchId was already ingested.
+
+# --- Gameplay points (16) ---
+
+SessionCreatedPoint:
+  type: object
+  required:
+    - name
+    - clusterPath
+  properties:
+    name:
+      type: string
+      enum:
+        - session.created
+    clusterPath:
+      $ref: common.yaml#/ClusterPath
+    hardening:
+      $ref: common.yaml#/HardeningLevel
+
+SessionEndedPoint:
+  type: object
+  required:
+    - name
+    - durationSeconds
+    - playerCount
+  properties:
+    name:
+      type: string
+      enum:
+        - session.ended
+    durationSeconds:
+      type: integer
+      minimum: 0
+    playerCount:
+      type: integer
+      minimum: 0
+    runsPlayed:
+      type: integer
+      minimum: 0
+
+RunStartedPoint:
+  type: object
+  required:
+    - name
+    - moduleSlug
+    - frame
+  properties:
+    name:
+      type: string
+      enum:
+        - run.started
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    frame:
+      $ref: common.yaml#/Frame
+    solo:
+      type: boolean
+    flockSize:
+      type: integer
+      minimum: 1
+    modifiersUsed:
+      type: array
+      items:
+        type: string
+
+RunPhaseChangedPoint:
+  type: object
+  required:
+    - name
+    - moduleSlug
+    - phase
+  properties:
+    name:
+      type: string
+      enum:
+        - run.phase_changed
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    phase:
+      $ref: common.yaml#/RunPhase
+    dayIndex:
+      type: integer
+
+RunEndedPoint:
+  type: object
+  required:
+    - name
+    - moduleSlug
+    - durationSeconds
+  properties:
+    name:
+      type: string
+      enum:
+        - run.ended
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    durationSeconds:
+      type: integer
+      minimum: 0
+    outcome:
+      type: string
+      enum:
+        - triumph
+        - partial
+        - honorable-disaster
+
+ModuleCompletedPoint:
+  type: object
+  required:
+    - name
+    - moduleSlug
+    - total
+  properties:
+    name:
+      type: string
+      enum:
+        - module.completed
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    frame:
+      $ref: common.yaml#/Frame
+    total:
+      type: number
+      minimum: 0
+      maximum: 100
+    dimensions:
+      type: object
+      description: Raw 0–100 per dimension.
+      properties:
+        speed:
+          type: number
+        correctness:
+          type: number
+        cost:
+          type: number
+        style:
+          type: number
+        learning:
+          type: number
+        teamwork:
+          type: number
+
+ChaosIncidentFiredPoint:
+  type: object
+  required:
+    - name
+    - incidentId
+    - layer
+    - tier
+  properties:
+    name:
+      type: string
+      enum:
+        - chaos.incident_fired
+    incidentId:
+      $ref: common.yaml#/Slug
+    layer:
+      $ref: common.yaml#/ChaosLayer
+    tier:
+      type: integer
+      minimum: 1
+      maximum: 5
+    severity:
+      type: string
+      enum:
+        - low
+        - medium
+        - high
+
+ChaosIncidentContainedPoint:
+  type: object
+  required:
+    - name
+    - incidentId
+    - secondsToContain
+  properties:
+    name:
+      type: string
+      enum:
+        - chaos.incident_contained
+    incidentId:
+      $ref: common.yaml#/Slug
+    secondsToContain:
+      type: integer
+      minimum: 0
+
+GooseDefeatedPoint:
+  type: object
+  required:
+    - name
+    - moduleSlug
+  properties:
+    name:
+      type: string
+      enum:
+        - goose.defeated
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    elapsedSeconds:
+      type: integer
+      minimum: 0
+
+DeclarationMadePoint:
+  type: object
+  required:
+    - name
+    - kind
+  properties:
+    name:
+      type: string
+      enum:
+        - declaration.made
+    kind:
+      $ref: common.yaml#/DeclarationKind
+    actedUpon:
+      type: boolean
+      description: Whether the story engine reacted — never the text itself.
+
+HintRequestedPoint:
+  type: object
+  required:
+    - name
+    - level
+  properties:
+    name:
+      type: string
+      enum:
+        - hint.requested
+    level:
+      type: integer
+      minimum: 1
+      maximum: 3
+    objectiveVerb:
+      $ref: common.yaml#/ObjectiveVerb
+
+HonkCalledPoint:
+  type: object
+  required:
+    - name
+  properties:
+    name:
+      type: string
+      enum:
+        - honk.called
+    withObjective:
+      type: boolean
+
+HonkAnsweredPoint:
+  type: object
+  required:
+    - name
+    - secondsToAnswer
+  properties:
+    name:
+      type: string
+      enum:
+        - honk.answered
+    secondsToAnswer:
+      type: integer
+      minimum: 0
+    crossFlock:
+      type: boolean
+
+AbilityActivatedPoint:
+  type: object
+  required:
+    - name
+    - kind
+  properties:
+    name:
+      type: string
+      enum:
+        - ability.activated
+    kind:
+      type: string
+      enum:
+        - report
+        - favor
+        - intervention
+        - shortcut
+
+InterferenceFlaggedPoint:
+  type: object
+  required:
+    - name
+    - kind
+  properties:
+    name:
+      type: string
+      enum:
+        - interference.flagged
+    kind:
+      type: string
+      enum:
+        - meddling
+        - interference
+    penalized:
+      type: boolean
+
+ResetPerformedPoint:
+  type: object
+  required:
+    - name
+    - scope
+  properties:
+    name:
+      type: string
+      enum:
+        - reset.performed
+    scope:
+      type: string
+      enum:
+        - run
+        - cluster
+
+# --- Learning points (7) ---
+
+BadgeAwardedPoint:
+  type: object
+  required:
+    - name
+    - badgeId
+    - domain
+  properties:
+    name:
+      type: string
+      enum:
+        - badge.awarded
+    badgeId:
+      $ref: common.yaml#/Slug
+    domain:
+      $ref: common.yaml#/ConceptDomain
+
+QuizCompletedPoint:
+  type: object
+  required:
+    - name
+    - phase
+    - score
+  properties:
+    name:
+      type: string
+      enum:
+        - quiz.completed
+    phase:
+      $ref: common.yaml#/QuizPhase
+    score:
+      type: number
+      minimum: 0
+      maximum: 100
+
+ComprehensionCheckPassedPoint:
+  type: object
+  required:
+    - name
+    - moduleSlug
+  properties:
+    name:
+      type: string
+      enum:
+        - comprehension.check_passed
+    moduleSlug:
+      $ref: common.yaml#/Slug
+    checksPassed:
+      type: integer
+      minimum: 0
+    checksTotal:
+      type: integer
+      minimum: 0
+
+MentorshipFormedPoint:
+  type: object
+  required:
+    - name
+    - crossFlock
+  properties:
+    name:
+      type: string
+      enum:
+        - mentorship.formed
+    crossFlock:
+      type: boolean
+
+MentorshipHandoffPoint:
+  type: object
+  required:
+    - name
+    - crossFlock
+  properties:
+    name:
+      type: string
+      enum:
+        - mentorship.handoff
+    crossFlock:
+      type: boolean
+    objectiveVerb:
+      $ref: common.yaml#/ObjectiveVerb
+
+ConceptDemonstratedPoint:
+  type: object
+  required:
+    - name
+    - conceptId
+  properties:
+    name:
+      type: string
+      enum:
+        - concept.demonstrated
+    conceptId:
+      $ref: common.yaml#/Slug
+    verifiedBy:
+      $ref: common.yaml#/VerificationMode
+
+UnlockAchievedPoint:
+  type: object
+  required:
+    - name
+    - gate
+  properties:
+    name:
+      type: string
+      enum:
+        - unlock.achieved
+    gate:
+      type: string
+      enum:
+        - badge
+        - score
+        - campaign
+
+# --- Setup & environment points (4) ---
+
+OperatorSetupPoint:
+  type: object
+  required:
+    - name
+    - clusterPath
+    - metricsChoice
+  properties:
+    name:
+      type: string
+      enum:
+        - operator.setup
+    clusterPath:
+      $ref: common.yaml#/ClusterPath
+    hardening:
+      $ref: common.yaml#/HardeningLevel
+    k8sVersion:
+      type: string
+    provider:
+      type: string
+    nodeCount:
+      type: integer
+      minimum: 0
+    metricsChoice:
+      type: string
+      enum:
+        - 'yes'
+        - 'no'
+
+CliSessionJoinPoint:
+  type: object
+  required:
+    - name
+    - os
+    - arch
+    - gooseVersion
+  properties:
+    name:
+      type: string
+      enum:
+        - cli.session_join
+    os:
+      type: string
+    arch:
+      type: string
+    gooseVersion:
+      type: string
+    toolsPresent:
+      type: array
+      items:
+        type: string
+
+ReadinessCompletedPoint:
+  type: object
+  required:
+    - name
+    - ready
+  properties:
+    name:
+      type: string
+      enum:
+        - readiness.completed
+    ready:
+      type: boolean
+    failedChecks:
+      type: array
+      description: Check names only, never credentials or paths.
+      items:
+        type: string
+
+ProvisioningCompletedPoint:
+  type: object
+  required:
+    - name
+    - provider
+    - outcome
+  properties:
+    name:
+      type: string
+      enum:
+        - provisioning.completed
+    provider:
+      type: string
+    durationSeconds:
+      type: integer
+      minimum: 0
+    outcome:
+      type: string
+      enum:
+        - succeeded
+        - failed

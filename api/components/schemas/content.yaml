@@ -165,6 +165,38 @@ Module:
           description: Badge ids of the concepts this module exercises (FR-42/64).
           items:
             type: string
+        availableModifiers:
+          $ref: '#/ModuleModifiers'
+
+ModuleModifiers:
+  type: object
+  description: Replayability options this module declares (FR-44).
+  properties:
+    twists:
+      type: array
+      description: Declared difficulty modifiers for veterans.
+      items:
+        type: object
+        required:
+          - id
+          - title
+        properties:
+          id:
+            type: string
+          title:
+            type: string
+          description:
+            type: string
+    roleRotation:
+      type: boolean
+      default: true
+    saboteurRotation:
+      type: boolean
+      default: true
+    chaosSeeds:
+      type: boolean
+      default: true
+      description: Whether fixed chaos seeds are supported.
 
 ModuleEntryRequirements:
   type: object

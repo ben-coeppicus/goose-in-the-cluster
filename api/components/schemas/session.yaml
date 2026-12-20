@@ -33,6 +33,9 @@ Session:
       $ref: '#/SessionSettings'
     activeRunId:
       $ref: common.yaml#/ULID
+      description: |
+        The default flock's active run. Gatherings run one run per flock —
+        list them via GET /runs or GET /host/dashboard.
     metricsConsent:
       $ref: common.yaml#/MetricsChoice
     operatorVersion:
@@ -55,6 +58,11 @@ SessionSettings:
       type: boolean
       description: Whether view tokens may be issued for this session.
       default: true
+    rulesMode:
+      $ref: common.yaml#/RulesMode
+      description: |
+        Co-op gathering ruleset by default; the host can shift toward race
+        rules after repeated deliberate interference (modes.md rule 6).
 
 SessionPatch:
   type: object
@@ -67,6 +75,30 @@ SessionPatch:
       type: string
     allowSpectators:
       type: boolean
+    rulesMode:
+      $ref: common.yaml#/RulesMode
+
+HostTransferRequest:
+  type: object
+  description: Hand the wheel to another seated player.
+  required:
+    - playerId
+  properties:
+    playerId:
+      $ref: common.yaml#/ULID
+
+JoinCodeResult:
+  type: object
+  description: Rotated join code; existing tokens keep working.
+  required:
+    - joinCode
+    - joinLink
+  properties:
+    joinCode:
+      type: string
+    joinLink:
+      type: string
+      description: '{operatorUrl}#code={joinCode} (FR-85).'
 
 SessionEndResult:
   type: object

@@ -1260,11 +1260,1236 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/local/provision/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pulumi preview of the disposable cluster
+         * @description Shows VMs, network, and estimated cost before the player commits (FR-79/112).
+         */
+        post: operations["previewProvisioning"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/local/provision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Provision the disposable cluster
+         * @description Pulumi Automation API in the CLI (FR-112); Ubuntu VMs + kubeadm
+         *     (FR-80). The provider token is read from the OS keychain (FR-89).
+         */
+        post: operations["provisionCluster"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/local/provision/jobs/{jobId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Provisioning job progress */
+        get: operations["getProvisionJob"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/local/provision/jobs/{jobId}/destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Dispose the provisioned cluster
+         * @description The cluster is expendable (FR-13); ending a session does this automatically (FR-78).
+         */
+        post: operations["destroyProvisionedCluster"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/local/operator": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect the deployed operator (CLI 'goose operator inspect') */
+        get: operations["getLocalOperator"];
+        put?: never;
+        post?: never;
+        /**
+         * Remove the operator from the cluster
+         * @description BYO clusters keep running; provisioned clusters are disposed separately.
+         */
+        delete: operations["undeployOperator"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/local/operator/deploy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deploy the goose-operator into a cluster (FR-3)
+         * @description BYO requires the explicit disposable-cluster confirmation (FR-9,
+         *     NFR-3); the metrics forced choice must be answered (FR-52).
+         */
+        post: operations["deployOperator"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/local/content/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Validate local content authoring (CLI 'goose content validate') */
+        post: operations["validateLocalContent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/local/profile/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Full local data export (FR-90)
+         * @description Keychain tokens excluded.
+         */
+        get: operations["exportLocalProfile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/flocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The flocks at this table */
+        get: operations["listFlocks"];
+        put?: never;
+        /**
+         * Create a flock (host)
+         * @description Gatherings form many flocks; solo/casual sessions use the implicit default flock.
+         */
+        post: operations["createFlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/flocks/{flockId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One flock — seats, territory, active run */
+        get: operations["getFlock"];
+        put?: never;
+        post?: never;
+        /**
+         * Dissolve a flock (host)
+         * @description Members return to the default flock; an active run must be ended first.
+         */
+        delete: operations["dissolveFlock"];
+        options?: never;
+        head?: never;
+        /** Rename or re-territory a flock (host) */
+        patch: operations["updateFlock"];
+        trace?: never;
+    };
+    "/flocks/{flockId}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Move a player into this flock (host) */
+        post: operations["addFlockMember"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/flocks/{flockId}/members/{playerId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a player from this flock (host)
+         * @description The player returns to the default flock.
+         */
+        delete: operations["removeFlockMember"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/flocks/{flockId}/honks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Call for aid — the honk (gathering rule 4)
+         * @description Any flock can honk; answering is scored teamwork.
+         */
+        post: operations["callHonk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/flocks/{flockId}/geese": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The flock's 3D goose avatar states
+         * @description Live moods for Threlte (FR-110); avatar.state events keep them fresh.
+         */
+        get: operations["getFlockGeese"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/flocks/{flockId}/penalties": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Issue a host penalty (gathering rule 6)
+         * @description For repeated deliberate interference; accidents are not crimes.
+         */
+        post: operations["penalizeFlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/honks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Open and recent honks across the session */
+        get: operations["listHonks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/honks/{honkId}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Answer a honk with another flock
+         * @description Mutual aid is scored; cross-flock mentoring counts double (rule 5).
+         */
+        post: operations["answerHonk"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/session/flags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Interference flags (host)
+         * @description Monitoring-flagged meddling; the host separates accident from grief.
+         */
+        get: operations["listFlags"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/session/host": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hand the wheel to another player (host) */
+        post: operations["transferHost"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/session/join-code/rotate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rotate a leaked join code (host)
+         * @description Existing tokens keep working; only new joins need the new code.
+         */
+        post: operations["rotateJoinCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Campaign catalog across content sources */
+        get: operations["listCampaigns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Campaign declaration — chapters, recurring cast, capstone flag */
+        get: operations["getCampaign"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/{slug}/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The arc's memory in this session
+         * @description Current chapter, scars, standings, plot threads, cliffhanger (FR-38).
+         */
+        get: operations["getCampaignState"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/{slug}/state/advance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Move the arc to its next chapter (host)
+         * @description Between runs/days; optionally saves a cliffhanger with the transition.
+         */
+        post: operations["advanceCampaign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/{slug}/state/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export campaign continuity for local persistence
+         * @description The background process merges this into the local profile so epics
+         *     survive session teardown (FR-84 pattern); import via the next
+         *     session's run resume / campaign state.
+         */
+        get: operations["exportCampaignState"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/campaigns/{slug}/standings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Campaign totals that decide the arc's ending */
+        get: operations["getCampaignStandings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Compare parallel runs side by side
+         * @description Parallel runs play in separate sessions; comparison uses runs known to this session or imported results.
+         */
+        get: operations["compareRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore an epic run into this session (host)
+         * @description Resumes a snapshot-exported run (e.g. yesterday's capstone day) on a
+         *     fresh cluster; narrative scars restage, live cluster state never carries.
+         */
+        post: operations["resumeRunFromSnapshot"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/trail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Monitoring-attributed action trail
+         * @description Who did what (FR-28/32). Gatherings: attribution visible. Race
+         *     frames: actors hidden live — unmask entries with evidence during play.
+         */
+        get: operations["getTrail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/trail/{seq}/unmask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Deduce who performed a hidden trail entry (race frames)
+         * @description Correct unmasking scores; the trail stays public — only the actor was hidden.
+         */
+        post: operations["unmaskTrailEntry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export full resumable run state (host)
+         * @description Multi-day epics — the capstone saga survives teardown via snapshots (FR-38/107).
+         */
+        get: operations["snapshotRun"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/chaos/incidents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Play the goose — fire an incident manually (host)
+         * @description FR-47 host improvisation; replay-logged and broadcast on SSE.
+         */
+        post: operations["fireManualIncident"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/beats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Improvise a narrator beat (host)
+         * @description FR-47 — override beats, play the goose, improvise. Replay-logged.
+         */
+        post: operations["injectBeat"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/cliffhanger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * End the capstone day on a cliffhanger (host)
+         * @description Pauses the mega-run and saves the cliffhanger into campaign state until tomorrow's resume.
+         */
+        post: operations["saveCliffhanger"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/mute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mute a player in table talk (host)
+         * @description Accusations and votes are unaffected.
+         */
+        post: operations["mutePlayer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/messages/{messageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a table-talk message (host)
+         * @description Tombstoned — the replay keeps the fact, the text is cleared.
+         */
+        delete: operations["deleteMessage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/players/me/abilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My role-granted abilities and uses left */
+        get: operations["listMyAbilities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/players/me/abilities/{abilityId}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Activate a role ability (FR-68)
+         * @description Reports return forensics, favors a narrator line, interventions an
+         *     engine effect, shortcuts a guided helper. Usage is public evidence;
+         *     results are private.
+         */
+        post: operations["activateAbility"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/players/me/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export everything the operator holds about me
+         * @description Complements deletion (FR-90); tokens and other players' secrets excluded.
+         */
+        get: operations["exportMyData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/players/me/secret-objectives/{objectiveId}/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Claim progress on my secret objective (saboteur)
+         * @description Monitoring verifies where possible; declarations alone never earn points (FR-31).
+         */
+        post: operations["claimSecretProgress"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/players/{playerId}/seat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Release a player's seat (host)
+         * @description Kicks the player and frees the seat; progression stays exportable until deleted.
+         */
+        delete: operations["kickPlayer"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mentorships": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Active mentorships visible to me */
+        get: operations["listMentorships"];
+        put?: never;
+        /**
+         * Pair with a learner (FR-73)
+         * @description Both benefit; cross-flock mentoring counts double at gatherings.
+         */
+        post: operations["formMentorship"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mentorships/{mentorshipId}/handoff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Hand a task to the learner — a verified mentoring act */
+        post: operations["handoffTask"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/mentorships/{mentorshipId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** End a mentorship */
+        delete: operations["endMentorship"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/quiz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Optional pre/post quiz or debrief comprehension checks (FR-51)
+         * @description Questions without answers; modules declare whether quizzes exist.
+         */
+        get: operations["getQuiz"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/quiz/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Submit quiz answers
+         * @description Scores into learning evidence and badge progress — never a hard fail.
+         */
+        post: operations["submitQuizAnswers"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Feedback for this run */
+        get: operations["listFeedback"];
+        put?: never;
+        /**
+         * Instructor feedback (instructor or host token)
+         * @description Part of learning evidence (FR-51); instructors are otherwise read-only.
+         */
+        post: operations["giveFeedback"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/sabotage-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Damage vs evidence vs suspicion (FR-27)
+         * @description Host-visible during play; public once the reveal has happened.
+         */
+        get: operations["getSabotageReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/stage/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One aggregate for goose-stage
+         * @description Everything the big TV shows in a single read-only request; SSE keeps
+         *     it live. Supports ?view=compact and ?fields= (NFR-1) and ETag caching.
+         */
+        get: operations["getStageDashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/host/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The host's full overview (host)
+         * @description Every flock and run, chaos budgets, struggling players, pending decisions.
+         */
+        get: operations["getHostDashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cluster/vitals/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Downsampled vitals time series for charts */
+        get: operations["getVitalsHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chaos alert feed — the stage ticker / player alert tray */
+        get: operations["listChaosAlerts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/chaos/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chaos incident packs across content sources */
+        get: operations["listChaosPacks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/chaos/packs/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One pack with its incident definitions */
+        get: operations["getChaosPack"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/scoring/variants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Alternative scoring rules (FR-45) */
+        get: operations["listScoringVariants"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/skins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Settings & narrative skins for modules (FR-45) */
+        get: operations["listSkins"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/content/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Validate a content repository (host / author)
+         * @description The same validation used on source sync (FR-99), exposed pre-publish
+         *     for community authors.
+         */
+        post: operations["validateContent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/metrics/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Public catalog of every metric point
+         * @description Transparency — what may be sent, per category (FR-52). Consent stays binary.
+         */
+        get: operations["getMetricsCatalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/metrics/destination": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current collector destination (host) */
+        get: operations["getMetricsDestination"];
+        /**
+         * Re-plug the metrics destination (host/owner)
+         * @description FR-52 pluggable destination, runtime-configurable; consent still gates sending.
+         */
+        put: operations["setMetricsDestination"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rotate the presented bearer token
+         * @description Player tokens expire; refresh before expiry for seamless long sessions.
+         */
+        post: operations["refreshToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/version": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Operator version and API compatibility
+         * @description Public; the CLI checks compatibility before play (FR-82).
+         */
+        get: operations["getVersion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/readyz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Readiness probe — ready to serve the game
+         * @description Distinct from /healthz liveness; checks cluster access and game state.
+         */
+        get: operations["getReadiness"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        Error: components["schemas"]["error"];
+        /**
+         * @description Uniform error body for all non-2xx responses. `code` is stable and
+         *     machine-readable; `message` is human-readable (English, not localized).
+         */
+        Error: {
+            /**
+             * @description Machine-readable error code (e.g. `seat-taken`, `consent-required`).
+             * @example objective-not-found
+             */
+            code: string;
+            /** @description Human-readable error message. */
+            message: string;
+            /** @description Field-level detail, present on validation errors. */
+            details?: {
+                /** @description JSON path of the offending field, when applicable. */
+                field?: string;
+                /** @description Why the field or request was rejected. */
+                reason: string;
+            }[];
+        };
         /**
          * @description ULID identifier for runtime entities (session, run, player, event, job).
          *     Sortable by creation time; used as the SSE event id for Last-Event-ID resume.
@@ -1402,12 +2627,13 @@ export interface components {
         /** @enum {string} */
         NarratorTone: "warm" | "dry" | "cryptic" | "taunting";
         /**
-         * @description The three bearer-token principals. Player tokens act as a seated player;
+         * @description The bearer-token principals. Player tokens act as a seated player;
          *     host tokens additionally carry host controls (FR-47/49); view tokens are
-         *     read-only (goose-stage, spectators — FR-48/95).
+         *     read-only (goose-stage, spectators — FR-48/95); instructor tokens are
+         *     read-only plus learning-evidence feedback (FR-51).
          * @enum {string}
          */
-        Principal: "player" | "host" | "view";
+        Principal: "player" | "host" | "view" | "instructor";
         /** @description Public authentication configuration of this operator. */
         AuthConfig: {
             identityMode: components["schemas"]["IdentityMode"];
@@ -1441,10 +2667,15 @@ export interface components {
             hostKey: string;
         };
         /**
-         * @description Host creates a read-only view token for goose-stage / spectators
-         *     (FR-48/95).
+         * @description Host creates a read-only token: `view` for goose-stage / spectators
+         *     (FR-48/95), `instructor` adds learning-evidence feedback (FR-51).
          */
         ViewTokenRequest: {
+            /**
+             * @default view
+             * @enum {string}
+             */
+            principal: "view" | "instructor";
             /** @description Human label, e.g. "big TV". */
             label?: string;
             /** Format: date-time */
@@ -1473,6 +2704,10 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
             settings: components["schemas"]["SessionSettings"];
+            /**
+             * @description The default flock's active run. Gatherings run one run per flock —
+             *     list them via GET /runs or GET /host/dashboard.
+             */
             activeRunId?: components["schemas"]["ULID"];
             metricsConsent: components["schemas"]["MetricsChoice"];
             operatorVersion: string;
@@ -1490,12 +2725,18 @@ export interface components {
              * @default true
              */
             allowSpectators: boolean;
+            /**
+             * @description Co-op gathering ruleset by default; the host can shift toward race
+             *     rules after repeated deliberate interference (modes.md rule 6).
+             */
+            rulesMode?: components["schemas"]["RulesMode"];
         };
         /** @description Host-editable session settings. */
         SessionPatch: {
             name?: string;
             language?: string;
             allowSpectators?: boolean;
+            rulesMode?: components["schemas"]["RulesMode"];
         };
         SessionEndResult: {
             /** @enum {string} */
@@ -1508,6 +2749,11 @@ export interface components {
         };
         RunStartRequest: {
             moduleSlug: components["schemas"]["Slug"];
+            /**
+             * @description The flock this run belongs to; omitted = the default flock. Many
+             *     runs may be active concurrently — one per flock (gatherings/races).
+             */
+            flockId?: components["schemas"]["ULID"];
             frame?: components["schemas"]["Frame"];
             difficulty?: components["schemas"]["DifficultyKnobs"];
             hardening?: components["schemas"]["HardeningLevel"];
@@ -1516,6 +2762,16 @@ export interface components {
              * @default false
              */
             solo: boolean;
+            /** @description Links the run to a campaign chapter (capstone days). */
+            campaignSlug?: components["schemas"]["Slug"];
+            chapterId?: components["schemas"]["Slug"];
+            modifiers?: components["schemas"]["ReplayModifiers"];
+            /** @description Extra incident packs the goose may draw from (FR-45). */
+            chaosPacks?: components["schemas"]["Slug"][];
+            /** @description Overrides the module's scoring weights. */
+            scoringVariant?: components["schemas"]["Slug"];
+            /** @description Setting/narrative skin for this run. */
+            skin?: components["schemas"]["Slug"];
         };
         /** @description The five difficulty knobs (FR-41). Omitted knobs use the module's defaults. */
         DifficultyKnobs: {
@@ -1549,10 +2805,13 @@ export interface components {
         };
         RunSummary: {
             id: components["schemas"]["ULID"];
+            flockId?: components["schemas"]["ULID"];
             moduleSlug: components["schemas"]["Slug"];
             moduleTitle: string;
             frame: components["schemas"]["Frame"];
             phase: components["schemas"]["RunPhase"];
+            /** @description Capstone day (1–4) when this run is the multi-day saga. */
+            dayIndex?: number;
             /** Format: date-time */
             startedAt: string;
             /** Format: date-time */
@@ -1564,6 +2823,8 @@ export interface components {
         Run: components["schemas"]["RunSummary"] & {
             settings: components["schemas"]["RunSettings"];
             chaos: components["schemas"]["ChaosState"];
+            campaignSlug?: components["schemas"]["Slug"];
+            chapterId?: components["schemas"]["Slug"];
             currentBeatId?: string;
             objectives: components["schemas"]["Objective"][];
             scoreboard: components["schemas"]["Scoreboard"];
@@ -1724,6 +2985,7 @@ export interface components {
             hardening: components["schemas"]["HardeningLevel"];
             /** @description Badge ids of the concepts this module exercises (FR-42/64). */
             concepts: string[];
+            availableModifiers?: components["schemas"]["ModuleModifiers"];
         };
         ModuleEntryRequirements: {
             /** @description At least one of these must be present (FR-82 readiness). */
@@ -1973,6 +3235,11 @@ export interface components {
             /** @enum {string} */
             channel: "table" | "role";
             text: string;
+            /**
+             * @description Host-removed messages are tombstoned (text cleared, replay keeps the fact).
+             * @default false
+             */
+            deleted: boolean;
             /** Format: date-time */
             at: string;
         };
@@ -2013,6 +3280,18 @@ export interface components {
             /** @description Live progress from monitoring, percent. */
             progress: number;
             weight: number;
+            /**
+             * @description flock = this run's flock; session = shared-fate, requires the whole
+             *     cluster healthy (gathering rule 3) and scores into every flock's
+             *     teamwork.
+             * @enum {string}
+             */
+            scope: "flock" | "session";
+            /**
+             * @description Personal adaptive objective matched to a player's level (modes.md);
+             *     private to the assignee until revealed.
+             */
+            assigneePlayerId?: components["schemas"]["ULID"];
             concepts?: string[];
             /** @description Roles this objective is primarily addressed to. */
             assignedRoleIds?: components["schemas"]["RoleId"][];
@@ -2044,6 +3323,8 @@ export interface components {
             /** @description Sum of weighted dimensions. */
             total: number;
             rank?: number;
+            /** @description Hints are free; usage gently informs the learning dimension. */
+            hintsUsed?: number;
         };
         FlockScore: {
             dimensions: components["schemas"]["DimensionScore"][];
@@ -2082,11 +3363,17 @@ export interface components {
             id: components["schemas"]["ULID"];
             displayName: string;
             role?: components["schemas"]["RoleId"];
+            flockId?: components["schemas"]["ULID"];
             connection: components["schemas"]["ConnectionState"];
             /** @description True while a disconnected player's seat is being held (FR-77). */
             seatHeld: boolean;
             /** @description Role-based goose model asset (FR-60). */
             avatarAsset?: string;
+            /**
+             * @description Host-muted in table talk.
+             * @default false
+             */
+            muted: boolean;
         };
         Player: components["schemas"]["PlayerSummary"] & {
             /** Format: date-time */
@@ -2259,6 +3546,8 @@ export interface components {
         StagingPreviewRequest: {
             moduleSlug: components["schemas"]["Slug"];
             hardening?: components["schemas"]["HardeningLevel"];
+            /** @description Narrative scars to restage (FR-38); campaign runs pass these. */
+            scarIds?: components["schemas"]["Slug"][];
         };
         StagingChange: {
             /** @enum {string} */
@@ -2287,6 +3576,8 @@ export interface components {
             /** @description Token from the matching preview — proves the dry-run was seen. */
             confirmationToken: string;
             hardening?: components["schemas"]["HardeningLevel"];
+            /** @description Narrative scars to restage, matching the preview. */
+            scarIds?: components["schemas"]["Slug"][];
         };
         StagingJob: {
             id: components["schemas"]["ULID"];
@@ -2328,7 +3619,7 @@ export interface components {
         };
         /**
          * @description The forced choice. Must be answered yes or no before play begins;
-         *     `unset` is not an acceptable answer.
+         *     `unset` is not an acceptable answer. Binary by design (FR-52).
          */
         MetricsConsentRequest: {
             /** @enum {string} */
@@ -2341,6 +3632,10 @@ export interface components {
             collector: string;
             /** @description Where the collector sends; owner-configured. */
             destination?: string;
+            /** @description Categories the plugged collector actually sends. */
+            categories?: components["schemas"]["MetricCategory"][];
+            /** @description Owner-configurable sampling; 1 = everything. */
+            samplingRate?: number;
             queued: number;
             sent: number;
             /** Format: date-time */
@@ -2348,28 +3643,31 @@ export interface components {
             lastError?: string;
         };
         /**
-         * @description Anonymous only — no personal identifiers (FR-52). May cover gameplay
-         *     events, learning signals, and setup & environment. `sessionRef` is an
-         *     opaque per-session random id, never a player identity.
+         * @description One anonymous metric point. Discriminated union on `name`; every point
+         *     carries `at` and may carry the rotating anonymous `sessionRef`.
          */
         MetricEvent: {
-            /** @example module.completed */
-            name: string;
+            name: components["schemas"]["MetricName"];
             /** Format: date-time */
             at: string;
-            /** @description Opaque anonymous session reference. */
+            /** @description Random per-session id; rotated each session, never linkable to a player. */
             sessionRef?: string;
-            properties?: {
-                [key: string]: unknown;
-            };
+            point?: components["schemas"]["SessionCreatedPoint"] | components["schemas"]["SessionEndedPoint"] | components["schemas"]["RunStartedPoint"] | components["schemas"]["RunPhaseChangedPoint"] | components["schemas"]["RunEndedPoint"] | components["schemas"]["ModuleCompletedPoint"] | components["schemas"]["ChaosIncidentFiredPoint"] | components["schemas"]["ChaosIncidentContainedPoint"] | components["schemas"]["GooseDefeatedPoint"] | components["schemas"]["DeclarationMadePoint"] | components["schemas"]["HintRequestedPoint"] | components["schemas"]["HonkCalledPoint"] | components["schemas"]["HonkAnsweredPoint"] | components["schemas"]["AbilityActivatedPoint"] | components["schemas"]["InterferenceFlaggedPoint"] | components["schemas"]["ResetPerformedPoint"] | components["schemas"]["BadgeAwardedPoint"] | components["schemas"]["QuizCompletedPoint"] | components["schemas"]["ComprehensionCheckPassedPoint"] | components["schemas"]["MentorshipFormedPoint"] | components["schemas"]["MentorshipHandoffPoint"] | components["schemas"]["ConceptDemonstratedPoint"] | components["schemas"]["UnlockAchievedPoint"] | components["schemas"]["OperatorSetupPoint"] | components["schemas"]["CliSessionJoinPoint"] | components["schemas"]["ReadinessCompletedPoint"] | components["schemas"]["ProvisioningCompletedPoint"];
         };
+        /**
+         * @description Idempotent batch: batchId dedups retries (24h). Queued locally, retried
+         *     with backoff, dropped after TTL — minimal retention (FR-90).
+         */
         MetricsBatch: {
+            batchId: components["schemas"]["ULID"];
             events: components["schemas"]["MetricEvent"][];
             /** Format: date-time */
             sentAt: string;
         };
         MetricsIngestResult: {
             accepted: number;
+            /** @description True when the batchId was already ingested. */
+            duplicate?: boolean;
         };
         LocalState: {
             /** @enum {string} */
@@ -2384,7 +3682,8 @@ export interface components {
         };
         /**
          * @description The local-bound goose profile (FR-83/84): career, badges, and personal
-         *     bests persisted across sessions. The cluster never persists (FR-35).
+         *     bests persisted across sessions — plus campaign continuity and run
+         *     snapshots for multi-day epics. The cluster never persists (FR-35).
          */
         LocalProfile: {
             displayName?: string;
@@ -2392,6 +3691,10 @@ export interface components {
             career: components["schemas"]["Career"];
             badges: components["schemas"]["BadgeAward"][];
             personalBests: components["schemas"]["PersonalBest"][];
+            /** @description Imported campaign continuity between epic sessions (FR-38). */
+            campaignStates?: components["schemas"]["CampaignStateExport"][];
+            /** @description Saved capstone/epic run states awaiting the next day. */
+            runSnapshots?: components["schemas"]["RunSnapshot"][];
             /** Format: date-time */
             createdAt?: string;
             /** Format: date-time */
@@ -2405,6 +3708,8 @@ export interface components {
              *     merged into the local profile so they survive teardown (FR-84).
              */
             mergeProgression?: components["schemas"]["ProgressionExport"];
+            mergeCampaignState?: components["schemas"]["CampaignStateExport"];
+            mergeRunSnapshot?: components["schemas"]["RunSnapshot"];
         };
         /** @description A session this machine knows about; tokens live in the OS keychain (FR-89). */
         LocalSessionRef: {
@@ -2421,7 +3726,7 @@ export interface components {
             items: components["schemas"]["LocalSessionRef"][];
         };
         /** @enum {string} */
-        EventType: "session.phase" | "session.ended" | "player.joined" | "player.left" | "player.role" | "story.beat" | "story.narrator" | "chaos.incident" | "chaos.tier" | "goose.defeated" | "objective.progress" | "objective.verified" | "score.update" | "cluster.vitals" | "cluster.staging" | "table.message" | "declaration.new" | "vote.update" | "hint.available" | "debrief.ready" | "run.phase";
+        EventType: "session.phase" | "session.ended" | "player.joined" | "player.left" | "player.role" | "story.beat" | "story.narrator" | "chaos.incident" | "chaos.tier" | "goose.defeated" | "objective.progress" | "objective.verified" | "score.update" | "cluster.vitals" | "cluster.staging" | "table.message" | "declaration.new" | "vote.update" | "hint.available" | "debrief.ready" | "run.phase" | "avatar.state" | "honk.called" | "honk.answered" | "ability.activated" | "trail.unmasked" | "campaign.chapter" | "cliffhanger.saved" | "flag.raised" | "player.muted";
         Event: {
             id: components["schemas"]["ULID"];
             type: components["schemas"]["EventType"];
@@ -2433,7 +3738,7 @@ export interface components {
             roleId?: components["schemas"]["RoleId"];
             /** @description Set when visibility is `player`. */
             playerId?: components["schemas"]["ULID"];
-            payload: components["schemas"]["SessionPhasePayload"] | components["schemas"]["SessionEndedPayload"] | components["schemas"]["PlayerJoinedPayload"] | components["schemas"]["PlayerLeftPayload"] | components["schemas"]["PlayerRolePayload"] | components["schemas"]["StoryBeatPayload"] | components["schemas"]["NarratorPayload"] | components["schemas"]["ChaosIncidentPayload"] | components["schemas"]["ChaosTierPayload"] | components["schemas"]["GooseDefeatedPayload"] | components["schemas"]["ObjectiveProgressPayload"] | components["schemas"]["ObjectiveVerifiedPayload"] | components["schemas"]["ScoreUpdatePayload"] | components["schemas"]["VitalsPayload"] | components["schemas"]["StagingPayload"] | components["schemas"]["TableMessagePayload"] | components["schemas"]["DeclarationPayload"] | components["schemas"]["VoteUpdatePayload"] | components["schemas"]["HintAvailablePayload"] | components["schemas"]["DebriefReadyPayload"] | components["schemas"]["RunPhasePayload"];
+            payload: components["schemas"]["SessionPhasePayload"] | components["schemas"]["SessionEndedPayload"] | components["schemas"]["PlayerJoinedPayload"] | components["schemas"]["PlayerLeftPayload"] | components["schemas"]["PlayerRolePayload"] | components["schemas"]["StoryBeatPayload"] | components["schemas"]["NarratorPayload"] | components["schemas"]["ChaosIncidentPayload"] | components["schemas"]["ChaosTierPayload"] | components["schemas"]["GooseDefeatedPayload"] | components["schemas"]["ObjectiveProgressPayload"] | components["schemas"]["ObjectiveVerifiedPayload"] | components["schemas"]["ScoreUpdatePayload"] | components["schemas"]["VitalsPayload"] | components["schemas"]["StagingPayload"] | components["schemas"]["TableMessagePayload"] | components["schemas"]["DeclarationPayload"] | components["schemas"]["VoteUpdatePayload"] | components["schemas"]["HintAvailablePayload"] | components["schemas"]["DebriefReadyPayload"] | components["schemas"]["RunPhasePayload"] | components["schemas"]["AvatarStatePayload"] | components["schemas"]["HonkCalledPayload"] | components["schemas"]["HonkAnsweredPayload"] | components["schemas"]["AbilityActivatedPayload"] | components["schemas"]["TrailUnmaskedPayload"] | components["schemas"]["CampaignChapterPayload"] | components["schemas"]["CliffhangerSavedPayload"] | components["schemas"]["FlagRaisedPayload"] | components["schemas"]["PlayerMutedPayload"];
         };
         SessionPhasePayload: {
             /**
@@ -2620,24 +3925,1167 @@ export interface components {
             phase: components["schemas"]["RunPhase"];
         };
         /**
-         * @description Uniform error body for all non-2xx responses. `code` is stable and
-         *     machine-readable; `message` is human-readable (English, not localized).
+         * @description Goose animation states for Threlte crossfades (architecture.md):
+         *     idle, waddle, honk, flap, panic.
+         * @enum {string}
          */
-        error: {
+        AvatarMood: "idle" | "waddle" | "honk" | "flap" | "panic";
+        /** @enum {string} */
+        HonkStatus: "open" | "answered" | "expired";
+        /** @enum {string} */
+        AlertStatus: "active" | "contained" | "expired";
+        /**
+         * @description Gatherings: every action attributed and visible. Race frames: actions
+         *     are not labeled live — players unmask them during play (modes.md).
+         * @enum {string}
+         */
+        TrailAttribution: "visible" | "hidden" | "unmasked";
+        /**
+         * @description Co-op gathering ruleset by default; repeated deliberate interference
+         *     can shift the session toward race rules (modes.md).
+         * @enum {string}
+         */
+        RulesMode: "coop" | "race";
+        /** @enum {string} */
+        QuizPhase: "pre" | "post" | "debrief";
+        /**
+         * @description The three anonymous metric categories (FR-52).
+         * @enum {string}
+         */
+        MetricCategory: "gameplay" | "learning" | "setup";
+        /**
+         * @description Lifecycle of local provisioning/deploy jobs.
+         * @enum {string}
+         */
+        JobState: "pending" | "running" | "succeeded" | "failed" | "destroyed";
+        /** @description Hand the wheel to another seated player. */
+        HostTransferRequest: {
+            playerId: components["schemas"]["ULID"];
+        };
+        /** @description Rotated join code; existing tokens keep working. */
+        JoinCodeResult: {
+            joinCode: string;
+            /** @description {operatorUrl}#code={joinCode} (FR-85). */
+            joinLink: string;
+        };
+        /** @description Replayability knobs (FR-44); available twists are declared per module. */
+        ReplayModifiers: {
+            /** @description Fixed seed for reproducible varied chaos (VHS demos, replays). */
+            chaosSeed?: number;
+            /** @description Rotate seats from the previous run. */
+            roleRotation?: boolean;
+            /** @description Pick a different hidden goose than last run. */
+            saboteurRotation?: boolean;
+            /** @description Module-declared difficulty modifiers for veterans. */
+            twists?: string[];
+            /** @description Choice ids to steer toward roads not taken. */
+            branchPreferences?: string[];
+        };
+        /** @description The host plays the goose — fire a chosen incident manually (FR-47). */
+        ManualIncidentRequest: {
+            incidentId: components["schemas"]["Slug"];
+            /** @description namespace/kind/name; the director picks when omitted. */
+            targetRef?: string;
+        };
+        /** @description The host improvises a narrator beat/reveal (FR-47). Replay-logged. */
+        ManualBeatRequest: {
+            title: string;
+            /** @description Markdown narrative. */
+            body: string;
             /**
-             * @description Machine-readable error code (e.g. `seat-taken`, `consent-required`).
-             * @example objective-not-found
+             * @default honkbert
+             * @enum {string}
              */
-            code: string;
-            /** @description Human-readable error message. */
-            message: string;
-            /** @description Field-level detail, present on validation errors. */
-            details?: {
-                /** @description JSON path of the offending field, when applicable. */
-                field?: string;
-                /** @description Why the field or request was rejected. */
-                reason: string;
+            speaker: "honkbert" | "chaos-goose" | "character";
+        };
+        /**
+         * @description End the capstone day on a cliffhanger: pauses the mega-run, saves the
+         *     cliffhanger into campaign state, and makes the run snapshot-exportable
+         *     until the next day's session resumes it.
+         */
+        CliffhangerRequest: {
+            text: string;
+        };
+        /**
+         * @description Full resumable run state for multi-day epics: the capstone is one
+         *     continuous run across sessions; the cluster resets but the saga resumes
+         *     from this snapshot with scars restaged.
+         */
+        RunSnapshot: {
+            run: components["schemas"]["Run"];
+            /** @description Current beat id / story position. */
+            storyCursor?: string;
+            campaignState?: components["schemas"]["CampaignState"];
+            trail?: components["schemas"]["ReplayEntry"][];
+            /** Format: date-time */
+            exportedAt: string;
+        };
+        RunResumeRequest: {
+            snapshot: components["schemas"]["RunSnapshot"];
+            /**
+             * @description Restage narrative scars into the fresh cluster (FR-38).
+             * @default true
+             */
+            restageScars: boolean;
+        };
+        /** @description Host mutes a player in table talk; accusations/votes unaffected. */
+        MuteRequest: {
+            playerId: components["schemas"]["ULID"];
+            /** @description Omit for the rest of the run. */
+            durationMinutes?: number;
+        };
+        /** @description Replayability options this module declares (FR-44). */
+        ModuleModifiers: {
+            /** @description Declared difficulty modifiers for veterans. */
+            twists?: {
+                id: string;
+                title: string;
+                description?: string;
             }[];
+            /** @default true */
+            roleRotation: boolean;
+            /** @default true */
+            saboteurRotation: boolean;
+            /**
+             * @description Whether fixed chaos seeds are supported.
+             * @default true
+             */
+            chaosSeeds: boolean;
+        };
+        /**
+         * @description A sub-team at the table. Solo/casual sessions have one implicit default
+         *     flock; gatherings (12–30+) create many. Each flock owns a home territory
+         *     (namespaces); open borders — helping is welcome, meddling is flagged.
+         */
+        Flock: {
+            id: components["schemas"]["ULID"];
+            name: string;
+            playerIds: components["schemas"]["ULID"][];
+            /** @description The flock's home territory (FR-10 isolation per flock). */
+            homeNamespaces: string[];
+            activeRunId?: components["schemas"]["ULID"];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        FlockCreateRequest: {
+            name: string;
+            playerIds?: components["schemas"]["ULID"][];
+            /** @description Chosen by the operator when omitted. */
+            homeNamespaces?: string[];
+        };
+        FlockPatch: {
+            name?: string;
+            homeNamespaces?: string[];
+        };
+        FlockMemberRequest: {
+            playerId: components["schemas"]["ULID"];
+        };
+        FlockList: {
+            items: components["schemas"]["Flock"][];
+        };
+        /**
+         * @description A call for aid (gathering rule 4). Answering a honk is a scored teamwork
+         *     objective; a flock that never answers loses teamwork points at debrief.
+         */
+        Honk: {
+            id: components["schemas"]["ULID"];
+            flockId: components["schemas"]["ULID"];
+            message?: string;
+            objectiveId?: string;
+            status: components["schemas"]["HonkStatus"];
+            answeredByFlockId?: components["schemas"]["ULID"];
+            /** Format: date-time */
+            at: string;
+            /** Format: date-time */
+            expiresAt?: string;
+        };
+        HonkRequest: {
+            message?: string;
+            objectiveId?: string;
+        };
+        HonkAnswerRequest: {
+            /** @description The answering flock (must differ from the caller). */
+            flockId: components["schemas"]["ULID"];
+        };
+        HonkList: {
+            items: components["schemas"]["Honk"][];
+        };
+        /**
+         * @description One monitoring-attributed action (FR-28/32). In race frames the actor
+         *     is hidden live; players unmask entries with evidence during play.
+         */
+        TrailEntry: {
+            seq: number;
+            /** Format: date-time */
+            time: string;
+            /** @description Present when attribution is visible or unmasked. */
+            actorPlayerId?: components["schemas"]["ULID"];
+            actorFlockId?: components["schemas"]["ULID"];
+            /** @description e.g. scaled deployment, rotated secret, deleted pod. */
+            action: string;
+            /** @description namespace/kind/name. */
+            resourceRef?: string;
+            attribution: components["schemas"]["TrailAttribution"];
+            /** @description True when the action touched another flock's home territory. */
+            crossFlock?: boolean;
+        };
+        Trail: {
+            runId: components["schemas"]["ULID"];
+            items: components["schemas"]["TrailEntry"][];
+            nextCursor?: string;
+        };
+        /**
+         * @description A player's deduction about who performed a hidden trail entry. Correct
+         *     unmasking scores; the trail itself stays public (nothing is masked
+         *     about what happened — only who).
+         */
+        UnmaskRequest: {
+            suspectPlayerId: components["schemas"]["ULID"];
+            evidence?: string[];
+        };
+        UnmaskResult: {
+            correct: boolean;
+            entry: components["schemas"]["TrailEntry"];
+            pointsAwarded?: number;
+        };
+        /**
+         * @description Monitoring-flagged cross-flock interference (gathering rule 2/6).
+         *     Accidents are not crimes — the host separates accident from grief.
+         */
+        Flag: {
+            id: components["schemas"]["ULID"];
+            /** @enum {string} */
+            kind: "meddling" | "interference";
+            flockId?: components["schemas"]["ULID"];
+            playerId?: components["schemas"]["ULID"];
+            trailSeq?: number;
+            detail?: string;
+            /** Format: date-time */
+            at: string;
+        };
+        FlagList: {
+            items: components["schemas"]["Flag"][];
+        };
+        /** @description Host penalty for repeated deliberate interference (rule 6). */
+        PenaltyRequest: {
+            reason: string;
+            /** @description Teamwork points deducted (positive number). */
+            points: number;
+            /** @description Omit to penalize the whole flock. */
+            playerId?: components["schemas"]["ULID"];
+        };
+        Penalty: {
+            id: components["schemas"]["ULID"];
+            flockId: components["schemas"]["ULID"];
+            playerId?: components["schemas"]["ULID"];
+            reason: string;
+            points: number;
+            /** Format: date-time */
+            at: string;
+        };
+        CampaignSummary: {
+            slug: components["schemas"]["Slug"];
+            title: string;
+            tagline?: string;
+            /** @description Module count of the arc (capstone = 4 day-chapters). */
+            chapters: number;
+            sourceId: components["schemas"]["ULID"];
+        };
+        Campaign: components["schemas"]["CampaignSummary"] & {
+            /** @description Markdown. */
+            description: string;
+            chapterList: components["schemas"]["CampaignChapter"][];
+            /** @description Cast member ids appearing across the arc. */
+            recurringCast: string[];
+            /**
+             * @description True for the 4-day GaggleCorp saga (FR-107).
+             * @default false
+             */
+            capstone: boolean;
+        };
+        CampaignChapter: {
+            id: components["schemas"]["Slug"];
+            moduleSlug: components["schemas"]["Slug"];
+            title: string;
+            /** @description Capstone day (1–4); absent for ordinary chapters. */
+            dayIndex?: number;
+            frame?: components["schemas"]["Frame"];
+            summary?: string;
+        };
+        /**
+         * @description The arc's memory in this session (FR-38): story & characters, career &
+         *     unlocks (via profiles), narrative scars, scores & standings.
+         */
+        CampaignState: {
+            campaignSlug: components["schemas"]["Slug"];
+            currentChapterId: components["schemas"]["Slug"];
+            completedChapterIds?: components["schemas"]["Slug"][];
+            scars: components["schemas"]["Scar"][];
+            standings: components["schemas"]["Standings"];
+            /** @description Open narrative threads the fiction remembers. */
+            plotThreads: string[];
+            /** @description The last saved cliffhanger between days/sessions. */
+            cliffhanger?: string;
+        };
+        /**
+         * @description A narrative consequence of a past run, restaged into each new cluster
+         *     (FR-38). Never live cluster state.
+         */
+        Scar: {
+            id: components["schemas"]["Slug"];
+            originRunId?: components["schemas"]["ULID"];
+            title: string;
+            description: string;
+            /** @description How staging should reflect the scar (authored hints). */
+            stagingHints?: string[];
+        };
+        /** @description Campaign totals that decide the arc's ending. */
+        Standings: {
+            entries: {
+                rank: number;
+                playerId?: components["schemas"]["ULID"];
+                displayName: string;
+                flockId?: components["schemas"]["ULID"];
+                total: number;
+                chapterScores?: {
+                    chapterId: components["schemas"]["Slug"];
+                    score: number;
+                }[];
+            }[];
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        /** @description Host moves the arc to its next chapter (between runs/days). */
+        CampaignAdvanceRequest: {
+            chapterId: components["schemas"]["Slug"];
+            /** @description Narrative cliffhanger saved with the transition. */
+            cliffhanger?: string;
+        };
+        /**
+         * @description Campaign continuity shaped for local persistence (FR-84 pattern):
+         *     survives session teardown, imports into the next session of the epic.
+         */
+        CampaignStateExport: {
+            state: components["schemas"]["CampaignState"];
+            /** Format: date-time */
+            exportedAt: string;
+        };
+        CampaignList: {
+            items: components["schemas"]["CampaignSummary"][];
+        };
+        /** @description Side-by-side comparison of parallel runs (scores compared). */
+        RunCompare: {
+            runs: {
+                runId: components["schemas"]["ULID"];
+                moduleSlug: components["schemas"]["Slug"];
+                flockName?: string;
+                scoreboard: components["schemas"]["Scoreboard"];
+            }[];
+        };
+        /** @description An ability granted to the player by their role, with uses left. */
+        AbilityGrant: {
+            abilityId: string;
+            /** @enum {string} */
+            kind: "report" | "favor" | "intervention" | "shortcut";
+            name: string;
+            description?: string;
+            /** @description Absent = unlimited. */
+            usesLeft?: number;
+        };
+        AbilityGrantList: {
+            items: components["schemas"]["AbilityGrant"][];
+        };
+        AbilityActivateRequest: {
+            /** @description Resource ref, NPC id, or player id depending on the ability. */
+            target?: string;
+            params?: {
+                [key: string]: unknown;
+            };
+        };
+        /**
+         * @description Typed result per ability kind: reports return forensic data, favors a
+         *     narrator line (NPC interview / pulled record), interventions an engine
+         *     effect (chaos freeze, forced reveal), shortcuts a guided helper payload.
+         */
+        AbilityResult: {
+            abilityId: string;
+            /** @enum {string} */
+            kind: "report" | "favor" | "intervention" | "shortcut";
+            /** @description Read-only forensics (kind=report). */
+            report?: {
+                title?: string;
+                /** @description Markdown. */
+                body?: string;
+                data?: {
+                    [key: string]: unknown;
+                };
+            };
+            line?: components["schemas"]["NarratorLine"];
+            /** @description Engine effect applied (kind=intervention), e.g. chaos-frozen. */
+            effect?: string;
+            /** @description Guided helper payload (kind=shortcut). */
+            helper?: {
+                title?: string;
+                steps?: string[];
+                commands?: string[];
+            };
+            /** Format: date-time */
+            at: string;
+        };
+        /**
+         * @description A mentor/learner pair (FR-73). Both benefit: teamwork points, badge
+         *     progress, career reputation; cross-flock mentoring counts double.
+         */
+        Mentorship: {
+            id: components["schemas"]["ULID"];
+            mentorId: components["schemas"]["ULID"];
+            learnerId: components["schemas"]["ULID"];
+            objectiveId?: string;
+            crossFlock?: boolean;
+            /** @enum {string} */
+            state: "active" | "ended";
+            handoffs?: number;
+            /** Format: date-time */
+            at: string;
+        };
+        MentorshipRequest: {
+            learnerId: components["schemas"]["ULID"];
+            objectiveId?: string;
+        };
+        /** @description Hand a task over — a verified mentoring act. */
+        HandoffRequest: {
+            objectiveId: string;
+            note?: string;
+        };
+        MentorshipList: {
+            items: components["schemas"]["Mentorship"][];
+        };
+        /** @description Optional pre/post quiz or debrief comprehension checks (FR-51). */
+        Quiz: {
+            runId: components["schemas"]["ULID"];
+            phase: components["schemas"]["QuizPhase"];
+            questions: components["schemas"]["QuizItem"][];
+        };
+        QuizAnswersRequest: {
+            phase: components["schemas"]["QuizPhase"];
+            answers: {
+                questionId: string;
+                optionId: string;
+            }[];
+        };
+        QuizResult: {
+            phase: components["schemas"]["QuizPhase"];
+            score: number;
+            correct: number;
+            total: number;
+            /** @description Concepts the answers demonstrated progress on. */
+            badgeProgress?: string[];
+        };
+        /** @description Instructor feedback — part of learning evidence (FR-51). */
+        FeedbackRequest: {
+            text: string;
+            playerId?: components["schemas"]["ULID"];
+            flockId?: components["schemas"]["ULID"];
+            rating?: number;
+        };
+        Feedback: {
+            id: components["schemas"]["ULID"];
+            runId: components["schemas"]["ULID"];
+            authorId: components["schemas"]["ULID"];
+            playerId?: components["schemas"]["ULID"];
+            flockId?: components["schemas"]["ULID"];
+            text: string;
+            rating?: number;
+            /** Format: date-time */
+            at: string;
+        };
+        FeedbackList: {
+            items: components["schemas"]["Feedback"][];
+        };
+        /**
+         * @description The saboteur claims progress on a secret objective; monitoring verifies
+         *     where possible (declarations alone never earn points — FR-31).
+         */
+        SecretProgressRequest: {
+            evidence: string[];
+            note?: string;
+        };
+        /**
+         * @description Endgame scoring weights (FR-27): damage caused vs evidence gathered vs
+         *     suspicion raised. Host-visible during play; public at the reveal.
+         */
+        SabotageReport: {
+            runId: components["schemas"]["ULID"];
+            saboteurId: components["schemas"]["ULID"];
+            damageCaused: number;
+            /** @description Evidence the flock gathered against the saboteur. */
+            evidenceGathered: number;
+            suspicionRaised: number;
+            secretObjectivesCompleted?: number;
+            revealed: boolean;
+        };
+        /** @description Everything the operator holds about me (FR-90 export). */
+        PlayerExport: {
+            player: components["schemas"]["PlayerPrivate"];
+            progression: components["schemas"]["ProgressionExport"];
+            declarations?: components["schemas"]["Declaration"][];
+            messages?: components["schemas"]["Message"][];
+            feedbackReceived?: components["schemas"]["Feedback"][];
+            /** Format: date-time */
+            exportedAt: string;
+        };
+        /**
+         * @description One read-only aggregate for goose-stage: everything the big TV shows,
+         *     in a single request. SSE keeps it live afterwards. ?view=compact and
+         *     ?fields= trim it for low-bandwidth mode (NFR-1).
+         */
+        StageDashboard: {
+            session: components["schemas"]["Session"];
+            run?: components["schemas"]["RunSummary"];
+            /** @description Recent public narrator lines. */
+            narration: components["schemas"]["NarratorLine"][];
+            currentBeat?: components["schemas"]["Beat"];
+            /** @description Public objective tracker (secrets excluded). */
+            objectives: components["schemas"]["Objective"][];
+            vitals: components["schemas"]["Vitals"];
+            /** @description The live 3D flock — avatar states for Threlte. */
+            geese: components["schemas"]["GooseAvatar"][];
+            scoreboard: components["schemas"]["Scoreboard"];
+            leaderboard?: components["schemas"]["Leaderboard"];
+            alerts: components["schemas"]["ChaosAlert"][];
+            /** Format: date-time */
+            generatedAt: string;
+        };
+        /**
+         * @description The host's full overview (CLI 'goose session status'): every flock and
+         *     run, chaos budgets, struggling players, pending decisions.
+         */
+        HostDashboard: {
+            session: components["schemas"]["Session"];
+            flocks: components["schemas"]["Flock"][];
+            runs: components["schemas"]["Run"][];
+            /** @description Per-run chaos state at a glance. */
+            chaos?: {
+                runId: components["schemas"]["ULID"];
+                chaos: components["schemas"]["ChaosState"];
+            }[];
+            /** @description Adaptive director's read on who is drowning. */
+            strugglingPlayerIds?: components["schemas"]["ULID"][];
+            pending: {
+                roleRequests: number;
+                openHonks: number;
+                flags: number;
+                metricsConsent: components["schemas"]["MetricsChoice"];
+            };
+            /** Format: date-time */
+            generatedAt: string;
+        };
+        /** @description Downsampled time series from the operator's ring buffer. */
+        VitalsHistory: {
+            /** @description e.g. 15m, 1h, run. */
+            window: string;
+            resolutionSeconds: number;
+            series: components["schemas"]["VitalsSeries"][];
+        };
+        VitalsSeries: {
+            /** @description e.g. overall.health, node.cpuPercent, workload.restarts. */
+            metric: string;
+            /** @description Node or workload ref the metric belongs to. */
+            subject?: string;
+            points: {
+                /** Format: date-time */
+                time: string;
+                value: number;
+            }[];
+        };
+        /** @description The stage's chaos ticker / the player's alert tray. */
+        ChaosAlert: {
+            id: components["schemas"]["ULID"];
+            incidentId: components["schemas"]["Slug"];
+            layer: components["schemas"]["ChaosLayer"];
+            /** @enum {string} */
+            severity: "low" | "medium" | "high";
+            title: string;
+            targetRef?: string;
+            status: components["schemas"]["AlertStatus"];
+            /** Format: date-time */
+            firedAt: string;
+            /** Format: date-time */
+            containedAt?: string;
+        };
+        AlertList: {
+            items: components["schemas"]["ChaosAlert"][];
+        };
+        /** @description A player's goose as the flock sees it (FR-60/110). */
+        GooseAvatar: {
+            playerId: components["schemas"]["ULID"];
+            displayName: string;
+            role?: components["schemas"]["RoleId"];
+            flockId?: components["schemas"]["ULID"];
+            /** @description Role-based low-poly model; static fallback client-side. */
+            modelAsset?: string;
+            mood: components["schemas"]["AvatarMood"];
+            /** Format: date-time */
+            since: string;
+        };
+        GeeseList: {
+            items: components["schemas"]["GooseAvatar"][];
+        };
+        /** @description A pack of goose mischief any module can draw from. */
+        ChaosPack: {
+            slug: components["schemas"]["Slug"];
+            title: string;
+            description?: string;
+            layers: components["schemas"]["ChaosLayer"][];
+            incidents: components["schemas"]["ChaosIncidentDef"][];
+            sourceId: components["schemas"]["ULID"];
+        };
+        ChaosIncidentDef: {
+            id: components["schemas"]["Slug"];
+            title: string;
+            summary?: string;
+            layer: components["schemas"]["ChaosLayer"];
+            /** @description Chaos budget points the incident costs. */
+            cost: number;
+            minTier?: number;
+            /** @enum {string} */
+            severity?: "low" | "medium" | "high";
+        };
+        ChaosPackList: {
+            items: components["schemas"]["ChaosPack"][];
+        };
+        /** @description Alternative scoring rules and competitive frames (FR-45). */
+        ScoringVariant: {
+            slug: components["schemas"]["Slug"];
+            title: string;
+            description?: string;
+            weights: components["schemas"]["ScoringWeights"];
+            frames?: components["schemas"]["Frame"][];
+            sourceId: components["schemas"]["ULID"];
+        };
+        ScoringVariantList: {
+            items: components["schemas"]["ScoringVariant"][];
+        };
+        /** @description A setting/narrative skin for existing modules (FR-45). */
+        Skin: {
+            slug: components["schemas"]["Slug"];
+            title: string;
+            description?: string;
+            /** @description Modules this skin can restyle. */
+            moduleSlugs: components["schemas"]["Slug"][];
+            /** @description Alternate setting/company, when the skin swaps it. */
+            companySlug?: components["schemas"]["Slug"];
+            sourceId: components["schemas"]["ULID"];
+        };
+        SkinList: {
+            items: components["schemas"]["Skin"][];
+        };
+        /** @description Validate a content repository before publishing (FR-99). */
+        ValidationRequest: {
+            /** Format: uri */
+            repoUrl: string;
+            ref?: string;
+        };
+        /** @description Validate local content authoring (CLI 'goose content validate'). */
+        LocalValidationRequest: {
+            /** @description Local directory containing module/pack/role/skin content. */
+            path: string;
+        };
+        ValidationReport: {
+            valid: boolean;
+            errors: components["schemas"]["ValidationIssue"][];
+            warnings: components["schemas"]["ValidationIssue"][];
+            /** @description Content counts discovered. */
+            found: {
+                modules?: number;
+                chaosPacks?: number;
+                roles?: number;
+                skins?: number;
+                scoringVariants?: number;
+            };
+        };
+        ValidationIssue: {
+            /** @description File or schema path of the issue. */
+            path: string;
+            message: string;
+            rule?: string;
+        };
+        /** @description Owner-pluggable destination (FR-52), runtime-configurable. */
+        MetricsDestination: {
+            /** @description Registered pkg/metrics collector name. */
+            collector: string;
+            /**
+             * Format: uri
+             * @description Ingest URL, e.g. the reference POST /metrics/events.
+             */
+            endpoint?: string;
+            /** @description Keychain/config reference for the collector key — never the key itself. */
+            keyRef?: string;
+        };
+        /**
+         * @description Public transparency catalog: every point that may be sent, its category
+         *     and property shapes. The typed union below is the machine contract.
+         */
+        MetricsCatalog: {
+            points: {
+                name: components["schemas"]["MetricName"];
+                category: components["schemas"]["MetricCategory"];
+                description: string;
+            }[];
+        };
+        /** @enum {string} */
+        MetricName: "session.created" | "session.ended" | "run.started" | "run.phase_changed" | "run.ended" | "module.completed" | "chaos.incident_fired" | "chaos.incident_contained" | "goose.defeated" | "declaration.made" | "hint.requested" | "honk.called" | "honk.answered" | "ability.activated" | "interference.flagged" | "reset.performed" | "badge.awarded" | "quiz.completed" | "comprehension.check_passed" | "mentorship.formed" | "mentorship.handoff" | "concept.demonstrated" | "unlock.achieved" | "operator.setup" | "cli.session_join" | "readiness.completed" | "provisioning.completed";
+        SessionCreatedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "session.created";
+            clusterPath: components["schemas"]["ClusterPath"];
+            hardening?: components["schemas"]["HardeningLevel"];
+        };
+        SessionEndedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "session.ended";
+            durationSeconds: number;
+            playerCount: number;
+            runsPlayed?: number;
+        };
+        RunStartedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "run.started";
+            moduleSlug: components["schemas"]["Slug"];
+            frame: components["schemas"]["Frame"];
+            solo?: boolean;
+            flockSize?: number;
+            modifiersUsed?: string[];
+        };
+        RunPhaseChangedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "run.phase_changed";
+            moduleSlug: components["schemas"]["Slug"];
+            phase: components["schemas"]["RunPhase"];
+            dayIndex?: number;
+        };
+        RunEndedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "run.ended";
+            moduleSlug: components["schemas"]["Slug"];
+            durationSeconds: number;
+            /** @enum {string} */
+            outcome?: "triumph" | "partial" | "honorable-disaster";
+        };
+        ModuleCompletedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "module.completed";
+            moduleSlug: components["schemas"]["Slug"];
+            frame?: components["schemas"]["Frame"];
+            total: number;
+            /** @description Raw 0–100 per dimension. */
+            dimensions?: {
+                speed?: number;
+                correctness?: number;
+                cost?: number;
+                style?: number;
+                learning?: number;
+                teamwork?: number;
+            };
+        };
+        ChaosIncidentFiredPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "chaos.incident_fired";
+            incidentId: components["schemas"]["Slug"];
+            layer: components["schemas"]["ChaosLayer"];
+            tier: number;
+            /** @enum {string} */
+            severity?: "low" | "medium" | "high";
+        };
+        ChaosIncidentContainedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "chaos.incident_contained";
+            incidentId: components["schemas"]["Slug"];
+            secondsToContain: number;
+        };
+        GooseDefeatedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "goose.defeated";
+            moduleSlug: components["schemas"]["Slug"];
+            elapsedSeconds?: number;
+        };
+        DeclarationMadePoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "declaration.made";
+            kind: components["schemas"]["DeclarationKind"];
+            /** @description Whether the story engine reacted — never the text itself. */
+            actedUpon?: boolean;
+        };
+        HintRequestedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "hint.requested";
+            level: number;
+            objectiveVerb?: components["schemas"]["ObjectiveVerb"];
+        };
+        HonkCalledPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "honk.called";
+            withObjective?: boolean;
+        };
+        HonkAnsweredPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "honk.answered";
+            secondsToAnswer: number;
+            crossFlock?: boolean;
+        };
+        AbilityActivatedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "ability.activated";
+            /** @enum {string} */
+            kind: "report" | "favor" | "intervention" | "shortcut";
+        };
+        InterferenceFlaggedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "interference.flagged";
+            /** @enum {string} */
+            kind: "meddling" | "interference";
+            penalized?: boolean;
+        };
+        ResetPerformedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "reset.performed";
+            /** @enum {string} */
+            scope: "run" | "cluster";
+        };
+        BadgeAwardedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "badge.awarded";
+            badgeId: components["schemas"]["Slug"];
+            domain: components["schemas"]["ConceptDomain"];
+        };
+        QuizCompletedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "quiz.completed";
+            phase: components["schemas"]["QuizPhase"];
+            score: number;
+        };
+        ComprehensionCheckPassedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "comprehension.check_passed";
+            moduleSlug: components["schemas"]["Slug"];
+            checksPassed?: number;
+            checksTotal?: number;
+        };
+        MentorshipFormedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "mentorship.formed";
+            crossFlock: boolean;
+        };
+        MentorshipHandoffPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "mentorship.handoff";
+            crossFlock: boolean;
+            objectiveVerb?: components["schemas"]["ObjectiveVerb"];
+        };
+        ConceptDemonstratedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "concept.demonstrated";
+            conceptId: components["schemas"]["Slug"];
+            verifiedBy?: components["schemas"]["VerificationMode"];
+        };
+        UnlockAchievedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "unlock.achieved";
+            /** @enum {string} */
+            gate: "badge" | "score" | "campaign";
+        };
+        OperatorSetupPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "operator.setup";
+            clusterPath: components["schemas"]["ClusterPath"];
+            hardening?: components["schemas"]["HardeningLevel"];
+            k8sVersion?: string;
+            provider?: string;
+            nodeCount?: number;
+            /** @enum {string} */
+            metricsChoice: "yes" | "no";
+        };
+        CliSessionJoinPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "cli.session_join";
+            os: string;
+            arch: string;
+            gooseVersion: string;
+            toolsPresent?: string[];
+        };
+        ReadinessCompletedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "readiness.completed";
+            ready: boolean;
+            /** @description Check names only, never credentials or paths. */
+            failedChecks?: string[];
+        };
+        ProvisioningCompletedPoint: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            name: "provisioning.completed";
+            provider: string;
+            durationSeconds?: number;
+            /** @enum {string} */
+            outcome: "succeeded" | "failed";
+        };
+        /** @description Full local data export (FR-90); keychain tokens excluded. */
+        LocalProfileExport: {
+            profile: components["schemas"]["LocalProfile"];
+            sessions: components["schemas"]["LocalSessionRef"][];
+            /** Format: date-time */
+            exportedAt: string;
+        };
+        /** @description Pulumi preview of the disposable cluster (FR-112). */
+        ProvisionPreviewRequest: {
+            /**
+             * @description Initial provider (FR-8); more later.
+             * @enum {string}
+             */
+            provider: "hetzner";
+            region?: string;
+            /** @description VM size class. */
+            size?: string;
+            /** @default 3 */
+            nodeCount: number;
+            hardening?: components["schemas"]["HardeningLevel"];
+        };
+        ProvisionPreview: {
+            provider: string;
+            /** @description Pulumi plan summary (VMs, network, kubeadm shape). */
+            changes: {
+                /** @enum {string} */
+                action: "create" | "modify" | "delete";
+                resource: string;
+                detail?: string;
+            }[];
+            /** @description Display estimate; the player pays their own provider (FR-79). */
+            estimatedMonthlyCost: string;
+            confirmationToken?: string;
+        };
+        /**
+         * @description Provision the disposable cluster. The provider token is read from the
+         *     OS keychain (FR-89) — never sent in the request body.
+         */
+        ProvisionRequest: {
+            /** @enum {string} */
+            provider: "hetzner";
+            confirmationToken: string;
+            region?: string;
+            size?: string;
+            /** @default 3 */
+            nodeCount: number;
+            hardening?: components["schemas"]["HardeningLevel"];
+        };
+        ProvisionJob: {
+            id: components["schemas"]["ULID"];
+            state: components["schemas"]["JobState"];
+            provider: string;
+            progress: number;
+            /** @description e.g. vms, kubeadm, hardening, ready. */
+            stage?: string;
+            /** @description Local path written on success; contents never leave the machine. */
+            kubeconfigPath?: string;
+            error?: string;
+            /** Format: date-time */
+            startedAt?: string;
+            /** Format: date-time */
+            finishedAt?: string;
+        };
+        /** @description Deploy the goose-operator into the chosen cluster (FR-3). */
+        OperatorDeployRequest: {
+            /** @description kubeconfig context of the target cluster. */
+            context: string;
+            sessionSettings?: components["schemas"]["SessionSettings"];
+            /**
+             * @description The forced choice, answered before deploy completes (FR-52).
+             * @enum {string}
+             */
+            metricsConsent: "yes" | "no";
+            /**
+             * @description Required for bring-your-own: explicit confirmation the cluster is
+             *     disposable and may be destroyed (FR-9, NFR-3).
+             */
+            byoConfirmation?: boolean;
+        };
+        OperatorDeployJob: {
+            id: components["schemas"]["ULID"];
+            state: components["schemas"]["JobState"];
+            progress: number;
+            /** @description Tunnel/port-forward URL once deployed (FR-86). */
+            operatorUrl?: string;
+            joinCode?: string;
+            error?: string;
+        };
+        OperatorStatus: {
+            deployed: boolean;
+            context?: string;
+            operatorUrl?: string;
+            operatorVersion?: string;
+            healthy?: boolean;
+            sessionPhase?: components["schemas"]["SessionPhase"];
+        };
+        /** @description Drives Threlte animation crossfades on stage and player (FR-110). */
+        AvatarStatePayload: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "avatar.state";
+            goose: components["schemas"]["GooseAvatar"];
+        };
+        HonkCalledPayload: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "honk.called";
+            honk: components["schemas"]["Honk"];
+        };
+        HonkAnsweredPayload: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "honk.answered";
+            honk: components["schemas"]["Honk"];
+        };
+        /** @description Public evidence that an ability was used; results stay private. */
+        AbilityActivatedPayload: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "ability.activated";
+            playerId: components["schemas"]["ULID"];
+            abilityId: string;
+            /** @enum {string} */
+            kind: "report" | "favor" | "intervention" | "shortcut";
+        };
+        TrailUnmaskedPayload: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "trail.unmasked";
+            entry: components["schemas"]["TrailEntry"];
+            byPlayerId: components["schemas"]["ULID"];
+            correct: boolean;
+        };
+        CampaignChapterPayload: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "campaign.chapter";
+            campaignSlug: components["schemas"]["Slug"];
+            chapterId: components["schemas"]["Slug"];
+        };
+        CliffhangerSavedPayload: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "cliffhanger.saved";
+            campaignSlug: components["schemas"]["Slug"];
+            text: string;
+        };
+        FlagRaisedPayload: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "flag.raised";
+            flag: components["schemas"]["Flag"];
+        };
+        PlayerMutedPayload: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "player.muted";
+            playerId: components["schemas"]["ULID"];
+            durationMinutes?: number;
         };
     };
     responses: {
@@ -2647,7 +5095,7 @@ export interface components {
                 [name: string]: unknown;
             };
             content: {
-                "application/json": components["schemas"]["error"];
+                "application/json": components["schemas"]["Error"];
             };
         };
         /** @description Missing or invalid bearer token. */
@@ -2656,7 +5104,7 @@ export interface components {
                 [name: string]: unknown;
             };
             content: {
-                "application/json": components["schemas"]["error"];
+                "application/json": components["schemas"]["Error"];
             };
         };
         /**
@@ -2668,7 +5116,7 @@ export interface components {
                 [name: string]: unknown;
             };
             content: {
-                "application/json": components["schemas"]["error"];
+                "application/json": components["schemas"]["Error"];
             };
         };
         /** @description The addressed resource does not exist. */
@@ -2677,7 +5125,7 @@ export interface components {
                 [name: string]: unknown;
             };
             content: {
-                "application/json": components["schemas"]["error"];
+                "application/json": components["schemas"]["Error"];
             };
         };
         /** @description The request conflicts with current state (e.g. a run is already active). */
@@ -2686,7 +5134,7 @@ export interface components {
                 [name: string]: unknown;
             };
             content: {
-                "application/json": components["schemas"]["error"];
+                "application/json": components["schemas"]["Error"];
             };
         };
         /** @description Unexpected operator error. */
@@ -2695,8 +5143,30 @@ export interface components {
                 [name: string]: unknown;
             };
             content: {
-                "application/json": components["schemas"]["error"];
+                "application/json": components["schemas"]["Error"];
             };
+        };
+        /**
+         * @description Rate limited. Standard RateLimit-* headers carry the policy; back off
+         *     and retry. Any operation may return this.
+         */
+        TooManyRequests: {
+            headers: {
+                "RateLimit-Limit"?: number;
+                "RateLimit-Remaining"?: number;
+                "RateLimit-Reset"?: number;
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description ETag matched; the cached representation is current. */
+        NotModified: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content?: never;
         };
     };
     parameters: {
@@ -2730,6 +5200,40 @@ export interface components {
          *     buffered events after this id, then continues live.
          */
         LastEventId: string;
+        /** @description ULID of the flock. */
+        FlockId: components["schemas"]["ULID"];
+        /** @description ULID of the honk. */
+        HonkId: components["schemas"]["ULID"];
+        /** @description ULID of the mentorship. */
+        MentorshipId: components["schemas"]["ULID"];
+        /** @description Role-granted ability id. */
+        AbilityId: string;
+        /** @description ULID of the table-talk message. */
+        MessageId: components["schemas"]["ULID"];
+        /** @description Sequence number of the trail entry. */
+        TrailSeq: number;
+        /** @description Stable campaign slug. */
+        CampaignSlug: components["schemas"]["Slug"];
+        /** @description Stable chaos pack slug. */
+        ChaosPackSlug: components["schemas"]["Slug"];
+        /**
+         * @description Sparse projection (NFR-1 low-bandwidth mode): comma-separated top-level
+         *     field names to include; omitted = everything.
+         */
+        Fields: string[];
+        /** @description `compact` trims payloads for low-bandwidth mode (NFR-1). */
+        CompactView: "full" | "compact";
+        /** @description History window, e.g. 15m, 1h, or `run` for the whole run. */
+        Window: string;
+        /** @description Desired sample resolution in seconds; the operator coarsens as needed. */
+        Resolution: number;
+        /**
+         * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+         *     return the original result. Recommended on all mutating POSTs.
+         */
+        IdempotencyKey: string;
+        /** @description ETag from a previous read; matching returns 304. */
+        IfNoneMatch: string;
     };
     requestBodies: never;
     headers: never;
@@ -2764,7 +5268,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["error"];
+                    "application/json": components["schemas"]["Error"];
                 };
             };
         };
@@ -3052,6 +5556,8 @@ export interface operations {
                 limit?: components["parameters"]["Limit"];
                 /** @description Filter by phase; use `phase=adventure&limit=1` to find the active run. */
                 phase?: components["schemas"]["RunPhase"];
+                /** @description Filter to one flock's runs (gatherings run one run per flock). */
+                flockId?: components["schemas"]["ULID"];
             };
             header?: never;
             path?: never;
@@ -3076,7 +5582,13 @@ export interface operations {
     startRun: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
             path?: never;
             cookie?: never;
         };
@@ -3773,7 +6285,13 @@ export interface operations {
     createDeclaration: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
             path: {
                 /** @description ULID of the run. */
                 runId: components["parameters"]["RunId"];
@@ -3959,7 +6477,13 @@ export interface operations {
     castVote: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
             path: {
                 /** @description ULID of the run. */
                 runId: components["parameters"]["RunId"];
@@ -4018,7 +6542,10 @@ export interface operations {
     };
     listObjectives: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Filter by scope; session-scoped objectives are shared-fate (gathering rule 3). */
+                scope?: "flock" | "session";
+            };
             header?: {
                 /**
                  * @description Preferred language for narrative content (NFR-2). The operator serves the
@@ -4567,7 +7094,13 @@ export interface operations {
     applyStaging: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
             path?: never;
             cookie?: never;
         };
@@ -4869,6 +7402,2011 @@ export interface operations {
                 };
             };
             500: components["responses"]["InternalError"];
+        };
+    };
+    previewProvisioning: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProvisionPreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description The plan preview with confirmation token. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProvisionPreview"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    provisionCluster: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProvisionRequest"];
+            };
+        };
+        responses: {
+            /** @description Provisioning job started. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProvisionJob"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getProvisionJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the staging job. */
+                jobId: components["parameters"]["JobId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The job. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProvisionJob"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    destroyProvisionedCluster: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the staging job. */
+                jobId: components["parameters"]["JobId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Destruction started. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProvisionJob"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getLocalOperator: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Operator status. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatorStatus"];
+                };
+            };
+            500: components["responses"]["InternalError"];
+        };
+    };
+    undeployOperator: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Undeploy started. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    deployOperator: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OperatorDeployRequest"];
+            };
+        };
+        responses: {
+            /** @description Deploy job started. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatorDeployJob"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    validateLocalContent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LocalValidationRequest"];
+            };
+        };
+        responses: {
+            /** @description Validation report. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationReport"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    exportLocalProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Local profile and session history. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocalProfileExport"];
+                };
+            };
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listFlocks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description All flocks. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlockList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    createFlock: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlockCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Flock created with its home territory. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Flock"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getFlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the flock. */
+                flockId: components["parameters"]["FlockId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The flock. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Flock"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    dissolveFlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the flock. */
+                flockId: components["parameters"]["FlockId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Flock dissolved. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    updateFlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the flock. */
+                flockId: components["parameters"]["FlockId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlockPatch"];
+            };
+        };
+        responses: {
+            /** @description Updated flock. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Flock"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    addFlockMember: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the flock. */
+                flockId: components["parameters"]["FlockId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlockMemberRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated flock. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Flock"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    removeFlockMember: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the flock. */
+                flockId: components["parameters"]["FlockId"];
+                /** @description ULID of the player. */
+                playerId: components["parameters"]["PlayerId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Updated flock. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Flock"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    callHonk: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                /** @description ULID of the flock. */
+                flockId: components["parameters"]["FlockId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HonkRequest"];
+            };
+        };
+        responses: {
+            /** @description Honk broadcast to the table. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Honk"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getFlockGeese: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the flock. */
+                flockId: components["parameters"]["FlockId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Avatar states. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeeseList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    penalizeFlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the flock. */
+                flockId: components["parameters"]["FlockId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PenaltyRequest"];
+            };
+        };
+        responses: {
+            /** @description Penalty applied and replay-logged. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Penalty"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listHonks: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["HonkStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Honks. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HonkList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    answerHonk: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                /** @description ULID of the honk. */
+                honkId: components["parameters"]["HonkId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HonkAnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description Honk answered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Honk"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listFlags: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Flags. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlagList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    transferHost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HostTransferRequest"];
+            };
+        };
+        responses: {
+            /** @description Host transferred; the new host receives a host token. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenResponse"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    rotateJoinCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description New code and link. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JoinCodeResult"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listCampaigns: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Campaigns. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getCampaign: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Preferred language for narrative content (NFR-2). The operator serves the
+                 *     best match among the six launch languages (en, de, fr, es, zh-Hant,
+                 *     zh-Hans) with English fallback. UI chrome is localized client-side.
+                 * @example de
+                 */
+                "Accept-Language"?: components["parameters"]["AcceptLanguage"];
+            };
+            path: {
+                /** @description Stable campaign slug. */
+                slug: components["parameters"]["CampaignSlug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The campaign. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Campaign"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getCampaignState: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Preferred language for narrative content (NFR-2). The operator serves the
+                 *     best match among the six launch languages (en, de, fr, es, zh-Hant,
+                 *     zh-Hans) with English fallback. UI chrome is localized client-side.
+                 * @example de
+                 */
+                "Accept-Language"?: components["parameters"]["AcceptLanguage"];
+            };
+            path: {
+                /** @description Stable campaign slug. */
+                slug: components["parameters"]["CampaignSlug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Campaign state. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignState"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    advanceCampaign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Stable campaign slug. */
+                slug: components["parameters"]["CampaignSlug"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampaignAdvanceRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated campaign state. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignState"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    exportCampaignState: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Stable campaign slug. */
+                slug: components["parameters"]["CampaignSlug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Campaign state export. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CampaignStateExport"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getCampaignStandings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Stable campaign slug. */
+                slug: components["parameters"]["CampaignSlug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Standings. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Standings"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    compareRuns: {
+        parameters: {
+            query: {
+                /** @description Run ULIDs to compare (2–8). */
+                ids: components["schemas"]["ULID"][];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Side-by-side scoreboards. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunCompare"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    resumeRunFromSnapshot: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunResumeRequest"];
+            };
+        };
+        responses: {
+            /** @description Run restored; staging restages the scars. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getTrail: {
+        parameters: {
+            query?: {
+                /** @description Opaque cursor from a previous page's `nextCursor`. Omit for the first page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Maximum items per page. */
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: never;
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of the trail. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Trail"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    unmaskTrailEntry: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+                /** @description Sequence number of the trail entry. */
+                seq: components["parameters"]["TrailSeq"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UnmaskRequest"];
+            };
+        };
+        responses: {
+            /** @description Unmask result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnmaskResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    snapshotRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Run snapshot. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunSnapshot"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    fireManualIncident: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManualIncidentRequest"];
+            };
+        };
+        responses: {
+            /** @description Incident fired into the world. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChaosAlert"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    injectBeat: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Preferred language for narrative content (NFR-2). The operator serves the
+                 *     best match among the six launch languages (en, de, fr, es, zh-Hant,
+                 *     zh-Hans) with English fallback. UI chrome is localized client-side.
+                 * @example de
+                 */
+                "Accept-Language"?: components["parameters"]["AcceptLanguage"];
+            };
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManualBeatRequest"];
+            };
+        };
+        responses: {
+            /** @description Beat injected into the story. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Beat"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    saveCliffhanger: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CliffhangerRequest"];
+            };
+        };
+        responses: {
+            /** @description Run paused on the cliffhanger. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    mutePlayer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MuteRequest"];
+            };
+        };
+        responses: {
+            /** @description Player muted. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Player"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    deleteMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+                /** @description ULID of the table-talk message. */
+                messageId: components["parameters"]["MessageId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Message removed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listMyAbilities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ability grants. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AbilityGrantList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    activateAbility: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                /** @description Role-granted ability id. */
+                abilityId: components["parameters"]["AbilityId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AbilityActivateRequest"];
+            };
+        };
+        responses: {
+            /** @description Typed ability result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AbilityResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    exportMyData: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Full personal export. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerExport"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    claimSecretProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Module-declared objective id (stable within the module). */
+                objectiveId: components["parameters"]["ObjectiveId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SecretProgressRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated secret objective. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SecretObjective"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    kickPlayer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the player. */
+                playerId: components["parameters"]["PlayerId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Seat released. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listMentorships: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Mentorships. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MentorshipList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    formMentorship: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MentorshipRequest"];
+            };
+        };
+        responses: {
+            /** @description Mentorship formed. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Mentorship"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    handoffTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the mentorship. */
+                mentorshipId: components["parameters"]["MentorshipId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HandoffRequest"];
+            };
+        };
+        responses: {
+            /** @description Updated mentorship. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Mentorship"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    endMentorship: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the mentorship. */
+                mentorshipId: components["parameters"]["MentorshipId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Mentorship ended. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getQuiz: {
+        parameters: {
+            query: {
+                phase: components["schemas"]["QuizPhase"];
+            };
+            header?: {
+                /**
+                 * @description Preferred language for narrative content (NFR-2). The operator serves the
+                 *     best match among the six launch languages (en, de, fr, es, zh-Hant,
+                 *     zh-Hans) with English fallback. UI chrome is localized client-side.
+                 * @example de
+                 */
+                "Accept-Language"?: components["parameters"]["AcceptLanguage"];
+            };
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The quiz. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Quiz"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    submitQuizAnswers: {
+        parameters: {
+            query?: never;
+            header?: {
+                /**
+                 * @description Client-generated ULID/UUID deduplicating this mutation for 24h. Replays
+                 *     return the original result. Recommended on all mutating POSTs.
+                 */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuizAnswersRequest"];
+            };
+        };
+        responses: {
+            /** @description Quiz result. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuizResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listFeedback: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Feedback entries. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    giveFeedback: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackRequest"];
+            };
+        };
+        responses: {
+            /** @description Feedback recorded. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Feedback"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getSabotageReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The sabotage report. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SabotageReport"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getStageDashboard: {
+        parameters: {
+            query?: {
+                /** @description `compact` trims payloads for low-bandwidth mode (NFR-1). */
+                view?: components["parameters"]["CompactView"];
+                /**
+                 * @description Sparse projection (NFR-1 low-bandwidth mode): comma-separated top-level
+                 *     field names to include; omitted = everything.
+                 */
+                fields?: components["parameters"]["Fields"];
+            };
+            header?: {
+                /**
+                 * @description Preferred language for narrative content (NFR-2). The operator serves the
+                 *     best match among the six launch languages (en, de, fr, es, zh-Hant,
+                 *     zh-Hans) with English fallback. UI chrome is localized client-side.
+                 * @example de
+                 */
+                "Accept-Language"?: components["parameters"]["AcceptLanguage"];
+                /** @description ETag from a previous read; matching returns 304. */
+                "If-None-Match"?: components["parameters"]["IfNoneMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The stage dashboard. */
+            200: {
+                headers: {
+                    ETag?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StageDashboard"];
+                };
+            };
+            304: components["responses"]["NotModified"];
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getHostDashboard: {
+        parameters: {
+            query?: {
+                /** @description `compact` trims payloads for low-bandwidth mode (NFR-1). */
+                view?: components["parameters"]["CompactView"];
+                /**
+                 * @description Sparse projection (NFR-1 low-bandwidth mode): comma-separated top-level
+                 *     field names to include; omitted = everything.
+                 */
+                fields?: components["parameters"]["Fields"];
+            };
+            header?: {
+                /** @description ETag from a previous read; matching returns 304. */
+                "If-None-Match"?: components["parameters"]["IfNoneMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The host dashboard. */
+            200: {
+                headers: {
+                    ETag?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostDashboard"];
+                };
+            };
+            304: components["responses"]["NotModified"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getVitalsHistory: {
+        parameters: {
+            query?: {
+                /** @description History window, e.g. 15m, 1h, or `run` for the whole run. */
+                window?: components["parameters"]["Window"];
+                /** @description Desired sample resolution in seconds; the operator coarsens as needed. */
+                resolution?: components["parameters"]["Resolution"];
+                /**
+                 * @description Sparse projection (NFR-1 low-bandwidth mode): comma-separated top-level
+                 *     field names to include; omitted = everything.
+                 */
+                fields?: components["parameters"]["Fields"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Time series from the operator's ring buffer. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VitalsHistory"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listChaosAlerts: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["AlertStatus"];
+                severity?: "low" | "medium" | "high";
+                /** @description Opaque cursor from a previous page's `nextCursor`. Omit for the first page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Maximum items per page. */
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: never;
+            path: {
+                /** @description ULID of the run. */
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Alerts, newest first. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listChaosPacks: {
+        parameters: {
+            query?: {
+                /** @description Opaque cursor from a previous page's `nextCursor`. Omit for the first page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Maximum items per page. */
+                limit?: components["parameters"]["Limit"];
+                layer?: components["schemas"]["ChaosLayer"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of packs. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChaosPackList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getChaosPack: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Stable chaos pack slug. */
+                slug: components["parameters"]["ChaosPackSlug"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The pack. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChaosPack"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listScoringVariants: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Scoring variants. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScoringVariantList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listSkins: {
+        parameters: {
+            query?: {
+                moduleSlug?: components["schemas"]["Slug"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Skins. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkinList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    validateContent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ValidationRequest"];
+            };
+        };
+        responses: {
+            /** @description Validation report. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationReport"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getMetricsCatalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The point catalog. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricsCatalog"];
+                };
+            };
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getMetricsDestination: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Destination configuration. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricsDestination"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    setMetricsDestination: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetricsDestination"];
+            };
+        };
+        responses: {
+            /** @description Destination updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricsDestination"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    refreshToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fresh token. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenResponse"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Version metadata. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        version: string;
+                        commit?: string;
+                        /** @description The OpenAPI info.version this operator serves. */
+                        apiVersion: string;
+                    };
+                };
+            };
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getReadiness: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ready. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        status: "ok";
+                    };
+                };
+            };
+            /** @description Not ready. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
         };
     };
 }

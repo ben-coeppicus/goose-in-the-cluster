@@ -3,14 +3,14 @@ BadRequest:
   content:
     application/json:
       schema:
-        $ref: ../schemas/error.yaml
+        $ref: ../schemas/error.yaml#/Error
 
 Unauthorized:
   description: Missing or invalid bearer token.
   content:
     application/json:
       schema:
-        $ref: ../schemas/error.yaml
+        $ref: ../schemas/error.yaml#/Error
 
 Forbidden:
   description: |
@@ -19,25 +19,47 @@ Forbidden:
   content:
     application/json:
       schema:
-        $ref: ../schemas/error.yaml
+        $ref: ../schemas/error.yaml#/Error
 
 NotFound:
   description: The addressed resource does not exist.
   content:
     application/json:
       schema:
-        $ref: ../schemas/error.yaml
+        $ref: ../schemas/error.yaml#/Error
 
 Conflict:
   description: The request conflicts with current state (e.g. a run is already active).
   content:
     application/json:
       schema:
-        $ref: ../schemas/error.yaml
+        $ref: ../schemas/error.yaml#/Error
 
 InternalError:
   description: Unexpected operator error.
   content:
     application/json:
       schema:
-        $ref: ../schemas/error.yaml
+        $ref: ../schemas/error.yaml#/Error
+
+TooManyRequests:
+  description: |
+    Rate limited. Standard RateLimit-* headers carry the policy; back off
+    and retry. Any operation may return this.
+  headers:
+    RateLimit-Limit:
+      schema:
+        type: integer
+    RateLimit-Remaining:
+      schema:
+        type: integer
+    RateLimit-Reset:
+      schema:
+        type: integer
+  content:
+    application/json:
+      schema:
+        $ref: ../schemas/error.yaml#/Error
+
+NotModified:
+  description: ETag matched; the cached representation is current.

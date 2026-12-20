@@ -134,6 +134,8 @@
     tags:
       - cluster
     x-principal: host
+    parameters:
+      - $ref: ../components/parameters/common.yaml#/IdempotencyKey
     requestBody:
       required: true
       content:

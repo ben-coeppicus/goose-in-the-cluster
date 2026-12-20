@@ -166,6 +166,11 @@ StagingPreviewRequest:
       $ref: common.yaml#/Slug
     hardening:
       $ref: common.yaml#/HardeningLevel
+    scarIds:
+      type: array
+      description: Narrative scars to restage (FR-38); campaign runs pass these.
+      items:
+        $ref: common.yaml#/Slug
 
 StagingChange:
   type: object
@@ -239,6 +244,11 @@ StagingApplyRequest:
       description: Token from the matching preview — proves the dry-run was seen.
     hardening:
       $ref: common.yaml#/HardeningLevel
+    scarIds:
+      type: array
+      description: Narrative scars to restage, matching the preview.
+      items:
+        $ref: common.yaml#/Slug
 
 StagingJob:
   type: object

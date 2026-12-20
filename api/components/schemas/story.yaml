@@ -283,9 +283,26 @@ Message:
         - role
     text:
       type: string
+    deleted:
+      type: boolean
+      default: false
+      description: Host-removed messages are tombstoned (text cleared, replay keeps the fact).
     at:
       type: string
       format: date-time
+
+MuteRequest:
+  type: object
+  description: Host mutes a player in table talk; accusations/votes unaffected.
+  required:
+    - playerId
+  properties:
+    playerId:
+      $ref: common.yaml#/ULID
+    durationMinutes:
+      type: integer
+      minimum: 1
+      description: Omit for the rest of the run.
 
 MessageList:
   type: object
