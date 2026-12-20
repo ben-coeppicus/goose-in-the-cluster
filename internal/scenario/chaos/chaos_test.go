@@ -106,3 +106,22 @@ func TestTuneTierSurvivesTicksAndPausedRunsStayQuiet(t *testing.T) {
 		t.Error("paused run must not change chaos state")
 	}
 }
+
+// A module only plays in the namespaces it stages: an adaptive pick must never
+// offer another module's incident (it would deduct budget for nothing).
+func TestIncidentsAreFilteredToTheModulesNamespaces(t *testing.T) {
+	pack := pkgchaos.Pack{Slug: "p", Incidents: []pkgchaos.Incident{
+		{ID: "mine", Layer: "workload", Cost: 5, Effect: pkgchaos.Effect{Kind: "deletePod", Params: map[string]string{"namespace": "featherworks", "name": "x"}}},
+		{ID: "theirs", Layer: "workload", Cost: 5, Effect: pkgchaos.Effect{Kind: "deletePod", Params: map[string]string{"namespace": "honkart", "name": "y"}}},
+		{ID: "generic", Layer: "misinformation", Cost: 5, Effect: pkgchaos.Effect{Kind: "falseLog"}},
+	}}
+	e := New(fake.NewClientBuilder().Build(), nil, nil, func(context.Context, string) (pkgchaos.Pack, error) { return pack, nil })
+	m := module.Module{Staging: module.Staging{Namespaces: []string{"featherworks"}}, Chaos: module.Chaos{Packs: []string{"p"}}}
+	var got []string
+	for _, in := range e.incidents(context.Background(), m) {
+		got = append(got, in.ID)
+	}
+	if len(got) != 2 || got[0] != "mine" || got[1] != "generic" {
+		t.Fatalf("want [mine generic], got %v", got)
+	}
+}

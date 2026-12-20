@@ -43,9 +43,29 @@ func (e *Engine) incidents(ctx context.Context, m module.Module) []pkgchaos.Inci
 		if err != nil {
 			continue
 		}
-		out = append(out, p.Incidents...)
+		for _, in := range p.Incidents {
+			if playsInModule(in, m) {
+				out = append(out, in)
+			}
+		}
 	}
 	return out
+}
+
+// playsInModule reports whether an incident's target namespace belongs to the
+// module's play area. Incidents with no namespace (false logs, DNS trouble)
+// and modules that stage no namespaces are never filtered.
+func playsInModule(in pkgchaos.Incident, m module.Module) bool {
+	ns := in.Effect.Params["namespace"]
+	if ns == "" || len(m.Staging.Namespaces) == 0 {
+		return true
+	}
+	for _, n := range m.Staging.Namespaces {
+		if n == ns {
+			return true
+		}
+	}
+	return false
 }
 
 func percent(budget, maxBudget int) int {
