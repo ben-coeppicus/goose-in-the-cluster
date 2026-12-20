@@ -355,6 +355,9 @@ staging:
                 envFrom:
                   - secretRef:
                       name: "records-db"
+                env:
+                  - name: "PRIVACY_AUDIT_URL"
+                    value: "http://privacy-audit"
                 securityContext:
                   runAsNonRoot: true
                   runAsUser: 10001
@@ -427,6 +430,16 @@ staging:
                 image: "ghcr.io/ben-coeppicus/privacy-audit:1.4.0"
                 ports:
                   - containerPort: 8080
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "privacy-audit"
+      namespace: "stganders"
+      spec:
+        selector:
+          app: "privacy-audit"
+        ports:
+          - port: 80
+            targetPort: 8080
   rbac:
     security:
       kind: "Role"
