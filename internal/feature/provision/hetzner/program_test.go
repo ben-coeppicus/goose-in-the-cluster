@@ -195,3 +195,16 @@ func TestJoinDumpsKubeletDiagnosticsOnFailure(t *testing.T) {
 		t.Fatalf("join diagnostics incomplete: %q", joinFailureDiagnostics)
 	}
 }
+
+// containerd was observed inactive on a worker after cloud-init; the shared
+// wait step must verify it and repair it before kubeadm runs.
+func TestWaitScriptRepairsAStoppedContainerd(t *testing.T) {
+	for _, want := range []string{"systemctl is-active --quiet containerd", "SystemdCgroup = true", "enable --now containerd"} {
+		if !strings.Contains(waitScript, want) {
+			t.Fatalf("waitScript missing %q", want)
+		}
+	}
+	if !strings.Contains(joinFailureDiagnostics, "cloud-init-output.log") {
+		t.Fatal("join diagnostics should include the cloud-init output")
+	}
+}

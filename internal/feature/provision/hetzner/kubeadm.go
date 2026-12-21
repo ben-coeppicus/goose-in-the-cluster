@@ -10,6 +10,15 @@ const waitScript = `set -eu
 cloud-init status --wait || true
 until command -v kubeadm >/dev/null 2>&1; do sleep 5; done
 until command -v kubectl >/dev/null 2>&1; do sleep 5; done
+if ! systemctl is-active --quiet containerd; then
+  echo "containerd is not running after cloud-init; repairing"
+  dpkg -s containerd.io >/dev/null 2>&1 || { apt-get update; apt-get install -y containerd.io; }
+  mkdir -p /etc/containerd
+  containerd config default > /etc/containerd/config.toml
+  sed -i 's/SystemdCgroup = false/SystemdCgroup = true/' /etc/containerd/config.toml
+  systemctl enable --now containerd
+  systemctl restart containerd
+fi
 PRIV_IP=""
 for i in $(seq 1 60); do
   PRIV_IP="$(ip -4 -o addr show | awk '{print $4}' | grep '^10[.]0[.]' | cut -d/ -f1 | head -n 1 || true)"
@@ -89,6 +98,7 @@ const joinFailureDiagnostics = `|| {
   echo "=== kubeadm join failed: diagnostics ==="
   journalctl -u kubelet --no-pager | tail -n 40 || true
   systemctl is-active containerd || true
+  tail -n 40 /var/log/cloud-init-output.log || true
   ip -4 -o addr show || true
   cat /etc/default/kubelet || true
   exit 1
