@@ -112,7 +112,7 @@ func TestJoinErrorShownNotFatal(t *testing.T) {
 func TestJoinedHostGoesToModulePicker(t *testing.T) {
 	b := &fakeBackend{JoinF: func(context.Context, JoinInput, io.Writer) (JoinResult, error) {
 		return JoinResult{SessionID: "s1", Role: "host", Host: true}, nil
-	}}
+	}, ModulesF: func(context.Context, string) ([]ModuleInfo, error) { return twoModules, nil }}
 	h := newHarness(t, b)
 	toJoin(h)
 	h.enter()
@@ -120,8 +120,8 @@ func TestJoinedHostGoesToModulePicker(t *testing.T) {
 	h.enter()
 	h.enter()
 	h.enter()
-	h.drain(300 * time.Millisecond)
-	h.mustContain("Pick a module")
+	h.drain(500 * time.Millisecond)
+	h.mustContain("Which module")
 }
 
 func TestJoinedPlayerSeesStatus(t *testing.T) {
@@ -179,8 +179,9 @@ func TestPlayerViewErrorShown(t *testing.T) {
 func TestContinueHostSessionOpensModulePicker(t *testing.T) {
 	b := &fakeBackend{SessionsF: func(context.Context) ([]SessionInfo, error) {
 		return []SessionInfo{{ID: "s1", Name: "mine", Host: true, Reachable: true}}, nil
-	}}
+	}, ModulesF: func(context.Context, string) ([]ModuleInfo, error) { return twoModules, nil }}
 	h := newHarness(t, b)
 	h.enter()
-	h.mustContain("Pick a module")
+	h.drain(300 * time.Millisecond)
+	h.mustContain("Which module")
 }

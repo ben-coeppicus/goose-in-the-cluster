@@ -75,19 +75,3 @@ func (s *formScreen) View() string {
 	}
 	return v
 }
-
-// notYet is a stand-in for a flow that a later task adds.
-type notYet struct {
-	title string
-	back  func() (screen, tea.Cmd)
-}
-
-func (n *notYet) Init() tea.Cmd { return nil }
-func (n *notYet) Title() string { return n.title }
-func (n *notYet) View() string  { return "This step is not built yet." }
-func (n *notYet) Update(msg tea.Msg) (screen, tea.Cmd) {
-	if k, ok := msg.(tea.KeyPressMsg); ok && k.String() == "esc" {
-		return n.back()
-	}
-	return n, nil
-}
