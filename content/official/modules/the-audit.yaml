@@ -473,6 +473,191 @@ staging:
         ports:
           - port: 80
             targetPort: 8080
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "scheduling"
+      namespace: "stganders"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "scheduling"
+      namespace: "stganders"
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: "scheduling"
+        template:
+          metadata:
+            labels:
+              app: "scheduling"
+          spec:
+            containers:
+              - name: "scheduling"
+                image: "ghcr.io/ben-coeppicus/scheduling:1.0.0"
+                ports:
+                  - containerPort: 8080
+                env:
+                  - name: "GOOSE_DEPS"
+                    value: "records-service=http://records-service.stganders.svc.cluster.local"
+                envFrom:
+                  - configMapRef:
+                      name: "scheduling"
+                      optional: true
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 5
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "scheduling"
+      namespace: "stganders"
+      spec:
+        selector:
+          app: "scheduling"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "billing"
+      namespace: "stganders"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "billing"
+      namespace: "stganders"
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: "billing"
+        template:
+          metadata:
+            labels:
+              app: "billing"
+          spec:
+            containers:
+              - name: "billing"
+                image: "ghcr.io/ben-coeppicus/billing:1.0.0"
+                ports:
+                  - containerPort: 8080
+                env:
+                  - name: "GOOSE_DEPS"
+                    value: "records-service=http://records-service.stganders.svc.cluster.local,privacy-audit=http://privacy-audit.stganders.svc.cluster.local"
+                envFrom:
+                  - configMapRef:
+                      name: "billing"
+                      optional: true
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 5
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "billing"
+      namespace: "stganders"
+      spec:
+        selector:
+          app: "billing"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "patient-portal"
+      namespace: "stganders"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "patient-portal"
+      namespace: "stganders"
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: "patient-portal"
+        template:
+          metadata:
+            labels:
+              app: "patient-portal"
+          spec:
+            containers:
+              - name: "patient-portal"
+                image: "ghcr.io/ben-coeppicus/patient-portal:1.0.0"
+                ports:
+                  - containerPort: 8080
+                env:
+                  - name: "GOOSE_DEPS"
+                    value: "scheduling=http://scheduling.stganders.svc.cluster.local,records-service=http://records-service.stganders.svc.cluster.local"
+                envFrom:
+                  - configMapRef:
+                      name: "patient-portal"
+                      optional: true
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 5
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "patient-portal"
+      namespace: "stganders"
+      spec:
+        selector:
+          app: "patient-portal"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "v1"
+      kind: "Secret"
+      name: "billing-db"
+      namespace: "stganders"
+      spec:
+        type: "Opaque"
+        stringData:
+          DB_USER: "billing"
+          DB_PASSWORD: "k7Qp-vN2x-Lm9w-Rt4zYb3-hD8s"
+    - apiVersion: "batch/v1"
+      kind: "CronJob"
+      name: "clinic-traffic"
+      namespace: "stganders"
+      spec:
+        schedule: "*/10 * * * *"
+        concurrencyPolicy: "Forbid"
+        jobTemplate:
+          spec:
+            activeDeadlineSeconds: 120
+            template:
+              spec:
+                restartPolicy: "Never"
+                containers:
+                  - name: "traffic"
+                    image: "ghcr.io/ben-coeppicus/clinic-traffic:1.0.0"
+                    command:
+                      - "/bin/sh"
+                      - "-c"
+                      - "traffic --rate=low --duration=60s --url=http://patient-portal.stganders.svc.cluster.local"
   rbac:
     security:
       kind: "Role"

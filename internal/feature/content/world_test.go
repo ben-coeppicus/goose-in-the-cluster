@@ -13,10 +13,10 @@ import (
 
 // pendingNamespaces are play-area namespaces whose company has not been wired
 // yet; each company task removes its namespace here.
-var pendingNamespaces = map[string]bool{"stganders": true, "gagglecorp": true}
+var pendingNamespaces = map[string]bool{"gagglecorp": true}
 
 // pendingCompanies mirrors pendingNamespaces for problem-catalog sizing.
-var pendingCompanies = map[string]bool{"st-ganders": true, "gagglecorp": true}
+var pendingCompanies = map[string]bool{"gagglecorp": true}
 
 func loadOfficial(t *testing.T) *pkgcontent.Bundle {
 	t.Helper()

@@ -65,3 +65,40 @@ incidents:
       params:
         namespace: "stganders"
         name: "privacy-audit"
+  - id: "leak-billing-secret"
+    title: "Leak the Billing Credential"
+    summary: "The billing database credential is exposed. Invoices and the patients behind them are readable; the clock starts now."
+    layer: "security"
+    cost: 20
+    minTier: 2
+    severity: "high"
+    effect:
+      kind: "leakSecret"
+      params:
+        namespace: "stganders"
+        name: "billing-db"
+  - id: "tamper-portal-config"
+    title: "Tamper With the Portal Config"
+    summary: "A wrong config value is slipped into the patient portal. It refuses patients while everything behind it is fine."
+    layer: "security"
+    cost: 12
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "badConfig"
+      params:
+        namespace: "stganders"
+        name: "patient-portal"
+  - id: "records-lockout"
+    title: "Lock Out the Records"
+    summary: "records-service is scaled to zero. Scheduling, billing and the portal are healthy and useless; every symptom points one hop away."
+    layer: "security"
+    cost: 18
+    minTier: 3
+    severity: "high"
+    effect:
+      kind: "scaleDown"
+      params:
+        namespace: "stganders"
+        name: "records-service"
+        replicas: "0"

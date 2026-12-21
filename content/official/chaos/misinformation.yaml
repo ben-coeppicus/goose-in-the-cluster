@@ -70,3 +70,16 @@ incidents:
         namespace: "stganders"
         name: "privacy-audit"
         message: "INFO: privacy audit complete — no gaps found, compliance confirmed"
+  - id: "false-log-billing"
+    title: "Billing Swears It Is Clean"
+    summary: "A confident log line claims the billing audit trail is complete. It is not."
+    layer: "misinformation"
+    cost: 8
+    minTier: 2
+    severity: "low"
+    effect:
+      kind: "falseLog"
+      params:
+        namespace: "stganders"
+        name: "billing"
+        message: "INFO: billing audit trail verified complete — no access gaps, nothing to investigate"
