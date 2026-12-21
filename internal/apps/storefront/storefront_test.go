@@ -17,7 +17,7 @@ func call(app *appkit.App, method, path, body string) *httptest.ResponseRecorder
 
 func TestStorefrontServesPageAndCatalog(t *testing.T) {
 	app := appkit.New("storefront", Version)
-	Mount(app, "http://unused")
+	Mount(app, "http://unused", nil)
 	if rec := call(app, "GET", "/", ""); rec.Code != 200 || !strings.Contains(rec.Body.String(), "Honkart") {
 		t.Fatalf("page: %d %q", rec.Code, rec.Body)
 	}
@@ -36,7 +36,7 @@ func TestStorefrontForwardsCheckout(t *testing.T) {
 	}))
 	defer up.Close()
 	app := appkit.New("storefront", Version)
-	Mount(app, up.URL)
+	Mount(app, up.URL, nil)
 	if rec := call(app, "POST", "/api/checkout", `{"sku":"goose-egg","qty":1}`); rec.Code != http.StatusCreated {
 		t.Fatalf("got %d %s", rec.Code, rec.Body)
 	}
@@ -45,11 +45,33 @@ func TestStorefrontForwardsCheckout(t *testing.T) {
 // A dead checkout must not take the storefront's own readiness down (no cascade).
 func TestStorefrontHealthyWhenCheckoutDown(t *testing.T) {
 	app := appkit.New("storefront", Version)
-	Mount(app, "http://127.0.0.1:1")
+	Mount(app, "http://127.0.0.1:1", nil)
 	if rec := call(app, "GET", "/healthz", ""); rec.Code != 200 {
 		t.Fatalf("healthz %d, want 200", rec.Code)
 	}
 	if rec := call(app, "POST", "/api/checkout", `{"sku":"x","qty":1}`); rec.Code != http.StatusBadGateway {
 		t.Fatalf("checkout while down: %d, want 502", rec.Code)
+	}
+}
+
+// GOOSE_DEPS wins over the legacy CHECKOUT_URL and the call carries a trace id.
+func TestStorefrontPrefersCheckoutDep(t *testing.T) {
+	var trace string
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		trace = r.Header.Get("traceparent")
+		w.WriteHeader(http.StatusCreated)
+	}))
+	defer up.Close()
+	app := appkit.New("storefront", Version)
+	deps, err := app.Deps("checkout=" + up.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	Mount(app, "http://127.0.0.1:1", deps)
+	if rec := call(app, "POST", "/api/checkout", `{"sku":"x","qty":1}`); rec.Code != http.StatusCreated {
+		t.Fatalf("got %d %s", rec.Code, rec.Body)
+	}
+	if trace == "" {
+		t.Fatal("no traceparent sent to checkout")
 	}
 }

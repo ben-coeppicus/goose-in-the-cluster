@@ -14,6 +14,6 @@ func main() {
 		url = "http://checkout.honkart.svc.cluster.local"
 	}
 	app := appkit.New("storefront", storefront.Version)
-	storefront.Mount(app, url)
+	storefront.Mount(app, url, app.MustDeps())
 	os.Exit(app.Main())
 }

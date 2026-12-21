@@ -10,6 +10,6 @@ import (
 
 func main() {
 	app := appkit.New("records-service", records.Version)
-	records.Mount(app)
+	records.Mount(app, app.MustDeps())
 	os.Exit(app.Main())
 }

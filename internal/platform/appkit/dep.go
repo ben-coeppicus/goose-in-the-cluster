@@ -177,3 +177,17 @@ func randHex(n int) string {
 	_, _ = rand.Read(b)
 	return hex.EncodeToString(b)
 }
+
+// EnvDeps builds the dependencies named by $GOOSE_DEPS.
+func (a *App) EnvDeps() (*Deps, error) { return a.Deps(os.Getenv("GOOSE_DEPS")) }
+
+// MustDeps is EnvDeps for process entrypoints: a malformed $GOOSE_DEPS is
+// logged and ends the process, so a typo never silently disables a dependency.
+func (a *App) MustDeps() *Deps {
+	d, err := a.EnvDeps()
+	if err != nil {
+		a.Log.Error("bad config", "err", err.Error())
+		os.Exit(1)
+	}
+	return d
+}

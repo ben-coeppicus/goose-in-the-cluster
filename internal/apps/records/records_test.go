@@ -27,7 +27,7 @@ func TestRecordsNeverLogsPasswordButWarnsAboutIt(t *testing.T) {
 	var buf bytes.Buffer
 	app := appkit.New("records-service", Version)
 	app.Log = slog.New(slog.NewJSONHandler(&buf, nil))
-	Mount(app)
+	Mount(app, nil)
 	call(app, "GET", "/patients", "")
 	if strings.Contains(buf.String(), leaked) {
 		t.Fatalf("password leaked into logs:\n%s", buf.String())
@@ -42,7 +42,7 @@ func TestRecordsStaysQuietAboutAStrongPassword(t *testing.T) {
 	var buf bytes.Buffer
 	app := appkit.New("records-service", Version)
 	app.Log = slog.New(slog.NewJSONHandler(&buf, nil))
-	Mount(app)
+	Mount(app, nil)
 	if strings.Contains(buf.String(), "WARN") {
 		t.Fatalf("no warning expected:\n%s", buf.String())
 	}
@@ -50,7 +50,7 @@ func TestRecordsStaysQuietAboutAStrongPassword(t *testing.T) {
 
 func TestRecordsServesSeededPatients(t *testing.T) {
 	app := appkit.New("records-service", Version)
-	Mount(app)
+	Mount(app, nil)
 	var list []map[string]any
 	if err := json.Unmarshal(call(app, "GET", "/patients", "").Body.Bytes(), &list); err != nil || len(list) != 20 {
 		t.Fatalf("want 20 patients, got %d (%v)", len(list), err)
@@ -69,7 +69,7 @@ func TestRecordsServesSeededPatients(t *testing.T) {
 func TestRecordsSurvivesAuditDown(t *testing.T) {
 	t.Setenv("PRIVACY_AUDIT_URL", "http://127.0.0.1:1")
 	app := appkit.New("records-service", Version)
-	Mount(app)
+	Mount(app, nil)
 	if rec := call(app, "GET", "/patients", ""); rec.Code != 200 {
 		t.Fatalf("request failed because audit is down: %d", rec.Code)
 	}
@@ -89,7 +89,7 @@ func TestRecordsDeliversAuditEvents(t *testing.T) {
 	defer srv.Close()
 	t.Setenv("PRIVACY_AUDIT_URL", srv.URL)
 	app := appkit.New("records-service", Version)
-	Mount(app)
+	Mount(app, nil)
 	call(app, "GET", "/patients/p-0003", "")
 	select {
 	case ev := <-got:
@@ -104,8 +104,32 @@ func TestRecordsDeliversAuditEvents(t *testing.T) {
 func TestRecordsSabotageFailsReadiness(t *testing.T) {
 	t.Setenv("GOOSE_SABOTAGE", "true")
 	app := appkit.New("records-service", Version)
-	Mount(app)
+	Mount(app, nil)
 	if rec := call(app, "GET", "/healthz", ""); rec.Code != http.StatusServiceUnavailable {
 		t.Fatalf("healthz %d, want 503", rec.Code)
+	}
+}
+
+func TestRecordsDeliversAuditEventsToAuditDep(t *testing.T) {
+	got := make(chan struct{}, 1)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case got <- struct{}{}:
+		default:
+		}
+		w.WriteHeader(http.StatusAccepted)
+	}))
+	defer srv.Close()
+	app := appkit.New("records-service", Version)
+	deps, err := app.Deps("privacy-audit=" + srv.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	Mount(app, deps)
+	call(app, "GET", "/patients/p-0003", "")
+	select {
+	case <-got:
+	case <-time.After(2 * time.Second):
+		t.Fatal("no audit event delivered via the privacy-audit dep")
 	}
 }

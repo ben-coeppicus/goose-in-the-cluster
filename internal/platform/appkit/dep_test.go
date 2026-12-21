@@ -166,3 +166,18 @@ func TestNilDepsGetIsSafe(t *testing.T) {
 		t.Fatal("nil Deps must have no deps")
 	}
 }
+
+func TestEnvDepsReadsGooseDeps(t *testing.T) {
+	t.Setenv("GOOSE_DEPS", "cart=http://cart:8080")
+	d, err := New("x", "0").EnvDeps()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dep, ok := d.Get("cart"); !ok || dep.BaseURL != "http://cart:8080" {
+		t.Fatalf("got %+v %v", dep, ok)
+	}
+	t.Setenv("GOOSE_DEPS", "broken")
+	if _, err := New("x", "0").EnvDeps(); err == nil {
+		t.Fatal("malformed GOOSE_DEPS must be an error")
+	}
+}

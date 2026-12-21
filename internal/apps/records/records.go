@@ -45,7 +45,7 @@ type service struct {
 
 // Mount registers the patient routes, seeds twenty patients, warns about a
 // weak DB_PASSWORD and starts the best-effort audit reporter.
-func Mount(app *appkit.App) {
+func Mount(app *appkit.App, deps *appkit.Deps) {
 	s := &service{patients: map[string]patient{}, audit: make(chan event, 256)}
 	conds := []string{"sprained wing", "molting", "honk fatigue", "beak chip", "pond fever"}
 	for i := 1; i <= 20; i++ {
@@ -57,7 +57,11 @@ func Mount(app *appkit.App) {
 	app.Fault = appkit.Sabotage("")
 	reqs := prometheus.NewCounter(prometheus.CounterOpts{Name: "records_requests_total", Help: "Record requests."})
 	app.Registry().MustRegister(reqs)
-	if url := os.Getenv("PRIVACY_AUDIT_URL"); url != "" {
+	url := os.Getenv("PRIVACY_AUDIT_URL")
+	if dep, ok := deps.Get("privacy-audit"); ok {
+		url = dep.BaseURL
+	}
+	if url != "" {
 		go s.report(app, url)
 	}
 	handle := func(action string, h func(http.ResponseWriter, *http.Request)) func(http.ResponseWriter, *http.Request) {

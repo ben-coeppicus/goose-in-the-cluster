@@ -21,8 +21,9 @@ const catalog = `[{"sku":"goose-egg","name":"Golden Goose Egg","price":4200},{"s
 const page = `<!doctype html><title>Honkart</title><h1>Honkart</h1><p>Everything a goose could want. Free shipping on honks.</p>`
 
 // Mount registers the storefront routes. checkoutURL is the checkout
-// service base URL (e.g. http://checkout.honkart.svc).
-func Mount(app *appkit.App, checkoutURL string) {
+// service base URL (e.g. http://checkout.honkart.svc); a "checkout" entry in
+// deps (GOOSE_DEPS) takes precedence and adds trace propagation and metrics.
+func Mount(app *appkit.App, checkoutURL string, deps *appkit.Deps) {
 	client := &http.Client{Timeout: 2 * time.Second}
 	mux := app.Mux()
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, _ *http.Request) {
@@ -35,6 +36,17 @@ func Mount(app *appkit.App, checkoutURL string) {
 	})
 	mux.HandleFunc("POST /api/checkout", func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<16))
+		if dep, ok := deps.Get("checkout"); ok {
+			code, resp, err := dep.Do(r.Context(), http.MethodPost, "/orders", body, r)
+			if err != nil {
+				http.Error(w, "checkout is unavailable", http.StatusBadGateway)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(code)
+			_, _ = w.Write(resp)
+			return
+		}
 		req, _ := http.NewRequestWithContext(context.WithoutCancel(r.Context()), http.MethodPost, checkoutURL+"/orders", bytes.NewReader(body))
 		req.Header.Set("Content-Type", "application/json")
 		resp, err := client.Do(req)
