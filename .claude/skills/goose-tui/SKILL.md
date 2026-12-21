@@ -48,7 +48,7 @@ Each lives in the **backend/command layer** and is also reflected in the UI:
 5. If it can lose data, spend money, or touch a cluster: add the safeguard to the backend first, then the UI step, and a test that the backend refuses without it.
 6. Run: `go build ./...`, `GOOS=windows go build ./cmd/goose`, `go vet ./internal/... ./cmd/...`, `go test -race ./internal/feature/...`, `golangci-lint run ./internal/feature/tui/... ./internal/feature/cli/...` (0 issues).
 7. Smoke it for real: build the binary, run it under a pty with an isolated `HOME` (a terminal that answers OSC-11/CPR queries, or the first frame takes seconds). Also check non-TTY: `goose </dev/null` prints help.
-8. Reinstall to see it yourself: the `goose` on PATH is `~/go/bin/goose` and goes stale — `task install` (or `go install ./cmd/goose`).
+8. Reinstall to see it yourself: the `goose` on PATH is `~/go/bin/goose` and goes stale — `task install` for UI work. **Creating a real cluster needs a published version** (operator image `ghcr.io/ben-coeppicus/goose-operator:<version>` must exist; `dev` and git-describe versions are refused by `PreviewCluster`): use `task install:release` (RELEASE=0.0.1 by default the latest tag).
 
 ## Known gaps (don't "fix" silently; they are tracked decisions)
 

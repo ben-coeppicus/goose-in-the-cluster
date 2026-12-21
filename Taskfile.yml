@@ -36,6 +36,11 @@ tasks:
     cmds:
       - task: cmd:install
 
+  install:release:
+    desc: Install goose stamped with a published release version (RELEASE=0.0.1), needed to create real clusters
+    cmds:
+      - task: cmd:goose:install:release
+
   embed:
     desc: Build the web apps and refresh the embedded assets (FR-7)
     cmds:

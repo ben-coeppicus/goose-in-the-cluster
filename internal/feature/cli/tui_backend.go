@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -258,16 +259,27 @@ func provisionFlagsFor(s tui.ClusterSpec) provisionFlags {
 	return provisionFlags{provider: s.Provider, region: s.Region, size: s.Size, hardening: s.Hardening, nodes: s.Nodes, yes: true}
 }
 
-// isDevBuild reports whether this goose was built without a release version.
-// Its operator image tag would be "dev", which exists only on a local kind
-// cluster (`task` loads it); tests replace it.
-var isDevBuild = func() bool { return buildinfo.Version == "" || buildinfo.Version == "dev" }
+var releaseVersion = regexp.MustCompile(`^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$`)
+
+// gitDescribed matches `git describe` output between tags (-N-gSHA) or a dirty tree.
+var gitDescribed = regexp.MustCompile(`-\d+-g[0-9a-f]+|-dirty`)
+
+// isReleaseVersion reports whether v is a published operator image tag: plain
+// semver without a leading v (see .goreleaser), not "dev" and not a git-describe string.
+func isReleaseVersion(v string) bool {
+	return releaseVersion.MatchString(v) && !gitDescribed.MatchString(v)
+}
+
+// isDevBuild reports whether this goose's version is not a published release.
+// Its operator image would be tagged with that version, which exists only on a
+// local kind cluster (`task` loads it); tests replace it.
+var isDevBuild = func() bool { return !isReleaseVersion(buildinfo.Version) }
 
 func (b *tuiBackend) PreviewCluster(ctx context.Context, s tui.ClusterSpec) (tui.ClusterPlan, error) {
 	// Fail before any spend: a real cluster can never pull the :dev operator image.
 	if isDevBuild() {
-		return tui.ClusterPlan{}, fmt.Errorf("this goose is a dev build, so the cluster's operator image would be :dev, which is not published and can never start on a real cluster. " +
-			"Use a release build of goose, or create the cluster from the command line with an explicit image: goose session create --version <release>")
+		return tui.ClusterPlan{}, fmt.Errorf("this goose is a dev build (version %q), so the cluster's operator image would be :%s, which is not published and can never start on a real cluster. "+
+			"Install a release build with `task install:release`, or create the cluster from the command line with an explicit image: goose session create --version <release>", buildinfo.Version, buildinfo.Version)
 	}
 	d, err := b.provDeps(ctx)
 	if err != nil {

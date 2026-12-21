@@ -5,7 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-version="$(git describe --tags --always --dirty 2>/dev/null || echo dev)"
+# GOOSE_VERSION overrides it, e.g. a published release tag (task install:release).
+version="${GOOSE_VERSION:-$(git describe --tags --always --dirty 2>/dev/null || echo dev)}"
 commit="$(git rev-parse --short HEAD 2>/dev/null || echo none)"
 date="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 pkg="github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/buildinfo"

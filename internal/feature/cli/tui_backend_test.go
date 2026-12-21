@@ -371,3 +371,19 @@ func TestBackendRefusesToProvisionARealClusterFromADevBuild(t *testing.T) {
 		t.Fatal("nothing may be previewed or created: the cluster would cost money and its operator could never start")
 	}
 }
+
+func TestIsReleaseVersionMatchesOnlyPublishedImageTags(t *testing.T) {
+	for v, want := range map[string]bool{
+		"0.0.1": true, "1.2.3": true, "1.2.3-rc.1": true,
+		"dev": false, "": false,
+		"v0.0.1":             false, // images are published without the v
+		"v0.0.1-31-g6da3b35": false, // git describe between tags
+		"0.0.1-31-g6da3b35":  false,
+		"0.0.1-dirty":        false,
+		"6da3b35":            false,
+	} {
+		if got := isReleaseVersion(v); got != want {
+			t.Errorf("isReleaseVersion(%q) = %v, want %v", v, got, want)
+		}
+	}
+}

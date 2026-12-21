@@ -14,6 +14,18 @@ tasks:
     cmds:
       - CGO_ENABLED=0 go install -trimpath -ldflags "$(./tool/script/ldflags.sh)" ./cmd/goose
 
+  install:release:
+    desc: Install goose stamped with a published release version (RELEASE=0.0.1, default the latest tag), so the operator image it deploys exists on ghcr.io
+    dir: ../..
+    vars:
+      RELEASE:
+        sh: echo "${RELEASE:-$(git describe --tags --abbrev=0 | sed 's/^v//')}"
+    env:
+      GOOSE_VERSION: '{{.RELEASE}}'
+    cmds:
+      - CGO_ENABLED=0 go install -trimpath -ldflags "$(./tool/script/ldflags.sh)" ./cmd/goose
+      - echo "installed goose {{.RELEASE}}; it deploys ghcr.io/ben-coeppicus/goose-operator:{{.RELEASE}}"
+
   run:
     desc: Run the goose CLI (args after --)
     dir: ../..
