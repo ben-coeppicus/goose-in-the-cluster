@@ -208,3 +208,17 @@ func TestWaitScriptRepairsAStoppedContainerd(t *testing.T) {
 		t.Fatal("join diagnostics should include the cloud-init output")
 	}
 }
+
+// netplan apply bounces the network; the package-repo key downloads that follow
+// must wait for connectivity and retry, or containerd is never installed.
+func TestCloudInitWaitsForNetworkAfterNetplanAndRetriesKeyFetches(t *testing.T) {
+	np := strings.Index(cloudInit, "netplan apply")
+	wait := strings.Index(cloudInit, "until curl")
+	gpg := strings.Index(cloudInit, "docker.asc")
+	if np < 0 || wait < np || gpg < wait {
+		t.Fatalf("expected netplan apply, then a connectivity wait, then key fetches (np=%d wait=%d gpg=%d)", np, wait, gpg)
+	}
+	if strings.Count(cloudInit, "--retry 5 --retry-all-errors") < 2 {
+		t.Fatal("both repository key downloads must retry")
+	}
+}
