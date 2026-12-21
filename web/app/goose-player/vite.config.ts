@@ -6,7 +6,7 @@ import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import { defineConfig } from 'vite';
 
 // `task dev` (repo root) runs the real daemon; the player talks to it same-origin.
-const daemon = process.env.GOOSE_DEV_DAEMON ?? 'http://127.0.0.1:7777';
+const daemon = process.env.GOOSE_DEV_DAEMON ?? 'http://127.0.0.1:17777';
 
 export default defineConfig({
 	plugins: [

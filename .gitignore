@@ -50,3 +50,6 @@ internal/platform/web/**/dist/*
 
 # Internal design specs and plans
 /docs/
+
+# Local dev environment state (task dev)
+.dev/

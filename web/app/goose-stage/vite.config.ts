@@ -8,13 +8,15 @@ import { defineConfig } from 'vite';
 
 // `task dev` (repo root) runs the real operator and writes a long-lived view
 // token to .dev/view-token; the proxy injects it, so the stage stays read-only
-// and never holds a credential in the browser.
-const operator = process.env.GOOSE_DEV_OPERATOR ?? 'http://127.0.0.1:8080';
+// and never holds a credential in the browser. The file is re-read per request:
+// `task dev:scenario` resets the operator and mints a new token.
+const operator = process.env.GOOSE_DEV_OPERATOR ?? 'http://127.0.0.1:18080';
+const tokenFile = new URL('../../../.dev/view-token', import.meta.url);
 
 function viewToken(): string | undefined {
 	if (process.env.GOOSE_DEV_VIEW_TOKEN) return process.env.GOOSE_DEV_VIEW_TOKEN;
 	try {
-		return readFileSync(new URL('../../../.dev/view-token', import.meta.url), 'utf8').trim();
+		return readFileSync(tokenFile, 'utf8').trim() || undefined;
 	} catch {
 		return undefined;
 	}
@@ -45,7 +47,12 @@ export default defineConfig(({ command }) => ({
 		proxy: {
 			'/api': {
 				target: operator,
-				headers: viewToken() ? { Authorization: `Bearer ${viewToken()}` } : {}
+				configure: (proxy) => {
+					proxy.on('proxyReq', (proxyReq) => {
+						const token = viewToken();
+						if (token) proxyReq.setHeader('Authorization', `Bearer ${token}`);
+					});
+				}
 			}
 		}
 	},

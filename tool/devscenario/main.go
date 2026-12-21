@@ -2,7 +2,7 @@
 // stage's view token, for the local dev environment (`task dev`). It speaks the
 // real operator API as the host; nothing about it is special-cased server-side.
 //
-//	go run ./tool/devscenario --operator http://127.0.0.1:8080 --host-key devhost seed mid-run
+//	go run ./tool/devscenario --operator http://127.0.0.1:18080 --host-key devhost seed mid-run
 //	go run ./tool/devscenario ... token --out .dev/view-token
 //	go run ./tool/devscenario ... code
 package main
@@ -27,7 +27,7 @@ func main() {
 
 func run(args []string) error {
 	fs := flag.NewFlagSet("devscenario", flag.ContinueOnError)
-	operator := fs.String("operator", "http://127.0.0.1:8080", "operator base URL")
+	operator := fs.String("operator", "http://127.0.0.1:18080", "operator base URL")
 	hostKey := fs.String("host-key", "devhost", "operator host key")
 	out := fs.String("out", "", "token: also write the token to this file")
 	if err := fs.Parse(args); err != nil {

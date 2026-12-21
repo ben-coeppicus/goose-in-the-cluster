@@ -114,6 +114,43 @@ tasks:
           done
           [ -n "{{.SKIP_OPERATOR}}" ] || kind load docker-image ghcr.io/ben-coeppicus/goose-operator:dev --name {{.CLUSTER | default "goose-e2e"}}
 
+  dev:test:
+    desc: Test the dev-environment scripts (kubeconfig guard, port helpers)
+    cmds:
+      - bash tool/script/dev-lib_test.sh
+
+  dev:cluster:
+    desc: Create (once) the dedicated goose-dev kind cluster, export .dev/kubeconfig, load the app images
+    cmds:
+      - bash tool/script/dev-cluster.sh up
+
+  dev:cluster:delete:
+    desc: Delete the goose-dev kind cluster
+    cmds:
+      - bash tool/script/dev-cluster.sh delete
+
+  dev:operator:
+    desc: Run the real goose-operator on the host against goose-dev (foreground)
+    cmds:
+      - bash tool/script/dev-operator.sh run
+
+  dev:watch:
+    desc: Like dev:operator, restarting when Go or content files change (state persists in .dev/goose.db)
+    watch: true
+    sources:
+      - 'cmd/goose-operator/**/*.go'
+      - 'internal/**/*.go'
+      - 'pkg/**/*.go'
+      - 'content/**/*'
+    cmds:
+      - bash tool/script/dev-operator.sh stop
+      - bash tool/script/dev-operator.sh start
+
+  dev:reset:
+    desc: Stop the dev operator and wipe its database and the cluster play areas (clean slate)
+    cmds:
+      - bash tool/script/dev-operator.sh reset
+
   lint:
     desc: Lint Go code
     cmds:
