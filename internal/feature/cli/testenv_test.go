@@ -133,6 +133,10 @@ func newEnv(t *testing.T) *env {
 	t.Setenv("XDG_DATA_HOME", dir)
 	t.Setenv("XDG_CONFIG_HOME", dir)
 	t.Setenv("GOOSE_KEYCHAIN", "file")
+	// Tests run as a dev build; most pretend to be a release so the operator image exists.
+	oldDev := isDevBuild
+	isDevBuild = func() bool { return false }
+	t.Cleanup(func() { isDevBuild = oldDev })
 	// Unused port: the daemon is "down" unless a test starts a fake one.
 	t.Setenv("GOOSE_DAEMON_ADDR", "127.0.0.1:1")
 	e := &env{

@@ -258,7 +258,17 @@ func provisionFlagsFor(s tui.ClusterSpec) provisionFlags {
 	return provisionFlags{provider: s.Provider, region: s.Region, size: s.Size, hardening: s.Hardening, nodes: s.Nodes, yes: true}
 }
 
+// isDevBuild reports whether this goose was built without a release version.
+// Its operator image tag would be "dev", which exists only on a local kind
+// cluster (`task` loads it); tests replace it.
+var isDevBuild = func() bool { return buildinfo.Version == "" || buildinfo.Version == "dev" }
+
 func (b *tuiBackend) PreviewCluster(ctx context.Context, s tui.ClusterSpec) (tui.ClusterPlan, error) {
+	// Fail before any spend: a real cluster can never pull the :dev operator image.
+	if isDevBuild() {
+		return tui.ClusterPlan{}, fmt.Errorf("this goose is a dev build, so the cluster's operator image would be :dev, which is not published and can never start on a real cluster. " +
+			"Use a release build of goose, or create the cluster from the command line with an explicit image: goose session create --version <release>")
+	}
 	d, err := b.provDeps(ctx)
 	if err != nil {
 		return tui.ClusterPlan{}, err

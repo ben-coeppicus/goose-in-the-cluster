@@ -358,3 +358,16 @@ func TestBrokenConfigDoesNotBlockBareGoose(t *testing.T) {
 		t.Fatal("other commands keep refusing a broken config")
 	}
 }
+
+func TestBackendRefusesToProvisionARealClusterFromADevBuild(t *testing.T) {
+	e := newEnv(t)
+	isDevBuild = func() bool { return true } // the operator image would be :dev, which is never published
+	b := newTestBackend(t)
+	_, err := b.PreviewCluster(context.Background(), hetznerSpec())
+	if err == nil || !strings.Contains(err.Error(), "dev build") || !strings.Contains(err.Error(), "--version") {
+		t.Fatalf("a dev build must say why and how to continue, got: %v", err)
+	}
+	if e.prov.previews != 0 || e.prov.provision != 0 {
+		t.Fatal("nothing may be previewed or created: the cluster would cost money and its operator could never start")
+	}
+}
