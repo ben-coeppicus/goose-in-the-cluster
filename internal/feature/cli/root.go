@@ -1,6 +1,7 @@
-// Package cli implements the goose command line: commands-only, no full TUI
-// (FR-93). Cobra drives the commands, Viper-backed config and the Charm
-// logger are wired in the root command's persistent pre-run.
+// Package cli implements the goose command line (FR-93): scriptable commands,
+// plus a guided launcher when a bare `goose` runs on a terminal. Cobra drives
+// the commands, Viper-backed config and the Charm logger are wired in the root
+// command's persistent pre-run.
 package cli
 
 import (
@@ -23,6 +24,7 @@ func NewRootCommand() *cobra.Command {
 			"Configuration: flags > GOOSE_* environment > " +
 			"~/.config/goose/config.yaml > defaults.",
 		SilenceUsage: true,
+		RunE:         rootAction,
 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
 			cfg, err := config.Load(cmd.Flags())
 			if err != nil {

@@ -1,6 +1,7 @@
 // Package cliui is the shared terminal presentation layer for the goose CLI
 // (FR-93): Lip Gloss styled one-shot output, tables, confirmation prompts and
-// Glamour-rendered markdown. The CLI is commands-only; nothing here is a TUI.
+// Glamour-rendered markdown. One-shot output only; the interactive guided
+// launcher lives in internal/feature/tui.
 package cliui
 
 import (

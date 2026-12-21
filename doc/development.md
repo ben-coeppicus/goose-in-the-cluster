@@ -36,7 +36,8 @@ end; game features are not implemented yet. Design decisions live in
 |------|----------------|
 | cmd/goose | CLI entry point (FR-1) |
 | cmd/goose-operator | Operator entry point: controller-runtime manager skeleton (FR-4) |
-| internal/feature/cli | Cobra command layer of the goose CLI (commands-only, FR-93) |
+| internal/feature/tui | Guided launcher shown by a bare `goose` on a terminal (FR-93) |
+| internal/feature/cli | Cobra command layer of the goose CLI (FR-93) |
 | internal/platform/ | Shared modules used across binaries: config, log, buildinfo, web |
 | internal/platform/config | Viper loader: flags > GOOSE_* env > file > defaults |
 | internal/platform/log | Charm log/v2 wrapper (JSON by default) |

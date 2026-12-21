@@ -286,8 +286,9 @@ Architecture and stack choices are recorded as the owner directs them.
   staging, metrics, and auth & identity.
 - **FR-92** The goose CLI command groups are: session, doctor, content,
   config, operator, metrics.
-- **FR-93** The goose CLI is commands-only (no full TUI); Charm v2 is used for
-  styled output, logging, and terminal rendering.
+- **FR-93** The goose CLI commands stay scriptable; a bare `goose` on a terminal
+  opens an interactive guided launcher (Charm v2: Bubble Tea, huh, Lip Gloss).
+  Charm v2 is also used for styled output, logging, and terminal rendering.
 - **FR-94** goose-doc is organized by feature/topic, each page able to carry
   images and GIFs.
 - **FR-95** goose-stage is read-only; host controls live in the goose CLI.
