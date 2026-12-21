@@ -39,8 +39,10 @@ up)
   dev_kubectl get nodes
   ;;
 delete)
-  kind delete cluster --name "$DEV_CLUSTER"
-  rm -f "$DEV_KUBECONFIG" "$DEV_DIR/images.stamp"
+  # --kubeconfig: without it kind would edit ~/.kube/config.
+  kind delete cluster --name "$DEV_CLUSTER" --kubeconfig "$DEV_KUBECONFIG"
+  dev_forget_state
+  rm -f "$DEV_KUBECONFIG"
   ;;
 *)
   dev_die "usage: dev-cluster.sh up|delete"

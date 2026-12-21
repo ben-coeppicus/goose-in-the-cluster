@@ -69,8 +69,24 @@ dev_require_free_port() {
   fi
 }
 
-dev_pid_alive() { # dev_pid_alive PIDFILE
-  [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null
+# dev_pid_is PID PATTERN — the process exists and its command line matches.
+# A pidfile can outlive its process (reboot, kill -9) and the number then names
+# somebody else's process; never act on a PID without this check.
+dev_pid_is() {
+  [ -n "${2:-}" ] || return 0
+  ps -o command= -p "$1" 2>/dev/null | grep -q -- "$2"
+}
+
+dev_pid_alive() { # dev_pid_alive PIDFILE [PATTERN]
+  [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null && dev_pid_is "$(cat "$1")" "${2:-}"
+}
+
+# dev_forget_state — wipe the operator database, profiles and tokens. Needed when
+# the cluster is deleted: the state would otherwise describe a world that is gone.
+dev_forget_state() {
+  rm -rf "$DEV_DIR/player" "$DEV_DIR/host"
+  rm -f "$DEV_DIR"/goose.db "$DEV_DIR"/goose.db-* "$DEV_DIR/view-token" "$DEV_DIR/images.stamp" \
+    "$DEV_DIR/operator.pid" "$DEV_DIR/web.pid"
 }
 
 # dev_descendants PID — every descendant PID, children first.
@@ -82,14 +98,15 @@ dev_descendants() {
   done
 }
 
-# dev_stop_pidfile PIDFILE [SECONDS] — TERM the recorded process and everything
-# it spawned (pnpm -> vite -> node would otherwise outlive it), wait, then KILL.
-# Only ever the PIDs the dev scripts recorded themselves.
+# dev_stop_pidfile PIDFILE [SECONDS] [PATTERN] — TERM the recorded process and
+# everything it spawned (pnpm -> vite -> node would otherwise outlive it), wait,
+# then KILL. Only ever the PIDs the dev scripts recorded themselves, and only
+# while the command line still matches PATTERN (a stale pidfile is just dropped).
 dev_stop_pidfile() {
-  local f="$1" wait="${2:-10}" pid i all
+  local f="$1" wait="${2:-10}" pat="${3:-}" pid i all
   [ -f "$f" ] || return 0
   pid="$(cat "$f")"
-  if kill -0 "$pid" 2>/dev/null; then
+  if kill -0 "$pid" 2>/dev/null && dev_pid_is "$pid" "$pat"; then
     all="$(dev_descendants "$pid") $pid"
     # shellcheck disable=SC2086
     kill $all 2>/dev/null || true

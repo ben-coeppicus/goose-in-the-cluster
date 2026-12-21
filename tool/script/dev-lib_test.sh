@@ -63,4 +63,26 @@ dev_stop_pidfile "$tmp/tree.pid" 3
 if pgrep -f "sleep 6[12]" >/dev/null; then echo "FAIL dev_stop_pidfile left descendants running"; pkill -f "sleep 6[12]"; fail=1
 else echo "ok   dev_stop_pidfile stops the whole process tree"; fi
 
+# A stale pidfile (reboot, kill -9) may name an unrelated process: it must be
+# left alone, and the pidfile dropped.
+sleep 63 & other=$!
+echo "$other" >"$tmp/stale.pid"
+dev_stop_pidfile "$tmp/stale.pid" 2 goose-operator
+if kill -0 "$other" 2>/dev/null; then echo "ok   dev_stop_pidfile leaves an unrelated process alone"; else echo "FAIL dev_stop_pidfile killed an unrelated process"; fail=1; fi
+[ ! -f "$tmp/stale.pid" ] && echo "ok   stale pidfile is dropped" || { echo "FAIL stale pidfile kept"; fail=1; }
+echo "$other" >"$tmp/stale2.pid"
+if dev_pid_alive "$tmp/stale2.pid" goose-operator; then echo "FAIL dev_pid_alive trusted an unrelated pid"; fail=1; else echo "ok   dev_pid_alive checks the process identity"; fi
+kill "$other" 2>/dev/null; wait "$other" 2>/dev/null
+
+# Forgetting dev state (cluster deleted) wipes the database and profiles, nothing else.
+d="$tmp/devdir"; mkdir -p "$d/player" "$d/host" "$d/bin"; touch "$d/goose.db" "$d/goose.db-wal" "$d/view-token" "$d/images.stamp" "$d/bin/keep"
+DEV_DIR="$d" dev_forget_state
+left="$(cd "$d" && find . -type f | sort | tr '\n' ' ')"
+if [ "$left" = "./bin/keep " ]; then echo "ok   dev_forget_state wipes state, keeps bin/"; else echo "FAIL dev_forget_state left: $left"; fail=1; fi
+
+# Every kind call that can write a kubeconfig must pin --kubeconfig.
+if grep -nE 'kind (create|delete|export)' "$here/dev-cluster.sh" | grep -v -- '--kubeconfig' | grep -v '^[0-9]*:#' | grep -q .; then
+  echo "FAIL a kind call in dev-cluster.sh lacks --kubeconfig"; fail=1
+else echo "ok   every kind create/delete/export pins --kubeconfig"; fi
+
 exit "$fail"

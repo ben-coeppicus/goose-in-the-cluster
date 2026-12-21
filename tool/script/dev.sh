@@ -74,7 +74,7 @@ cleanup() {
   trap - EXIT INT TERM
   echo
   dev_log dev "stopping…"
-  dev_stop_pidfile "$WEB_PID" 10
+  dev_stop_pidfile "$WEB_PID" 10 pnpm
   stop_daemons
   bash "$here/dev-operator.sh" stop
   dev_log dev "stopped (the goose-dev cluster keeps running: task dev:cluster:delete removes it)"
@@ -86,7 +86,7 @@ check-ports)
   check_ports
   ;;
 stop)
-  dev_stop_pidfile "$WEB_PID" 10
+  dev_stop_pidfile "$WEB_PID" 10 pnpm
   [ -x "$BIN/goose" ] && stop_daemons
   bash "$here/dev-operator.sh" stop
   ;;

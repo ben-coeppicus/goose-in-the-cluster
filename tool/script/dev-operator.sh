@@ -37,7 +37,7 @@ run)
   ;;
 start)
   dev_guard_kubeconfig
-  if dev_pid_alive "$PIDFILE"; then dev_log operator "already running (pid $(cat "$PIDFILE"))"; exit 0; fi
+  if dev_pid_alive "$PIDFILE" goose-operator; then dev_log operator "already running (pid $(cat "$PIDFILE"))"; exit 0; fi
   for p in 18080 18081 18082; do dev_require_free_port "$p" "operator"; done
   build
   # shellcheck disable=SC2046
@@ -45,18 +45,18 @@ start)
   echo $! >"$PIDFILE"
   for _ in $(seq 1 600); do
     ready && { dev_log operator "up on $DEV_OPERATOR_URL (log: .dev/operator.log)"; exit 0; }
-    dev_pid_alive "$PIDFILE" || { tail -n 20 "$LOGFILE" >&2; dev_die "operator exited during start"; exit 1; }
+    dev_pid_alive "$PIDFILE" goose-operator || { tail -n 20 "$LOGFILE" >&2; dev_die "operator exited during start"; exit 1; }
     sleep 0.1
   done
   tail -n 20 "$LOGFILE" >&2
   dev_die "operator did not become ready within 60s"
   ;;
 stop)
-  dev_stop_pidfile "$PIDFILE" 15
+  dev_stop_pidfile "$PIDFILE" 15 goose-operator
   ;;
 reset)
   dev_guard_kubeconfig
-  dev_stop_pidfile "$PIDFILE" 15
+  dev_stop_pidfile "$PIDFILE" 15 goose-operator
   rm -f "$DB" "$DB-wal" "$DB-shm"
   # Only namespaces the operator itself labelled as play areas — never anything else.
   dev_kubectl delete namespace -l goose.dev/play-area=true --wait=true --ignore-not-found
