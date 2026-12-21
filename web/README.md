@@ -68,3 +68,18 @@ Community translators edit the JSON files directly (FR-98).
   changes run `task generate` from the repo root and commit the result.
 - Playwright video is the seed of the required marketing recordings
   (doc/architecture.md → marketing recording).
+
+## Running against the real game (`task dev`)
+
+From the repo root, `task dev` runs the operator, two daemons and these apps
+together (doc/development.md → _Local development_). The apps call the API
+**same-origin** via `createSameOriginApi()` from `@goose/api`; in dev Vite
+proxies `/api`:
+
+- goose-player → the player daemon (`GOOSE_DEV_DAEMON`, default `http://127.0.0.1:17777`);
+- goose-stage → the operator (`GOOSE_DEV_OPERATOR`, default `http://127.0.0.1:18080`),
+  with a read-only view token injected from `.dev/view-token` (or
+  `GOOSE_DEV_VIEW_TOKEN`) — the browser never holds a credential.
+
+goose-stage builds with `base: '/stage'` (the operator serves it there); `pnpm dev`
+serves at `/`. goose-doc is not yet base-aware (`/doc`), a known gap.

@@ -73,16 +73,32 @@ dev_pid_alive() { # dev_pid_alive PIDFILE
   [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null
 }
 
-# dev_stop_pidfile PIDFILE [SECONDS] — TERM, wait, then KILL. Only ever the PID
-# the dev scripts recorded themselves.
+# dev_descendants PID — every descendant PID, children first.
+dev_descendants() {
+  local c
+  for c in $(pgrep -P "$1" 2>/dev/null || true); do
+    dev_descendants "$c"
+    echo "$c"
+  done
+}
+
+# dev_stop_pidfile PIDFILE [SECONDS] — TERM the recorded process and everything
+# it spawned (pnpm -> vite -> node would otherwise outlive it), wait, then KILL.
+# Only ever the PIDs the dev scripts recorded themselves.
 dev_stop_pidfile() {
-  local f="$1" wait="${2:-10}" pid i
+  local f="$1" wait="${2:-10}" pid i all
   [ -f "$f" ] || return 0
   pid="$(cat "$f")"
   if kill -0 "$pid" 2>/dev/null; then
-    kill "$pid" 2>/dev/null || true
-    for ((i = 0; i < wait * 10; i++)); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
-    kill -0 "$pid" 2>/dev/null && kill -9 "$pid" 2>/dev/null || true
+    all="$(dev_descendants "$pid") $pid"
+    # shellcheck disable=SC2086
+    kill $all 2>/dev/null || true
+    for ((i = 0; i < wait * 10; i++)); do
+      # shellcheck disable=SC2086
+      kill -0 $pid 2>/dev/null || break
+      sleep 0.1
+    done
+    for p in $all; do kill -0 "$p" 2>/dev/null && kill -9 "$p" 2>/dev/null || true; done
   fi
   rm -f "$f"
 }

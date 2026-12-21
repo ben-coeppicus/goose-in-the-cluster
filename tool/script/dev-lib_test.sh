@@ -56,4 +56,11 @@ expect_fail "dev_require_free_port names a held port" "$port" dev_require_free_p
 kill "$holder" 2>/dev/null; wait "$holder" 2>/dev/null
 expect_ok   "dev_require_free_port passes once released" dev_require_free_port "$port"
 
+# dev_stop_pidfile must take the whole process tree down (pnpm -> vite -> node).
+bash -c 'sleep 61 & sleep 62 & wait' & tree=$!
+echo "$tree" >"$tmp/tree.pid"; sleep 0.5
+dev_stop_pidfile "$tmp/tree.pid" 3
+if pgrep -f "sleep 6[12]" >/dev/null; then echo "FAIL dev_stop_pidfile left descendants running"; pkill -f "sleep 6[12]"; fail=1
+else echo "ok   dev_stop_pidfile stops the whole process tree"; fi
+
 exit "$fail"

@@ -82,6 +82,65 @@ Without it, the binaries build fine and serve the committed placeholders
   surface (FR-4); they use `web.Player()`, `web.Stage()` and `web.Doc()`,
   which pick the real build when present and the placeholder otherwise.
 
+## Local development (`task dev`)
+
+One command runs the whole game locally against a **real** Kubernetes cluster —
+nothing is faked, so what you see is what ships:
+
+```sh
+task dev                         # default scenario: mid-run
+task dev SCENARIO=incident       # or lobby | mid-run | incident | gathering | debrief
+```
+
+It needs Docker, kind, kubectl, Task, Go and pnpm. First run creates a dedicated
+**`goose-dev`** kind cluster (1 control plane + 2 workers) and builds/loads the
+example-app images — a few minutes; later runs reuse both (images rebuild only
+when `apps.yaml` changes). Ctrl-C stops everything it started; the cluster stays.
+
+| What | Where |
+|------|-------|
+| goose-player (HMR) | http://localhost:5173 → player daemon `127.0.0.1:17777` |
+| goose-stage (HMR) | http://localhost:5174 → operator `127.0.0.1:18080`, view token injected by the Vite proxy |
+| goose-doc (HMR) | http://localhost:5175 |
+| goose-operator (real, on your machine) | `127.0.0.1:18080`, host key `devhost`, state in `.dev/goose.db` |
+| player daemon / host daemon | `127.0.0.1:17777` / `127.0.0.1:17778`, each with its own profile under `.dev/` |
+
+High ports on purpose: 8080 and 7777 are routinely taken (Docker, your own goose
+daemon). Your `~/.kube/config` is never read or written — everything uses
+`.dev/kubeconfig`, and the scripts abort unless it holds exactly the
+`kind-goose-dev` context.
+
+**Driving the game.** Seed a known situation (this wipes the operator's
+database and the cluster's play areas, restarts the operator, rejoins both
+daemons and seeds — about 15 s, the stage and player reconnect by themselves):
+
+```sh
+task dev:scenario NAME=gathering
+```
+
+Then drive it live with the real host CLI against the host daemon:
+
+```sh
+alias goosehost='GOOSE_DAEMON_ADDR=127.0.0.1:17778 XDG_CONFIG_HOME=$PWD/.dev/host/config XDG_DATA_HOME=$PWD/.dev/host/data .dev/bin/goose host'
+goosehost dashboard; goosehost chaos fire delete-a-pod; goosehost run advance --to debrief
+```
+
+| Task | What it does |
+|------|--------------|
+| `task dev:cluster` | create/refresh the `goose-dev` cluster + images (idempotent) |
+| `task dev:operator` | the operator alone, in the foreground |
+| `task dev:watch` | background operator, restarted when Go/content files change (state persists) |
+| `task dev:reset` | stop the operator, wipe its database and the play areas |
+| `task dev:stop` | stop leftovers of a previous `task dev` |
+| `task dev:cluster:delete` | delete the `goose-dev` cluster |
+| `task dev:test` | tests for the dev scripts (kubeconfig guard, ports) |
+
+Scenarios are seeded by `tool/devscenario` over the real operator API
+(`go run ./tool/devscenario --help`); it only seeds a clean operator, because
+runs and run seats are permanent history. The differences from `task
+test:e2e:cluster`: that one plays in-process operators on a throwaway cluster;
+this one is a long-lived stack for looking at and building UI.
+
 ## Versioning & releases
 
 `tool/script/build.sh` and `.goreleaser.yaml` inject Version/Commit/Date

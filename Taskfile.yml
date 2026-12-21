@@ -114,10 +114,28 @@ tasks:
           done
           [ -n "{{.SKIP_OPERATOR}}" ] || kind load docker-image ghcr.io/ben-coeppicus/goose-operator:dev --name {{.CLUSTER | default "goose-e2e"}}
 
+  dev:
+    desc: "Local dev environment: kind cluster + real operator + player/host daemons + Vite apps (SCENARIO=lobby|mid-run|incident|gathering|debrief)"
+    cmds:
+      - bash tool/script/dev.sh up {{.SCENARIO}}
+
+  dev:scenario:
+    desc: "Clean slate + seed a scenario in the running dev environment (NAME=lobby|mid-run|incident|gathering|debrief)"
+    requires:
+      vars: [NAME]
+    cmds:
+      - bash tool/script/dev.sh scenario {{.NAME}}
+
+  dev:stop:
+    desc: Stop the dev operator, daemons and Vite apps a previous `task dev` left behind
+    cmds:
+      - bash tool/script/dev.sh stop
+
   dev:test:
     desc: Test the dev-environment scripts (kubeconfig guard, port helpers)
     cmds:
       - bash tool/script/dev-lib_test.sh
+      - bash tool/script/dev_test.sh
 
   dev:cluster:
     desc: Create (once) the dedicated goose-dev kind cluster, export .dev/kubeconfig, load the app images
