@@ -47,3 +47,6 @@ internal/platform/web/**/dist/*
 *.log
 # Superpowers tooling
 .superpowers/
+
+# Internal design specs and plans
+/docs/

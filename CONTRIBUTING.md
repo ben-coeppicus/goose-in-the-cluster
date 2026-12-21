@@ -7,7 +7,7 @@ docs, and code are all welcome.
 
 - Read the [Code of Conduct](CODE_OF_CONDUCT.md).
 - For anything larger than a small fix, open an issue first so we can agree on
-  the approach. Design background lives in [`doc/`](doc/) and [`docs/`](docs/);
+  the approach. Design background lives in [`doc/`](doc/);
   planned work is in [`ROADMAP.md`](ROADMAP.md).
 - Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 
