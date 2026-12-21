@@ -89,6 +89,13 @@ type BYOTarget struct{ Kubeconfig, Context string }
 // PreviewRow is one object a deploy would touch.
 type PreviewRow struct{ Action, Kind, Name string }
 
+// BYOPreview is the dry run shown before a brought cluster is touched
+// (FR-10/11/13): the objects, the play-area boundary and the reset contract.
+type BYOPreview struct {
+	Rows            []PreviewRow
+	Boundary, Reset string
+}
+
 // JoinInput is what the join form collected. Raw is a join code or invite link
 // exactly as typed; HostKey (with OperatorURL) rejoins as host.
 type JoinInput struct {
@@ -133,7 +140,7 @@ type Backend interface {
 	StoreToken(ctx context.Context, provider, token string) error
 	PreviewCluster(ctx context.Context, s ClusterSpec) (ClusterPlan, error)
 	CreateCluster(ctx context.Context, s ClusterSpec, plan ClusterPlan, st SessionSettings, out io.Writer) (CreateResult, error)
-	PreviewBYO(ctx context.Context, t BYOTarget) ([]PreviewRow, error)
+	PreviewBYO(ctx context.Context, t BYOTarget) (BYOPreview, error)
 	DeployBYO(ctx context.Context, t BYOTarget, st SessionSettings, out io.Writer) (CreateResult, error)
 	Join(ctx context.Context, j JoinInput, out io.Writer) (JoinResult, error)
 	StartRun(ctx context.Context, sessionID string, o RunOptions) (RunResult, error)

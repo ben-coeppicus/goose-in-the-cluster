@@ -21,7 +21,7 @@ type fakeBackend struct {
 	StoreTokenF     func(context.Context, string, string) error
 	PreviewClusterF func(context.Context, ClusterSpec) (ClusterPlan, error)
 	CreateClusterF  func(context.Context, ClusterSpec, ClusterPlan, SessionSettings, io.Writer) (CreateResult, error)
-	PreviewBYOF     func(context.Context, BYOTarget) ([]PreviewRow, error)
+	PreviewBYOF     func(context.Context, BYOTarget) (BYOPreview, error)
 	DeployBYOF      func(context.Context, BYOTarget, SessionSettings, io.Writer) (CreateResult, error)
 	JoinF           func(context.Context, JoinInput, io.Writer) (JoinResult, error)
 	StartRunF       func(context.Context, string, RunOptions) (RunResult, error)
@@ -115,12 +115,15 @@ func (f *fakeBackend) CreateCluster(ctx context.Context, s ClusterSpec, p Cluste
 	return CreateResult{SessionID: "s1", JoinCode: "JOIN", HostKey: "hk-1", Kubeconfig: "/k"}, nil
 }
 
-func (f *fakeBackend) PreviewBYO(ctx context.Context, t BYOTarget) ([]PreviewRow, error) {
+func (f *fakeBackend) PreviewBYO(ctx context.Context, t BYOTarget) (BYOPreview, error) {
 	f.rec("PreviewBYO")
 	if f.PreviewBYOF != nil {
 		return f.PreviewBYOF(ctx, t)
 	}
-	return []PreviewRow{{Action: "create", Kind: "Namespace", Name: "goose-system"}}, nil
+	return BYOPreview{
+		Rows:     []PreviewRow{{Action: "create", Kind: "Namespace", Name: "goose-system"}},
+		Boundary: "namespaces labelled goose.dev/play-area", Reset: "full reset deletes the play area",
+	}, nil
 }
 
 func (f *fakeBackend) DeployBYO(ctx context.Context, t BYOTarget, st SessionSettings, out io.Writer) (CreateResult, error) {

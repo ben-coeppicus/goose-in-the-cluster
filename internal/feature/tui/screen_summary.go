@@ -164,7 +164,7 @@ func route(e env, snap Snapshot, st Step, toSummary func() screen) (screen, tea.
 	case StepCreate:
 		return newCreateFlow(e, snap, toSummary), nil
 	case StepBYO:
-		return &notYet{"Use my own cluster", back}, nil
+		return newBYOFlow(e, snap, toSummary), nil
 	case StepJoin:
 		return &notYet{"Join a session", back}, nil
 	case StepContinue:
