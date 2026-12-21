@@ -1,0 +1,20 @@
+name: Mission module / content idea
+description: Propose a scenario, chaos event, badge, or role
+labels: [content]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario
+      description: What goes wrong, and what should the player learn?
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options: [Beginner, Intermediate, Advanced]
+  - type: textarea
+    id: skills
+    attributes:
+      label: Kubernetes / DevSecOps skills practiced

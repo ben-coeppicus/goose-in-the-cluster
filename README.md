@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/ben-coeppicus/goose-in-the-cluster?include_prereleases&sort=semver&label=release)](https://github.com/ben-coeppicus/goose-in-the-cluster/releases)
 [![Build / CI](https://github.com/ben-coeppicus/goose-in-the-cluster/actions/workflows/ci.yml/badge.svg)](https://github.com/ben-coeppicus/goose-in-the-cluster/actions/workflows/ci.yml)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/ben-coeppicus/goose-in-the-cluster)](https://github.com/ben-coeppicus/goose-in-the-cluster/blob/main/go.mod)
-[![License: Custom Free Use](https://img.shields.io/badge/license-custom%20free%20use-blue)](#-license--commercial-use)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
 <!-- TODO: add banner/logo at assets/banner.png -->
 ![GOOSE — In the Cluster banner](assets/banner.png)
@@ -123,14 +123,15 @@ If you want to know *why* something is the way it is, it's written down.
 
 ## 🪿 License & commercial use
 
-GOOSE is **free to use** for personal use, self-organized groups, companies,
-and education — including instructor-led teaching. Go learn, go teach, go
-break clusters with your team.
+GOOSE is source-available under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). It is **free for
+noncommercial use**: personal learning, hobby and self-organized groups,
+research, and teaching or study at educational and nonprofit institutions.
+Go learn, go teach, go break clusters with your friends.
 
-**Commercial use is not permitted without a license.** All commercial rights
-are reserved. A custom license file will accompany the first release.
-
-<!-- TODO: add LICENSE file with the custom free-use / commercial-restricted terms -->
+**Commercial use is not permitted without a license**, and all commercial
+rights are reserved. This includes using it to run paid or company-run training.
+Not sure whether your use qualifies? Ask before you start.
 
 ### Commercial edition
 

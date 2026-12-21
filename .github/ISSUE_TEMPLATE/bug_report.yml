@@ -1,0 +1,35 @@
+name: Bug report
+description: Something is broken (and it wasn't the goose on purpose)
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: goose version / commit
+      placeholder: "goose version output"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, cluster type (kind, Hetzner, other) and Kubernetes version.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Remove any tokens or credentials first.
+      render: shell
