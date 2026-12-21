@@ -508,6 +508,10 @@ staging:
       namespace: "honkart"
       spec:
         replicas: 1
+        # A poisoned index must really take search down, not hide behind the
+        # old pod while the new one never becomes Ready.
+        strategy:
+          type: "Recreate"
         selector:
           matchLabels:
             app: "search"
