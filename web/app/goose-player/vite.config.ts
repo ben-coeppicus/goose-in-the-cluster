@@ -5,6 +5,9 @@ import tailwindcss from '@tailwindcss/vite';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import { defineConfig } from 'vite';
 
+// `task dev` (repo root) runs the real daemon; the player talks to it same-origin.
+const daemon = process.env.GOOSE_DEV_DAEMON ?? 'http://127.0.0.1:7777';
+
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
@@ -23,6 +26,6 @@ export default defineConfig({
 			strategy: ['cookie', 'baseLocale']
 		})
 	],
-	server: { port: 5173, strictPort: true },
+	server: { port: 5173, strictPort: true, proxy: { '/api': { target: daemon } } },
 	preview: { port: 5173, strictPort: true }
 });

@@ -112,3 +112,13 @@ export function createGooseApi(options: GooseApiOptions): GooseApi {
 
 	return { client, subscribeEvents };
 }
+
+/**
+ * The browser-side client for apps served next to the API: goose-player is
+ * served by the local daemon (which proxies the operator) and goose-stage by
+ * the operator itself, so `/api/v1` on the page's own origin is always the
+ * right base. In `pnpm dev` the Vite proxy forwards it (web/README.md).
+ */
+export function createSameOriginApi(options: Omit<GooseApiOptions, 'baseUrl'> = {}): GooseApi {
+	return createGooseApi({ ...options, baseUrl: `${globalThis.location.origin}/api/v1` });
+}
