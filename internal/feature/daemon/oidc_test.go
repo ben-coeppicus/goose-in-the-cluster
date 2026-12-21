@@ -64,6 +64,14 @@ func newFakeOIDCOp(t *testing.T, configured bool) *fakeOIDCOp {
 	mux.HandleFunc("GET /api/v1/session", js(func(w http.ResponseWriter, _ *http.Request) {
 		fmt.Fprintf(w, `{"id":%q,"operatorVersion":"9.9.9"}`, testSession)
 	}))
+	// A quiet, held-open event stream: without it the daemon's live loop gets
+	// a 404, ends the session and deletes the token while the test asserts it.
+	mux.HandleFunc("GET /api/v1/events", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		w.WriteHeader(200)
+		w.(http.Flusher).Flush()
+		<-r.Context().Done()
+	})
 	op.Server = httptest.NewServer(mux)
 	t.Cleanup(op.Close)
 	return op

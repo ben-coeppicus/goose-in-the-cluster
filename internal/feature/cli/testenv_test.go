@@ -208,6 +208,15 @@ func newFakeOperator(t *testing.T, routes map[string]any) *fakeOperator {
 		}
 		f.mu.Unlock()
 		resp, ok := routes[key]
+		if !ok && key == "GET /events" {
+			// A quiet held-open stream: a 404 here makes an in-process daemon
+			// end the session and delete its token mid-assertion.
+			w.Header().Set("Content-Type", "text/event-stream")
+			w.WriteHeader(http.StatusOK)
+			w.(http.Flusher).Flush()
+			<-r.Context().Done()
+			return
+		}
 		if !ok {
 			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(http.StatusNotFound)
