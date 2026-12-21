@@ -140,39 +140,39 @@ Parallelizable with M3/M4.
 > area. Each company's architecture style is mixed per the design.
 
 ### Featherworks (IoT / manufacturing — workloads & resources)
-- [ ] fleet-registry — device registry & management API (modular monolith core).
-- [ ] telemetry-ingest — worker ingesting device telemetry.
+- [x] fleet-registry — device registry & management API (modular monolith core).
+- [x] telemetry-ingest — worker ingesting device telemetry.
 - [ ] ota-updater — Job/CronJob rolling out firmware updates.
 - [ ] factory-dashboard — manufacturing floor frontend.
-- [ ] Scheduled telemetry/device data generator.
+- [x] Scheduled telemetry/device data generator.
 
 ### Honkart (e-commerce / retail — networking & delivery)
-- [ ] storefront — frontend service.
+- [x] storefront — frontend service.
 - [ ] cart — cart service.
-- [ ] checkout — checkout service (the one that keeps dying).
+- [x] checkout — checkout service (the one that keeps dying).
 - [ ] payments — payments service.
 - [ ] search — supporting search service.
 - [ ] Flash-sale traffic generator.
-- [ ] nightly-tidy / nightly-reconcile — the legitimate nightly CronJob used by The Night Outage (and its tampered/rogue form).
+- [x] nightly-tidy / nightly-reconcile — the legitimate nightly CronJob used by The Night Outage (and its tampered/rogue form).
 
 ### St. Gander's Medical Center (healthcare — security / DevSecOps)
-- [ ] records-service — patient records.
+- [x] records-service — patient records.
 - [ ] scheduling — appointments.
-- [ ] privacy-audit — audit & compliance.
+- [x] privacy-audit — audit & compliance.
 - [ ] patient-portal — frontend.
 - [ ] billing — supporting service.
 - [ ] Scheduled records/appointments/audit data generator.
 
 ### Cold open & capstone
-- [ ] hello-goose — the crash-looping onboarding app for First Day on the Job.
+- [x] hello-goose — the crash-looping onboarding app for First Day on the Job.
 - [ ] GaggleCorp division apps: retail-core, logistics-api, media-stream, finance-ledger, log-shipper.
 - [ ] Generators for the GaggleCorp divisions.
 
 ### Shared application infrastructure
-- [ ] Scheduled data generators produce realistic traffic/records/telemetry/events on a schedule (FR-58).
-- [ ] Containerize every app; publish versioned images to ghcr.io.
-- [ ] Add app image builds to CI/release.
-- [ ] Make every app deployable via the game's staging into the play area.
+- [x] Scheduled data generators produce realistic traffic/records/telemetry/events on a schedule (FR-58).
+- [x] Containerize every app; publish versioned images to ghcr.io.
+- [x] Add app image builds to CI/release.
+- [x] Make every app deployable via the game's staging into the play area.
 - [ ] Wire each company's problem catalog (8–12 incidents) to the chaos packs so the goose draws real incidents (FR-104).
 - [ ] Ensure casts, org charts, and internal politics in content are reflected by the apps/modules.
 - [ ] Verify monitoring reads real signals from these apps (objectives verify against them).
