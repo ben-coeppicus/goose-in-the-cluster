@@ -523,6 +523,7 @@ staging:
           metadata:
             labels:
               app: "retail-core"
+              owner: "retail-goose"
               division: "retail"
           spec:
             containers:
@@ -530,6 +531,19 @@ staging:
                 image: "ghcr.io/ben-coeppicus/retail-core:4.0.0"
                 ports:
                   - containerPort: 8080
+                env:
+                  - name: "GOOSE_DEPS"
+                    value: "logistics-api=http://logistics-api.gagglecorp-logistics.svc.cluster.local,finance-ledger=http://finance-ledger.gagglecorp-finance.svc.cluster.local"
+                envFrom:
+                  - configMapRef:
+                      name: "retail-core"
+                      optional: true
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 10
                 resources:
                   requests:
                     cpu: "100m"
@@ -550,6 +564,7 @@ staging:
           metadata:
             labels:
               app: "logistics-api"
+              owner: "logistics-goose"
               division: "logistics"
           spec:
             containers:
@@ -557,6 +572,16 @@ staging:
                 image: "ghcr.io/ben-coeppicus/logistics-api:2.3.0"
                 ports:
                   - containerPort: 8080
+                envFrom:
+                  - configMapRef:
+                      name: "logistics-api"
+                      optional: true
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 10
     - apiVersion: "apps/v1"
       kind: "StatefulSet"
       name: "finance-ledger"
@@ -574,13 +599,22 @@ staging:
           metadata:
             labels:
               app: "finance-ledger"
+              owner: "finance-goose"
               division: "finance"
           spec:
+            securityContext:
+              fsGroup: 65532
             containers:
               - name: "finance-ledger"
                 image: "ghcr.io/ben-coeppicus/finance-ledger:1.9.0"
                 ports:
                   - containerPort: 8080
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 10
                 volumeMounts:
                   - name: "ledger-data"
                     mountPath: "/var/lib/ledger"
@@ -606,6 +640,7 @@ staging:
           metadata:
             labels:
               app: "media-stream"
+              owner: "media-goose"
               division: "media"
           spec:
             containers:
@@ -613,6 +648,19 @@ staging:
                 image: "ghcr.io/ben-coeppicus/media-stream:3.2.0"
                 ports:
                   - containerPort: 8080
+                env:
+                  - name: "GOOSE_DEPS"
+                    value: "logistics-api=http://logistics-api.gagglecorp-logistics.svc.cluster.local"
+                envFrom:
+                  - configMapRef:
+                      name: "media-stream"
+                      optional: true
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 10
     - apiVersion: "v1"
       kind: "Service"
       name: "media-stream"
@@ -639,6 +687,12 @@ staging:
             containers:
               - name: "log-shipper"
                 image: "ghcr.io/ben-coeppicus/log-shipper:1.1.0"
+                ports:
+                  - containerPort: 8080
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
     - apiVersion: "batch/v1"
       kind: "CronJob"
       name: "nightly-reconcile"
@@ -670,6 +724,87 @@ staging:
               - "*"
             verbs:
               - "*"
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "retail-core"
+      namespace: "gagglecorp-retail"
+      spec:
+        selector:
+          app: "retail-core"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "logistics-api"
+      namespace: "gagglecorp-logistics"
+      spec:
+        selector:
+          app: "logistics-api"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "log-shipper"
+      namespace: "gagglecorp"
+      spec:
+        selector:
+          app: "log-shipper"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "finance-ledger"
+      namespace: "gagglecorp-finance"
+      spec:
+        selector:
+          app: "finance-ledger"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "retail-core"
+      namespace: "gagglecorp-retail"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "logistics-api"
+      namespace: "gagglecorp-logistics"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "media-stream"
+      namespace: "gagglecorp-media"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "batch/v1"
+      kind: "CronJob"
+      name: "division-traffic"
+      namespace: "gagglecorp-retail"
+      spec:
+        schedule: "*/10 * * * *"
+        concurrencyPolicy: "Forbid"
+        jobTemplate:
+          spec:
+            activeDeadlineSeconds: 120
+            template:
+              spec:
+                restartPolicy: "Never"
+                containers:
+                  - name: "traffic"
+                    image: "ghcr.io/ben-coeppicus/division-traffic:1.0.0"
+                    command:
+                      - "/bin/sh"
+                      - "-c"
+                      - "traffic --rate=low --duration=60s --url=http://retail-core.gagglecorp-retail.svc.cluster.local"
   rbac:
     sre:
       kind: "Role"

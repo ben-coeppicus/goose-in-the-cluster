@@ -27,7 +27,7 @@ incidents:
     effect:
       kind: "scaleDown"
       params:
-        namespace: "gagglecorp"
+        namespace: "gagglecorp-retail"
         name: "retail-core"
         replicas: "1"
   - id: "resource-exhaustion"
@@ -53,7 +53,7 @@ incidents:
     effect:
       kind: "dnsTrouble"
       params:
-        namespace: "gagglecorp"
+        namespace: "gagglecorp-logistics"
         name: "logistics-api"
   - id: "records-network-chaos"
     title: "Records Network Chaos"

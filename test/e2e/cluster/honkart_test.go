@@ -5,6 +5,7 @@ package cluster
 import (
 	"bytes"
 	"context"
+	"errors"
 	"os"
 	"strconv"
 	"testing"
@@ -12,6 +13,7 @@ import (
 
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/tools/clientcmd"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -40,6 +42,12 @@ func proxy(t *testing.T, ns, svc, method, path, body string) (int, string) {
 	var code int
 	raw, err := req.Do(context.Background()).StatusCode(&code).Raw()
 	if err != nil && code == 0 {
+		// client-go hides the status of errors it does not map (a plain-text
+		// 502 from the app, say); the APIStatus still carries it.
+		var st apierrors.APIStatus
+		if errors.As(err, &st) && st.Status().Code != 0 {
+			return int(st.Status().Code), err.Error()
+		}
 		return 0, err.Error()
 	}
 	return code, string(raw)

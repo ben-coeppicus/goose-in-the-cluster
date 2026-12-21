@@ -128,3 +128,40 @@ incidents:
       params:
         namespace: "featherworks"
         name: "factory-dashboard"
+  - id: "logistics-down"
+    title: "Logistics Goes Dark"
+    summary: "logistics-api is scaled to zero. Retail keeps taking orders and bouncing every one, and the media feed has nothing to track."
+    layer: "workload"
+    cost: 14
+    minTier: 2
+    severity: "high"
+    effect:
+      kind: "scaleDown"
+      params:
+        namespace: "gagglecorp-logistics"
+        name: "logistics-api"
+        replicas: "0"
+  - id: "retail-config-poison"
+    title: "Poison the Retail Config"
+    summary: "A wrong config value takes retail-core down in the middle of the flash sale."
+    layer: "workload"
+    cost: 10
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "badConfig"
+      params:
+        namespace: "gagglecorp-retail"
+        name: "retail-core"
+  - id: "media-config-poison"
+    title: "Poison the Media Config"
+    summary: "A wrong config value takes media-stream down; the feed stops while every other division carries on."
+    layer: "workload"
+    cost: 8
+    minTier: 2
+    severity: "low"
+    effect:
+      kind: "badConfig"
+      params:
+        namespace: "gagglecorp-media"
+        name: "media-stream"

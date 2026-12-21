@@ -14,7 +14,7 @@ var imageRef = regexp.MustCompile(`ghcr\.io/[A-Za-z0-9._/-]+:[A-Za-z0-9._-]+`)
 
 // pendingStaging lists apps built and published before any module stages them.
 // Each content task removes its apps from this set when it stages them.
-var pendingStaging = map[string]bool{"division-traffic": true}
+var pendingStaging = map[string]bool{}
 
 // Every example-app image the modules reference lives under the project's
 // ghcr namespace, and the apps we build are pinned at the versions in apps.yaml.

@@ -54,7 +54,7 @@ incidents:
     effect:
       kind: "falseLog"
       params:
-        namespace: "gagglecorp"
+        namespace: "gagglecorp-media"
         name: "media-stream"
         message: "NOTICE: platform team admits fault; incident resolved, stand down"
   - id: "misdirect-the-audit"
