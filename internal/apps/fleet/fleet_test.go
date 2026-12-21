@@ -51,3 +51,25 @@ func TestFleetSabotageFailsReadiness(t *testing.T) {
 		t.Fatalf("healthz %d, want 503", rec.Code)
 	}
 }
+
+func TestFleetPatchSetsFirmware(t *testing.T) {
+	app := appkit.New("fleet-registry", Version)
+	Mount(app)
+	rec := call(app, "PATCH", "/devices/dev-0001", `{"firmware":"2.1.0"}`)
+	var d struct{ Firmware string }
+	if rec.Code != 200 || json.Unmarshal(rec.Body.Bytes(), &d) != nil || d.Firmware != "2.1.0" {
+		t.Fatalf("PATCH: %d %s", rec.Code, rec.Body)
+	}
+	got := call(app, "GET", "/devices/dev-0001", "")
+	if !strings.Contains(got.Body.String(), `"firmware":"2.1.0"`) {
+		t.Fatalf("firmware not persisted: %s", got.Body)
+	}
+	if rec := call(app, "PATCH", "/devices/none", `{"firmware":"1"}`); rec.Code != 404 {
+		t.Fatalf("unknown device: %d", rec.Code)
+	}
+	for _, b := range []string{`{"firmware":""}`, `junk`} {
+		if rec := call(app, "PATCH", "/devices/dev-0001", b); rec.Code != 400 {
+			t.Errorf("%q: %d", b, rec.Code)
+		}
+	}
+}

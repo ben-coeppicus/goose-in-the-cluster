@@ -21,6 +21,8 @@ type device struct {
 	ID    string `json:"id"`
 	Name  string `json:"name"`
 	Model string `json:"model"`
+	// Firmware is the installed firmware version; empty until an update lands.
+	Firmware string `json:"firmware,omitempty"`
 }
 
 type registry struct {
@@ -61,6 +63,27 @@ func Mount(app *appkit.App) {
 	app.Mux().HandleFunc("GET /devices/{id}", func(w http.ResponseWriter, req *http.Request) {
 		r.mu.Lock()
 		d, ok := r.devs[req.PathValue("id")]
+		r.mu.Unlock()
+		if !ok {
+			http.NotFound(w, req)
+			return
+		}
+		writeJSON(w, http.StatusOK, d)
+	})
+	app.Mux().HandleFunc("PATCH /devices/{id}", func(w http.ResponseWriter, req *http.Request) {
+		var body struct {
+			Firmware string `json:"firmware"`
+		}
+		if err := json.NewDecoder(http.MaxBytesReader(w, req.Body, 1<<16)).Decode(&body); err != nil || body.Firmware == "" {
+			http.Error(w, "need {firmware}", http.StatusBadRequest)
+			return
+		}
+		r.mu.Lock()
+		d, ok := r.devs[req.PathValue("id")]
+		if ok {
+			d.Firmware = body.Firmware
+			r.devs[d.ID] = d
+		}
 		r.mu.Unlock()
 		if !ok {
 			http.NotFound(w, req)

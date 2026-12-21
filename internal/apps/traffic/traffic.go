@@ -47,6 +47,7 @@ type visit func(ctx context.Context, c *http.Client, base string, n int64) error
 
 var profiles = map[string]visit{
 	"honkart-flash": honkartFlash,
+	"featherworks":  featherworksFloor,
 }
 
 func names() string {
@@ -69,6 +70,11 @@ func honkartFlash(ctx context.Context, c *http.Client, base string, n int64) err
 		return err
 	}
 	return call(ctx, c, http.MethodPost, base+"/api/checkout", fmt.Appendf(nil, `{"sku":%q,"qty":1}`, sku))
+}
+
+// featherworksFloor is a supervisor refreshing the factory-floor dashboard.
+func featherworksFloor(ctx context.Context, c *http.Client, base string, _ int64) error {
+	return call(ctx, c, http.MethodGet, base+"/api/floor", nil)
 }
 
 func call(ctx context.Context, c *http.Client, method, url string, body []byte) error {

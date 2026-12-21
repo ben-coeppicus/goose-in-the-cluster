@@ -14,3 +14,5 @@ apps:
   - {name: search, version: 1.0.0, base: static}
   - {name: payments, version: 1.0.0, base: static}
   - {name: flash-sale, version: 1.0.0, base: shell, bin: traffic}
+  - {name: factory-dashboard, version: 1.0.0, base: static}
+  - {name: ota-updater, version: 1.0.0, base: shell, bin: ota}

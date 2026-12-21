@@ -79,3 +79,22 @@ func TestRunRejectsBadArguments(t *testing.T) {
 		}
 	}
 }
+
+func TestFeatherworksProfileReadsTheFloor(t *testing.T) {
+	var mu sync.Mutex
+	var seen []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		seen = append(seen, r.Method+" "+r.URL.Path)
+		mu.Unlock()
+	}))
+	defer srv.Close()
+	if code := Run(context.Background(), []string{"--profile=featherworks", "--rate=low", "--url=" + srv.URL, "--duration=300ms"}, &bytes.Buffer{}); code != 0 {
+		t.Fatalf("exit %d", code)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if len(seen) == 0 || seen[0] != "GET /api/floor" {
+		t.Fatalf("seen %v", seen)
+	}
+}
