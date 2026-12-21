@@ -38,7 +38,17 @@ kubeadm init \
   --apiserver-advertise-address=%s \
   --control-plane-endpoint=%s:6443 \
   --upload-certs \
-%s  --cri-socket=unix:///run/containerd/containerd.sock
+%s  --cri-socket=unix:///run/containerd/containerd.sock || {
+  echo "=== kubeadm init failed: diagnostics ==="
+  journalctl -u kubelet --no-pager | tail -n 40 || true
+  export CONTAINER_RUNTIME_ENDPOINT=unix:///run/containerd/containerd.sock
+  crictl ps -a | tail -n 15 || true
+  for c in kube-apiserver etcd; do
+    id="$(crictl ps -a --name "$c" -q | head -n 1)"
+    [ -n "$id" ] && { echo "=== $c logs ==="; crictl logs --tail 25 "$id" 2>&1 || true; }
+  done
+  exit 1
+}
 mkdir -p /root/.kube
 cp /etc/kubernetes/admin.conf /root/.kube/config
 kubectl --kubeconfig=/etc/kubernetes/admin.conf apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml

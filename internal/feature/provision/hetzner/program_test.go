@@ -145,3 +145,13 @@ func TestInitScriptAddsThePublicIPAsACertSAN(t *testing.T) {
 		t.Fatalf("kubeadm init must add the node's public IPv4 as a cert SAN:\n%s", s)
 	}
 }
+
+// A control plane that never comes up must explain itself in the job output.
+func TestInitScriptDumpsDiagnosticsWhenKubeadmFails(t *testing.T) {
+	s := initScript("10.0.1.10", "standard")
+	for _, want := range []string{"journalctl -u kubelet", "crictl", "exit 1"} {
+		if !strings.Contains(s, want) {
+			t.Fatalf("init script missing %q:\n%s", want, s)
+		}
+	}
+}
