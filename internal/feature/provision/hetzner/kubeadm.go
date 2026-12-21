@@ -74,6 +74,8 @@ kubeadm init \
 mkdir -p /root/.kube
 cp /etc/kubernetes/admin.conf /root/.kube/config
 kubectl --kubeconfig=/etc/kubernetes/admin.conf apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+kubectl --kubeconfig=/etc/kubernetes/admin.conf -n kube-flannel patch ds kube-flannel-ds --type=json -p '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--iface-regex=^10[.]0[.]"}]'
+kubectl --kubeconfig=/etc/kubernetes/admin.conf -n kube-flannel rollout status ds/kube-flannel-ds --timeout=300s
 kubectl --kubeconfig=/etc/kubernetes/admin.conf wait --for=condition=Ready node --all --timeout=300s
 `, audit, advertiseAddr, advertiseAddr, advertiseAddr, advertiseAddr, podCIDR, advertiseAddr, advertiseAddr, auditFlag)
 }

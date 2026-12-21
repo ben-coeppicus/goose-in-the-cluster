@@ -222,3 +222,15 @@ func TestCloudInitWaitsForNetworkAfterNetplanAndRetriesKeyFetches(t *testing.T) 
 		t.Fatal("both repository key downloads must retry")
 	}
 }
+
+// Flannel defaults to the public NIC; the firewall only admits node traffic from
+// the private network, so cross-node pod traffic (even DNS) would time out.
+func TestInitScriptBindsFlannelToThePrivateNetwork(t *testing.T) {
+	s := initScript("10.0.1.10", "standard")
+	apply := strings.Index(s, "kube-flannel.yml")
+	patch := strings.Index(s, "--iface-regex=^10[.]0[.]")
+	wait := strings.Index(s, "wait --for=condition=Ready node")
+	if apply < 0 || patch < apply || wait < patch {
+		t.Fatalf("flannel must be patched to the private network after apply and before waiting for nodes (apply=%d patch=%d wait=%d)", apply, patch, wait)
+	}
+}
