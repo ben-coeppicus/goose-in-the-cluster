@@ -66,12 +66,15 @@ func (s *Service) applyManifest(ctx context.Context, mf module.Manifest) error {
 	if mf.Kind == "Secret" {
 		stampSecretFingerprint(obj, mf.Spec)
 	}
-	if topLevelBody[mf.Kind] {
+	switch {
+	case topLevelBody[mf.Kind]:
 		for k, v := range mf.Spec {
 			obj.Object[k] = v
 		}
-	} else {
+	case specBody[mf.Kind]:
 		obj.Object["spec"] = mf.Spec
+	default:
+		return fmt.Errorf("unsupported manifest kind %q (%s %s): add it to topLevelBody or specBody", mf.Kind, mf.Namespace, mf.Name)
 	}
 	return s.apply(ctx, obj)
 }
@@ -79,11 +82,19 @@ func (s *Service) applyManifest(ctx context.Context, mf module.Manifest) error {
 // topLevelBody lists the kinds whose fields live at the top level of the
 // object (data, rules, subjects, ...) rather than under `spec`. A module
 // manifest's `spec:` is the object body: for these kinds it is merged into
-// the object, for every other kind (Deployment, Service, CronJob,
-// NetworkPolicy, ...) it becomes the object's real `spec`.
+// the object; for the kinds in specBody it becomes the object's real `spec`.
+// Any other kind is refused rather than guessed at.
 var topLevelBody = map[string]bool{
 	"ConfigMap": true, "Secret": true, "ServiceAccount": true,
 	"Role": true, "ClusterRole": true, "RoleBinding": true, "ClusterRoleBinding": true,
+}
+
+// specBody lists the kinds whose manifest `spec:` is the object's real spec.
+var specBody = map[string]bool{
+	"Pod": true, "Deployment": true, "StatefulSet": true, "DaemonSet": true, "ReplicaSet": true,
+	"Job": true, "CronJob": true, "Service": true, "Ingress": true, "NetworkPolicy": true,
+	"HorizontalPodAutoscaler": true, "PodDisruptionBudget": true, "PersistentVolumeClaim": true,
+	"ResourceQuota": true, "LimitRange": true,
 }
 
 // apply stages an object idempotently: create when absent, update when present.
@@ -117,5 +128,6 @@ func stampSecretFingerprint(obj *unstructured.Unstructured, spec map[string]any)
 		ann = map[string]string{}
 	}
 	ann[cluster.OriginalHashAnnotation] = cluster.FingerprintStrings(data)
+	ann[cluster.OriginalKeyHashesAnnotation] = cluster.KeyHashesStrings(data)
 	obj.SetAnnotations(ann)
 }

@@ -15,29 +15,30 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
-// The Night Outage: the goose scales checkout to zero; the player restores it,
+// The Night Outage: the session opens with checkout scaled to zero; the player restores it,
 // suspends the rogue nightly CronJob and tightens the role that let it be edited.
 func TestTheNightOutage(t *testing.T) {
 	g := start(t, "the-night-outage", "honkart", "honkart-jobs")
 	ctx := context.Background()
 
-	// Everything the module staged really runs.
-	eventually(t, 3*time.Minute, "checkout 3/3 and storefront 2/2 ready", func() string {
-		for name, want := range map[string]int32{"checkout": 3, "storefront": 2} {
-			var d appsv1.Deployment
-			if err := g.k.Get(ctx, client.ObjectKey{Namespace: "honkart", Name: name}, &d); err != nil {
-				return err.Error()
-			}
-			if d.Status.ReadyReplicas < want {
-				return name + " not ready yet"
-			}
+	// The session opens mid-outage: storefront really runs, checkout is staged
+	// at zero replicas, and a zero-replica Deployment is not healthy.
+	eventually(t, 3*time.Minute, "storefront 2/2 ready", func() string {
+		var d appsv1.Deployment
+		if err := g.k.Get(ctx, client.ObjectKey{Namespace: "honkart", Name: "storefront"}, &d); err != nil {
+			return err.Error()
+		}
+		if d.Status.ReadyReplicas < 2 {
+			return "storefront not ready yet"
 		}
 		return ""
 	})
-
-	// The outage: checkout scaled to zero by the goose. Zero replicas is not healthy.
-	if err := g.o.Chaos.FireManual(ctx, g.runID, "scale-down-checkout", ""); err != nil {
-		t.Fatalf("fire scale-down-checkout: %v", err)
+	var down appsv1.Deployment
+	if err := g.k.Get(ctx, client.ObjectKey{Namespace: "honkart", Name: "checkout"}, &down); err != nil {
+		t.Fatal(err)
+	}
+	if down.Spec.Replicas == nil || *down.Spec.Replicas != 0 {
+		t.Fatalf("checkout must be staged down (replicas 0), got %v", down.Spec.Replicas)
 	}
 	g.assertNotVerified("stabilize", "fix-root-cause", "prevent-recurrence")
 

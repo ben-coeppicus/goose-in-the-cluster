@@ -31,5 +31,7 @@ tasks:
             task image:apps
             task image:kind-load CLUSTER=goose-e2e SKIP_OPERATOR=1
           fi
-          GOOSE_E2E_CONTEXT="$CTX" go test -tags e2e_cluster -count=1 -timeout 30m ./test/e2e/cluster/...
+          rc=0
+          GOOSE_E2E_CONTEXT="$CTX" go test -tags e2e_cluster -count=1 -timeout 30m ./test/e2e/cluster/... || rc=$?
           if [ -z "{{.CONTEXT}}" ] && [ -z "{{.KEEP}}" ]; then kind delete cluster --name goose-e2e; fi
+          exit $rc

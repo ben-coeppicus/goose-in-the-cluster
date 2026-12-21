@@ -361,6 +361,7 @@ func stagedSecret(staged map[string]string, current map[string][]byte, annotatio
 		annotations = map[string]string{}
 	}
 	annotations[cluster.OriginalHashAnnotation] = cluster.FingerprintStrings(staged)
+	annotations[cluster.OriginalKeyHashesAnnotation] = cluster.KeyHashesStrings(staged)
 	return &corev1.Secret{
 		ObjectMeta: metav1.ObjectMeta{Name: "records-db", Namespace: ns, Annotations: annotations},
 		Data:       current,
@@ -485,5 +486,55 @@ func TestObservedFailureGateHoldsAHealthyWorkloadBack(t *testing.T) {
 	_, _ = e.VerifyRun(ctx, runID, nil)
 	if o, _ := st.Q.GetObjective(ctx, "restore"); o.State != "verified" {
 		t.Fatalf("after a failure was observed and fixed it must verify, state=%s", o.State)
+	}
+}
+
+// A leaked secret with several credentials is rotated only when none of them is
+// still the leaked value.
+func TestSecretWithOneCredentialStillLeakedIsNotRotated(t *testing.T) {
+	staged := map[string]string{"API_TOKEN": "tok-leaked", "DB_PASSWORD": "honkart-was-here-2am"}
+	s := stagedSecret(staged, map[string][]byte{"API_TOKEN": []byte("tok-leaked"), "DB_PASSWORD": []byte("n3w-Str0ng-Value-xyz")}, map[string]string{"goose.dev/leaked": "true"})
+	e, _, _ := newVerifier(t, s)
+	out := e.evaluate(context.Background(), rotationCheck())
+	if out.Verified || len(out.Gaps) == 0 || !strings.Contains(out.Gaps[0], "API_TOKEN") {
+		t.Fatalf("a credential still holding its leaked value must block rotation, naming the key: %+v", out)
+	}
+}
+
+// A username is not a credential: rotating just the password is a rotation.
+func TestRotatingOnlyThePasswordIsEnough(t *testing.T) {
+	staged := map[string]string{"DB_USER": "records", "DB_PASSWORD": "honkart-was-here-2am"}
+	s := stagedSecret(staged, map[string][]byte{"DB_USER": []byte("records"), "DB_PASSWORD": []byte("n3w-Str0ng-Value-xyz")}, map[string]string{"goose.dev/leaked": "true"})
+	e, _, _ := newVerifier(t, s)
+	if out := e.evaluate(context.Background(), rotationCheck()); !out.Verified {
+		t.Fatalf("the unchanged username must not block a rotated password: %+v", out)
+	}
+}
+
+// Deleting the Secret and creating a fresh one is a legitimate rotation: the
+// recreated object carries none of the staging annotations.
+func TestRecreatedSecretCountsAsRotated(t *testing.T) {
+	s := &corev1.Secret{
+		ObjectMeta: metav1.ObjectMeta{Name: "records-db", Namespace: ns},
+		Data:       map[string][]byte{"DB_PASSWORD": []byte("n3w-Str0ng-Value-xyz")},
+	}
+	e, _, _ := newVerifier(t, s)
+	if out := e.evaluate(context.Background(), rotationCheck()); !out.Verified {
+		t.Fatalf("a delete-and-recreate rotation must be credited: %+v", out)
+	}
+}
+
+func TestRecreatedEmptySecretIsNotRotated(t *testing.T) {
+	s := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "records-db", Namespace: ns}}
+	e, _, _ := newVerifier(t, s)
+	if out := e.evaluate(context.Background(), rotationCheck()); out.Verified {
+		t.Fatalf("an empty secret is not a rotation: %+v", out)
+	}
+}
+
+func TestLimitsExactlyAtTheFloorVerify(t *testing.T) {
+	e, _, _ := newVerifier(t, limitedDeploy("384Mi"))
+	if out := e.evaluate(context.Background(), limitsCheck("384Mi", "1Gi")); !out.Verified {
+		t.Fatalf("the floor itself is allowed: %+v", out)
 	}
 }

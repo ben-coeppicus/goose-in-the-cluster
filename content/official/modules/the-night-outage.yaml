@@ -102,7 +102,7 @@ beats:
       to something passive-aggressive.
 
       Welcome to the war room. First things first: get checkout healthy again.
-      Scale it, roll it back, restart it — whatever the vitals tell you. Stabilize
+      Read the vitals and bring it back — whatever they tell you. Stabilize
       first; philosophize later. And note the time. You'll want to remember the
       time.
     trigger:
@@ -291,10 +291,11 @@ objectives:
       params:
         namespace: "honkart"
         name: "checkout"
+        requireObservedFailure: "true"
     hints:
-      - "Read the vitals: kubectl get pods -n honkart. What is checkout's state?"
-      - "Scale up, roll back, or restart — whichever the vitals support."
-      - "kubectl rollout undo deployment/checkout -n honkart, or kubectl scale deployment/checkout -n honkart --replicas=3."
+      - "Read the vitals: kubectl get deploy,pods -n honkart. How many checkout pods exist?"
+      - "There are none. A restart or a rollback has nothing to act on — the replica count has to come back."
+      - "kubectl scale deployment/checkout -n honkart --replicas=3."
   - id: "identify-culprit"
     title: "Identify the Culprit"
     description: "Trace the 2am pattern to the tampered nightly CronJob and name the goose. A declaration (accusation) weighed against the evidence trail."
@@ -380,7 +381,8 @@ staging:
       name: "checkout"
       namespace: "honkart"
       spec:
-        replicas: 3
+        # The session opens mid-outage: the goose has already scaled checkout to zero.
+        replicas: 0
         selector:
           matchLabels:
             app: "checkout"

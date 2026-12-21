@@ -45,7 +45,16 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v6
+      # Version tags are immutable: a re-run for an already-published version
+      # leaves it alone (bump the version in apps.yaml to ship a change).
+      - id: exists
+        run: |
+          if docker buildx imagetools inspect "ghcr.io/ben-coeppicus/${{ matrix.name }}:${{ matrix.version }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::${{ matrix.name }}:${{ matrix.version }} is already published; skipping"
+          fi
+      - if: steps.exists.outputs.exists != 'true'
+        uses: docker/build-push-action@v6
         with:
           context: .
           file: Dockerfile.app

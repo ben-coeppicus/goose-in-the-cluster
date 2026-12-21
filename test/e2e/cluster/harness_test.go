@@ -64,6 +64,7 @@ func start(t *testing.T, slug string, namespaces ...string) *game {
 	t.Helper()
 	k := connect(t)
 	g := &game{t: t, k: k, nss: namespaces}
+	g.refuseForeignNamespaces()
 	g.resetNamespaces()
 	t.Cleanup(g.resetNamespaces)
 
@@ -92,8 +93,41 @@ func start(t *testing.T, slug string, namespaces ...string) *game {
 	return g
 }
 
+// playAreaLabel marks a namespace the operator created for a run. A namespace
+// with a module's name but no label is somebody's real workload: the e2e must
+// never delete it.
+const playAreaLabel = "goose.dev/play-area"
+
+func (g *game) isPlayArea(ns *corev1.Namespace) bool { return ns.Labels[playAreaLabel] == "true" }
+
+// refuseForeignNamespaces aborts the test before anything is deleted when a
+// module namespace already exists without the play-area label.
+func (g *game) refuseForeignNamespaces() {
+	g.t.Helper()
+	for _, name := range g.nss {
+		var ns corev1.Namespace
+		err := g.k.Get(context.Background(), client.ObjectKey{Name: name}, &ns)
+		if apierrors.IsNotFound(err) {
+			continue
+		}
+		if err != nil {
+			g.t.Fatalf("get namespace %s: %v", name, err)
+		}
+		if !g.isPlayArea(&ns) {
+			g.t.Fatalf("namespace %q exists but is not labelled %s=true; refusing to delete it", name, playAreaLabel)
+		}
+	}
+}
+
 func (g *game) resetNamespaces() {
 	ctx := context.Background()
+	for _, name := range g.nss {
+		var ns corev1.Namespace
+		if err := g.k.Get(ctx, client.ObjectKey{Name: name}, &ns); err == nil && !g.isPlayArea(&ns) {
+			g.t.Errorf("namespace %q lost its play-area label; leaving it alone", name)
+			return
+		}
+	}
 	for _, ns := range g.nss {
 		_ = g.k.Delete(ctx, &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: ns}})
 	}

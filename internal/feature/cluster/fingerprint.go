@@ -3,6 +3,7 @@ package cluster
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"sort"
 )
 
@@ -35,4 +36,37 @@ func FingerprintStrings(m map[string]string) string {
 		b[k] = []byte(v)
 	}
 	return Fingerprint(b)
+}
+
+// OriginalKeyHashesAnnotation records, per key, the digest of a staged Secret's
+// original value (JSON object key -> hex sha256), so a rotation can be judged
+// key by key.
+const OriginalKeyHashesAnnotation = "goose.dev/original-key-hashes"
+
+// KeyHash is the hex sha256 of one value.
+func KeyHash(v []byte) string {
+	sum := sha256.Sum256(v)
+	return hex.EncodeToString(sum[:])
+}
+
+// KeyHashesStrings encodes the per-key digests of a manifest's stringData.
+func KeyHashesStrings(m map[string]string) string {
+	out := make(map[string]string, len(m))
+	for k, v := range m {
+		out[k] = KeyHash([]byte(v))
+	}
+	b, _ := json.Marshal(out)
+	return string(b)
+}
+
+// ParseKeyHashes decodes KeyHashesStrings; a missing or malformed value is nil.
+func ParseKeyHashes(s string) map[string]string {
+	if s == "" {
+		return nil
+	}
+	var out map[string]string
+	if json.Unmarshal([]byte(s), &out) != nil {
+		return nil
+	}
+	return out
 }

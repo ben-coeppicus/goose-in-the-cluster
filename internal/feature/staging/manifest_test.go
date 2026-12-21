@@ -116,3 +116,43 @@ func TestStagedSecretCarriesTheFingerprintOfItsOriginalData(t *testing.T) {
 		t.Fatalf("annotation %q, want %q", got, want)
 	}
 }
+
+// Staging is re-run on a reset and on resume: applying the same manifest twice
+// must update in place, not fail with AlreadyExists, and keep the secret
+// fingerprint of the original data.
+func TestApplyManifestIsIdempotent(t *testing.T) {
+	svc, c := fullSvc(t)
+	ctx := context.Background()
+	mfs := []module.Manifest{
+		{APIVersion: "v1", Kind: "ConfigMap", Name: "cm", Namespace: "n", Spec: map[string]any{"data": map[string]any{"k": "v"}}},
+		{APIVersion: "v1", Kind: "Secret", Name: "sec", Namespace: "n", Spec: map[string]any{"stringData": map[string]any{"token": "abc"}}},
+		{APIVersion: "v1", Kind: "Service", Name: "svc", Namespace: "n", Spec: map[string]any{
+			"selector": map[string]any{"app": "x"}, "ports": []any{map[string]any{"port": int64(80)}}}},
+	}
+	for round := 0; round < 2; round++ {
+		for _, mf := range mfs {
+			if err := svc.applyManifest(ctx, mf); err != nil {
+				t.Fatalf("round %d, %s/%s: %v", round, mf.Kind, mf.Name, err)
+			}
+		}
+	}
+	var sec corev1.Secret
+	if err := c.Get(ctx, client.ObjectKey{Namespace: "n", Name: "sec"}, &sec); err != nil {
+		t.Fatal(err)
+	}
+	if len(sec.Annotations) == 0 {
+		t.Errorf("secret lost its fingerprint annotation after a re-apply")
+	}
+}
+
+// A kind the stager does not know is refused loudly: guessing between "fields
+// at the top level" and "fields under spec" would stage a silently empty object.
+func TestApplyManifestRefusesAnUnknownKind(t *testing.T) {
+	svc, _ := fullSvc(t)
+	err := svc.applyManifest(context.Background(), module.Manifest{
+		APIVersion: "v1", Kind: "Endpoints", Name: "e", Namespace: "n", Spec: map[string]any{"subsets": []any{}},
+	})
+	if err == nil {
+		t.Fatal("want an error for an unsupported kind")
+	}
+}

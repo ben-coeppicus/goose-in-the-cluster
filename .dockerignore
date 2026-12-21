@@ -11,3 +11,10 @@ web/**/build
 **/*.test
 *.md
 !content/**/*.md
+infra
+web
+test
+.superpowers
+.env
+.env.*
+.claude
