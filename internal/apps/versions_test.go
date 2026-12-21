@@ -15,6 +15,7 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/search"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/storefront"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/tidy"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/traffic"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/appkit"
 )
 
@@ -30,6 +31,7 @@ func TestAppVersionConstantsMatchTheRegistry(t *testing.T) {
 		"nightly-tidy": tidy.Version, "fleet-registry": fleet.Version, "telemetry-ingest": ingest.Version,
 		"telemetry-generator": generator.Version, "records-service": records.Version, "privacy-audit": privacyaudit.Version,
 		"cart": cart.Version, "search": search.Version, "payments": payments.Version,
+		"flash-sale": traffic.Version,
 	}
 	for _, a := range reg {
 		got, ok := compiled[a.Name]
