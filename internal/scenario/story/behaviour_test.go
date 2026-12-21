@@ -119,7 +119,7 @@ func TestWhispersDripWithStoryAndStayPrivate(t *testing.T) {
 		t.Fatalf("whispers must follow beats and never repeat: %+v", cur.Whispers)
 	}
 	for _, e := range eventsOf(t, st, "story.narrator") {
-		if strings.Contains(string(e.Payload), "whisper") && e.Visibility != "role" {
+		if strings.Contains(e.Payload, "whisper") && e.Visibility != "role" {
 			t.Fatalf("whisper leaked with visibility %q", e.Visibility)
 		}
 	}

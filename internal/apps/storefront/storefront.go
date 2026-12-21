@@ -27,11 +27,11 @@ func Mount(app *appkit.App, checkoutURL string) {
 	mux := app.Mux()
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		fmt.Fprint(w, page)
+		_, _ = fmt.Fprint(w, page)
 	})
 	mux.HandleFunc("GET /api/products", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		fmt.Fprint(w, catalog)
+		_, _ = fmt.Fprint(w, catalog)
 	})
 	mux.HandleFunc("POST /api/checkout", func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<16))
@@ -43,7 +43,7 @@ func Mount(app *appkit.App, checkoutURL string) {
 			http.Error(w, "checkout is unavailable", http.StatusBadGateway)
 			return
 		}
-		defer resp.Body.Close()
+		defer func() { _ = resp.Body.Close() }()
 		w.Header().Set("Content-Type", resp.Header.Get("Content-Type"))
 		w.WriteHeader(resp.StatusCode)
 		_, _ = io.Copy(w, resp.Body)

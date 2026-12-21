@@ -138,7 +138,7 @@ func (o *Operator) Do(t *testing.T, method, path, token string, body any) (int, 
 	if err != nil {
 		t.Fatalf("do: %v", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	data, _ := io.ReadAll(resp.Body)
 	return resp.StatusCode, data
 }

@@ -121,7 +121,7 @@ func chk(resp any, err error) error {
 		return nil
 	}
 	var body []byte
-	if v := reflect.ValueOf(resp); v.Kind() == reflect.Ptr && !v.IsNil() {
+	if v := reflect.ValueOf(resp); v.Kind() == reflect.Pointer && !v.IsNil() {
 		if f := v.Elem().FieldByName("Body"); f.IsValid() && f.Kind() == reflect.Slice {
 			body, _ = f.Interface().([]byte)
 		}

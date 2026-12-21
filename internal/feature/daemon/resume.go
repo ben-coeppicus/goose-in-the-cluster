@@ -32,7 +32,7 @@ func (s *Sessions) Resume(ctx context.Context) {
 		tr, err := client.Refresh(ctx)
 		if opclient.IsTransport(err) && s.d.Tunneler != nil {
 			if nurl, nstop, terr := s.d.Tunneler.Tunnel(ctx); terr == nil {
-				url, stop = nurl, nstop
+				stop = nstop
 				info.OperatorURL = nurl
 				_ = s.d.Store.Q.SetLocalSessionOperatorURL(ctx, localgen.SetLocalSessionOperatorURLParams{
 					OperatorUrl: nurl, LastSeenAt: now(), SessionID: info.SessionID})

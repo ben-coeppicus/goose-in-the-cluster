@@ -83,7 +83,7 @@ func (a *App) healthz(w http.ResponseWriter, _ *http.Request) {
 		http.Error(w, "not ready", http.StatusServiceUnavailable)
 		return
 	}
-	fmt.Fprintln(w, "ok")
+	_, _ = fmt.Fprintln(w, "ok")
 }
 
 // Run serves until ctx is cancelled, then shuts down gracefully. It returns

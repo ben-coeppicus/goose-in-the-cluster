@@ -68,7 +68,7 @@ func provisionCluster(cmd *cobra.Command, d *deps, p provisionFlags) (api.Provis
 		return api.ProvisionJob{}, fmt.Errorf("preview cluster: %w (is a token stored? `goose config set-token %s`)", err, p.provider)
 	}
 	cliui.Title(out, "Cluster plan")
-	cliui.KV(out, "Provider", string(pv.Provider))
+	cliui.KV(out, "Provider", pv.Provider)
 	cliui.KV(out, "Estimated cost", pv.EstimatedMonthlyCost)
 	rows := make([][]string, 0, len(pv.Changes))
 	for _, c := range pv.Changes {

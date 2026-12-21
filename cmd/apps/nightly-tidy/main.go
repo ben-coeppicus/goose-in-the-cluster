@@ -15,12 +15,12 @@ import (
 func main() {
 	cfg, err := rest.InClusterConfig()
 	if err != nil {
-		fmt.Fprintf(os.Stdout, `{"level":"ERROR","app":"nightly-tidy","msg":"not running in a cluster","err":%q}`+"\n", err.Error())
+		_, _ = fmt.Fprintf(os.Stdout, `{"level":"ERROR","app":"nightly-tidy","msg":"not running in a cluster","err":%q}`+"\n", err.Error())
 		os.Exit(1)
 	}
 	cs, err := kubernetes.NewForConfig(cfg)
 	if err != nil {
-		fmt.Fprintf(os.Stdout, `{"level":"ERROR","app":"nightly-tidy","msg":"cannot build client","err":%q}`+"\n", err.Error())
+		_, _ = fmt.Fprintf(os.Stdout, `{"level":"ERROR","app":"nightly-tidy","msg":"cannot build client","err":%q}`+"\n", err.Error())
 		os.Exit(1)
 	}
 	os.Exit(tidy.Run(context.Background(), os.Args[1:], cs, os.Stdout))

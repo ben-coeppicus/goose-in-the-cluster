@@ -57,7 +57,7 @@ func run(args []string, out io.Writer) error {
 			return err
 		}
 		for _, a := range apps {
-			fmt.Fprintln(out, a.Name)
+			_, _ = fmt.Fprintln(out, a.Name)
 		}
 		return nil
 	}
@@ -74,13 +74,13 @@ func run(args []string, out io.Writer) error {
 		}
 		switch *field {
 		case "version":
-			fmt.Fprintln(out, a.Version)
+			_, _ = fmt.Fprintln(out, a.Version)
 		case "base":
-			fmt.Fprintln(out, a.Base)
+			_, _ = fmt.Fprintln(out, a.Base)
 		case "bin":
-			fmt.Fprintln(out, a.BinName())
+			_, _ = fmt.Fprintln(out, a.BinName())
 		case "base_image":
-			fmt.Fprintln(out, appkit.BaseImage(a.Base))
+			_, _ = fmt.Fprintln(out, appkit.BaseImage(a.Base))
 		default:
 			return fmt.Errorf("unknown field %q", *field)
 		}

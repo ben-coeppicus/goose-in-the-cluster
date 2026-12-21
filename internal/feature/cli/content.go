@@ -53,7 +53,7 @@ func newContentListCommand() *cobra.Command {
 					if !m.Unlocked {
 						lock = "locked"
 					}
-					rows = append(rows, []string{string(m.Slug), m.Title, string(m.CompanySlug), string(m.LengthBand), string(m.Difficulty), lock})
+					rows = append(rows, []string{m.Slug, m.Title, m.CompanySlug, string(m.LengthBand), string(m.Difficulty), lock})
 				}
 			}
 			if len(rows) == 0 {

@@ -38,7 +38,7 @@ func (Provider) ValidateToken(ctx context.Context, token string) error {
 	case resp.StatusCode == http.StatusForbidden:
 		return fmt.Errorf("%w: the token lacks permission (403); it needs Read & Write", engine.ErrTokenRejected)
 	case resp.StatusCode >= 300:
-		return fmt.Errorf("Hetzner Cloud API answered %s", resp.Status)
+		return fmt.Errorf("the Hetzner Cloud API answered %s", resp.Status)
 	}
 	return nil
 }

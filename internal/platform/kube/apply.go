@@ -127,7 +127,7 @@ func applyOne(ctx context.Context, c client.Client, obj *unstructured.Unstructur
 		patchOpts = append(patchOpts, client.DryRunAll)
 	}
 	result := obj.DeepCopy()
-	if err := c.Patch(ctx, result, client.Apply, patchOpts...); err != nil {
+	if err := c.Patch(ctx, result, client.Apply, patchOpts...); err != nil { //nolint:staticcheck // server-side apply of unstructured objects
 		return "", err
 	}
 	switch {

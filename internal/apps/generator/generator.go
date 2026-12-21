@@ -107,7 +107,7 @@ func Run(ctx context.Context, args []string, out io.Writer) int {
 				}
 				if resp != nil {
 					_, _ = io.Copy(io.Discard, resp.Body)
-					resp.Body.Close()
+					_ = resp.Body.Close()
 				}
 			}
 		}()

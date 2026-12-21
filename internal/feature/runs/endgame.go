@@ -119,10 +119,9 @@ func (s *Service) scoreEndgame(ctx context.Context, runID, saboteur string, in I
 	}
 	votes, _ := s.st.Q.ListVotes(ctx, runID)
 	for _, v := range votes {
-		switch {
-		case v.AccusedID == saboteur:
+		if v.AccusedID == saboteur {
 			delta(v.VoterID, api.ScoringDimensionLearning, rightAccusation)
-		default:
+		} else {
 			delta(v.VoterID, api.ScoringDimensionLearning, -wrongAccusation)
 		}
 	}

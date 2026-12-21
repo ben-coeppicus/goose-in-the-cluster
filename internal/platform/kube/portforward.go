@@ -112,7 +112,8 @@ func PortForward(ctx context.Context, cfg *rest.Config, namespace, target string
 		select {
 		case <-ctx.Done():
 			stop()
-		case <-errCh:
+		case err := <-errCh:
+			_ = err // the forward ended on its own
 		}
 	}()
 	return int(ports[0].Local), stop, nil

@@ -83,7 +83,7 @@ func fmtBool(b bool) string {
 // printRun renders one run's key facts.
 func printRun(w io.Writer, r api.Run) {
 	cliui.Title(w, fmt.Sprintf("Run %s — %s", r.Id, r.ModuleTitle))
-	cliui.KV(w, "module", string(r.ModuleSlug))
+	cliui.KV(w, "module", r.ModuleSlug)
 	state := string(r.Phase)
 	if deref(r.Paused) {
 		state += " (paused)"

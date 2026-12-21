@@ -121,7 +121,7 @@ func (s *service) report(app *appkit.App, url string) {
 				app.Log.Warn("audit delivery failed", "err", err.Error())
 				continue
 			}
-			resp.Body.Close()
+			_ = resp.Body.Close()
 		}
 	}
 }

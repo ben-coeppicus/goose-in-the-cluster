@@ -3,9 +3,10 @@
 // on every non-2xx response (api.md conventions).
 package apperr
 
-import "log/slog"
-
-import "fmt"
+import (
+	"fmt"
+	"log/slog"
+)
 
 // FieldDetail is a field-level validation detail.
 type FieldDetail struct {

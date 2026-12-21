@@ -17,7 +17,7 @@ func TestPlanIsBoundedAndOrdered(t *testing.T) {
 	}
 	normal, nSize, _ := Plan("normal")
 	flood, fSize, _ := Plan("flood")
-	if !(low < normal && normal < flood) {
+	if low >= normal || normal >= flood {
 		t.Fatalf("rates must increase: %d %d %d", low, normal, flood)
 	}
 	if flood > 500 || fSize > 200 || nSize > 200 {

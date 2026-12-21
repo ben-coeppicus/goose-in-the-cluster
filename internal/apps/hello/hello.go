@@ -26,7 +26,7 @@ func Handler(greet string) (http.Handler, error) {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, _ *http.Request) {
-		fmt.Fprintf(w, "Hello, %s!\n", greet)
+		_, _ = fmt.Fprintf(w, "Hello, %s!\n", greet)
 	})
 	return mux, nil
 }
@@ -36,19 +36,19 @@ func Handler(greet string) (http.Handler, error) {
 func Run(ctx context.Context, args []string, out io.Writer) int {
 	greet, ok := parseGreet(args)
 	if !ok {
-		fmt.Fprintln(out, "fatal: missing startup argument --greet=<value> (expected one of: world, goose)")
+		_, _ = fmt.Fprintln(out, "fatal: missing startup argument --greet=<value> (expected one of: world, goose)")
 		return 2
 	}
 	h, err := Handler(greet)
 	if err != nil {
-		fmt.Fprintln(out, "fatal:", err)
+		_, _ = fmt.Fprintln(out, "fatal:", err)
 		return 2
 	}
 	app := appkit.New("hello-goose", Version)
 	app.Mux().Handle("GET /{$}", h)
 	app.SetReady(true)
 	if err := app.Run(ctx, ":8080"); err != nil {
-		fmt.Fprintln(out, "fatal:", err)
+		_, _ = fmt.Fprintln(out, "fatal:", err)
 		return 1
 	}
 	return 0
