@@ -78,3 +78,28 @@ incidents:
       params:
         namespace: "honkart"
         name: "storefront"
+  - id: "payments-down"
+    title: "Payments Goes Dark"
+    summary: "The payments Deployment is scaled to zero. Checkout stays up but every order bounces with a 502, and the cart still fills happily."
+    layer: "workload"
+    cost: 12
+    minTier: 1
+    severity: "high"
+    effect:
+      kind: "scaleDown"
+      params:
+        namespace: "honkart"
+        name: "payments"
+        replicas: "0"
+  - id: "search-poison"
+    title: "Poison the Search Index"
+    summary: "A wrong config value takes search down. Cart refuses every add with a 502 and the storefront's search box goes quiet."
+    layer: "workload"
+    cost: 10
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "badConfig"
+      params:
+        namespace: "honkart"
+        name: "search"

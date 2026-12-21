@@ -396,6 +396,9 @@ staging:
                 image: "ghcr.io/ben-coeppicus/checkout:2.4.1"
                 ports:
                   - containerPort: 8080
+                env:
+                  - name: "GOOSE_DEPS"
+                    value: "payments=http://payments.honkart.svc.cluster.local"
                 envFrom:
                   - configMapRef:
                       name: "checkout"
@@ -449,6 +452,13 @@ staging:
                 image: "ghcr.io/ben-coeppicus/storefront:3.1.0"
                 ports:
                   - containerPort: 8080
+                env:
+                  - name: "GOOSE_DEPS"
+                    value: "checkout=http://checkout.honkart.svc.cluster.local,search=http://search.honkart.svc.cluster.local,cart=http://cart.honkart.svc.cluster.local"
+                envFrom:
+                  - configMapRef:
+                      name: "storefront"
+                      optional: true
     - apiVersion: "batch/v1"
       kind: "CronJob"
       name: "nightly-tidy"
@@ -492,6 +502,205 @@ staging:
               - "jobs"
             verbs:
               - "*"
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "search"
+      namespace: "honkart"
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: "search"
+        template:
+          metadata:
+            labels:
+              app: "search"
+          spec:
+            containers:
+              - name: "search"
+                image: "ghcr.io/ben-coeppicus/search:1.0.0"
+                ports:
+                  - containerPort: 8080
+                envFrom:
+                  - configMapRef:
+                      name: "search"
+                      optional: true
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 10
+                resources:
+                  requests:
+                    cpu: "100m"
+                    memory: "64Mi"
+                  limits:
+                    cpu: "250m"
+                    memory: "128Mi"
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "search"
+      namespace: "honkart"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "search"
+      namespace: "honkart"
+      spec:
+        selector:
+          app: "search"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "cart"
+      namespace: "honkart"
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: "cart"
+        template:
+          metadata:
+            labels:
+              app: "cart"
+          spec:
+            containers:
+              - name: "cart"
+                image: "ghcr.io/ben-coeppicus/cart:1.0.0"
+                ports:
+                  - containerPort: 8080
+                env:
+                  - name: "GOOSE_DEPS"
+                    value: "search=http://search.honkart.svc.cluster.local"
+                envFrom:
+                  - configMapRef:
+                      name: "cart"
+                      optional: true
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 10
+                resources:
+                  requests:
+                    cpu: "100m"
+                    memory: "64Mi"
+                  limits:
+                    cpu: "250m"
+                    memory: "128Mi"
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "cart"
+      namespace: "honkart"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "cart"
+      namespace: "honkart"
+      spec:
+        selector:
+          app: "cart"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "payments"
+      namespace: "honkart"
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: "payments"
+        template:
+          metadata:
+            labels:
+              app: "payments"
+          spec:
+            containers:
+              - name: "payments"
+                image: "ghcr.io/ben-coeppicus/payments:1.0.0"
+                ports:
+                  - containerPort: 8080
+                envFrom:
+                  - configMapRef:
+                      name: "payments"
+                      optional: true
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 10
+                resources:
+                  requests:
+                    cpu: "100m"
+                    memory: "64Mi"
+                  limits:
+                    cpu: "250m"
+                    memory: "128Mi"
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "payments"
+      namespace: "honkart"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "payments"
+      namespace: "honkart"
+      spec:
+        selector:
+          app: "payments"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "storefront"
+      namespace: "honkart"
+      spec:
+        selector:
+          app: "storefront"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "storefront"
+      namespace: "honkart"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "batch/v1"
+      kind: "CronJob"
+      name: "flash-sale"
+      namespace: "honkart-jobs"
+      spec:
+        # Light, bounded merchandising traffic through the whole call graph.
+        schedule: "*/10 * * * *"
+        concurrencyPolicy: "Forbid"
+        jobTemplate:
+          spec:
+            template:
+              spec:
+                restartPolicy: "Never"
+                containers:
+                  - name: "traffic"
+                    image: "ghcr.io/ben-coeppicus/flash-sale:1.0.0"
+                    command:
+                      - "/bin/sh"
+                      - "-c"
+                      - "traffic --rate=low --duration=60s --url=http://storefront.honkart.svc.cluster.local"
   rbac:
     sre:
       kind: "Role"
