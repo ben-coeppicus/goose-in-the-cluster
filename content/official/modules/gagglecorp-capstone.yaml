@@ -536,6 +536,8 @@ staging:
                 ports:
                   - containerPort: 8080
                 env:
+                  - name: "GOOSE_LOG_SHIPPER"
+                    value: "http://log-shipper.gagglecorp.svc.cluster.local"
                   - name: "GOOSE_DEPS"
                     value: "logistics-api=http://logistics-api.gagglecorp-logistics.svc.cluster.local,finance-ledger=http://finance-ledger.gagglecorp-finance.svc.cluster.local"
                 envFrom:
@@ -577,6 +579,9 @@ staging:
                 image: "ghcr.io/ben-coeppicus/logistics-api:2.3.0"
                 ports:
                   - containerPort: 8080
+                env:
+                  - name: "GOOSE_LOG_SHIPPER"
+                    value: "http://log-shipper.gagglecorp.svc.cluster.local"
                 envFrom:
                   - configMapRef:
                       name: "logistics-api"
@@ -659,6 +664,8 @@ staging:
                 ports:
                   - containerPort: 8080
                 env:
+                  - name: "GOOSE_LOG_SHIPPER"
+                    value: "http://log-shipper.gagglecorp.svc.cluster.local"
                   - name: "GOOSE_DEPS"
                     value: "logistics-api=http://logistics-api.gagglecorp-logistics.svc.cluster.local"
                 envFrom:

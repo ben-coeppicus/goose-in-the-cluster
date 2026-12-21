@@ -81,7 +81,7 @@ func forward(w http.ResponseWriter, r *http.Request, app *appkit.App, deps *appk
 		return
 	}
 	code, resp, err := dep.Do(r.Context(), method, path, body, r)
-	if err != nil {
+	if err != nil || code >= 500 {
 		http.Error(w, name+" is unavailable", http.StatusBadGateway)
 		return
 	}

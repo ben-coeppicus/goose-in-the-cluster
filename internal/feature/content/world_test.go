@@ -1,6 +1,7 @@
 package content
 
 import (
+	"net/url"
 	"os"
 	"regexp"
 	"strings"
@@ -10,13 +11,6 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/appkit"
 	pkgcontent "github.com/ben-coeppicus/goose-in-the-cluster/pkg/content"
 )
-
-// pendingNamespaces are play-area namespaces whose company has not been wired
-// yet; each company task removes its namespace here.
-var pendingNamespaces = map[string]bool{}
-
-// pendingCompanies mirrors pendingNamespaces for problem-catalog sizing.
-var pendingCompanies = map[string]bool{}
 
 func loadOfficial(t *testing.T) *pkgcontent.Bundle {
 	t.Helper()
@@ -44,9 +38,6 @@ func TestEveryIncidentTargetsStagedResource(t *testing.T) {
 	for _, p := range b.ChaosPacks {
 		for _, in := range p.Incidents {
 			ns, name := in.Effect.Params["namespace"], in.Effect.Params["name"]
-			if pendingNamespaces[ns] {
-				continue
-			}
 			kind, ok := needs[in.Effect.Kind]
 			if !ok {
 				t.Errorf("%s/%s: effect kind %q unknown to this test", p.Slug, in.ID, in.Effect.Kind)
@@ -61,9 +52,6 @@ func TestEveryIncidentTargetsStagedResource(t *testing.T) {
 
 func TestCompanyCatalogsSized(t *testing.T) {
 	for _, c := range loadOfficial(t).Companies {
-		if pendingCompanies[c.Slug] {
-			continue
-		}
 		if n := len(c.ProblemCatalog); n < 8 || n > 12 {
 			t.Errorf("%s has %d catalog problems, want 8-12", c.Slug, n)
 		}
@@ -177,6 +165,108 @@ func TestPerPodStateAppsAreStagedAsASinglePod(t *testing.T) {
 			}
 			if r, _ := mf.Spec["replicas"].(int); r != 1 {
 				t.Errorf("%s/%s %s is staged with replicas %v: its state is per pod, so it must be a single pod", m.Slug, mf.Name, mf.Kind, mf.Spec["replicas"])
+			}
+		}
+	}
+}
+
+// The org chart is part of the world: every app a company stages names its
+// owner, and the owner is somebody in that company's cast.
+func TestStagedAppsNameAnOwnerFromTheCast(t *testing.T) {
+	b := loadOfficial(t)
+	cast := map[string]map[string]bool{}
+	for _, c := range b.Companies {
+		cast[c.Slug] = map[string]bool{}
+		for _, m := range c.Cast {
+			cast[c.Slug][m.ID] = true
+		}
+	}
+	// the apps each company owns, by the module that stages them
+	apps := map[string][]string{
+		"the-night-outage":    {"storefront", "checkout", "payments", "cart", "search"},
+		"fleet-fever":         {"telemetry-ingest", "fleet-registry", "factory-dashboard"},
+		"the-audit":           {"records-service", "scheduling", "billing", "patient-portal"},
+		"gagglecorp-capstone": {"retail-core", "logistics-api", "media-stream", "finance-ledger"},
+	}
+	for _, m := range b.Modules {
+		want, ok := apps[m.Slug]
+		if !ok {
+			continue
+		}
+		for _, name := range want {
+			found := false
+			for _, mf := range m.Staging.Manifests {
+				if mf.Name != name || (mf.Kind != "Deployment" && mf.Kind != "StatefulSet") {
+					continue
+				}
+				found = true
+				tpl, _ := mf.Spec["template"].(map[string]any)
+				meta, _ := tpl["metadata"].(map[string]any)
+				labels, _ := meta["labels"].(map[string]any)
+				owner, _ := labels["owner"].(string)
+				if owner == "" {
+					t.Errorf("%s/%s has no owner label", m.Slug, name)
+				} else if !cast[m.CompanySlug][owner] {
+					t.Errorf("%s/%s is owned by %q, who is not in %s's cast", m.Slug, name, owner, m.CompanySlug)
+				}
+			}
+			if !found {
+				t.Errorf("%s does not stage %s", m.Slug, name)
+			}
+		}
+	}
+}
+
+// A dependency URL that names a Service nobody stages fails silently at run
+// time (502 forever), so every staged GOOSE_DEPS / GOOSE_LOG_SHIPPER target
+// must be a Service the same module stages, in that namespace.
+func TestStagedDependencyURLsNameStagedServices(t *testing.T) {
+	b := loadOfficial(t)
+	for _, m := range b.Modules {
+		services := map[string]bool{}
+		for _, mf := range m.Staging.Manifests {
+			if mf.Kind == "Service" {
+				services[mf.Namespace+"/"+mf.Name] = true
+			}
+		}
+		check := func(who, raw string) {
+			u, err := url.Parse(strings.TrimSpace(raw))
+			if err != nil || u.Hostname() == "" {
+				t.Errorf("%s/%s: %q is not a URL", m.Slug, who, raw)
+				return
+			}
+			parts := strings.Split(u.Hostname(), ".")
+			if len(parts) < 3 || parts[2] != "svc" {
+				t.Errorf("%s/%s: %q is not <service>.<namespace>.svc[...]", m.Slug, who, raw)
+				return
+			}
+			if !services[parts[1]+"/"+parts[0]] {
+				t.Errorf("%s/%s points at Service %s/%s, which the module does not stage", m.Slug, who, parts[1], parts[0])
+			}
+		}
+		for _, mf := range m.Staging.Manifests {
+			if mf.Kind != "Deployment" && mf.Kind != "StatefulSet" && mf.Kind != "DaemonSet" {
+				continue
+			}
+			tpl, _ := mf.Spec["template"].(map[string]any)
+			pod, _ := tpl["spec"].(map[string]any)
+			cs, _ := pod["containers"].([]any)
+			for _, c := range cs {
+				env, _ := c.(map[string]any)["env"].([]any)
+				for _, e := range env {
+					ev, _ := e.(map[string]any)
+					val, _ := ev["value"].(string)
+					switch ev["name"] {
+					case "GOOSE_LOG_SHIPPER":
+						check(mf.Name, val)
+					case "GOOSE_DEPS":
+						for _, pair := range strings.Split(val, ",") {
+							if _, raw, ok := strings.Cut(pair, "="); ok {
+								check(mf.Name, raw)
+							}
+						}
+					}
+				}
 			}
 		}
 	}

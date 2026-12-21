@@ -1,8 +1,10 @@
 package logistics
 
 import (
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -60,5 +62,24 @@ func TestLogisticsSabotageRefusesTraffic(t *testing.T) {
 	}
 	if rec := do(app, "POST", "/shipments", `{"order":"o","dest":"d"}`); rec.Code != 503 {
 		t.Fatalf("create %d", rec.Code)
+	}
+}
+
+func TestShipmentsListIsNewestFirstAndBounded(t *testing.T) {
+	app := appkit.New("logistics-api", Version)
+	Mount(app)
+	if rec := do(app, "GET", "/shipments", ""); rec.Code != 200 || strings.TrimSpace(rec.Body.String()) != "[]" {
+		t.Fatalf("empty list: %d %q", rec.Code, rec.Body)
+	}
+	for i := 0; i < listMax+5; i++ {
+		do(app, "POST", "/shipments", `{"order":"o","dest":"d"}`)
+	}
+	rec := do(app, "GET", "/shipments", "")
+	var got []struct{ ID string }
+	if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil || len(got) != listMax {
+		t.Fatalf("%d entries (%v), want %d", len(got), err, listMax)
+	}
+	if want := "sh-" + strconv.Itoa(listMax+5); got[0].ID != want {
+		t.Fatalf("first = %s, want newest %s", got[0].ID, want)
 	}
 }

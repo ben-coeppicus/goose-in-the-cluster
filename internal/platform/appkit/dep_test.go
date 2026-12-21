@@ -181,3 +181,129 @@ func TestEnvDepsReadsGooseDeps(t *testing.T) {
 		t.Fatal("malformed GOOSE_DEPS must be an error")
 	}
 }
+
+// A hung dependency must cost one budget, not one per attempt: the GET retry
+// shares the 2s deadline.
+func TestGetOnAHungDependencyIsBoundedByOneBudget(t *testing.T) {
+	done := make(chan struct{})
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case <-done:
+		case <-time.After(10 * time.Second):
+		}
+	}))
+	defer srv.Close()
+	defer close(done)
+	_, d, _ := newDeps(t, "slow="+srv.URL)
+	dep, _ := d.Get("slow")
+	start := time.Now()
+	if _, _, err := dep.Do(context.Background(), "GET", "/x", nil, nil); err == nil {
+		t.Fatal("want error")
+	}
+	if el := time.Since(start); el > 2500*time.Millisecond {
+		t.Fatalf("a GET against a hung dependency took %s, want about one 2s budget", el)
+	}
+}
+
+func TestDoStopsWhenTheCallerGoesAway(t *testing.T) {
+	done := make(chan struct{})
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case <-done:
+		case <-time.After(10 * time.Second):
+		}
+	}))
+	defer srv.Close()
+	defer close(done)
+	_, d, _ := newDeps(t, "slow="+srv.URL)
+	dep, _ := d.Get("slow")
+	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
+	defer cancel()
+	start := time.Now()
+	_, _, _ = dep.Do(ctx, "POST", "/x", []byte("{}"), nil)
+	if el := time.Since(start); el > time.Second {
+		t.Fatalf("the call outlived its caller by %s", el)
+	}
+}
+
+func TestDoWithSendsExtraHeaders(t *testing.T) {
+	var got atomic.Value
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got.Store(r.Header.Get("Idempotency-Key"))
+	}))
+	defer srv.Close()
+	_, d, _ := newDeps(t, "pay="+srv.URL)
+	dep, _ := d.Get("pay")
+	if _, _, err := dep.DoWith(context.Background(), "POST", "/charge", []byte("{}"), nil, http.Header{"Idempotency-Key": {"ord-1"}}); err != nil {
+		t.Fatal(err)
+	}
+	if got.Load() != "ord-1" {
+		t.Fatalf("header = %v", got.Load())
+	}
+}
+
+func TestRequiredDepsMustBeConfiguredDeps(t *testing.T) {
+	t.Setenv("GOOSE_DEPS", "a=http://a:8080")
+	t.Setenv("GOOSE_DEPS_REQUIRED", "b")
+	if _, err := New("x", "0").EnvDeps(); err == nil {
+		t.Fatal("a required dependency that is not in GOOSE_DEPS must be a startup error")
+	}
+}
+
+func TestReadinessFailsWhileARequiredDependencyIsDown(t *testing.T) {
+	var up atomic.Bool
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !up.Load() {
+			http.Error(w, "down", http.StatusServiceUnavailable)
+		}
+	}))
+	defer srv.Close()
+	t.Setenv("GOOSE_DEPS", "pay="+srv.URL+",opt="+srv.URL)
+	t.Setenv("GOOSE_DEPS_REQUIRED", "pay")
+	app := New("caller", "0.0.0")
+	if _, err := app.EnvDeps(); err != nil {
+		t.Fatal(err)
+	}
+	app.SetReady(true)
+	get := func() (int, string) {
+		rec := httptest.NewRecorder()
+		app.Mux().ServeHTTP(rec, httptest.NewRequest("GET", "/healthz", nil))
+		return rec.Code, rec.Body.String()
+	}
+	if code, body := get(); code != 503 || !strings.Contains(body, "pay") {
+		t.Fatalf("required dep down: %d %q, want 503 naming pay", code, body)
+	}
+	up.Store(true)
+	time.Sleep(2200 * time.Millisecond) // probe results are cached briefly
+	if code, body := get(); code != 200 {
+		t.Fatalf("required dep up: %d %q", code, body)
+	}
+}
+
+func TestReadinessIgnoresOptionalDependencies(t *testing.T) {
+	t.Setenv("GOOSE_DEPS", "opt=http://127.0.0.1:1")
+	t.Setenv("GOOSE_DEPS_REQUIRED", "")
+	app := New("caller", "0.0.0")
+	if _, err := app.EnvDeps(); err != nil {
+		t.Fatal(err)
+	}
+	app.SetReady(true)
+	rec := httptest.NewRecorder()
+	app.Mux().ServeHTTP(rec, httptest.NewRequest("GET", "/healthz", nil))
+	if rec.Code != 200 {
+		t.Fatalf("an optional dependency must never fail readiness: %d", rec.Code)
+	}
+}
+
+func TestClusterURLAcceptsOnlyInClusterTargets(t *testing.T) {
+	for _, ok := range []string{"http://localhost:8080", "http://127.0.0.1:9", "http://a.b.svc", "https://a.b.svc.cluster.local/x/"} {
+		if _, good := ClusterURL(ok); !good {
+			t.Errorf("%q should be allowed", ok)
+		}
+	}
+	for _, bad := range []string{"", "ftp://a.svc", "http://example.com", "http://a.svc.cluster.local.evil.com", "http://u@evil.com", "http://10.0.0.1", "a.svc"} {
+		if _, good := ClusterURL(bad); good {
+			t.Errorf("%q must be refused", bad)
+		}
+	}
+}

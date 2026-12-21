@@ -3,6 +3,8 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"os"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -27,14 +29,29 @@ func TestUnknownAppIsAnError(t *testing.T) {
 	}
 }
 
+// declaredApps counts the entries in apps.yaml directly, so these tests track
+// the file instead of a number somebody has to bump.
+func declaredApps(t *testing.T) int {
+	t.Helper()
+	b, err := os.ReadFile("../../apps.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := len(regexp.MustCompile(`(?m)^  - \{name:`).FindAll(b, -1))
+	if n == 0 {
+		t.Fatal("found no apps in apps.yaml")
+	}
+	return n
+}
+
 func TestListPrintsAllAppNames(t *testing.T) {
 	var out bytes.Buffer
 	if err := run([]string{"--file", "../../apps.yaml", "--list"}, &out); err != nil {
 		t.Fatal(err)
 	}
 	got := strings.Fields(out.String())
-	if len(got) < 9 || got[0] != "hello-goose" {
-		t.Fatalf("got %v", got)
+	if want := declaredApps(t); len(got) != want || got[0] != "hello-goose" {
+		t.Fatalf("got %d apps %v, apps.yaml declares %d", len(got), got, want)
 	}
 }
 
@@ -53,8 +70,8 @@ func TestMatrixJSONHasEverythingTheWorkflowNeeds(t *testing.T) {
 	if err := json.Unmarshal(out.Bytes(), &m); err != nil {
 		t.Fatalf("not JSON: %v\n%s", err, out.String())
 	}
-	if len(m.Include) < 9 {
-		t.Fatalf("want at least 9 entries, got %d", len(m.Include))
+	if want := declaredApps(t); len(m.Include) != want {
+		t.Fatalf("matrix has %d entries, apps.yaml declares %d", len(m.Include), want)
 	}
 	by := map[string]int{}
 	for i, e := range m.Include {

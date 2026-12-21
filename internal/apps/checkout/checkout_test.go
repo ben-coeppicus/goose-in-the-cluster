@@ -130,3 +130,99 @@ func TestCheckoutWithPaymentsRejectsUnknownSku(t *testing.T) {
 		t.Fatalf("got %d, want 400", rec.Code)
 	}
 }
+
+func mountDeps(t *testing.T, spec string) *appkit.App {
+	t.Helper()
+	app := appkit.New("checkout", Version)
+	deps, err := app.Deps(spec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	Mount(app, deps)
+	return app
+}
+
+// A payments server that records what it was asked to charge.
+func fakePayments(t *testing.T, key, amount *atomic.Value) *httptest.Server {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var b struct{ Amount int }
+		_ = json.NewDecoder(r.Body).Decode(&b)
+		key.Store(r.Header.Get("Idempotency-Key"))
+		amount.Store(b.Amount)
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{"id":"ch-1"}`))
+	}))
+	t.Cleanup(srv.Close)
+	return srv
+}
+
+func TestCheckoutSendsTheOrderIdAsIdempotencyKey(t *testing.T) {
+	var key, amount atomic.Value
+	pay := fakePayments(t, &key, &amount)
+	app := mountDeps(t, "payments="+pay.URL)
+	rec := do(t, app, http.MethodPost, "/orders", `{"sku":"honk-horn","qty":1}`)
+	var o struct{ ID string }
+	_ = json.Unmarshal(rec.Body.Bytes(), &o)
+	if rec.Code != http.StatusCreated || o.ID == "" || key.Load() != o.ID {
+		t.Fatalf("status %d, order %q, Idempotency-Key %v", rec.Code, o.ID, key.Load())
+	}
+}
+
+func TestCheckoutChargesTheCartAndRecordsItsLines(t *testing.T) {
+	var key, amount atomic.Value
+	pay := fakePayments(t, &key, &amount)
+	cart := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/carts/c1" {
+			http.NotFound(w, r)
+			return
+		}
+		_, _ = w.Write([]byte(`{"items":[{"sku":"honk-horn","qty":2,"price":1999},{"sku":"goose-egg","qty":1,"price":4200}],"total":8198}`))
+	}))
+	defer cart.Close()
+	app := mountDeps(t, "payments="+pay.URL+",cart="+cart.URL)
+	rec := do(t, app, http.MethodPost, "/orders", `{"cart":"c1"}`)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("%d %s", rec.Code, rec.Body)
+	}
+	if amount.Load() != 8198 {
+		t.Fatalf("charged %v, want the cart total 8198", amount.Load())
+	}
+	var o struct {
+		Cart string
+		Qty  int
+	}
+	_ = json.Unmarshal(rec.Body.Bytes(), &o)
+	if o.Cart != "c1" || o.Qty != 3 {
+		t.Fatalf("order = %+v", o)
+	}
+}
+
+func TestCheckoutCartProblems(t *testing.T) {
+	cart := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/carts/empty":
+			_, _ = w.Write([]byte(`{"items":[],"total":0}`))
+		case "/carts/boom":
+			http.Error(w, "x", http.StatusInternalServerError)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer cart.Close()
+	app := mountDeps(t, "cart="+cart.URL)
+	for body, want := range map[string]int{
+		`{"cart":"nope"}`:  http.StatusNotFound,
+		`{"cart":"empty"}`: http.StatusBadRequest,
+		`{"cart":"boom"}`:  http.StatusBadGateway,
+	} {
+		if rec := do(t, app, http.MethodPost, "/orders", body); rec.Code != want {
+			t.Errorf("%s: %d, want %d", body, rec.Code, want)
+		}
+	}
+	if rec := do(t, mountDeps(t, ""), http.MethodPost, "/orders", `{"cart":"c1"}`); rec.Code != http.StatusBadGateway {
+		t.Errorf("no cart dep configured: %d, want 502", rec.Code)
+	}
+	if rec := do(t, app, http.MethodGet, "/healthz", ""); rec.Code != 200 {
+		t.Errorf("cart trouble must not fail readiness: %d", rec.Code)
+	}
+}

@@ -5,6 +5,7 @@ package cluster
 import (
 	"context"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -55,6 +56,17 @@ func TestGaggleCorpCascade(t *testing.T) {
 		return ""
 	})
 	eventually(t, time.Minute, "retail-core to stay Ready", g.ready("gagglecorp-retail", "retail-core", 3))
+	// The cascade is visible in the shipped logs: retail-core names the dependency
+	// that failed, and the log-shipper (one pod per node) has it. Keep failing
+	// orders so every shipper pod the service proxy picks gets lines.
+	eventually(t, 3*time.Minute, "retail-core's errors to reach the log-shipper", func() string {
+		_, _ = proxy(t, "gagglecorp-retail", "retail-core", "POST", "/orders", order)
+		code, body := proxy(t, "gagglecorp", "log-shipper", "GET", "/logs?app=retail-core", "")
+		if code != 200 || !strings.Contains(body, "logistics-api") {
+			return strconv.Itoa(code) + " " + body
+		}
+		return ""
+	})
 
 	g.scale("gagglecorp-logistics", "logistics-api", 1)
 	eventually(t, 3*time.Minute, "orders to recover", func() string {

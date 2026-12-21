@@ -62,7 +62,8 @@ func Mount(app *appkit.App, deps *appkit.Deps) *Service {
 			http.Error(w, "logistics-api is not configured", http.StatusBadGateway)
 			return
 		}
-		b, _ := json.Marshal(map[string]string{"order": o.SKU, "dest": "Pond Street 4"})
+		o.ID = s.reserveID()
+		b, _ := json.Marshal(map[string]string{"order": o.ID, "dest": "Pond Street 4"})
 		if code, _, err := ship.Do(r.Context(), http.MethodPost, "/shipments", b, r); err != nil || code != http.StatusCreated {
 			http.Error(w, "logistics-api failed", http.StatusBadGateway)
 			return
@@ -88,11 +89,18 @@ func Mount(app *appkit.App, deps *appkit.Deps) *Service {
 	return s
 }
 
-func (s *Service) store(o order) order {
+// reserveID hands out the next order id so the shipment can reference it
+// before the order is stored.
+func (s *Service) reserveID() string {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.next++
-	o.ID = "ro-" + strconv.Itoa(s.next)
+	return "ro-" + strconv.Itoa(s.next)
+}
+
+func (s *Service) store(o order) order {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.byID[o.ID] = o
 	s.order = append(s.order, o.ID)
 	if len(s.order) > maxOrders {

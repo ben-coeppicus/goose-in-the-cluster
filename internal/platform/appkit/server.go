@@ -34,6 +34,7 @@ type App struct {
 	mux      *http.ServeMux
 	reg      *prometheus.Registry
 	ready    atomic.Bool
+	checks   []func(context.Context) error
 	sabLogMu sync.Mutex
 	sabLoud  bool
 }
@@ -67,7 +68,9 @@ func (a *App) Registry() *prometheus.Registry { return a.reg }
 // SetReady flips readiness reported by /healthz.
 func (a *App) SetReady(v bool) { a.ready.Store(v) }
 
-func (a *App) healthz(w http.ResponseWriter, _ *http.Request) {
+func (a *App) addReadyCheck(f func(context.Context) error) { a.checks = append(a.checks, f) }
+
+func (a *App) healthz(w http.ResponseWriter, r *http.Request) {
 	if a.Fault != nil && a.Fault.Active() {
 		a.sabLogMu.Lock()
 		first := !a.sabLoud
@@ -82,6 +85,12 @@ func (a *App) healthz(w http.ResponseWriter, _ *http.Request) {
 	if !a.ready.Load() {
 		http.Error(w, "not ready", http.StatusServiceUnavailable)
 		return
+	}
+	for _, check := range a.checks {
+		if err := check(r.Context()); err != nil {
+			http.Error(w, "not ready: "+err.Error(), http.StatusServiceUnavailable)
+			return
+		}
 	}
 	_, _ = fmt.Fprintln(w, "ok")
 }

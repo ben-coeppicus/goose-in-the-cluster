@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"time"
 
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
+
 	appsv1 "k8s.io/api/apps/v1"
 	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
@@ -83,10 +85,13 @@ func (e *Engine) evaluateKind(ctx context.Context, kind, ns, name string) Outcom
 func (e *Engine) deploymentHealthy(ctx context.Context, nn types.NamespacedName) Outcome {
 	var d appsv1.Deployment
 	if err := e.client.Get(ctx, nn, &d); err != nil {
+		if !apierrors.IsNotFound(err) {
+			return gap(0, "deployment %s could not be read: %v", nn.Name, err)
+		}
 		// Stateful workloads (the capstone's ledger) are checked by the same kind.
 		var sts appsv1.StatefulSet
 		if e.client.Get(ctx, nn, &sts) == nil {
-			return statefulSetHealthy(&sts)
+			return e.statefulSetHealthy(ctx, &sts)
 		}
 		return gap(0, "deployment %s not found", nn.Name)
 	}
@@ -122,8 +127,9 @@ func (e *Engine) deploymentHealthy(ctx context.Context, nn types.NamespacedName)
 		"deployment %s has %d/%d replicas ready", nn.Name, d.Status.ReadyReplicas, desired)
 }
 
-// statefulSetHealthy mirrors deploymentHealthy's replica and rollout checks for a StatefulSet.
-func statefulSetHealthy(s *appsv1.StatefulSet) Outcome {
+// statefulSetHealthy mirrors deploymentHealthy: replicas ready, the rollout
+// finished, and the pods stable rather than ready between crashes.
+func (e *Engine) statefulSetHealthy(ctx context.Context, s *appsv1.StatefulSet) Outcome {
 	desired := int32(1)
 	if s.Spec.Replicas != nil {
 		desired = *s.Spec.Replicas
@@ -134,11 +140,21 @@ func statefulSetHealthy(s *appsv1.StatefulSet) Outcome {
 	if s.Generation > 0 && s.Status.ObservedGeneration < s.Generation {
 		return gap(0, "statefulset %s: the latest change has not been rolled out yet", s.Name)
 	}
-	if s.Status.ReadyReplicas >= desired {
-		return pass("statefulset %s healthy (%d/%d ready)", s.Name, s.Status.ReadyReplicas, desired)
+	if s.Status.UpdateRevision != "" && s.Status.CurrentRevision != s.Status.UpdateRevision {
+		return gap(float64(s.Status.UpdatedReplicas)/float64(desired)*100,
+			"statefulset %s: the latest change has not been rolled out yet (revision %s, wanted %s)", s.Name, s.Status.CurrentRevision, s.Status.UpdateRevision)
 	}
-	return gap(float64(s.Status.ReadyReplicas)/float64(desired)*100,
-		"statefulset %s has %d/%d replicas ready", s.Name, s.Status.ReadyReplicas, desired)
+	if s.Status.ReadyReplicas < desired {
+		return gap(float64(s.Status.ReadyReplicas)/float64(desired)*100,
+			"statefulset %s has %d/%d replicas ready", s.Name, s.Status.ReadyReplicas, desired)
+	}
+	if s.Spec.Selector != nil {
+		if stable, total := e.stablePodsFor(ctx, s.Namespace, s.Spec.Selector.MatchLabels); total > 0 && stable < int(desired) {
+			return gap(float64(stable)/float64(desired)*100,
+				"statefulset %s reports %d/%d ready but only %d pods have stayed up for %s (still restarting?)", s.Name, s.Status.ReadyReplicas, desired, stable, stableFor)
+		}
+	}
+	return pass("statefulset %s healthy (%d/%d ready)", s.Name, s.Status.ReadyReplicas, desired)
 }
 
 func (e *Engine) rbacTightened(ctx context.Context, nn types.NamespacedName) Outcome {
@@ -244,11 +260,20 @@ func podStable(p corev1.Pod, now time.Time) bool {
 // stablePods counts the deployment's live, Ready, stable pods and the live
 // pods found at all (0 when none are listed, e.g. a fake cluster).
 func (e *Engine) stablePods(ctx context.Context, d appsv1.Deployment) (stable, total int) {
-	if d.Spec.Selector == nil || len(d.Spec.Selector.MatchLabels) == 0 {
+	if d.Spec.Selector == nil {
+		return 0, 0
+	}
+	return e.stablePodsFor(ctx, d.Namespace, d.Spec.Selector.MatchLabels)
+}
+
+// stablePodsFor counts the pods matching labels in ns and how many of them
+// are running, ready and have stayed up.
+func (e *Engine) stablePodsFor(ctx context.Context, ns string, labels map[string]string) (stable, total int) {
+	if len(labels) == 0 {
 		return 0, 0
 	}
 	var list corev1.PodList
-	if err := e.client.List(ctx, &list, client.InNamespace(d.Namespace), client.MatchingLabels(d.Spec.Selector.MatchLabels)); err != nil {
+	if err := e.client.List(ctx, &list, client.InNamespace(ns), client.MatchingLabels(labels)); err != nil {
 		return 0, 0
 	}
 	now := time.Now()

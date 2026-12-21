@@ -3,6 +3,7 @@ package traffic
 import (
 	"bytes"
 	"context"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -136,5 +137,31 @@ func TestGagglecorpProfilePlacesRetailOrders(t *testing.T) {
 	defer mu.Unlock()
 	if len(seen) == 0 || seen[0] != "POST /orders" {
 		t.Fatalf("seen %v", seen)
+	}
+}
+
+// A learner-editable CronJob must not be able to aim a flood outside the cluster.
+func TestRunRefusesTargetsOutsideTheCluster(t *testing.T) {
+	for _, args := range [][]string{
+		{"--profile=honkart-flash", "--url=http://example.com"},
+		{"--profile=honkart-flash", "--url=http://10.0.0.5:8080"},
+		{"--profile=honkart-flash", "--target=evil.example.com"},
+		{"--profile=honkart-flash", "--url=http://storefront.svc.cluster.local.evil.com"},
+	} {
+		if code := Run(context.Background(), args, io.Discard); code != 2 {
+			t.Errorf("%v: exit %d, want 2", args, code)
+		}
+	}
+}
+
+func TestRunAcceptsClusterTargets(t *testing.T) {
+	for _, args := range [][]string{
+		{"--profile=honkart-flash", "--duration=1s", "--target=storefront"},
+		{"--profile=honkart-flash", "--duration=1s", "--url=http://storefront.honkart.svc.cluster.local"},
+		{"--profile=honkart-flash", "--duration=1s", "--url=http://127.0.0.1:1"},
+	} {
+		if code := Run(context.Background(), args, io.Discard); code != 0 {
+			t.Errorf("%v: exit %d, want 0", args, code)
+		}
 	}
 }

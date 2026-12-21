@@ -249,6 +249,7 @@ staging:
           metadata:
             labels:
               app: "telemetry-ingest"
+              owner: "telemetry-goose"
           spec:
             containers:
               - name: "telemetry-ingest"
@@ -295,6 +296,7 @@ staging:
           metadata:
             labels:
               app: "fleet-registry"
+              owner: "firmware-goose"
           spec:
             containers:
               - name: "fleet-registry"
@@ -345,6 +347,7 @@ staging:
           metadata:
             labels:
               app: "factory-dashboard"
+              owner: "foreman-goose"
           spec:
             containers:
               - name: "factory-dashboard"

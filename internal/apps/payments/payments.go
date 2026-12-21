@@ -23,6 +23,7 @@ type charge struct {
 	Order  string `json:"order"`
 	Amount int    `json:"amount"`
 	Status string `json:"status"`
+	key    string // the Idempotency-Key it was captured under; dropped with the charge
 }
 
 // Service holds the bounded charge ledger.
@@ -61,13 +62,16 @@ func (s *Service) capture(order string, amount int, key string) charge {
 		}
 	}
 	s.next++
-	c := charge{ID: "ch-" + strconv.Itoa(s.next), Order: order, Amount: amount, Status: "captured"}
+	c := charge{ID: "ch-" + strconv.Itoa(s.next), Order: order, Amount: amount, Status: "captured", key: key}
 	s.byID[c.ID] = c
 	s.ids = append(s.ids, c.ID)
 	if key != "" {
 		s.byKey[key] = c.ID
 	}
 	if len(s.ids) > maxCharges {
+		if old, ok := s.byID[s.ids[0]]; ok && old.key != "" {
+			delete(s.byKey, old.key)
+		}
 		delete(s.byID, s.ids[0])
 		s.ids = s.ids[1:]
 	}

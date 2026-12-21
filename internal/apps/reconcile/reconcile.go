@@ -13,11 +13,12 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
-	"net/url"
 	"os"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/appkit"
 )
 
 // Version is the image version pinned in apps.yaml (and the capstone module).
@@ -131,18 +132,7 @@ func parseDivisions(v string) ([]string, bool) {
 	return out, len(out) > 0
 }
 
-// allowedTarget accepts in-cluster service names and loopback only.
-func allowedTarget(raw string) (string, bool) {
-	u, err := url.Parse(raw)
-	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Hostname() == "" {
-		return "", false
-	}
-	h := u.Hostname()
-	if h == "localhost" || h == "127.0.0.1" || strings.HasSuffix(h, ".svc.cluster.local") || strings.HasSuffix(h, ".svc") {
-		return strings.TrimRight(raw, "/"), true
-	}
-	return "", false
-}
+func allowedTarget(raw string) (string, bool) { return appkit.ClusterURL(raw) }
 
 func errString(err error) string {
 	if err == nil {

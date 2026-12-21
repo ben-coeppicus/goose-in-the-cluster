@@ -5,6 +5,7 @@ package cart
 import (
 	"encoding/json"
 	"net/http"
+	"net/url"
 	"strconv"
 	"sync"
 
@@ -16,7 +17,11 @@ import (
 // Version is the image version pinned in apps.yaml.
 const Version = "1.0.0"
 
-const maxCarts = 1000
+const (
+	maxCarts = 1000
+	// maxLines bounds one cart, so repeated adds to a single id cannot grow a pod without limit.
+	maxLines = 50
+)
 
 type line struct {
 	SKU   string `json:"sku"`
@@ -34,9 +39,13 @@ func newStore() *store { return &store{carts: map[string][]line{}} }
 
 func cartID(i int) string { return "c" + strconv.Itoa(i) }
 
-func (s *store) add(id string, l line) {
+// add appends a line; a cart already at maxLines refuses more (false).
+func (s *store) add(id string, l line) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if len(s.carts[id]) >= maxLines {
+		return false
+	}
 	if _, ok := s.carts[id]; !ok {
 		s.order = append(s.order, id)
 		if len(s.order) > maxCarts {
@@ -45,6 +54,7 @@ func (s *store) add(id string, l line) {
 		}
 	}
 	s.carts[id] = append(s.carts[id], l)
+	return true
 }
 
 func (s *store) get(id string) ([]line, bool) {
@@ -84,7 +94,7 @@ func Mount(app *appkit.App, deps *appkit.Deps) {
 			http.Error(w, "search is not configured", http.StatusBadGateway)
 			return
 		}
-		code, body, err := dep.Do(r.Context(), http.MethodGet, "/stock/"+req.SKU, nil, r)
+		code, body, err := dep.Do(r.Context(), http.MethodGet, "/stock/"+url.PathEscape(req.SKU), nil, r)
 		switch {
 		case err != nil || code >= 500:
 			http.Error(w, "search is unavailable", http.StatusBadGateway)
@@ -102,7 +112,10 @@ func Mount(app *appkit.App, deps *appkit.Deps) {
 			http.Error(w, "not enough stock", http.StatusConflict)
 			return
 		}
-		st.add(r.PathValue("id"), line{SKU: req.SKU, Qty: req.Qty, Price: it.Price})
+		if !st.add(r.PathValue("id"), line{SKU: req.SKU, Qty: req.Qty, Price: it.Price}) {
+			http.Error(w, "cart is full", http.StatusConflict)
+			return
+		}
 		added.Inc()
 		w.WriteHeader(http.StatusCreated)
 	})

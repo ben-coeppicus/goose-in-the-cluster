@@ -39,9 +39,27 @@ func slowStart(v string) time.Duration {
 // Mount registers the stream routes; deps names "logistics-api".
 func Mount(app *appkit.App, deps *appkit.Deps) {
 	app.Fault = appkit.Sabotage("")
-	app.Mux().HandleFunc("GET /manifest", func(w http.ResponseWriter, _ *http.Request) {
+	app.Mux().HandleFunc("GET /manifest", func(w http.ResponseWriter, r *http.Request) {
+		dep, ok := deps.Get("logistics-api")
+		if !ok {
+			app.Log.Error("dependency not configured", "dep", "logistics-api")
+			http.Error(w, "logistics-api is not configured", http.StatusBadGateway)
+			return
+		}
+		code, body, err := dep.Do(r.Context(), http.MethodGet, "/shipments", nil, r)
+		var list []struct {
+			ID string `json:"id"`
+		}
+		if err != nil || code != http.StatusOK || json.Unmarshal(body, &list) != nil {
+			http.Error(w, "logistics-api is unavailable", http.StatusBadGateway)
+			return
+		}
+		streams := make([]map[string]string, 0, len(list))
+		for _, sh := range list {
+			streams = append(streams, map[string]string{"id": sh.ID})
+		}
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]any{"streams": []map[string]string{{"id": "sh-1"}, {"id": "sh-2"}, {"id": "sh-3"}}})
+		_ = json.NewEncoder(w).Encode(map[string]any{"streams": streams})
 	})
 	app.Mux().HandleFunc("GET /stream/{id}", func(w http.ResponseWriter, r *http.Request) {
 		if app.Fault.Active() {

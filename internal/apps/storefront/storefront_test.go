@@ -127,3 +127,27 @@ func TestStorefrontProxiesCartAdds(t *testing.T) {
 		t.Fatalf("got %d %s", rec.Code, rec.Body)
 	}
 }
+
+// A dependency that answers 5xx is a bad gateway here, like one that is down;
+// 4xx answers still pass through unchanged.
+func TestStorefrontMapsDependency5xxTo502(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("q") == "missing" {
+			http.Error(w, "no such thing", http.StatusNotFound)
+			return
+		}
+		http.Error(w, "search unavailable: GOOSE_SABOTAGE set in config", http.StatusServiceUnavailable)
+	}))
+	defer up.Close()
+	app := mountWithDeps(t, "search="+up.URL)
+	rec := call(app, "GET", "/api/search?q=horn", "")
+	if rec.Code != http.StatusBadGateway {
+		t.Fatalf("upstream 503 came back as %d, want 502", rec.Code)
+	}
+	if strings.Contains(rec.Body.String(), "GOOSE_SABOTAGE") {
+		t.Fatalf("the upstream's internals must not leak: %q", rec.Body)
+	}
+	if rec := call(app, "GET", "/api/search?q=missing", ""); rec.Code != http.StatusNotFound {
+		t.Fatalf("a 404 must pass through, got %d", rec.Code)
+	}
+}

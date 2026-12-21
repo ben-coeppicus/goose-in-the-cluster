@@ -300,7 +300,7 @@ objectives:
         namespace: "stganders"
         name: "records-segmentation"
     hints:
-      - "The portal reaches records only through the proper path; scheduling gets only what it needs."
+      - "The portal, scheduling and billing each reach records only through the proper path; give every one only what it needs."
       - "Write a segmentation policy allowing only the labeled callers."
       - "Prove it drops the rest — 'reachable' must be a decision."
   - id: "pass-audit"
@@ -345,6 +345,7 @@ staging:
           metadata:
             labels:
               app: "records-service"
+              owner: "records-goose"
           spec:
             serviceAccountName: "records-sa"
             containers:
@@ -493,6 +494,7 @@ staging:
           metadata:
             labels:
               app: "scheduling"
+              owner: "records-goose"
           spec:
             containers:
               - name: "scheduling"
@@ -545,6 +547,7 @@ staging:
           metadata:
             labels:
               app: "billing"
+              owner: "records-goose"
           spec:
             containers:
               - name: "billing"
@@ -557,6 +560,9 @@ staging:
                 envFrom:
                   - configMapRef:
                       name: "billing"
+                      optional: true
+                  - secretRef:
+                      name: "billing-db"
                       optional: true
                 readinessProbe:
                   httpGet:
@@ -601,6 +607,7 @@ staging:
           metadata:
             labels:
               app: "patient-portal"
+              owner: "records-goose"
           spec:
             containers:
               - name: "patient-portal"

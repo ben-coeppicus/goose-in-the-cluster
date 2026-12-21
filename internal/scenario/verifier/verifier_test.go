@@ -2,6 +2,7 @@ package verifier
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"testing"
 	"time"
@@ -10,10 +11,13 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	networkingv1 "k8s.io/api/networking/v1"
 	rbacv1 "k8s.io/api/rbac/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/resource"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/cluster"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/scoring"
@@ -580,5 +584,58 @@ func TestDeploymentHealthyWithNeitherKindIsAGap(t *testing.T) {
 	out := e.evaluate(context.Background(), ledgerCheck())
 	if out.Verified || len(out.Gaps) == 0 {
 		t.Fatalf("nothing staged must be a gap: %+v", out)
+	}
+}
+
+func ledgerWithPod(restarts int32, up time.Duration) (*appsv1.StatefulSet, *corev1.Pod) {
+	s := ledgerSTS(1, 1)
+	s.Spec.Selector = &metav1.LabelSelector{MatchLabels: map[string]string{"app": "finance-ledger"}}
+	p := runningFor("finance-ledger-0", "finance-ledger", up, restarts)
+	p.Namespace = "gagglecorp-finance"
+	return s, p
+}
+
+// Ready between crashes is not healthy, for a StatefulSet as for a Deployment.
+func TestStatefulSetHealthyRejectsACrashLoopingPod(t *testing.T) {
+	s, p := ledgerWithPod(7, time.Second)
+	e, _, _ := newVerifier(t, s, p)
+	if out := e.evaluate(context.Background(), ledgerCheck()); out.Verified {
+		t.Fatalf("a ledger that keeps restarting must not verify: %+v", out)
+	}
+}
+
+func TestStatefulSetHealthyAcceptsAStablePod(t *testing.T) {
+	s, p := ledgerWithPod(2, time.Minute)
+	e, _, _ := newVerifier(t, s, p)
+	if out := e.evaluate(context.Background(), ledgerCheck()); !out.Verified {
+		t.Fatalf("a stable ledger must verify: %+v", out)
+	}
+}
+
+func TestStatefulSetHealthyWaitsForTheRolloutToFinish(t *testing.T) {
+	s := ledgerSTS(1, 1)
+	s.Status.CurrentRevision, s.Status.UpdateRevision = "ledger-1", "ledger-2"
+	e, _, _ := newVerifier(t, s)
+	out := e.evaluate(context.Background(), ledgerCheck())
+	if out.Verified || len(out.Gaps) == 0 || !strings.Contains(out.Gaps[0], "rolled out") {
+		t.Fatalf("a mid-rollout StatefulSet is a gap: %+v", out)
+	}
+}
+
+// Only "no such Deployment" falls back to a StatefulSet: a failed read is a
+// failed read, never a pass.
+func TestDeploymentHealthyDoesNotFallBackOnAReadError(t *testing.T) {
+	c := fake.NewClientBuilder().WithObjects(ledgerSTS(1, 1)).WithInterceptorFuncs(interceptor.Funcs{
+		Get: func(ctx context.Context, cl client.WithWatch, key client.ObjectKey, obj client.Object, opts ...client.GetOption) error {
+			if _, isDep := obj.(*appsv1.Deployment); isDep {
+				return apierrors.NewForbidden(schema.GroupResource{Resource: "deployments"}, key.Name, errors.New("rbac"))
+			}
+			return cl.Get(ctx, key, obj, opts...)
+		},
+	}).Build()
+	e, _, _ := newVerifier(t)
+	e.client = c
+	if out := e.evaluate(context.Background(), ledgerCheck()); out.Verified {
+		t.Fatalf("a forbidden read must not verify: %+v", out)
 	}
 }

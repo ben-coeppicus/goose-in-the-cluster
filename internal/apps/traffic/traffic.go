@@ -13,12 +13,15 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/appkit"
 )
 
 // Version is the image version pinned in apps.yaml for every generator built on this package.
@@ -115,6 +118,21 @@ func call(ctx context.Context, c *http.Client, method, url string, body []byte) 
 	return nil
 }
 
+// bareName is a service name in this namespace (no dots).
+var bareName = regexp.MustCompile(`^[a-z0-9]([a-z0-9-]*[a-z0-9])?$`)
+
+// clusterBase resolves --url / --target to a base URL, refusing anything that
+// is not loopback or an in-cluster name.
+func clusterBase(url, target string) (string, bool) {
+	if url != "" {
+		return appkit.ClusterURL(url)
+	}
+	if bareName.MatchString(target) {
+		return "http://" + target, true
+	}
+	return "", false
+}
+
 // Run drives the chosen profile against the target until --duration elapses
 // or ctx ends. Only bad arguments return non-zero (2).
 func Run(ctx context.Context, args []string, out io.Writer) int {
@@ -144,13 +162,10 @@ func Run(ctx context.Context, args []string, out io.Writer) int {
 		log.Error("--duration out of range", "max", MaxDuration.String())
 		return 2
 	}
-	base := *url
-	if base == "" {
-		if *target == "" {
-			log.Error("need --target=<service> or --url")
-			return 2
-		}
-		base = "http://" + *target
+	base, ok := clusterBase(*url, *target)
+	if !ok {
+		log.Error("need --target=<service> or --url, and it must be inside the cluster", "url", *url, "target", *target)
+		return 2
 	}
 	ctx, cancel := context.WithTimeout(ctx, *dur)
 	defer cancel()

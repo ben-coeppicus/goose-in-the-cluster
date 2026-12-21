@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -79,5 +80,19 @@ func TestPaymentsLedgerIsBounded(t *testing.T) {
 	}
 	if n := s.len(); n != maxCharges {
 		t.Fatalf("ledger holds %d, want cap %d", n, maxCharges)
+	}
+}
+
+func TestPaymentsKeyIndexIsBoundedWithTheLedger(t *testing.T) {
+	app := appkit.New("payments", Version)
+	s := Mount(app)
+	for i := 0; i < maxCharges+50; i++ {
+		s.capture("o", 100, "key-"+strconv.Itoa(i))
+	}
+	s.mu.Lock()
+	n := len(s.byKey)
+	s.mu.Unlock()
+	if n > maxCharges {
+		t.Fatalf("%d idempotency keys retained for a ledger of %d", n, maxCharges)
 	}
 }

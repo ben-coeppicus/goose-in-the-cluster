@@ -390,6 +390,7 @@ staging:
           metadata:
             labels:
               app: "checkout"
+              owner: "checkout-goose"
           spec:
             containers:
               - name: "checkout"
@@ -398,7 +399,7 @@ staging:
                   - containerPort: 8080
                 env:
                   - name: "GOOSE_DEPS"
-                    value: "payments=http://payments.honkart.svc.cluster.local"
+                    value: "payments=http://payments.honkart.svc.cluster.local,cart=http://cart.honkart.svc.cluster.local"
                 envFrom:
                   - configMapRef:
                       name: "checkout"
@@ -446,6 +447,7 @@ staging:
           metadata:
             labels:
               app: "storefront"
+              owner: "merchandising-goose"
           spec:
             containers:
               - name: "storefront"
@@ -519,6 +521,7 @@ staging:
           metadata:
             labels:
               app: "search"
+              owner: "merchandising-goose"
           spec:
             containers:
               - name: "search"
@@ -572,6 +575,7 @@ staging:
           metadata:
             labels:
               app: "cart"
+              owner: "checkout-goose"
           spec:
             containers:
               - name: "cart"
@@ -628,6 +632,7 @@ staging:
           metadata:
             labels:
               app: "payments"
+              owner: "payments-goose"
           spec:
             containers:
               - name: "payments"
@@ -695,6 +700,7 @@ staging:
         concurrencyPolicy: "Forbid"
         jobTemplate:
           spec:
+            activeDeadlineSeconds: 120
             template:
               spec:
                 restartPolicy: "Never"

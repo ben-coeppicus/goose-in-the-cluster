@@ -118,3 +118,36 @@ func TestCartSabotageRefusesTraffic(t *testing.T) {
 		t.Fatalf("add %d", rec.Code)
 	}
 }
+
+func TestCartLinesPerCartAreCapped(t *testing.T) {
+	app, _ := mount(t, fakeSearch(t).URL)
+	var last int
+	for i := 0; i < maxLines+5; i++ {
+		last = do(app, "POST", "/carts/big/items", `{"sku":"goose-egg","qty":1}`).Code
+	}
+	if last != http.StatusConflict {
+		t.Fatalf("a full cart answered %d, want 409", last)
+	}
+	rec := do(app, "GET", "/carts/big", "")
+	var got struct{ Items []any }
+	_ = json.Unmarshal(rec.Body.Bytes(), &got)
+	if len(got.Items) != maxLines {
+		t.Fatalf("cart holds %d lines, cap is %d", len(got.Items), maxLines)
+	}
+}
+
+// The SKU is user input: it is one path segment of the stock lookup, never a
+// way to reshape the request to search.
+func TestCartEscapesTheSKUInTheStockPath(t *testing.T) {
+	var got string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = r.URL.RawQuery + "|" + r.URL.EscapedPath()
+		http.NotFound(w, r)
+	}))
+	defer srv.Close()
+	app, _ := mount(t, srv.URL)
+	do(app, "POST", "/carts/c1/items", `{"sku":"x?admin=1/../search","qty":1}`)
+	if strings.HasPrefix(got, "admin=1") || !strings.HasPrefix(got, "|/stock/x%3Fadmin=1%2F..%2Fsearch") {
+		t.Fatalf("search saw %q", got)
+	}
+}

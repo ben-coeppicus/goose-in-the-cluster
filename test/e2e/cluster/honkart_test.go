@@ -6,8 +6,10 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	neturl "net/url"
 	"os"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -35,7 +37,16 @@ func proxy(t *testing.T, ns, svc, method, path, body string) (int, string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	req := cs.CoreV1().RESTClient().Verb(method).Namespace(ns).Resource("services").Name(svc + ":80").SubResource("proxy").Suffix(path)
+	// Suffix escapes "?", so the query travels as parameters instead.
+	p, rawQuery, _ := strings.Cut(path, "?")
+	req := cs.CoreV1().RESTClient().Verb(method).Namespace(ns).Resource("services").Name(svc + ":80").SubResource("proxy").Suffix(p)
+	if q, err := neturl.ParseQuery(rawQuery); err == nil {
+		for k, vs := range q {
+			for _, v := range vs {
+				req = req.Param(k, v)
+			}
+		}
+	}
 	if body != "" {
 		req = req.Body(bytes.NewReader([]byte(body))).SetHeader("Content-Type", "application/json")
 	}
@@ -93,6 +104,17 @@ func TestHonkartCascade(t *testing.T) {
 	eventually(t, time.Minute, "an order through the whole graph", func() string {
 		if code, body := proxy(t, "honkart", "storefront", "POST", "/api/checkout", order); code != 201 {
 			return "storefront->checkout->payments gave " + body
+		}
+		return ""
+	})
+
+	// An order built from a cart: checkout reads the cart, then charges its total.
+	eventually(t, time.Minute, "an order built from a cart", func() string {
+		if code, body := proxy(t, "honkart", "storefront", "POST", "/api/cart/e2e-co/items", order); code != 201 {
+			return "add to cart: " + strconv.Itoa(code) + " " + body
+		}
+		if code, body := proxy(t, "honkart", "storefront", "POST", "/api/checkout", `{"cart":"e2e-co"}`); code != 201 || !strings.Contains(body, `"cart":"e2e-co"`) {
+			return "checkout from cart: " + strconv.Itoa(code) + " " + body
 		}
 		return ""
 	})

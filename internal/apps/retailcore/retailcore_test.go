@@ -1,10 +1,13 @@
 package retailcore
 
 import (
+	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/appkit"
@@ -97,7 +100,7 @@ func TestOrderValidationAndBounds(t *testing.T) {
 		}
 	}
 	for i := 0; i < maxOrders+10; i++ {
-		s.store(order{SKU: "goose-egg", Qty: 1})
+		s.store(order{ID: s.reserveID(), SKU: "goose-egg", Qty: 1})
 	}
 	if s.len() != maxOrders {
 		t.Fatalf("holds %d, want %d", s.len(), maxOrders)
@@ -112,5 +115,25 @@ func TestRetailSabotageRefusesTraffic(t *testing.T) {
 	}
 	if rec := do(app, "POST", "/orders", `{"sku":"goose-egg","qty":1}`); rec.Code != 503 {
 		t.Fatalf("order %d", rec.Code)
+	}
+}
+
+// The shipment must reference the retail order, so a package can be traced back.
+func TestShipmentReferencesTheRetailOrder(t *testing.T) {
+	var body atomic.Value
+	l := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b, _ := io.ReadAll(r.Body)
+		body.Store(string(b))
+		w.WriteHeader(201)
+	}))
+	defer l.Close()
+	var c calls
+	f := upstream(t, "ledger", &c, 201)
+	app, _ := mount(t, l.URL, f.URL)
+	rec := do(app, "POST", "/orders", `{"sku":"honk-horn","qty":1}`)
+	var o struct{ ID string }
+	_ = json.Unmarshal(rec.Body.Bytes(), &o)
+	if rec.Code != 201 || o.ID == "" || !strings.Contains(body.Load().(string), `"order":"`+o.ID+`"`) {
+		t.Fatalf("order %q, shipment body %v", o.ID, body.Load())
 	}
 }

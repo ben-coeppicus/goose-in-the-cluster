@@ -14,6 +14,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/prometheus/client_golang/prometheus"
@@ -83,7 +84,7 @@ func (a *App) Deps(spec string) (*Deps, error) {
 	a.reg.MustRegister(reqs, secs)
 	d := &Deps{deps: map[string]*Dep{}}
 	for name, base := range m {
-		d.deps[name] = &Dep{Name: name, BaseURL: base, app: a, client: &http.Client{Timeout: depTimeout}, reqs: reqs, secs: secs.WithLabelValues(name)}
+		d.deps[name] = &Dep{Name: name, BaseURL: base, app: a, client: &http.Client{}, reqs: reqs, secs: secs.WithLabelValues(name)}
 	}
 	return d, nil
 }
@@ -106,11 +107,19 @@ func (d *Dep) sabotaged() bool {
 // trace context is propagated. GETs are retried once on a connection error or
 // 5xx; other methods never are. A non-nil error means no usable response.
 func (d *Dep) Do(ctx context.Context, method, path string, body []byte, in *http.Request) (int, []byte, error) {
+	return d.DoWith(ctx, method, path, body, in, nil)
+}
+
+// DoWith is Do with extra request headers (an Idempotency-Key, say). The whole
+// call, retry included, shares one 2s budget and ends when ctx does.
+func (d *Dep) DoWith(ctx context.Context, method, path string, body []byte, in *http.Request, hdr http.Header) (int, []byte, error) {
 	if d.sabotaged() {
 		d.reqs.WithLabelValues(d.Name, "0").Inc()
 		d.app.Log.Error("dep error", "dep", d.Name, "err", ErrDepSabotaged.Error())
 		return 0, nil, ErrDepSabotaged
 	}
+	ctx, cancel := context.WithTimeout(ctx, depTimeout)
+	defer cancel()
 	attempts := 1
 	if method == http.MethodGet {
 		attempts = 2
@@ -122,11 +131,14 @@ func (d *Dep) Do(ctx context.Context, method, path string, body []byte, in *http
 	)
 	for i := 0; i < attempts; i++ {
 		start := time.Now()
-		code, resp, err = d.once(ctx, method, path, body, in)
+		code, resp, err = d.once(ctx, method, path, body, in, hdr)
 		d.secs.Observe(time.Since(start).Seconds())
 		d.reqs.WithLabelValues(d.Name, strconv.Itoa(code)).Inc()
 		if err == nil && code < 500 {
 			return code, resp, nil
+		}
+		if ctx.Err() != nil {
+			break
 		}
 	}
 	if err != nil {
@@ -137,13 +149,16 @@ func (d *Dep) Do(ctx context.Context, method, path string, body []byte, in *http
 	return code, resp, err
 }
 
-func (d *Dep) once(ctx context.Context, method, path string, body []byte, in *http.Request) (int, []byte, error) {
-	req, err := http.NewRequestWithContext(context.WithoutCancel(ctx), method, d.BaseURL+path, bytes.NewReader(body))
+func (d *Dep) once(ctx context.Context, method, path string, body []byte, in *http.Request, hdr http.Header) (int, []byte, error) {
+	req, err := http.NewRequestWithContext(ctx, method, d.BaseURL+path, bytes.NewReader(body))
 	if err != nil {
 		return 0, nil, err
 	}
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
+	}
+	for k, v := range hdr {
+		req.Header[http.CanonicalHeaderKey(k)] = v
 	}
 	req.Header.Set(traceHeader, nextTraceparent(in))
 	r, err := d.client.Do(req)
@@ -178,8 +193,27 @@ func randHex(n int) string {
 	return hex.EncodeToString(b)
 }
 
-// EnvDeps builds the dependencies named by $GOOSE_DEPS.
-func (a *App) EnvDeps() (*Deps, error) { return a.Deps(os.Getenv("GOOSE_DEPS")) }
+// EnvDeps builds the dependencies named by $GOOSE_DEPS. Those also listed in
+// $GOOSE_DEPS_REQUIRED (comma separated) are required: while one is
+// unreachable, /healthz fails and the pod leaves rotation. Everything else
+// degrades and never affects readiness.
+func (a *App) EnvDeps() (*Deps, error) {
+	d, err := a.Deps(os.Getenv("GOOSE_DEPS"))
+	if err != nil {
+		return nil, err
+	}
+	for _, name := range strings.Split(os.Getenv("GOOSE_DEPS_REQUIRED"), ",") {
+		if name = strings.TrimSpace(name); name == "" {
+			continue
+		}
+		dep, ok := d.Get(name)
+		if !ok {
+			return nil, fmt.Errorf("GOOSE_DEPS_REQUIRED: %q is not in GOOSE_DEPS", name)
+		}
+		a.requireDep(dep)
+	}
+	return d, nil
+}
 
 // MustDeps is EnvDeps for process entrypoints: a malformed $GOOSE_DEPS is
 // logged and ends the process, so a typo never silently disables a dependency.
@@ -190,4 +224,64 @@ func (a *App) MustDeps() *Deps {
 		os.Exit(1)
 	}
 	return d
+}
+
+const probeTTL = 2 * time.Second
+
+// requireDep makes dep's reachability part of readiness. The probe result is
+// cached briefly so kubelet probes do not become a dependency flood.
+func (a *App) requireDep(dep *Dep) {
+	var (
+		mu   sync.Mutex
+		at   time.Time
+		last error
+	)
+	a.addReadyCheck(func(ctx context.Context) error {
+		mu.Lock()
+		defer mu.Unlock()
+		if time.Since(at) < probeTTL {
+			return last
+		}
+		last = dep.probe(ctx)
+		at = time.Now()
+		return last
+	})
+}
+
+// probe asks the dependency's /healthz once, outside the call metrics.
+func (d *Dep) probe(ctx context.Context) error {
+	if d.sabotaged() {
+		return fmt.Errorf("dependency %s: %w", d.Name, ErrDepSabotaged)
+	}
+	ctx, cancel := context.WithTimeout(ctx, time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, d.BaseURL+"/healthz", nil)
+	if err != nil {
+		return err
+	}
+	r, err := d.client.Do(req)
+	if err != nil {
+		return fmt.Errorf("dependency %s unreachable", d.Name)
+	}
+	_ = r.Body.Close()
+	if r.StatusCode >= 300 {
+		return fmt.Errorf("dependency %s unhealthy (%d)", d.Name, r.StatusCode)
+	}
+	return nil
+}
+
+// ClusterURL accepts an absolute http(s) URL whose host is loopback or an
+// in-cluster service name (*.svc, *.svc.cluster.local), and returns it without
+// a trailing slash. Generators and jobs that can generate load use it so a
+// learner-editable manifest never aims them at the outside world.
+func ClusterURL(raw string) (string, bool) {
+	u, err := url.Parse(raw)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Hostname() == "" {
+		return "", false
+	}
+	h := u.Hostname()
+	if h == "localhost" || h == "127.0.0.1" || strings.HasSuffix(h, ".svc.cluster.local") || strings.HasSuffix(h, ".svc") {
+		return strings.TrimRight(raw, "/"), true
+	}
+	return "", false
 }

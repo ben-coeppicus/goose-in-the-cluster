@@ -27,13 +27,6 @@ func mount(t *testing.T, logisticsURL string) *appkit.App {
 	return app
 }
 
-func TestManifestListsStreams(t *testing.T) {
-	app := mount(t, "http://127.0.0.1:1")
-	if rec := do(app, "/manifest"); rec.Code != 200 || !strings.Contains(rec.Body.String(), "sh-1") {
-		t.Fatalf("manifest: %d %s", rec.Code, rec.Body)
-	}
-}
-
 func TestStreamServesBoundedBytesForAKnownShipment(t *testing.T) {
 	lg := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/shipments/sh-1" {
@@ -96,5 +89,31 @@ func TestStreamSabotageRefusesTraffic(t *testing.T) {
 	}
 	if rec := do(app, "/stream/sh-1"); rec.Code != 503 {
 		t.Fatalf("stream %d", rec.Code)
+	}
+}
+
+func TestManifestListsTheShipmentsLogisticsHolds(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/shipments" {
+			http.NotFound(w, r)
+			return
+		}
+		_, _ = w.Write([]byte(`[{"id":"sh-9"},{"id":"sh-8"}]`))
+	}))
+	defer srv.Close()
+	rec := do(mount(t, srv.URL), "/manifest")
+	if rec.Code != 200 || !strings.Contains(rec.Body.String(), "sh-9") || strings.Contains(rec.Body.String(), "sh-1\"") {
+		t.Fatalf("manifest: %d %s", rec.Code, rec.Body)
+	}
+}
+
+func TestManifestIsEmptyWhenNothingHasShippedAnd502WhenLogisticsIsDown(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write([]byte(`[]`)) }))
+	defer srv.Close()
+	if rec := do(mount(t, srv.URL), "/manifest"); rec.Code != 200 || !strings.Contains(rec.Body.String(), `"streams":[]`) {
+		t.Fatalf("empty: %d %s", rec.Code, rec.Body)
+	}
+	if rec := do(mount(t, "http://127.0.0.1:1"), "/manifest"); rec.Code != http.StatusBadGateway {
+		t.Fatalf("down: %d, want 502", rec.Code)
 	}
 }

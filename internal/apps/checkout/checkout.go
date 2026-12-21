@@ -5,6 +5,7 @@ package checkout
 import (
 	"encoding/json"
 	"net/http"
+	"net/url"
 	"strconv"
 	"sync"
 
@@ -23,9 +24,10 @@ const maxOrders = 10000
 var prices = map[string]int{"goose-egg": 4200, "honk-horn": 1999, "feather-duster": 799}
 
 type order struct {
-	ID  string `json:"id"`
-	SKU string `json:"sku"`
-	Qty int    `json:"qty"`
+	ID   string `json:"id"`
+	SKU  string `json:"sku"`
+	Qty  int    `json:"qty"`
+	Cart string `json:"cart,omitempty"` // set when the order was built from a cart
 }
 
 // Service holds the bounded in-memory order book.
@@ -93,21 +95,40 @@ func (s *Service) post(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var o order
-	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<16)).Decode(&o); err != nil || o.SKU == "" || o.Qty < 1 {
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<16)).Decode(&o); err != nil {
 		s.errs.Inc()
-		http.Error(w, "need {sku, qty>=1}", http.StatusBadRequest)
+		http.Error(w, "need {sku, qty>=1} or {cart}", http.StatusBadRequest)
 		return
 	}
-	o.ID = s.reserveID()
-	if pay, ok := s.deps.Get("payments"); ok {
+	amount := 0
+	if o.Cart != "" {
+		total, status, msg := s.fromCart(r, &o)
+		if status != 0 {
+			s.errs.Inc()
+			http.Error(w, msg, status)
+			return
+		}
+		amount = total
+	} else {
+		if o.SKU == "" || o.Qty < 1 {
+			s.errs.Inc()
+			http.Error(w, "need {sku, qty>=1} or {cart}", http.StatusBadRequest)
+			return
+		}
 		price, known := prices[o.SKU]
-		if !known {
+		if _, paying := s.deps.Get("payments"); paying && !known {
 			s.errs.Inc()
 			http.Error(w, "unknown sku", http.StatusBadRequest)
 			return
 		}
-		b, _ := json.Marshal(map[string]any{"order": o.ID, "amount": price * o.Qty})
-		code, _, err := pay.Do(r.Context(), http.MethodPost, "/charges", b, r)
+		amount = price * o.Qty
+	}
+	o.ID = s.reserveID()
+	if pay, ok := s.deps.Get("payments"); ok {
+		b, _ := json.Marshal(map[string]any{"order": o.ID, "amount": amount})
+		// The order id doubles as the idempotency key: a charge that timed out
+		// but was captured is never taken twice.
+		code, _, err := pay.DoWith(r.Context(), http.MethodPost, "/charges", b, r, http.Header{"Idempotency-Key": {o.ID}})
 		if err != nil || code != http.StatusCreated {
 			s.errs.Inc()
 			http.Error(w, "payment failed", http.StatusBadGateway)
@@ -120,6 +141,44 @@ func (s *Service) post(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
 	_ = json.NewEncoder(w).Encode(o)
+}
+
+// fromCart reads o.Cart from the cart service, fills in the order's SKU and
+// quantity from its lines and returns the cart total. A non-zero status is
+// the failure to answer with.
+func (s *Service) fromCart(r *http.Request, o *order) (total, status int, msg string) {
+	cart, ok := s.deps.Get("cart")
+	if !ok {
+		s.app.Log.Error("dependency not configured", "dep", "cart")
+		return 0, http.StatusBadGateway, "cart is unavailable"
+	}
+	code, body, err := cart.Do(r.Context(), http.MethodGet, "/carts/"+url.PathEscape(o.Cart), nil, r)
+	switch {
+	case err != nil || code >= 500:
+		return 0, http.StatusBadGateway, "cart is unavailable"
+	case code == http.StatusNotFound:
+		return 0, http.StatusNotFound, "no such cart"
+	case code != http.StatusOK:
+		return 0, http.StatusBadGateway, "cart is unavailable"
+	}
+	var c struct {
+		Items []struct {
+			SKU string `json:"sku"`
+			Qty int    `json:"qty"`
+		} `json:"items"`
+		Total int `json:"total"`
+	}
+	if json.Unmarshal(body, &c) != nil {
+		return 0, http.StatusBadGateway, "cart returned garbage"
+	}
+	if len(c.Items) == 0 {
+		return 0, http.StatusBadRequest, "the cart is empty"
+	}
+	o.SKU, o.Qty = c.Items[0].SKU, 0
+	for _, it := range c.Items {
+		o.Qty += it.Qty
+	}
+	return c.Total, 0, ""
 }
 
 func (s *Service) get(w http.ResponseWriter, r *http.Request) {

@@ -88,3 +88,14 @@ func TestPortalSabotageFailsReadiness(t *testing.T) {
 		t.Fatalf("book %d", rec.Code)
 	}
 }
+
+func TestPortalMapsDependency5xxTo502(t *testing.T) {
+	rec := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "records down", http.StatusInternalServerError)
+	}))
+	defer rec.Close()
+	app := mount(t, "records-service="+rec.URL)
+	if got := do(app, "GET", "/api/record/p-1", ""); got.Code != http.StatusBadGateway {
+		t.Fatalf("upstream 500 came back as %d, want 502", got.Code)
+	}
+}

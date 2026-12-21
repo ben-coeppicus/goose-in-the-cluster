@@ -19,6 +19,9 @@ const Version = "2.3.0"
 // maxShipments bounds memory: the oldest shipment is dropped past this many.
 const maxShipments = 5000
 
+// listMax is how many of the newest shipments GET /shipments returns.
+const listMax = 20
+
 type shipment struct {
 	ID    string `json:"id"`
 	Order string `json:"order"`
@@ -55,6 +58,14 @@ func Mount(app *appkit.App) *Service {
 		w.WriteHeader(http.StatusCreated)
 		_ = json.NewEncoder(w).Encode(sh)
 	})
+	app.Mux().HandleFunc("GET /shipments", func(w http.ResponseWriter, r *http.Request) {
+		if app.Fault.Active() {
+			http.Error(w, "logistics unavailable: GOOSE_SABOTAGE set in config", http.StatusServiceUnavailable)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(s.newest(listMax))
+	})
 	app.Mux().HandleFunc("GET /shipments/{id}", func(w http.ResponseWriter, r *http.Request) {
 		if app.Fault.Active() {
 			http.Error(w, "logistics unavailable: GOOSE_SABOTAGE set in config", http.StatusServiceUnavailable)
@@ -86,6 +97,17 @@ func (s *Service) create(order, dest string) shipment {
 		s.order = s.order[1:]
 	}
 	return sh
+}
+
+// newest returns up to n shipments, newest first (never nil, so it encodes as []).
+func (s *Service) newest(n int) []shipment {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	out := make([]shipment, 0, n)
+	for i := len(s.order) - 1; i >= 0 && len(out) < n; i-- {
+		out = append(out, s.byID[s.order[i]])
+	}
+	return out
 }
 
 func (s *Service) len() int {
