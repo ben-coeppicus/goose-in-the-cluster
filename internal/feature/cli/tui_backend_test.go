@@ -4,9 +4,15 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/spf13/cobra"
+
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/deploy"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/doctor"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/provision/engine"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/feature/tui"
 	api "github.com/ben-coeppicus/goose-in-the-cluster/pkg/api"
@@ -89,7 +95,7 @@ func TestBackendDeployBYOSetsAcknowledgement(t *testing.T) {
 	op := newFakeOperator(t, hostSessionRoutes())
 	e.op.tunnelURL = op.URL
 	b := newTestBackend(t)
-	res, err := b.DeployBYO(context.Background(), tui.BYOTarget{Kubeconfig: "/k", Context: "kind"},
+	res, err := b.DeployBYO(context.Background(), tui.BYOTarget{Kubeconfig: "/k", Context: "kind", Acknowledgement: "disposable"},
 		tui.SessionSettings{Name: "n", Language: "en", RulesMode: "coop", MetricsChosen: true}, &bytes.Buffer{})
 	if err != nil {
 		t.Fatal(err)
@@ -108,7 +114,7 @@ func TestBackendDeployBYOSetsAcknowledgement(t *testing.T) {
 func TestBackendDeployBYORejectsMissingMetricsChoice(t *testing.T) {
 	e := newEnv(t)
 	b := newTestBackend(t)
-	if _, err := b.DeployBYO(context.Background(), tui.BYOTarget{Kubeconfig: "/k"}, tui.SessionSettings{Name: "n", Language: "en", RulesMode: "coop"}, &bytes.Buffer{}); err == nil || !strings.Contains(err.Error(), "FR-52") {
+	if _, err := b.DeployBYO(context.Background(), tui.BYOTarget{Kubeconfig: "/k", Acknowledgement: "disposable"}, tui.SessionSettings{Name: "n", Language: "en", RulesMode: "coop"}, &bytes.Buffer{}); err == nil || !strings.Contains(err.Error(), "FR-52") {
 		t.Fatalf("got %v", err)
 	}
 	if len(e.op.deploys) != 0 {
@@ -274,5 +280,81 @@ func TestBackendSessionStatusForHost(t *testing.T) {
 	st, err := b.SessionStatus(context.Background(), "SESSION1")
 	if err != nil || st.Role != "host" {
 		t.Fatalf("st=%+v err=%v", st, err)
+	}
+}
+
+func TestBackendProvisioningKeepsOneDepsFromPreviewToCreate(t *testing.T) {
+	e := newEnv(t)
+	op := newFakeOperator(t, hostSessionRoutes())
+	e.op.tunnelURL = op.URL
+	e.prov.job.Id = "job1"
+	old, calls := newDeps, 0
+	newDeps = func(cmd *cobra.Command) (*deps, error) { calls++; return old(cmd) }
+	b := newTestBackend(t)
+	t.Cleanup(b.Close)
+	plan, err := b.PreviewCluster(context.Background(), hetznerSpec())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := b.CreateCluster(context.Background(), hetznerSpec(), plan,
+		tui.SessionSettings{Name: "n", Language: "en", RulesMode: "coop", MetricsChosen: true}, &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	if calls != 1 {
+		t.Fatalf("newDeps ran %d times: the confirmation token lives in the provisioning service that issued it, so preview and create must share one", calls)
+	}
+}
+
+func TestBackendDeployBYORequiresTheTypedAcknowledgement(t *testing.T) {
+	e := newEnv(t)
+	b := newTestBackend(t)
+	st := tui.SessionSettings{Name: "n", Language: "en", RulesMode: "coop", MetricsChosen: true}
+	for _, ack := range []string{"", "yes", "Disposable "} {
+		if _, err := b.DeployBYO(context.Background(), tui.BYOTarget{Kubeconfig: "/k", Acknowledgement: ack}, st, &bytes.Buffer{}); err == nil {
+			t.Fatalf("acknowledgement %q must be refused", ack)
+		}
+	}
+	if len(e.op.deploys) != 0 {
+		t.Fatalf("nothing may be deployed without the typed phrase: %+v", e.op.deploys)
+	}
+}
+
+func TestBackendDoctorSkipsAnUnconfiguredDefaultKubeconfig(t *testing.T) {
+	newEnv(t)
+	kc := filepath.Join(t.TempDir(), "kubeconfig")
+	if err := os.WriteFile(kc, []byte("apiVersion: v1\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("KUBECONFIG", kc)
+	old := runDoctor
+	runDoctor = func(context.Context, deploy.Target) doctor.Report {
+		t.Fatal("doctor must not probe a cluster goose was not pointed at")
+		return doctor.Report{}
+	}
+	t.Cleanup(func() { runDoctor = old })
+	if checks, ran := newTestBackend(t).Doctor(context.Background()); ran || checks != nil {
+		t.Fatalf("ran=%v checks=%v", ran, checks)
+	}
+}
+
+func TestBrokenConfigDoesNotBlockBareGoose(t *testing.T) {
+	newEnv(t)
+	dir := os.Getenv("XDG_CONFIG_HOME")
+	if err := os.MkdirAll(filepath.Join(dir, "goose"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "goose", "config.yaml"), []byte("log: [unclosed\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	n := stubLaunch(t, false)
+	if out, err := runRoot(t); err != nil || !strings.Contains(out, "Usage:") {
+		t.Fatalf("a pipe with a broken config must still get help (err=%v):\n%s", err, out)
+	}
+	n = stubLaunch(t, true)
+	if _, err := runRoot(t); err != nil || *n != 1 {
+		t.Fatalf("a terminal with a broken config must still open the launcher: err=%v launches=%d", err, *n)
+	}
+	if _, err := runRoot(t, "version"); err == nil {
+		t.Fatal("other commands keep refusing a broken config")
 	}
 }

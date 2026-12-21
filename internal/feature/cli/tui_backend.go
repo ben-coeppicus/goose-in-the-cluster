@@ -38,9 +38,41 @@ var validateProviderToken = engine.ValidateToken
 // The launcher collects every answer first; the actions pass them explicitly
 // (the equivalents of --yes, --metrics and --acknowledge-disposable), so no
 // safeguard is skipped: a create without a metrics answer is refused here too.
-type tuiBackend struct{ cmd *cobra.Command }
+type tuiBackend struct {
+	cmd *cobra.Command
+
+	mu sync.Mutex
+	d  *deps // provisioning dependencies, shared from preview to create
+}
 
 func newTUIBackend(cmd *cobra.Command) *tuiBackend { return &tuiBackend{cmd: cmd} }
+
+// provDeps returns the provisioning dependencies, opening them on first use.
+// A confirmation token lives in the provisioning service that issued it, so the
+// preview and the create that redeems it must share one service. Opening is
+// lazy so merely launching never creates the keychain passphrase entry.
+func (b *tuiBackend) provDeps(ctx context.Context) (*deps, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if b.d == nil {
+		d, err := newDeps(b.actionCmd(ctx, io.Discard))
+		if err != nil {
+			return nil, fmt.Errorf("initialise goose: %w", err)
+		}
+		b.d = d
+	}
+	return b.d, nil
+}
+
+// Close releases the dependencies opened for provisioning.
+func (b *tuiBackend) Close() {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if b.d != nil {
+		b.d.close()
+		b.d = nil
+	}
+}
 
 // actionCmd is a command for one action: the launcher's flags and context, its
 // output going to out, and an empty stdin so nothing can wait on a terminal
@@ -101,8 +133,11 @@ func (b *tuiBackend) Kubeconfigs() []string {
 
 // Doctor runs the readiness checks when some cluster is configured.
 func (b *tuiBackend) Doctor(ctx context.Context) ([]tui.Check, bool) {
+	// Only a cluster goose was pointed at (cluster.kubeconfig / --kubeconfig):
+	// the default ~/.kube/config is often an unrelated or unreachable cluster,
+	// and probing it at every launch is slow and not ours to touch.
 	t, err := targetFrom(b.cmd)
-	if err != nil || (t.Kubeconfig == "" && len(b.Kubeconfigs()) == 0) {
+	if err != nil || t.Kubeconfig == "" {
 		return nil, false
 	}
 	rep := runDoctor(ctx, t)
@@ -224,22 +259,22 @@ func provisionFlagsFor(s tui.ClusterSpec) provisionFlags {
 }
 
 func (b *tuiBackend) PreviewCluster(ctx context.Context, s tui.ClusterSpec) (tui.ClusterPlan, error) {
-	var plan tui.ClusterPlan
-	err := withDeps(b.actionCmd(ctx, io.Discard), func(d *deps) error {
-		pv, err := previewCluster(ctx, d, provisionFlagsFor(s))
-		if err != nil {
-			return err
-		}
-		if pv.ConfirmationToken == nil {
-			return fmt.Errorf("provisioning preview carried no confirmation token")
-		}
-		plan = tui.ClusterPlan{Cost: pv.EstimatedMonthlyCost, Token: *pv.ConfirmationToken}
-		for _, c := range pv.Changes {
-			plan.Rows = append(plan.Rows, [2]string{string(c.Action), c.Resource})
-		}
-		return nil
-	})
-	return plan, err
+	d, err := b.provDeps(ctx)
+	if err != nil {
+		return tui.ClusterPlan{}, err
+	}
+	pv, err := previewCluster(ctx, d, provisionFlagsFor(s))
+	if err != nil {
+		return tui.ClusterPlan{}, err
+	}
+	if pv.ConfirmationToken == nil {
+		return tui.ClusterPlan{}, fmt.Errorf("provisioning preview carried no confirmation token")
+	}
+	plan := tui.ClusterPlan{Cost: pv.EstimatedMonthlyCost, Token: *pv.ConfirmationToken}
+	for _, c := range pv.Changes {
+		plan.Rows = append(plan.Rows, [2]string{string(c.Action), c.Resource})
+	}
+	return plan, nil
 }
 
 // deployFor builds the deploy options from the launcher's answers. The metrics
@@ -247,7 +282,7 @@ func (b *tuiBackend) PreviewCluster(ctx context.Context, s tui.ClusterSpec) (tui
 func deployFor(cmd *cobra.Command, st tui.SessionSettings) (deployFlags, deploy.Options, error) {
 	df := deployFlags{
 		name: st.Name, language: st.Language, rulesMode: st.RulesMode,
-		allowSpectators: st.AllowSpectators, metricsDestination: st.MetricsDestination, acknowledgeDisposable: true,
+		allowSpectators: st.AllowSpectators, metricsDestination: st.MetricsDestination,
 	}
 	if !st.MetricsChosen {
 		return df, deploy.Options{}, fmt.Errorf("metrics choice required (FR-52): there is no default")
@@ -267,22 +302,23 @@ func (b *tuiBackend) CreateCluster(ctx context.Context, s tui.ClusterSpec, plan 
 	if err != nil {
 		return tui.CreateResult{}, err
 	}
+	d, err := b.provDeps(ctx)
+	if err != nil {
+		return tui.CreateResult{}, err
+	}
 	var res tui.CreateResult
-	err = withDeps(cmd, func(d *deps) error {
-		job, err := provisionConfirmed(ctx, d, provisionFlagsFor(s), plan.Token, out)
-		res.JobID, res.Kubeconfig = job.Id, ptr.Deref(job.KubeconfigPath)
-		if err != nil {
-			return err
-		}
-		hj, err := bootstrapSession(cmd, d, job.Id, deploy.Target{Kubeconfig: res.Kubeconfig}, df, opts,
-			func(key string) { res.HostKey = key }) // kept even if a later step fails: it is shown once
-		if err != nil {
-			return err
-		}
-		res.SessionID, res.JoinCode = hj.Session.Id, ptr.Deref(hj.Session.JoinCode)
-		return nil
-	})
-	return res, err
+	job, err := provisionConfirmed(ctx, d, provisionFlagsFor(s), plan.Token, out)
+	res.JobID, res.Kubeconfig = job.Id, ptr.Deref(job.KubeconfigPath)
+	if err != nil {
+		return res, err
+	}
+	hj, err := bootstrapSession(cmd, d, job.Id, deploy.Target{Kubeconfig: res.Kubeconfig}, df, opts,
+		func(key string) { res.HostKey = key }) // kept even if a later step fails: it is shown once
+	if err != nil {
+		return res, err
+	}
+	res.SessionID, res.JoinCode = hj.Session.Id, ptr.Deref(hj.Session.JoinCode)
+	return res, nil
 }
 
 func targetFor(t tui.BYOTarget) deploy.Target {
@@ -305,14 +341,18 @@ func (b *tuiBackend) PreviewBYO(ctx context.Context, t tui.BYOTarget) (tui.BYOPr
 	return pv, err
 }
 
-// DeployBYO deploys into a brought cluster. Calling it means the player typed
-// the disposable acknowledgement in the launcher.
+// DeployBYO deploys into a brought cluster, only with the typed disposable
+// acknowledgement (FR-9): the check lives here, not just in the launcher's form.
 func (b *tuiBackend) DeployBYO(ctx context.Context, t tui.BYOTarget, st tui.SessionSettings, out io.Writer) (tui.CreateResult, error) {
+	if t.Acknowledgement != disposablePhrase {
+		return tui.CreateResult{}, fmt.Errorf("aborted: the cluster was not acknowledged as disposable (type %q); nothing was changed", disposablePhrase)
+	}
 	cmd := b.actionCmd(ctx, out)
 	df, opts, err := deployFor(cmd, st)
 	if err != nil {
 		return tui.CreateResult{}, err
 	}
+	df.acknowledgeDisposable = true
 	res := tui.CreateResult{Kubeconfig: t.Kubeconfig}
 	err = withDeps(cmd, func(d *deps) error {
 		hj, err := bootstrapSession(cmd, d, "", targetFor(t), df, opts, func(key string) { res.HostKey = key })

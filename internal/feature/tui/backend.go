@@ -84,7 +84,13 @@ type CreateResult struct {
 }
 
 // BYOTarget is a brought cluster.
-type BYOTarget struct{ Kubeconfig, Context string }
+type BYOTarget struct {
+	Kubeconfig, Context string
+	// Acknowledgement is what the player typed to confirm the cluster is one
+	// they can throw away. DeployBYO refuses anything but the exact phrase, so
+	// the safeguard holds even if a caller skips the form (FR-9).
+	Acknowledgement string
+}
 
 // PreviewRow is one object a deploy would touch.
 type PreviewRow struct{ Action, Kind, Name string }

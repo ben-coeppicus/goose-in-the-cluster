@@ -28,13 +28,14 @@ func NewRootCommand() *cobra.Command {
 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
 			cfg, err := config.Load(cmd.Flags())
 			if err != nil {
-				// `goose config ...` must stay usable to repair a broken config.
-				if !underConfig(cmd) {
+				// `goose config ...` must stay usable to repair a broken config,
+				// and so must a bare `goose` (help, or the launcher that offers the repair).
+				if !underConfig(cmd) && cmd.Parent() != nil {
 					return err
 				}
 				cliui.Warn(cmd.ErrOrStderr(), "%v", err)
 				cfg = &config.Config{Log: config.LogConfig{Level: "info", Format: "json"}}
-			} else if !underConfig(cmd) {
+			} else if !underConfig(cmd) && cmd.Parent() != nil {
 				warnUnknown(cmd)
 			}
 			logger, err := log.New(log.Options{
