@@ -3,13 +3,16 @@ package apps_test
 import (
 	"testing"
 
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/cart"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/checkout"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/fleet"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/generator"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/hello"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/ingest"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/payments"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/privacyaudit"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/records"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/search"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/storefront"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/tidy"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/appkit"
@@ -26,6 +29,7 @@ func TestAppVersionConstantsMatchTheRegistry(t *testing.T) {
 		"hello-goose": hello.Version, "checkout": checkout.Version, "storefront": storefront.Version,
 		"nightly-tidy": tidy.Version, "fleet-registry": fleet.Version, "telemetry-ingest": ingest.Version,
 		"telemetry-generator": generator.Version, "records-service": records.Version, "privacy-audit": privacyaudit.Version,
+		"cart": cart.Version, "search": search.Version, "payments": payments.Version,
 	}
 	for _, a := range reg {
 		got, ok := compiled[a.Name]

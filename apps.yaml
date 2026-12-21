@@ -10,3 +10,6 @@ apps:
   - {name: telemetry-generator, version: 1.0.0, base: shell, bin: generate}
   - {name: records-service, version: 2.2.0, base: static}
   - {name: privacy-audit, version: 1.4.0, base: static}
+  - {name: cart, version: 1.0.0, base: static}
+  - {name: search, version: 1.0.0, base: static}
+  - {name: payments, version: 1.0.0, base: static}

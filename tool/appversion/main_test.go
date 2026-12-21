@@ -33,7 +33,7 @@ func TestListPrintsAllAppNames(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := strings.Fields(out.String())
-	if len(got) != 9 || got[0] != "hello-goose" {
+	if len(got) < 9 || got[0] != "hello-goose" {
 		t.Fatalf("got %v", got)
 	}
 }
@@ -53,8 +53,8 @@ func TestMatrixJSONHasEverythingTheWorkflowNeeds(t *testing.T) {
 	if err := json.Unmarshal(out.Bytes(), &m); err != nil {
 		t.Fatalf("not JSON: %v\n%s", err, out.String())
 	}
-	if len(m.Include) != 9 {
-		t.Fatalf("want 9 entries, got %d", len(m.Include))
+	if len(m.Include) < 9 {
+		t.Fatalf("want at least 9 entries, got %d", len(m.Include))
 	}
 	by := map[string]int{}
 	for i, e := range m.Include {

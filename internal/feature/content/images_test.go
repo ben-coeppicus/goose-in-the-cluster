@@ -12,6 +12,10 @@ import (
 
 var imageRef = regexp.MustCompile(`ghcr\.io/[A-Za-z0-9._/-]+:[A-Za-z0-9._-]+`)
 
+// pendingStaging lists apps built and published before any module stages them.
+// Each content task removes its apps from this set when it stages them.
+var pendingStaging = map[string]bool{"cart": true, "search": true, "payments": true}
+
 // Every example-app image the modules reference lives under the project's
 // ghcr namespace, and the apps we build are pinned at the versions in apps.yaml.
 func TestAllImageRefsUseRegistryPrefixAndPinnedVersions(t *testing.T) {
@@ -48,7 +52,7 @@ func TestAllImageRefsUseRegistryPrefixAndPinnedVersions(t *testing.T) {
 		t.Fatal(err)
 	}
 	for name := range version {
-		if !seen[name] {
+		if !seen[name] && !pendingStaging[name] {
 			t.Errorf("apps.yaml lists %s but no module references it", name)
 		}
 	}
