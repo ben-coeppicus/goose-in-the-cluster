@@ -10,6 +10,14 @@ const waitScript = `set -eu
 cloud-init status --wait || true
 until command -v kubeadm >/dev/null 2>&1; do sleep 5; done
 until command -v kubectl >/dev/null 2>&1; do sleep 5; done
+PRIV_IP=""
+for i in $(seq 1 60); do
+  PRIV_IP="$(ip -4 -o addr show | awk '{print $4}' | grep '^10[.]0[.]' | cut -d/ -f1 | head -n 1 || true)"
+  [ -n "$PRIV_IP" ] && break
+  sleep 3
+done
+[ -n "$PRIV_IP" ] || { echo "no private IP on this node"; ip -4 -o addr show; exit 1; }
+echo "KUBELET_EXTRA_ARGS=--node-ip=$PRIV_IP" > /etc/default/kubelet
 `
 
 // initScript bootstraps the control plane. advertiseAddr is the node's private

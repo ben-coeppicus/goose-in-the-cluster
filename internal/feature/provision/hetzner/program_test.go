@@ -176,3 +176,16 @@ func TestCloudInitConfiguresThePrivateNIC(t *testing.T) {
 		}
 	}
 }
+
+// Nodes must register with their private IP: the API server dials kubelets on
+// 10250, which the firewall only allows inside the private network.
+func TestWaitScriptPinsTheKubeletNodeIPToThePrivateAddress(t *testing.T) {
+	for _, want := range []string{"/etc/default/kubelet", "--node-ip="} {
+		if !strings.Contains(waitScript, want) {
+			t.Fatalf("waitScript missing %q", want)
+		}
+	}
+	if strings.Contains(waitScript, "%") {
+		t.Fatal("waitScript is used as a Sprintf format; it must not contain %")
+	}
+}
