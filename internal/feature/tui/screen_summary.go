@@ -162,7 +162,7 @@ func route(e env, snap Snapshot, st Step, toSummary func() screen) (screen, tea.
 	back := func() (screen, tea.Cmd) { s := toSummary(); return s, nil }
 	switch st.Kind {
 	case StepCreate:
-		return &notYet{"Create a new cluster", back}, nil
+		return newCreateFlow(e, snap, toSummary), nil
 	case StepBYO:
 		return &notYet{"Use my own cluster", back}, nil
 	case StepJoin:

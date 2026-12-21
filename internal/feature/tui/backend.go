@@ -13,6 +13,11 @@ type ConfigInfo struct {
 	DaemonAddr string
 	Kubeconfig string
 	Context    string
+	// MetricsEndpoint is the configured metrics collector, if any; it makes a
+	// destination optional when the player answers yes to metrics.
+	MetricsEndpoint string
+	// SessionDefaults are the session.* config values the forms start from.
+	SessionDefaults SessionSettings
 }
 
 // Check is one readiness check (doctor).
@@ -73,6 +78,9 @@ type SessionSettings struct {
 // CreateResult is a created or deployed session. HostKey is shown once.
 type CreateResult struct {
 	SessionID, JoinCode, HostKey, Kubeconfig string
+	// JobID is the provisioning job. On a failed create the backend still
+	// returns what exists (JobID, Kubeconfig) so the player can continue or clean up.
+	JobID string
 }
 
 // BYOTarget is a brought cluster.

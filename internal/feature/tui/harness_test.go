@@ -18,6 +18,8 @@ type harness struct {
 	m    tea.Model
 	quit bool
 	b    Backend
+	// pending holds commands that had not finished when run gave up on them.
+	pending []chan tea.Msg
 }
 
 func newHarness(t *testing.T, b Backend) *harness {
@@ -49,6 +51,7 @@ func (h *harness) run(cmd tea.Cmd) {
 	select {
 	case msg = <-ch:
 	case <-time.After(40 * time.Millisecond):
+		h.pending = append(h.pending, ch)
 		return
 	}
 	if msg == nil {
@@ -97,4 +100,38 @@ func (h *harness) mustNotContain(sub string) {
 	if v := h.view(); strings.Contains(v, sub) {
 		h.t.Fatalf("view unexpectedly contains %q:\n%s", sub, v)
 	}
+}
+
+// drain waits up to d for commands that run abandoned (for example one that
+// blocks until cancelled) and feeds their messages in.
+func (h *harness) drain(d time.Duration) {
+	h.t.Helper()
+	deadline := time.Now().Add(d)
+	var quietAt time.Time // set once a real message arrived; stop shortly after
+	for time.Now().Before(deadline) && (quietAt.IsZero() || time.Now().Before(quietAt)) {
+		progressed := false
+		for i := 0; i < len(h.pending); i++ {
+			select {
+			case msg := <-h.pending[i]:
+				h.pending = append(h.pending[:i], h.pending[i+1:]...)
+				i--
+				progressed = true
+				switch msg.(type) {
+				case spinner.TickMsg, nil:
+				default:
+					h.send(msg)
+					quietAt = time.Now().Add(80 * time.Millisecond)
+				}
+			default:
+			}
+		}
+		if !progressed {
+			time.Sleep(10 * time.Millisecond)
+		}
+	}
+}
+
+func (h *harness) ctrlC() {
+	h.t.Helper()
+	h.send(tea.KeyPressMsg(tea.Key{Code: 'c', Mod: tea.ModCtrl}))
 }
