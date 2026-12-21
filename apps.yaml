@@ -17,3 +17,7 @@ apps:
   - {name: factory-dashboard, version: 1.0.0, base: static}
   - {name: ota-updater, version: 1.0.0, base: shell, bin: ota}
   - {name: floor-watch, version: 1.0.0, base: shell, bin: traffic}
+  - {name: scheduling, version: 1.0.0, base: static}
+  - {name: patient-portal, version: 1.0.0, base: static}
+  - {name: billing, version: 1.0.0, base: static}
+  - {name: clinic-traffic, version: 1.0.0, base: shell, bin: traffic}

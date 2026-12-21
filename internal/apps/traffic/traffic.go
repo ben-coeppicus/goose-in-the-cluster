@@ -48,6 +48,7 @@ type visit func(ctx context.Context, c *http.Client, base string, n int64) error
 var profiles = map[string]visit{
 	"honkart-flash": honkartFlash,
 	"featherworks":  featherworksFloor,
+	"st-ganders":    stGanders,
 }
 
 func names() string {
@@ -75,6 +76,16 @@ func honkartFlash(ctx context.Context, c *http.Client, base string, n int64) err
 // featherworksFloor is a supervisor refreshing the factory-floor dashboard.
 func featherworksFloor(ctx context.Context, c *http.Client, base string, _ int64) error {
 	return call(ctx, c, http.MethodGet, base+"/api/floor", nil)
+}
+
+// stGanders reads a patient record through the portal, then books a slot.
+func stGanders(ctx context.Context, c *http.Client, base string, n int64) error {
+	patient := fmt.Sprintf("p-%04d", 1+int(n)%20)
+	if err := call(ctx, c, http.MethodGet, base+"/api/record/"+patient, nil); err != nil {
+		return err
+	}
+	slot := "slot-" + strconv.FormatInt(n, 10)
+	return call(ctx, c, http.MethodPost, base+"/api/book", fmt.Appendf(nil, `{"patient":%q,"slot":%q}`, patient, slot))
 }
 
 func call(ctx context.Context, c *http.Client, method, url string, body []byte) error {

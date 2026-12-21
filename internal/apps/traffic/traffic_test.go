@@ -98,3 +98,23 @@ func TestFeatherworksProfileReadsTheFloor(t *testing.T) {
 		t.Fatalf("seen %v", seen)
 	}
 }
+
+func TestStGandersProfileBooksAndReads(t *testing.T) {
+	var mu sync.Mutex
+	var seen []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		seen = append(seen, r.Method+" "+r.URL.Path)
+		mu.Unlock()
+		w.WriteHeader(http.StatusCreated)
+	}))
+	defer srv.Close()
+	if code := Run(context.Background(), []string{"--profile=st-ganders", "--rate=low", "--url=" + srv.URL, "--duration=300ms"}, &bytes.Buffer{}); code != 0 {
+		t.Fatalf("exit %d", code)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if len(seen) < 2 || !strings.HasPrefix(seen[0], "GET /api/record/p-") || seen[1] != "POST /api/book" {
+		t.Fatalf("seen %v", seen)
+	}
+}
