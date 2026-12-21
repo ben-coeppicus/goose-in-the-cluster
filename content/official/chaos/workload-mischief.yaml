@@ -103,3 +103,28 @@ incidents:
       params:
         namespace: "honkart"
         name: "search"
+  - id: "registry-down"
+    title: "The Registry Goes Dark"
+    summary: "fleet-registry is scaled to zero. The factory dashboard stays up but its floor view fails, and no firmware rollout can find a device."
+    layer: "workload"
+    cost: 12
+    minTier: 1
+    severity: "high"
+    effect:
+      kind: "scaleDown"
+      params:
+        namespace: "featherworks"
+        name: "fleet-registry"
+        replicas: "0"
+  - id: "dashboard-poison"
+    title: "Poison the Dashboard Config"
+    summary: "A wrong config value takes the factory dashboard down; the floor supervisors see a blank wall."
+    layer: "workload"
+    cost: 8
+    minTier: 2
+    severity: "low"
+    effect:
+      kind: "badConfig"
+      params:
+        namespace: "featherworks"
+        name: "factory-dashboard"

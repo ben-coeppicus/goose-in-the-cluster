@@ -67,3 +67,15 @@ incidents:
       params:
         namespace: "stganders"
         name: "records-service"
+  - id: "dns-trouble-registry"
+    title: "The Registry Cannot Be Found"
+    summary: "Name resolution for fleet-registry turns flaky. The pods are fine; the dashboard and the updater cannot find them."
+    layer: "infrastructure"
+    cost: 10
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "dnsTrouble"
+      params:
+        namespace: "featherworks"
+        name: "fleet-registry"

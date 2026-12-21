@@ -34,6 +34,7 @@ func TestAppVersionConstantsMatchTheRegistry(t *testing.T) {
 		"telemetry-generator": generator.Version, "records-service": records.Version, "privacy-audit": privacyaudit.Version,
 		"cart": cart.Version, "search": search.Version, "payments": payments.Version,
 		"flash-sale":        traffic.Version,
+		"floor-watch":       traffic.Version,
 		"factory-dashboard": factorydash.Version, "ota-updater": otaupdater.Version,
 	}
 	for _, a := range reg {

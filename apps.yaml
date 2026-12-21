@@ -16,3 +16,4 @@ apps:
   - {name: flash-sale, version: 1.0.0, base: shell, bin: traffic}
   - {name: factory-dashboard, version: 1.0.0, base: static}
   - {name: ota-updater, version: 1.0.0, base: shell, bin: ota}
+  - {name: floor-watch, version: 1.0.0, base: shell, bin: traffic}

@@ -311,6 +311,114 @@ staging:
                   - configMapRef:
                       name: "fleet-registry"
                       optional: true
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "fleet-registry"
+      namespace: "featherworks"
+      spec:
+        selector:
+          app: "fleet-registry"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "v1"
+      kind: "ConfigMap"
+      name: "factory-dashboard"
+      namespace: "featherworks"
+      spec:
+        data:
+          LOG_LEVEL: "info"
+    - apiVersion: "apps/v1"
+      kind: "Deployment"
+      name: "factory-dashboard"
+      namespace: "featherworks"
+      spec:
+        replicas: 1
+        selector:
+          matchLabels:
+            app: "factory-dashboard"
+        template:
+          metadata:
+            labels:
+              app: "factory-dashboard"
+          spec:
+            containers:
+              - name: "factory-dashboard"
+                image: "ghcr.io/ben-coeppicus/factory-dashboard:1.0.0"
+                ports:
+                  - containerPort: 8080
+                env:
+                  - name: "GOOSE_DEPS"
+                    value: "fleet-registry=http://fleet-registry.featherworks.svc.cluster.local"
+                envFrom:
+                  - configMapRef:
+                      name: "factory-dashboard"
+                      optional: true
+                readinessProbe:
+                  httpGet:
+                    path: "/healthz"
+                    port: 8080
+                  initialDelaySeconds: 3
+                  periodSeconds: 10
+                resources:
+                  requests:
+                    cpu: "50m"
+                    memory: "32Mi"
+                  limits:
+                    cpu: "250m"
+                    memory: "64Mi"
+    - apiVersion: "v1"
+      kind: "Service"
+      name: "factory-dashboard"
+      namespace: "featherworks"
+      spec:
+        selector:
+          app: "factory-dashboard"
+        ports:
+          - port: 80
+            targetPort: 8080
+    - apiVersion: "batch/v1"
+      kind: "CronJob"
+      name: "ota-updater"
+      namespace: "featherworks"
+      spec:
+        # Rolls firmware out in small batches. Concurrency is left at Allow, the
+        # lesson of the ota-overlap incident.
+        schedule: "*/15 * * * *"
+        concurrencyPolicy: "Allow"
+        jobTemplate:
+          spec:
+            activeDeadlineSeconds: 120
+            template:
+              spec:
+                restartPolicy: "Never"
+                containers:
+                  - name: "ota"
+                    image: "ghcr.io/ben-coeppicus/ota-updater:1.0.0"
+                    command:
+                      - "/bin/sh"
+                      - "-c"
+                      - "ota --registry=http://fleet-registry.featherworks.svc.cluster.local --firmware=2.1.0 --batch=10"
+    - apiVersion: "batch/v1"
+      kind: "CronJob"
+      name: "floor-watch"
+      namespace: "featherworks"
+      spec:
+        schedule: "*/10 * * * *"
+        concurrencyPolicy: "Forbid"
+        jobTemplate:
+          spec:
+            activeDeadlineSeconds: 120
+            template:
+              spec:
+                restartPolicy: "Never"
+                containers:
+                  - name: "traffic"
+                    image: "ghcr.io/ben-coeppicus/floor-watch:1.0.0"
+                    command:
+                      - "/bin/sh"
+                      - "-c"
+                      - "traffic --rate=low --duration=60s --url=http://factory-dashboard.featherworks.svc.cluster.local"
     - apiVersion: "batch/v1"
       kind: "CronJob"
       name: "telemetry-generator"

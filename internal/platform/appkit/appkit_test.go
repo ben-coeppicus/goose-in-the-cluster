@@ -108,7 +108,7 @@ func TestLoadRegistry(t *testing.T) {
 		"hello-goose": "1.0.0", "checkout": "2.4.1", "storefront": "3.1.0",
 		"nightly-tidy": "1.2.0", "fleet-registry": "2.0.1", "telemetry-ingest": "1.3.0",
 		"telemetry-generator": "1.0.0", "records-service": "2.2.0", "privacy-audit": "1.4.0",
-		"cart": "1.0.0", "search": "1.0.0", "payments": "1.0.0", "flash-sale": "1.0.0",
+		"cart": "1.0.0", "search": "1.0.0", "payments": "1.0.0", "flash-sale": "1.0.0", "floor-watch": "1.0.0",
 		"factory-dashboard": "1.0.0", "ota-updater": "1.0.0",
 	}
 	if len(apps) != len(want) {
@@ -119,7 +119,7 @@ func TestLoadRegistry(t *testing.T) {
 			t.Errorf("%s: version %q, want %q", a.Name, a.Version, want[a.Name])
 		}
 		wantBase := "static"
-		if a.Name == "nightly-tidy" || a.Name == "telemetry-generator" || a.Name == "flash-sale" || a.Name == "ota-updater" {
+		if a.Name == "nightly-tidy" || a.Name == "telemetry-generator" || a.Name == "flash-sale" || a.Name == "floor-watch" || a.Name == "ota-updater" {
 			wantBase = "shell"
 		}
 		if a.Base != wantBase {
@@ -150,7 +150,7 @@ func TestShellAppsDeclareTheBinaryTheModulesInvoke(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := map[string]string{"nightly-tidy": "tidy", "telemetry-generator": "generate", "flash-sale": "traffic", "ota-updater": "ota"}
+	want := map[string]string{"nightly-tidy": "tidy", "telemetry-generator": "generate", "flash-sale": "traffic", "floor-watch": "traffic", "ota-updater": "ota"}
 	for _, a := range apps {
 		if got := a.BinName(); a.Base == "shell" && got != want[a.Name] {
 			t.Errorf("%s: BinName %q, want %q", a.Name, got, want[a.Name])
