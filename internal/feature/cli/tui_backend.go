@@ -261,14 +261,6 @@ func deployFor(cmd *cobra.Command, st tui.SessionSettings) (deployFlags, deploy.
 	return df, opts, err
 }
 
-// created converts a bootstrapped session to the launcher's result.
-func created(hj hostJoin, key, kubeconfig, jobID string) tui.CreateResult {
-	return tui.CreateResult{
-		SessionID: hj.Session.Id, JoinCode: ptr.Deref(hj.Session.JoinCode),
-		HostKey: key, Kubeconfig: kubeconfig, JobID: jobID,
-	}
-}
-
 func (b *tuiBackend) CreateCluster(ctx context.Context, s tui.ClusterSpec, plan tui.ClusterPlan, st tui.SessionSettings, out io.Writer) (tui.CreateResult, error) {
 	cmd := b.actionCmd(ctx, out)
 	df, opts, err := deployFor(cmd, st)

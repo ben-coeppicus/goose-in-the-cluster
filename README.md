@@ -94,8 +94,12 @@ observability, delivery, and the containers-and-Linux basics underneath.
 > first playable build is on the way. This section describes how it will work.
 
 goose is installed with a **one-line install script** (coming with the first
-release). Once installed, you create or join a session from the CLI, and goose
-checks that you're ready before the chaos starts.
+release). Once installed, just run `goose` in a terminal: a guided dialog looks
+at what is configured on your machine, then walks you through creating a
+cluster, using your own, or joining a session, and on to picking a module and
+starting the run. Everything it does is also available as scriptable commands
+(`goose session create`, `goose doctor`, …), and goose checks that you're ready
+before the chaos starts.
 
 **What you'll need:**
 

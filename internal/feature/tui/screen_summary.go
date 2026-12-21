@@ -96,7 +96,7 @@ func summaryText(s Snapshot, width, height int) string {
 		if name == "" {
 			name = x.ID
 		}
-		b.WriteString(fmt.Sprintf("  ● %s (%s), operator %s\n", name, role, state))
+		fmt.Fprintf(&b, "  ● %s (%s), operator %s\n", name, role, state)
 	}
 
 	if s.DaemonUp {

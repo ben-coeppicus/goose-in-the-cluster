@@ -28,8 +28,7 @@ func hasToken(s Snapshot, provider string) bool {
 // session settings with the metrics choice, then provisioning.
 func newCreateFlow(e env, snap Snapshot, toSummary func() screen) screen {
 	toBack := func() (screen, tea.Cmd) { return toSummary(), nil }
-	var spec screen
-	spec = newSpecForm(snap, toBack, func(cs ClusterSpec) (screen, tea.Cmd) {
+	spec := newSpecForm(snap, toBack, func(cs ClusterSpec) (screen, tea.Cmd) {
 		return newProgress(e, "Asking Hetzner for a plan…",
 			func(ctx context.Context, _ io.Writer) (any, error) { return e.b.PreviewCluster(ctx, cs) },
 			func(res any, err error) (screen, tea.Cmd) {

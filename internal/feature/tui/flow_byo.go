@@ -116,7 +116,7 @@ func newBYOAck(t BYOTarget, pv BYOPreview, onBack, onYes func() (screen, tea.Cmd
 				b.WriteString(stMuted.Render(fmt.Sprintf("  … and %d more", len(pv.Rows)-keep)) + "\n")
 				break
 			}
-			b.WriteString(fmt.Sprintf("  %-8s %s %s\n", r.Action, r.Kind, r.Name))
+			fmt.Fprintf(&b, "  %-8s %s %s\n", r.Action, r.Kind, r.Name)
 		}
 		if pv.Boundary != "" {
 			b.WriteString(wrap.Render(stLabel.Render("Boundary")+pv.Boundary) + "\n")
