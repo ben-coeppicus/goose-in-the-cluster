@@ -15,33 +15,17 @@ func newHostRunCommand() *cobra.Command {
 
 	start := &cobra.Command{Use: "start MODULE", Short: "Start a module run", Args: cobra.ExactArgs(1),
 		RunE: hostRun(func(ctx context.Context, h *hostEnv, args []string) error {
-			body := api.RunStartRequest{ModuleSlug: args[0]}
 			f := h.cmd.Flags()
-			if v, _ := f.GetString("flock"); v != "" {
-				body.FlockId = &v
-			}
-			if v, _ := f.GetString("campaign"); v != "" {
-				body.CampaignSlug = &v
-			}
-			if v, _ := f.GetString("chapter"); v != "" {
-				body.ChapterId = &v
-			}
-			if v, _ := f.GetString("scoring"); v != "" {
-				body.ScoringVariant = &v
-			}
-			if v, _ := f.GetString("skin"); v != "" {
-				body.Skin = &v
-			}
-			if v, _ := f.GetStringSlice("chaos-pack"); len(v) > 0 {
-				body.ChaosPacks = &v
-			}
-			if v, _ := f.GetString("hardening"); v != "" {
-				hl := api.HardeningLevel(v)
-				body.Hardening = &hl
-			}
-			if v, _ := f.GetBool("solo"); v {
-				body.Solo = &v
-			}
+			o := RunStartOptions{Module: args[0]}
+			o.Flock, _ = f.GetString("flock")
+			o.Campaign, _ = f.GetString("campaign")
+			o.Chapter, _ = f.GetString("chapter")
+			o.Scoring, _ = f.GetString("scoring")
+			o.Skin, _ = f.GetString("skin")
+			o.Hardening, _ = f.GetString("hardening")
+			o.ChaosPacks, _ = f.GetStringSlice("chaos-pack")
+			o.Solo, _ = f.GetBool("solo")
+			body := runStartRequest(o)
 			r, err := h.api.StartRunWithResponse(ctx, &api.StartRunParams{IdempotencyKey: idemKey()}, body)
 			if err := chk(r, err); err != nil {
 				return err
@@ -188,4 +172,38 @@ func newHostClusterResetCommand() *cobra.Command {
 			}
 			return h.emit(r.JSON202, func() { cliui.Success(h.out, "Cluster reset: %s", r.JSON202.State) })
 		})}
+}
+
+// RunStartOptions are the choices behind `host run start`; the guided launcher
+// fills the same struct from its forms. Empty values stay unset.
+type RunStartOptions struct {
+	Module, Flock, Campaign, Chapter, Scoring, Skin, Hardening string
+	ChaosPacks                                                 []string
+	Solo                                                       bool
+}
+
+// runStartRequest maps options onto the API request, leaving unset fields nil.
+func runStartRequest(o RunStartOptions) api.RunStartRequest {
+	body := api.RunStartRequest{ModuleSlug: o.Module}
+	set := func(dst **string, v string) {
+		if v != "" {
+			*dst = &v
+		}
+	}
+	set(&body.FlockId, o.Flock)
+	set(&body.CampaignSlug, o.Campaign)
+	set(&body.ChapterId, o.Chapter)
+	set(&body.ScoringVariant, o.Scoring)
+	set(&body.Skin, o.Skin)
+	if o.Hardening != "" {
+		hl := api.HardeningLevel(o.Hardening)
+		body.Hardening = &hl
+	}
+	if len(o.ChaosPacks) > 0 {
+		body.ChaosPacks = &o.ChaosPacks
+	}
+	if o.Solo {
+		body.Solo = &o.Solo
+	}
+	return body
 }

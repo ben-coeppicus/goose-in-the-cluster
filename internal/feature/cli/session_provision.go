@@ -1,8 +1,10 @@
 package cli
 
 import (
+	"context"
 	"errors"
 	"fmt"
+	"io"
 
 	"github.com/spf13/cobra"
 
@@ -59,13 +61,41 @@ func hardeningPtr(h string) *api.HardeningLevel {
 // errAborted marks a user-declined confirmation: nothing was changed.
 var errAborted = errors.New("aborted; nothing was changed")
 
+// previewCluster asks the provider what provisioning would do and cost.
+func previewCluster(ctx context.Context, d *deps, p provisionFlags) (api.ProvisionPreview, error) {
+	pv, err := d.prov.Preview(ctx, p.previewRequest())
+	if err != nil {
+		return pv, fmt.Errorf("preview cluster: %w (is a token stored? `goose config set-token %s`)", err, p.provider)
+	}
+	return pv, nil
+}
+
+// provisionConfirmed provisions with an already-confirmed preview token and
+// waits for the job. Confirming is the caller's job: provisionCluster asks on
+// the terminal, the guided launcher asks in its own form.
+func provisionConfirmed(ctx context.Context, d *deps, p provisionFlags, token string, out io.Writer) (api.ProvisionJob, error) {
+	job, err := d.prov.Provision(ctx, p.request(token))
+	if err != nil {
+		return api.ProvisionJob{}, err
+	}
+	cliui.Muted(out, "Provisioning job %s started.", job.Id)
+	final, err := waitForJob(ctx, d.prov, job.Id, out)
+	if err != nil {
+		return final, err
+	}
+	if err := jobError("provisioning", final); err != nil {
+		return final, err
+	}
+	return final, nil
+}
+
 // provisionCluster previews, confirms, provisions and waits for a cluster,
 // returning the finished job (with its kubeconfig path).
 func provisionCluster(cmd *cobra.Command, d *deps, p provisionFlags) (api.ProvisionJob, error) {
 	ctx, out := cmd.Context(), cmd.OutOrStdout()
-	pv, err := d.prov.Preview(ctx, p.previewRequest())
+	pv, err := previewCluster(ctx, d, p)
 	if err != nil {
-		return api.ProvisionJob{}, fmt.Errorf("preview cluster: %w (is a token stored? `goose config set-token %s`)", err, p.provider)
+		return api.ProvisionJob{}, err
 	}
 	cliui.Title(out, "Cluster plan")
 	cliui.KV(out, "Provider", pv.Provider)
@@ -87,17 +117,5 @@ func provisionCluster(cmd *cobra.Command, d *deps, p provisionFlags) (api.Provis
 	if pv.ConfirmationToken == nil {
 		return api.ProvisionJob{}, errors.New("provisioning preview carried no confirmation token")
 	}
-	job, err := d.prov.Provision(ctx, p.request(*pv.ConfirmationToken))
-	if err != nil {
-		return api.ProvisionJob{}, err
-	}
-	cliui.Muted(out, "Provisioning job %s started.", job.Id)
-	final, err := waitForJob(ctx, d.prov, job.Id, out)
-	if err != nil {
-		return final, err
-	}
-	if err := jobError("provisioning", final); err != nil {
-		return final, err
-	}
-	return final, nil
+	return provisionConfirmed(ctx, d, p, *pv.ConfirmationToken, out)
 }

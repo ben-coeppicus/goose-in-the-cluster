@@ -45,6 +45,30 @@ func (f *deployFlags) options(cmd *cobra.Command, defaultVersion string) (deploy
 	if err != nil {
 		return deploy.Options{}, err
 	}
+	opts, err := f.baseOptions(cfg, defaultVersion, cmd.Flags().Changed)
+	if err != nil {
+		return opts, err
+	}
+	choice, err := resolveMetricsChoice(cmd, f.metrics)
+	if err != nil {
+		return opts, err
+	}
+	return f.withMetrics(opts, cfg, &choice)
+}
+
+// optionsWith is options without any prompting: the caller (the guided
+// launcher) supplies the metrics answer. A nil answer is an error, never a
+// default (FR-52).
+func (f *deployFlags) optionsWith(cfg *config.Config, defaultVersion string, metrics *bool, changed func(string) bool) (deploy.Options, error) {
+	opts, err := f.baseOptions(cfg, defaultVersion, changed)
+	if err != nil {
+		return opts, err
+	}
+	return f.withMetrics(opts, cfg, metrics)
+}
+
+// baseOptions resolves everything except the metrics choice.
+func (f *deployFlags) baseOptions(cfg *config.Config, defaultVersion string, changed func(string) bool) (deploy.Options, error) {
 	opts := deploy.Options{
 		Version: f.version, Image: f.image, RolloutTimeout: f.rolloutTimeout,
 		SessionName: cfg.Session.Name, Language: cfg.Session.Language,
@@ -53,7 +77,6 @@ func (f *deployFlags) options(cmd *cobra.Command, defaultVersion string) (deploy
 	if opts.Version == "" {
 		opts.Version = defaultVersion
 	}
-	fl := cmd.Flags()
 	if f.name != "" {
 		opts.SessionName = f.name
 	}
@@ -63,18 +86,22 @@ func (f *deployFlags) options(cmd *cobra.Command, defaultVersion string) (deploy
 	if f.rulesMode != "" {
 		opts.RulesMode = f.rulesMode
 	}
-	if fl.Changed("allow-spectators") {
+	if changed("allow-spectators") {
 		opts.AllowSpectators = f.allowSpectators
 	}
 	if opts.RulesMode != "coop" && opts.RulesMode != "race" {
 		return opts, fmt.Errorf("invalid rules mode %q (want coop or race)", opts.RulesMode)
 	}
-	choice, err := resolveMetricsChoice(cmd, f.metrics)
-	if err != nil {
-		return opts, err
+	return opts, nil
+}
+
+// withMetrics applies the forced metrics choice (FR-52) to opts.
+func (f *deployFlags) withMetrics(opts deploy.Options, cfg *config.Config, choice *bool) (deploy.Options, error) {
+	if choice == nil {
+		return opts, fmt.Errorf("metrics choice required (FR-52): there is no default")
 	}
-	opts.MetricsChoice = &choice
-	if choice {
+	opts.MetricsChoice = choice
+	if *choice {
 		opts.MetricsDestination = f.metricsDestination
 		if opts.MetricsDestination == "" {
 			opts.MetricsDestination = cfg.Metrics.Endpoint
