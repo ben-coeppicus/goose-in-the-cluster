@@ -52,36 +52,37 @@ func runSessionCreate(cmd *cobra.Command, d *deps, pf provisionFlags, df deployF
 		return nil
 	}
 	// From here the cluster exists: failures say how to continue without re-provisioning.
-	if err := bootstrapSession(cmd, d, job.Id, kubeconfig, df, opts); err != nil {
+	t := deploy.Target{Kubeconfig: kubeconfig}
+	if _, err := bootstrapSession(cmd, d, job.Id, t, df, opts, func(key string) { printHostKey(cmd, key) }); err != nil {
 		return fmt.Errorf("%w\n  the cluster is provisioned (job %s, kubeconfig %s): retry `goose operator deploy --kubeconfig %s`, or remove it with `goose session destroy %s`",
 			err, job.Id, kubeconfig, kubeconfig, job.Id)
 	}
 	return nil
 }
 
-// bootstrapSession deploys the operator into the provisioned cluster, shows
-// the host key once, registers this machine as host and starts the daemon.
-func bootstrapSession(cmd *cobra.Command, d *deps, jobID, kubeconfig string, df deployFlags, opts deploy.Options) error {
+// bootstrapSession deploys the operator into the cluster t, hands the host key
+// to onHostKey the moment it exists (before anything else can fail, since it is
+// shown once), registers this machine as host and starts the daemon.
+func bootstrapSession(cmd *cobra.Command, d *deps, jobID string, t deploy.Target, df deployFlags, opts deploy.Options, onHostKey func(string)) (hostJoin, error) {
 	ctx, out := cmd.Context(), cmd.OutOrStdout()
-	t := deploy.Target{Kubeconfig: kubeconfig}
 	res, err := deployOperator(cmd, d, t, opts, df.acknowledgeDisposable)
 	if err != nil {
-		return err
+		return hostJoin{}, err
 	}
 	cliui.Success(out, "goose-operator %s is running.", res.Status.Version)
 	if res.HostKey == "" {
-		return fmt.Errorf("operator already existed, so no new host key exists; join with `goose session join --host-key KEY`")
+		return hostJoin{}, fmt.Errorf("operator already existed, so no new host key exists; join with `goose session join --host-key KEY`")
 	}
-	printHostKey(cmd, res.HostKey)
+	onHostKey(res.HostKey)
 
 	url, stop, err := d.op.Tunnel(ctx, t)
 	if err != nil {
-		return err
+		return hostJoin{}, err
 	}
 	defer stop()
-	hj, err := registerHost(ctx, d.local, url, res.HostKey, kubeconfig, jobID)
+	hj, err := registerHost(ctx, d.local, url, res.HostKey, t.Kubeconfig, jobID)
 	if err != nil {
-		return err
+		return hostJoin{}, err
 	}
 	warnIncompatible(cmd, hj.Session.OperatorVersion)
 	cliui.Title(out, "Session ready")
@@ -89,5 +90,5 @@ func bootstrapSession(cmd *cobra.Command, d *deps, jobID, kubeconfig string, df 
 	cliui.KV(out, "Session id", hj.Session.Id)
 	cliui.KV(out, "Join code", ptr.Deref(hj.Session.JoinCode))
 	cliui.Muted(out, "Share the join code; players run: goose session join CODE --operator-url URL")
-	return startDaemon(cmd, d, true)
+	return hj, startDaemon(cmd, d, true)
 }

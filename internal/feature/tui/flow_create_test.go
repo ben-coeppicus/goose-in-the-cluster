@@ -211,3 +211,20 @@ func TestCreateEscGoesBack(t *testing.T) {
 	h.esc()
 	h.mustContain("Where to next?")
 }
+
+func TestFailedCreateStillShowsTheOneTimeHostKey(t *testing.T) {
+	b := withToken()
+	b.CreateClusterF = func(context.Context, ClusterSpec, ClusterPlan, SessionSettings, io.Writer) (CreateResult, error) {
+		return CreateResult{Kubeconfig: "/k", JobID: "job-9", HostKey: "hk-lost-otherwise"}, errors.New("host login failed")
+	}
+	h := newHarness(t, b)
+	toSessionForm(h)
+	answerSession(h)
+	h.down()
+	h.down()
+	h.enter()
+	h.drain(300 * time.Millisecond)
+	h.mustContain("host login failed")
+	h.mustContain("hk-lost-otherwise")
+	h.mustContain("goose session join --host-key")
+}

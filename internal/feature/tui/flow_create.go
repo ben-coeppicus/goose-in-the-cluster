@@ -157,10 +157,23 @@ func runCreate(e env, snap Snapshot, cs ClusterSpec, plan ClusterPlan, st Sessio
 // runResult adapts a (CreateResult, error) pair to the progress signature.
 func runResult(r CreateResult, err error) (any, error) { return r, err }
 
+// hostKeyNote is shown with a failure that happened after the operator was
+// deployed: the host key exists, is shown once, and would be lost with the screen.
+func hostKeyNote(key string) string {
+	if key == "" {
+		return ""
+	}
+	return stWarn.Render("The host key was created and is shown only now. Save it:") + "\n  " + key +
+		"\nThen rejoin as host with:\n  goose session join --host-key " + key + " --operator-url URL"
+}
+
 // createNote tells the player what exists after a failed create and how to go
 // on. Each command sits on its own line so it can be copied whole.
 func createNote(r CreateResult) string {
 	var parts []string
+	if n := hostKeyNote(r.HostKey); n != "" {
+		parts = append(parts, n)
+	}
 	if r.Kubeconfig != "" {
 		parts = append(parts, "The cluster may already exist. To continue:\n  goose operator deploy --kubeconfig "+r.Kubeconfig)
 	}

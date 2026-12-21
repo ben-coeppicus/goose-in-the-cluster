@@ -128,3 +128,20 @@ func TestBYOPreviewErrorShownNotFatal(t *testing.T) {
 	h.enter()
 	h.mustContain("Where to next?")
 }
+
+func TestFailedBYODeployStillShowsTheOneTimeHostKey(t *testing.T) {
+	b := byoBackend()
+	b.DeployBYOF = func(context.Context, BYOTarget, SessionSettings, io.Writer) (CreateResult, error) {
+		return CreateResult{HostKey: "hk-byo-lost"}, io.ErrUnexpectedEOF
+	}
+	h := newHarness(t, b)
+	toBYOPreview(h)
+	h.typeText("disposable")
+	h.enter()
+	answerSession(h)
+	h.down()
+	h.down()
+	h.enter()
+	h.drain(300 * time.Millisecond)
+	h.mustContain("hk-byo-lost")
+}

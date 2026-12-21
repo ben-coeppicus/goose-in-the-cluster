@@ -138,6 +138,9 @@ func runDeployBYO(e env, snap Snapshot, t BYOTarget, st SessionSettings, toSumma
 			r := res.(CreateResult)
 			if err != nil {
 				note := "To retry from the command line:\n  goose operator deploy --byo --kubeconfig " + t.Kubeconfig
+				if k := hostKeyNote(r.HostKey); k != "" {
+					note = k + "\n\n" + note
+				}
 				return newErrScreen("The deploy did not finish", err.Error(), note, toBack), nil
 			}
 			return newHostKey(r, func() (screen, tea.Cmd) {

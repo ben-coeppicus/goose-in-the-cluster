@@ -27,7 +27,7 @@ var isInteractive = func(in io.Reader, out io.Writer) bool {
 
 // launchTUI starts the guided launcher; tests replace it.
 var launchTUI = func(cmd *cobra.Command) error {
-	return tui.Run(cmd.Context(), nil, cmd.InOrStdin(), cmd.OutOrStdout())
+	return tui.Run(cmd.Context(), newTUIBackend(cmd), cmd.InOrStdin(), cmd.OutOrStdout())
 }
 
 // rootAction is the root command's action: help unless a terminal is attached and

@@ -37,9 +37,11 @@ func newSessionJoinCommand() *cobra.Command {
 			}
 			return withDeps(cmd, func(d *deps) error {
 				if hostKey != "" {
-					return joinAsHost(cmd, d, operatorURL, hostKey, kubeconfig)
+					_, err := joinAsHost(cmd, d, operatorURL, hostKey, kubeconfig)
+					return err
 				}
-				return joinAsPlayer(cmd, d, daemon.JoinRequest{OperatorURL: operatorURL, JoinCode: code, DisplayName: name}, foreground)
+				_, err := joinAsPlayer(cmd, d, daemon.JoinRequest{OperatorURL: operatorURL, JoinCode: code, DisplayName: name}, foreground)
+				return err
 			})
 		},
 	}
@@ -76,12 +78,12 @@ func parseJoinTarget(arg string) (code, operatorURL string) {
 
 // joinAsPlayer joins in-process (writing keychain + local store, which the
 // daemon shares on disk), then makes sure a daemon is serving the session.
-func joinAsPlayer(cmd *cobra.Command, d *deps, req daemon.JoinRequest, foreground bool) error {
+func joinAsPlayer(cmd *cobra.Command, d *deps, req daemon.JoinRequest, foreground bool) (daemon.JoinResult, error) {
 	out := cmd.OutOrStdout()
 	srv := daemon.NewServer(d.daemonDeps(cmd))
 	res, err := srv.Sessions().Join(cmd.Context(), req)
 	if err != nil {
-		return fmt.Errorf("join session: %w", err)
+		return res, fmt.Errorf("join session: %w", err)
 	}
 	if !foreground {
 		srv.Sessions().Stop() // the background daemon takes over the seat
@@ -97,27 +99,27 @@ func joinAsPlayer(cmd *cobra.Command, d *deps, req daemon.JoinRequest, foregroun
 	if foreground {
 		addr, err := daemonAddr(cmd)
 		if err != nil {
-			return err
+			return res, err
 		}
-		return runDaemon(cmd, d, addr)
+		return res, runDaemon(cmd, d, addr)
 	}
-	return startDaemon(cmd, d, true)
+	return res, startDaemon(cmd, d, true)
 }
 
 // joinAsHost authenticates with the host key and starts the daemon.
-func joinAsHost(cmd *cobra.Command, d *deps, operatorURL, hostKey, kubeconfig string) error {
+func joinAsHost(cmd *cobra.Command, d *deps, operatorURL, hostKey, kubeconfig string) (hostJoin, error) {
 	if operatorURL == "" {
-		return errors.New("--operator-url is required with --host-key")
+		return hostJoin{}, errors.New("--operator-url is required with --host-key")
 	}
 	hj, err := registerHost(cmd.Context(), d.local, operatorURL, hostKey, kubeconfig, "")
 	if err != nil {
-		return err
+		return hj, err
 	}
 	out := cmd.OutOrStdout()
 	cliui.Success(out, "Joined session %s as host.", hj.Session.Id)
 	cliui.KV(out, "Join code", derefOrDash(hj.Session.JoinCode))
 	warnIncompatible(cmd, hj.Session.OperatorVersion)
-	return startDaemon(cmd, d, true)
+	return hj, startDaemon(cmd, d, true)
 }
 
 func derefOrDash(s *string) string {
