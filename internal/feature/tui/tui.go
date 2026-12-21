@@ -9,8 +9,5 @@ import (
 	"io"
 )
 
-// Backend is replaced by the full interface in the discovery task.
-type Backend interface{}
-
 // Run starts the guided launcher. The shell arrives in a later task.
 func Run(_ context.Context, _ Backend, _ io.Reader, _ io.Writer) error { return nil }
