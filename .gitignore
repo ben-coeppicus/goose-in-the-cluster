@@ -45,3 +45,5 @@ internal/platform/web/**/dist/*
 
 # Logs
 *.log
+# Superpowers tooling
+.superpowers/
