@@ -83,6 +83,11 @@ func (e *Engine) evaluateKind(ctx context.Context, kind, ns, name string) Outcom
 func (e *Engine) deploymentHealthy(ctx context.Context, nn types.NamespacedName) Outcome {
 	var d appsv1.Deployment
 	if err := e.client.Get(ctx, nn, &d); err != nil {
+		// Stateful workloads (the capstone's ledger) are checked by the same kind.
+		var sts appsv1.StatefulSet
+		if e.client.Get(ctx, nn, &sts) == nil {
+			return statefulSetHealthy(&sts)
+		}
 		return gap(0, "deployment %s not found", nn.Name)
 	}
 	desired := int32(1)
@@ -115,6 +120,25 @@ func (e *Engine) deploymentHealthy(ctx context.Context, nn types.NamespacedName)
 	}
 	return gap(float64(d.Status.ReadyReplicas)/float64(desired)*100,
 		"deployment %s has %d/%d replicas ready", nn.Name, d.Status.ReadyReplicas, desired)
+}
+
+// statefulSetHealthy mirrors deploymentHealthy's replica and rollout checks for a StatefulSet.
+func statefulSetHealthy(s *appsv1.StatefulSet) Outcome {
+	desired := int32(1)
+	if s.Spec.Replicas != nil {
+		desired = *s.Spec.Replicas
+	}
+	if desired == 0 {
+		return gap(0, "statefulset %s is scaled to 0: nothing is serving", s.Name)
+	}
+	if s.Generation > 0 && s.Status.ObservedGeneration < s.Generation {
+		return gap(0, "statefulset %s: the latest change has not been rolled out yet", s.Name)
+	}
+	if s.Status.ReadyReplicas >= desired {
+		return pass("statefulset %s healthy (%d/%d ready)", s.Name, s.Status.ReadyReplicas, desired)
+	}
+	return gap(float64(s.Status.ReadyReplicas)/float64(desired)*100,
+		"statefulset %s has %d/%d replicas ready", s.Name, s.Status.ReadyReplicas, desired)
 }
 
 func (e *Engine) rbacTightened(ctx context.Context, nn types.NamespacedName) Outcome {

@@ -538,3 +538,47 @@ func TestLimitsExactlyAtTheFloorVerify(t *testing.T) {
 		t.Fatalf("the floor itself is allowed: %+v", out)
 	}
 }
+
+// The capstone's ledger is a StatefulSet and its objective is a
+// deploymentHealthy check: the same check must read a StatefulSet by that name.
+func ledgerSTS(ready, desired int32) *appsv1.StatefulSet {
+	return &appsv1.StatefulSet{
+		ObjectMeta: metav1.ObjectMeta{Name: "finance-ledger", Namespace: "gagglecorp-finance"},
+		Spec:       appsv1.StatefulSetSpec{Replicas: &desired},
+		Status:     appsv1.StatefulSetStatus{ReadyReplicas: ready, Replicas: desired},
+	}
+}
+
+func ledgerCheck() module.Check {
+	return module.Check{Kind: "deploymentHealthy", Params: map[string]string{"namespace": "gagglecorp-finance", "name": "finance-ledger"}}
+}
+
+func TestDeploymentHealthyAcceptsAReadyStatefulSet(t *testing.T) {
+	e, _, _ := newVerifier(t, ledgerSTS(2, 2))
+	if out := e.evaluate(context.Background(), ledgerCheck()); !out.Verified {
+		t.Fatalf("a ready StatefulSet must verify: %+v", out)
+	}
+}
+
+func TestDeploymentHealthyRejectsAStatefulSetThatIsNotReady(t *testing.T) {
+	e, _, _ := newVerifier(t, ledgerSTS(1, 2))
+	out := e.evaluate(context.Background(), ledgerCheck())
+	if out.Verified || len(out.Gaps) == 0 || !strings.Contains(out.Gaps[0], "finance-ledger") {
+		t.Fatalf("1/2 ready must be a named gap: %+v", out)
+	}
+}
+
+func TestDeploymentHealthyStatefulSetScaledToZeroIsNotHealthy(t *testing.T) {
+	e, _, _ := newVerifier(t, ledgerSTS(0, 0))
+	if out := e.evaluate(context.Background(), ledgerCheck()); out.Verified {
+		t.Fatalf("a StatefulSet scaled to zero is down, not healthy: %+v", out)
+	}
+}
+
+func TestDeploymentHealthyWithNeitherKindIsAGap(t *testing.T) {
+	e, _, _ := newVerifier(t)
+	out := e.evaluate(context.Background(), ledgerCheck())
+	if out.Verified || len(out.Gaps) == 0 {
+		t.Fatalf("nothing staged must be a gap: %+v", out)
+	}
+}
