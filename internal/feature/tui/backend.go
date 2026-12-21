@@ -120,7 +120,10 @@ type RunOptions struct {
 type RunResult struct{ RunID, Title string }
 
 // PlayerStatus is the player's view of a session.
-type PlayerStatus struct{ Session, Role, Phase, Player string }
+type PlayerStatus struct {
+	Session, Role, Phase, Player string
+	Ended                        bool
+}
 
 // Backend is everything the launcher needs from the world. internal/feature/cli
 // implements it; tests use fakes. Read methods feed Discover; the rest are the

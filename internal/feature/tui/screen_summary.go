@@ -142,7 +142,6 @@ func newSummary(e env, snap Snapshot) screen {
 		huh.NewSelect[Step]().Title("Where to next?").Options(opts...).Value(&chosen),
 	))
 	var self *formScreen
-	back := func() (screen, tea.Cmd) { return self, nil }
 	self = newFormScreen("GOOSE — In the Cluster",
 		func(w, h int) string { return summaryText(snap, w, h) }, form,
 		func() (screen, tea.Cmd) {
@@ -152,23 +151,26 @@ func newSummary(e env, snap Snapshot) screen {
 			return route(e, snap, chosen, func() screen { return newSummary(e, snap) })
 		},
 		func() (screen, tea.Cmd) { return self, tea.Quit })
-	_ = back
 	return self
 }
 
 // route opens the flow for a chosen step. toSummary rebuilds the summary for
 // flows that return to it.
 func route(e env, snap Snapshot, st Step, toSummary func() screen) (screen, tea.Cmd) {
-	back := func() (screen, tea.Cmd) { s := toSummary(); return s, nil }
 	switch st.Kind {
 	case StepCreate:
 		return newCreateFlow(e, snap, toSummary), nil
 	case StepBYO:
 		return newBYOFlow(e, snap, toSummary), nil
 	case StepJoin:
-		return &notYet{"Join a session", back}, nil
+		return newJoinFlow(e, snap, toSummary), nil
 	case StepContinue:
-		return &notYet{"Continue a session", back}, nil
+		for _, x := range snap.Sessions {
+			if x.ID == st.SessionID && x.Host {
+				return newRunFlow(e, snap, x.ID, toSummary), nil
+			}
+		}
+		return newPlayerView(e, snap, st.SessionID, toSummary), nil
 	}
 	return toSummary(), nil
 }
