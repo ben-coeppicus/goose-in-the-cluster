@@ -21,3 +21,7 @@ apps:
   - {name: patient-portal, version: 1.0.0, base: static}
   - {name: billing, version: 1.0.0, base: static}
   - {name: clinic-traffic, version: 1.0.0, base: shell, bin: traffic}
+  - {name: retail-core, version: 4.0.0, base: static}
+  - {name: logistics-api, version: 2.3.0, base: static}
+  - {name: finance-ledger, version: 1.9.0, base: static}
+  - {name: media-stream, version: 3.2.0, base: static}

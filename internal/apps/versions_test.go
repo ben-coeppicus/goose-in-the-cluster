@@ -11,11 +11,15 @@ import (
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/generator"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/hello"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/ingest"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/ledger"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/logistics"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/mediastream"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/otaupdater"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/payments"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/portal"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/privacyaudit"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/records"
+	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/retailcore"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/scheduling"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/search"
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/apps/storefront"
@@ -38,7 +42,7 @@ func TestAppVersionConstantsMatchTheRegistry(t *testing.T) {
 		"cart": cart.Version, "search": search.Version, "payments": payments.Version,
 		"flash-sale":     traffic.Version,
 		"floor-watch":    traffic.Version,
-		"clinic-traffic": traffic.Version, "scheduling": scheduling.Version, "patient-portal": portal.Version, "billing": billing.Version,
+		"clinic-traffic": traffic.Version, "retail-core": retailcore.Version, "logistics-api": logistics.Version, "finance-ledger": ledger.Version, "media-stream": mediastream.Version, "scheduling": scheduling.Version, "patient-portal": portal.Version, "billing": billing.Version,
 		"factory-dashboard": factorydash.Version, "ota-updater": otaupdater.Version,
 	}
 	for _, a := range reg {

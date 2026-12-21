@@ -110,6 +110,7 @@ func TestLoadRegistry(t *testing.T) {
 		"telemetry-generator": "1.0.0", "records-service": "2.2.0", "privacy-audit": "1.4.0",
 		"cart": "1.0.0", "search": "1.0.0", "payments": "1.0.0", "flash-sale": "1.0.0", "floor-watch": "1.0.0",
 		"scheduling": "1.0.0", "patient-portal": "1.0.0", "billing": "1.0.0", "clinic-traffic": "1.0.0",
+		"retail-core": "4.0.0", "logistics-api": "2.3.0", "finance-ledger": "1.9.0", "media-stream": "3.2.0",
 		"factory-dashboard": "1.0.0", "ota-updater": "1.0.0",
 	}
 	if len(apps) != len(want) {
