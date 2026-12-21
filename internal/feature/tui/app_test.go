@@ -5,6 +5,7 @@ import (
 	"errors"
 	"strings"
 	"testing"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 )
@@ -119,4 +120,16 @@ func TestSummaryFitsAShortTerminal(t *testing.T) {
 	}
 	h.mustContain("missing") // problems stay visible when compact
 	h.mustContain("Quit")
+}
+
+func TestSummaryShowsDoctorTimeoutNotMissingCluster(t *testing.T) {
+	old := probeTimeout
+	probeTimeout = 100 * time.Millisecond
+	t.Cleanup(func() { probeTimeout = old })
+	release := make(chan struct{})
+	t.Cleanup(func() { close(release) })
+	h := newHarness(t, &fakeBackend{DoctorF: func(context.Context) ([]Check, bool) { <-release; return nil, true }})
+	h.drain(400 * time.Millisecond)
+	h.mustContain("did not answer")
+	h.mustNotContain("no cluster configured yet")
 }

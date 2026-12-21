@@ -64,7 +64,9 @@ type progressScreen struct {
 	log        *logBuf
 	ctx        context.Context
 	cancel     context.CancelFunc
+	armed      bool // first ctrl+c pressed: the next one cancels
 	cancelling bool
+	width      int
 	done       bool
 	height     int
 }
@@ -74,7 +76,7 @@ func newProgress(e env, title string, run func(ctx context.Context, out io.Write
 	ctx, cancel := context.WithCancel(e.ctx)
 	return &progressScreen{
 		id: progressSeq.Add(1), title: title, run: run, then: then,
-		spn: spinner.New(spinner.WithSpinner(spinner.Dot)), log: &logBuf{}, ctx: ctx, cancel: cancel,
+		spn: spinner.New(spinner.WithSpinner(spinner.Dot)), log: &logBuf{}, ctx: ctx, cancel: cancel, width: maxInner,
 	}
 }
 
@@ -110,11 +112,18 @@ func (p *progressScreen) Update(msg tea.Msg) (screen, tea.Cmd) {
 		p.spn, cmd = p.spn.Update(m)
 		return p, cmd
 	case tea.WindowSizeMsg:
-		p.height = m.Height
+		p.height, p.width = m.Height, innerWidth(m.Width)
 	case tea.KeyPressMsg:
-		if m.String() == "ctrl+c" && !p.cancelling {
-			p.cancelling = true
-			p.cancel()
+		if m.String() == "ctrl+c" {
+			switch {
+			case p.cancelling:
+				return p, tea.Quit // the operation ignores cancellation: let the player out
+			case p.armed:
+				p.cancelling = true
+				p.cancel()
+			default:
+				p.armed = true
+			}
 		}
 	}
 	return p, nil
@@ -128,12 +137,16 @@ func (p *progressScreen) View() string {
 		w := lipgloss.NewStyle().Foreground(colMuted)
 		b.WriteString("\n")
 		for _, ln := range lines {
-			b.WriteString(w.Render("  "+ln) + "\n")
+			b.WriteString(trunc(w.Render("  "+ln), max(20, p.width)) + "\n")
 		}
 	}
-	if p.cancelling {
-		b.WriteString("\n" + stWarn.Render("Cancelling… waiting for the operation to stop."))
-	} else {
+	switch {
+	case p.cancelling:
+		b.WriteString("\n" + stWarn.Render("Cancelling… press ctrl+c again to quit anyway.") + "\n" +
+			stMuted.Render("Cancelling stops goose waiting; servers already requested may still exist."))
+	case p.armed:
+		b.WriteString("\n" + stWarn.Render("Press ctrl+c again to cancel."))
+	default:
 		b.WriteString("\n" + stMuted.Render("Cancel with ctrl+c"))
 	}
 	return b.String()

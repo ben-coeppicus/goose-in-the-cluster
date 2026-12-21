@@ -24,7 +24,7 @@ const compactBelow = 32
 // summaryText renders what discovery found. Pure, so it is easy to test.
 func summaryText(s Snapshot, width, height int) string {
 	if height < compactBelow {
-		return compactSummary(s, width)
+		return compactSummary(s, width, height)
 	}
 	var b strings.Builder
 	row := func(label, value string) { b.WriteString(stLabel.Render(label) + value + "\n") }
@@ -62,6 +62,8 @@ func summaryText(s Snapshot, width, height int) string {
 				b.WriteString(wrap.Render(stWarn.Render("  ! "+c.Name+": ")+c.Detail) + "\n")
 			}
 		}
+	} else if s.Probes["doctor"] != nil {
+		row("Checks", stWarn.Render("the cluster check did not answer in time"))
 	} else {
 		row("Checks", stMuted.Render("no cluster configured yet"))
 	}
@@ -139,7 +141,7 @@ func newSummary(e env, snap Snapshot) screen {
 		opts[i] = huh.NewOption(st.Label, st)
 	}
 	form := huh.NewForm(huh.NewGroup(
-		huh.NewSelect[Step]().Title("Where to next?").Options(opts...).Value(&chosen),
+		huh.NewSelect[Step]().Title("Where to next?").Options(opts...).Height(9).Value(&chosen),
 	))
 	var self *formScreen
 	self = newFormScreen("GOOSE — In the Cluster",
@@ -148,7 +150,7 @@ func newSummary(e env, snap Snapshot) screen {
 			if chosen.Kind == StepQuit {
 				return self, tea.Quit
 			}
-			return route(e, snap, chosen, func() screen { return newSummary(e, snap) })
+			return route(e, snap, chosen, func() screen { return newDiscoverScreen(e) })
 		},
 		func() (screen, tea.Cmd) { return self, tea.Quit })
 	return self
@@ -176,14 +178,13 @@ func route(e env, snap Snapshot, st Step, toSummary func() screen) (screen, tea.
 }
 
 // compactSummary is the short form: one status line plus every problem.
-func compactSummary(s Snapshot, width int) string {
-	wrap := lipgloss.NewStyle().Width(width)
+func compactSummary(s Snapshot, width, height int) string {
 	var b strings.Builder
 	switch {
 	case s.Config.Err != nil:
-		b.WriteString(wrap.Render(stErr.Render("Config problem: ")+s.Config.Err.Error()+" — see `goose config`") + "\n")
+		b.WriteString(clip(stErr.Render("Config problem: ")+s.Config.Err.Error()+" — see `goose config`", width, 2) + "\n")
 	case s.Config.File != "":
-		b.WriteString(stLabel.Render("Config") + s.Config.File + "\n")
+		b.WriteString(trunc(stLabel.Render("Config")+s.Config.File, width) + "\n")
 	}
 	live := 0
 	for _, x := range s.Sessions {
@@ -202,25 +203,38 @@ func compactSummary(s Snapshot, width int) string {
 	} else {
 		parts = append(parts, "daemon stopped")
 	}
-	b.WriteString(stLabel.Render("Status") + strings.Join(parts, " · ") + "\n")
+	b.WriteString(trunc(stLabel.Render("Status")+strings.Join(parts, " · "), width) + "\n")
+	var problems []string
 	for _, c := range s.Checks {
 		switch {
 		case c.Passed:
 		case c.Required:
-			b.WriteString(wrap.Render(stErr.Render("✗ "+c.Name+": ")+c.Detail) + "\n")
+			problems = append(problems, stErr.Render("✗ "+c.Name+": ")+c.Detail)
 		default:
-			b.WriteString(wrap.Render(stWarn.Render("! "+c.Name+": ")+c.Detail) + "\n")
+			problems = append(problems, stWarn.Render("! "+c.Name+": ")+c.Detail)
 		}
 	}
 	names := make([]string, 0, len(s.Probes))
 	for n := range s.Probes {
-		if n != "config" {
+		if n != "config" && n != "doctor" {
 			names = append(names, n)
 		}
 	}
+	if s.Probes["doctor"] != nil {
+		problems = append(problems, stWarn.Render("! the cluster check did not answer in time"))
+	}
 	sort.Strings(names)
 	for _, n := range names {
-		b.WriteString(wrap.Render(stWarn.Render(fmt.Sprintf("! could not check %s: %v", n, s.Probes[n]))) + "\n")
+		problems = append(problems, stWarn.Render(fmt.Sprintf("! could not check %s: %v", n, s.Probes[n])))
+	}
+	// One line each, and only as many as the height leaves room for.
+	room := max(1, height-19)
+	for i, p := range problems {
+		if i == room && len(problems) > room {
+			b.WriteString(stMuted.Render(fmt.Sprintf("… and %d more (run `goose doctor`)", len(problems)-room)) + "\n")
+			break
+		}
+		b.WriteString(trunc(p, width) + "\n")
 	}
 	return strings.TrimRight(b.String(), "\n")
 }

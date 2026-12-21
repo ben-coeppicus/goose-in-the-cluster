@@ -3,6 +3,7 @@ package tui
 import (
 	"context"
 	"io"
+	"strconv"
 	"testing"
 	"time"
 
@@ -23,6 +24,15 @@ func toBYOPreview(h *harness) {
 	h.enter() // context: empty = current
 }
 
+// toBYOAck passes the object list to the typed acknowledgement.
+func toBYOAck(h *harness) {
+	h.t.Helper()
+	toBYOPreview(h)
+	h.mustContain("goose-system")
+	h.enter()
+	h.mustContain("Type disposable")
+}
+
 func TestBYOShowsPreviewBeforeAnything(t *testing.T) {
 	b := byoBackend()
 	h := newHarness(t, b)
@@ -38,7 +48,7 @@ func TestBYOShowsPreviewBeforeAnything(t *testing.T) {
 func TestBYORequiresTypedPhrase(t *testing.T) {
 	b := byoBackend()
 	h := newHarness(t, b)
-	toBYOPreview(h)
+	toBYOAck(h)
 	h.typeText("yes")
 	h.enter()
 	h.mustContain("type disposable")
@@ -63,7 +73,7 @@ func TestBYOPhraseConstantMatchesCLI(t *testing.T) {
 func TestBYOMetricsNoDefault(t *testing.T) {
 	b := byoBackend()
 	h := newHarness(t, b)
-	toBYOPreview(h)
+	toBYOAck(h)
 	h.typeText("disposable")
 	h.enter()
 	answerSession(h)
@@ -85,7 +95,7 @@ func TestBYODeploysAfterEverySafeguard(t *testing.T) {
 		return CreateResult{SessionID: "s1", HostKey: "hk-byo"}, nil
 	}
 	h := newHarness(t, b)
-	toBYOPreview(h)
+	toBYOAck(h)
 	h.typeText("disposable")
 	h.enter()
 	answerSession(h)
@@ -93,6 +103,9 @@ func TestBYODeploysAfterEverySafeguard(t *testing.T) {
 	h.down() // no
 	h.enter()
 	h.drain(300 * time.Millisecond)
+	if gotT.Acknowledgement != "disposable" {
+		t.Fatalf("the typed phrase must travel to the backend, got %q", gotT.Acknowledgement)
+	}
 	if gotT.Kubeconfig != "/home/x/.kube/config" {
 		t.Fatalf("target = %+v", gotT)
 	}
@@ -129,13 +142,13 @@ func TestBYOPreviewErrorShownNotFatal(t *testing.T) {
 	h.mustContain("Where to next?")
 }
 
-func TestFailedBYODeployStillShowsTheOneTimeHostKey(t *testing.T) {
+func TestFailedBYODeployShowsTheHostKeyScreenFirst(t *testing.T) {
 	b := byoBackend()
 	b.DeployBYOF = func(context.Context, BYOTarget, SessionSettings, io.Writer) (CreateResult, error) {
 		return CreateResult{HostKey: "hk-byo-lost"}, io.ErrUnexpectedEOF
 	}
 	h := newHarness(t, b)
-	toBYOPreview(h)
+	toBYOAck(h)
 	h.typeText("disposable")
 	h.enter()
 	answerSession(h)
@@ -144,4 +157,35 @@ func TestFailedBYODeployStillShowsTheOneTimeHostKey(t *testing.T) {
 	h.enter()
 	h.drain(300 * time.Millisecond)
 	h.mustContain("hk-byo-lost")
+	h.down()
+	h.enter()
+	h.mustContain("unexpected EOF")
+}
+
+func manyRows(n int) BYOPreview {
+	pv := BYOPreview{Boundary: "play-area namespaces only", Reset: "namespaces are deleted"}
+	for i := 0; i < n; i++ {
+		pv.Rows = append(pv.Rows, PreviewRow{Action: "create", Kind: "ConfigMap", Namespace: "goose-system", Name: "obj-" + strconv.Itoa(i)})
+	}
+	return pv
+}
+
+func TestBYOPreviewListsEveryObjectAndScrolls(t *testing.T) {
+	b := byoBackend()
+	b.PreviewBYOF = func(context.Context, BYOTarget) (BYOPreview, error) { return manyRows(40), nil }
+	h := newHarness(t, b)
+	h.send(tea.WindowSizeMsg{Width: 80, Height: 24})
+	toBYOPreview(h)
+	h.mustContain("play-area namespaces only") // boundary visible at once
+	h.mustContain("goose-system")              // namespace column
+	h.mustContain("obj-0")
+	h.mustNotContain("obj-39")
+	for i := 0; i < 6; i++ {
+		h.key(tea.KeyPgDown)
+	}
+	h.mustContain("obj-39")
+	h.mustNotContain("Type disposable")
+	h.enter()
+	h.mustContain("Type disposable")
+	h.mustContain("40 objects")
 }

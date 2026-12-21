@@ -132,7 +132,7 @@ func TestMissingTokenAsksAndStores(t *testing.T) {
 	if stored != "s3cr3t-token" {
 		t.Fatalf("stored %q", stored)
 	}
-	h.mustContain("Hardening")
+	h.mustContain("Region")
 }
 
 func TestRejectedTokenShowsErrorAndGoesBack(t *testing.T) {
@@ -178,6 +178,8 @@ func TestProgressCancelShowsContinueInfo(t *testing.T) {
 	h.enter()
 	h.mustContain("Cancel with ctrl+c") // progress screen is up
 	h.ctrlC()
+	h.mustContain("ctrl+c again") // the first press only asks
+	h.ctrlC()
 	if h.quit {
 		t.Fatal("ctrl+c during provisioning must cancel it, not quit the program")
 	}
@@ -200,19 +202,22 @@ func TestHostKeyNeedsConfirm(t *testing.T) {
 	h.enter() // default: not yet
 	h.mustContain("hk-1")
 	h.mustContain("save the host key")
-	h.typeText("y")
+	h.typeText("y") // a stray y must not satisfy the gate
+	h.mustContain("hk-1")
+	h.down()
+	h.enter() // "I saved the host key"
 	h.mustNotContain("hk-1")
 }
 
 func TestCreateEscGoesBack(t *testing.T) {
 	h := newHarness(t, withToken())
 	h.enter()
-	h.mustContain("Hardening")
+	h.mustContain("Region")
 	h.esc()
 	h.mustContain("Where to next?")
 }
 
-func TestFailedCreateStillShowsTheOneTimeHostKey(t *testing.T) {
+func TestFailedCreateShowsTheHostKeyScreenBeforeTheError(t *testing.T) {
 	b := withToken()
 	b.CreateClusterF = func(context.Context, ClusterSpec, ClusterPlan, SessionSettings, io.Writer) (CreateResult, error) {
 		return CreateResult{Kubeconfig: "/k", JobID: "job-9", HostKey: "hk-lost-otherwise"}, errors.New("host login failed")
@@ -224,7 +229,90 @@ func TestFailedCreateStillShowsTheOneTimeHostKey(t *testing.T) {
 	h.down()
 	h.enter()
 	h.drain(300 * time.Millisecond)
-	h.mustContain("host login failed")
 	h.mustContain("hk-lost-otherwise")
-	h.mustContain("goose session join --host-key")
+	h.mustNotContain("host login failed") // the key comes first and must be acknowledged
+	h.enter()                             // not yet
+	h.mustContain("hk-lost-otherwise")
+	h.down()
+	h.enter()
+	h.mustContain("host login failed")
+	h.mustContain("goose session destroy job-9")
+}
+
+func TestHostKeyCannotBeDismissedByY(t *testing.T) {
+	h := newHarness(t, withToken())
+	toSessionForm(h)
+	answerSession(h)
+	h.down()
+	h.down()
+	h.enter()
+	h.drain(300 * time.Millisecond)
+	h.typeText("yYny")
+	h.mustContain("hk-1")
+}
+
+func TestHostKeyScreenResistsASingleCtrlC(t *testing.T) {
+	h := newHarness(t, withToken())
+	toSessionForm(h)
+	answerSession(h)
+	h.down()
+	h.down()
+	h.enter()
+	h.drain(300 * time.Millisecond)
+	h.ctrlC()
+	if h.quit {
+		t.Fatal("one ctrl+c must not throw away the one-time host key")
+	}
+	h.mustContain("hk-1")
+	h.mustContain("ctrl+c again")
+	h.ctrlC()
+	if !h.quit {
+		t.Fatal("a second ctrl+c quits anyway")
+	}
+}
+
+func TestStuckOperationCanBeForceQuit(t *testing.T) {
+	b := withToken()
+	release := make(chan struct{})
+	t.Cleanup(func() { close(release) })
+	b.CreateClusterF = func(context.Context, ClusterSpec, ClusterPlan, SessionSettings, io.Writer) (CreateResult, error) {
+		<-release // ignores ctx
+		return CreateResult{}, nil
+	}
+	h := newHarness(t, b)
+	toSessionForm(h)
+	answerSession(h)
+	h.down()
+	h.down()
+	h.enter()
+	h.ctrlC()
+	h.ctrlC()
+	h.ctrlC()
+	if !h.quit {
+		t.Fatal("a third ctrl+c must quit even when the operation ignores cancellation")
+	}
+}
+
+func TestSummaryRediscoversAfterGoingBack(t *testing.T) {
+	stored := false
+	b := &fakeBackend{
+		TokensF: func() []string {
+			if stored {
+				return []string{"hetzner"}
+			}
+			return nil
+		},
+		StoreTokenF: func(context.Context, string, string) error { stored = true; return nil },
+	}
+	h := newHarness(t, b)
+	h.mustContain("no token yet")
+	h.enter() // Create: asks for the token
+	h.typeText("tok")
+	h.enter()
+	h.drain(300 * time.Millisecond)
+	h.mustContain("Region")
+	h.esc()
+	h.drain(300 * time.Millisecond)
+	h.mustContain("token stored")
+	h.mustNotContain("no token yet")
 }

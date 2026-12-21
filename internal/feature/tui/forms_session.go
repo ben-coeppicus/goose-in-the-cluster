@@ -27,6 +27,8 @@ func newSessionForm(cfg ConfigInfo, onDone func(SessionSettings) (screen, tea.Cm
 		huh.NewGroup(
 			huh.NewInput().Title("Session name").Value(&name),
 			huh.NewInput().Title("Language").Description("BCP-47, e.g. en or de").Value(&lang),
+		),
+		huh.NewGroup(
 			huh.NewSelect[string]().Title("Rules mode").Options(
 				huh.NewOption("coop (everyone works together)", "coop"),
 				huh.NewOption("race (flocks compete)", "race"),

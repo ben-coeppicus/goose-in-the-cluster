@@ -9,7 +9,6 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/huh/v2"
-	"charm.land/lipgloss/v2"
 )
 
 // disposablePhrase is what the player types to acknowledge that a brought
@@ -29,10 +28,14 @@ func newBYOFlow(e env, snap Snapshot, toSummary func() screen) screen {
 				if err != nil {
 					return newErrScreen("Could not preview the deploy", err.Error(), "Nothing was changed.", toBack), nil
 				}
-				return newBYOAck(t, res.(BYOPreview), toBack, func() (screen, tea.Cmd) {
-					return newSessionForm(snap.Config, func(st SessionSettings) (screen, tea.Cmd) {
-						return runDeployBYO(e, snap, t, st, toSummary), nil
-					}, toBack), nil
+				pv := res.(BYOPreview)
+				return newObjectsScreen(t, pv, toBack, func() (screen, tea.Cmd) {
+					return newBYOAck(t, pv, toBack, func(typed string) (screen, tea.Cmd) {
+						t.Acknowledgement = typed // the backend re-checks the exact phrase
+						return newSessionForm(snap.Config, func(st SessionSettings) (screen, tea.Cmd) {
+							return runDeployBYO(e, snap, t, st, toSummary), nil
+						}, toBack), nil
+					}), nil
 				}), nil
 			}), nil
 	})
@@ -92,8 +95,8 @@ func newBYOTargetForm(e env, snap Snapshot, onBack func() (screen, tea.Cmd), onD
 	}, onBack)
 }
 
-// newBYOAck shows the dry run and requires the typed acknowledgement.
-func newBYOAck(t BYOTarget, pv BYOPreview, onBack, onYes func() (screen, tea.Cmd)) screen {
+// newBYOAck asks for the typed acknowledgement; the dry run was just shown.
+func newBYOAck(t BYOTarget, pv BYOPreview, onBack func() (screen, tea.Cmd), onYes func(typed string) (screen, tea.Cmd)) screen {
 	var typed string
 	form := huh.NewForm(huh.NewGroup(
 		huh.NewInput().Title("This cluster must be one you can throw away.").
@@ -105,28 +108,18 @@ func newBYOAck(t BYOTarget, pv BYOPreview, onBack, onYes func() (screen, tea.Cmd
 				return nil
 			}),
 	))
-	intro := func(w, h int) string {
-		wrap := lipgloss.NewStyle().Width(w)
-		keep := max(3, h-24)
-		var b strings.Builder
-		b.WriteString(stLabel.Render("Cluster") + t.Kubeconfig + "\n")
-		b.WriteString(stMuted.Render("goose would touch:") + "\n")
-		for i, r := range pv.Rows {
-			if i == keep {
-				b.WriteString(stMuted.Render(fmt.Sprintf("  … and %d more", len(pv.Rows)-keep)) + "\n")
-				break
-			}
-			fmt.Fprintf(&b, "  %-8s %s %s\n", r.Action, r.Kind, r.Name)
+	intro := func(w, _ int) string {
+		ctx := t.Context
+		if ctx == "" {
+			ctx = "the current context"
 		}
-		if pv.Boundary != "" {
-			b.WriteString(wrap.Render(stLabel.Render("Boundary")+pv.Boundary) + "\n")
-		}
-		if pv.Reset != "" {
-			b.WriteString(wrap.Render(stLabel.Render("Reset")+pv.Reset) + "\n")
-		}
-		return strings.TrimRight(b.String(), "\n")
+		return trunc(stLabel.Render("Cluster")+t.Kubeconfig, w) + "\n" +
+			trunc(stLabel.Render("Context")+ctx, w) + "\n" +
+			stLabel.Render("Touches") + plural(len(pv.Rows), "object", "objects")
 	}
-	return newFormScreen("What goose will touch", intro, form, onYes, onBack)
+	return newFormScreen("Confirm", intro, form, func() (screen, tea.Cmd) {
+		return onYes(strings.TrimSpace(typed))
+	}, onBack)
 }
 
 // runDeployBYO deploys into the brought cluster and shows the host key.
@@ -138,12 +131,13 @@ func runDeployBYO(e env, snap Snapshot, t BYOTarget, st SessionSettings, toSumma
 			r := res.(CreateResult)
 			if err != nil {
 				note := "To retry from the command line:\n  goose operator deploy --byo --kubeconfig " + t.Kubeconfig
-				if k := hostKeyNote(r.HostKey); k != "" {
-					note = k + "\n\n" + note
+				failed := newErrScreen("The deploy did not finish", err.Error(), note, toBack)
+				if r.HostKey != "" { // shown once: it comes first
+					return newHostKey("Save your host key", r, func() (screen, tea.Cmd) { return failed, nil }), nil
 				}
-				return newErrScreen("The deploy did not finish", err.Error(), note, toBack), nil
+				return failed, nil
 			}
-			return newHostKey(r, func() (screen, tea.Cmd) {
+			return newHostKey("Session ready", r, func() (screen, tea.Cmd) {
 				return newRunFlow(e, snap, r.SessionID, toSummary), nil
 			}), nil
 		})

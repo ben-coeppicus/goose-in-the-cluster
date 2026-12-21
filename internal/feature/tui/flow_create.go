@@ -9,7 +9,6 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/huh/v2"
-	"charm.land/lipgloss/v2"
 )
 
 const providerHetzner = "hetzner"
@@ -88,6 +87,7 @@ func newSpecForm(snap Snapshot, onBack func() (screen, tea.Cmd), onDone func(Clu
 	form := huh.NewForm(huh.NewGroup(
 		huh.NewInput().Title("Region").Description("Hetzner location; empty uses the provider default").Value(&region),
 		huh.NewInput().Title("Machine size").Description("Server type; empty uses the provider default").Value(&size),
+	), huh.NewGroup(
 		huh.NewSelect[string]().Title("Hardening").Options(
 			huh.NewOptions("relaxed", "standard", "hardened")...).Value(&hardening),
 		huh.NewInput().Title("Nodes").Description("Total nodes: 1 control plane + workers").Value(&nodes).
@@ -115,14 +115,25 @@ func newPlanScreen(cs ClusterSpec, plan ClusterPlan, onBack, onYes func() (scree
 			Description("It costs real money until you destroy it.").
 			Affirmative("Provision it").Negative("Not now").Value(&ok),
 	))
-	intro := func(w, _ int) string {
+	intro := func(w, h int) string {
 		var b strings.Builder
-		b.WriteString(stLabel.Render("Provider") + cs.Provider + "\n")
+		where := cs.Provider
+		if cs.Region != "" {
+			where += " / " + cs.Region
+		}
+		if cs.Size != "" {
+			where += " / " + cs.Size
+		}
+		b.WriteString(trunc(stLabel.Render("Where")+where, w) + "\n")
 		b.WriteString(stLabel.Render("Nodes") + strconv.Itoa(cs.Nodes) + ", " + cs.Hardening + "\n")
 		b.WriteString(stLabel.Render("Cost") + plan.Cost + "\n")
-		wrap := lipgloss.NewStyle().Width(w)
-		for _, r := range plan.Rows {
-			b.WriteString(wrap.Render(stMuted.Render("  "+r[0]+" ")+r[1]) + "\n")
+		keep := max(2, h-20)
+		for i, r := range plan.Rows {
+			if i == keep {
+				b.WriteString(stMuted.Render(fmt.Sprintf("  … and %d more", len(plan.Rows)-keep)) + "\n")
+				break
+			}
+			b.WriteString(trunc(stMuted.Render("  "+r[0]+" ")+r[1], w) + "\n")
 		}
 		return strings.TrimRight(b.String(), "\n")
 	}
@@ -145,9 +156,13 @@ func runCreate(e env, snap Snapshot, cs ClusterSpec, plan ClusterPlan, st Sessio
 		func(res any, err error) (screen, tea.Cmd) {
 			r := res.(CreateResult)
 			if err != nil {
-				return newErrScreen("Creating the cluster did not finish", err.Error(), createNote(r), toBack), nil
+				failed := newErrScreen("Creating the cluster did not finish", err.Error(), createNote(r), toBack)
+				if r.HostKey != "" { // the key exists and is shown once: it comes first
+					return newHostKey("Save your host key", r, func() (screen, tea.Cmd) { return failed, nil }), nil
+				}
+				return failed, nil
 			}
-			return newHostKey(r, func() (screen, tea.Cmd) {
+			return newHostKey("Session ready", r, func() (screen, tea.Cmd) {
 				return newRunFlow(e, snap, r.SessionID, toSummary), nil
 			}), nil
 		})
@@ -156,23 +171,10 @@ func runCreate(e env, snap Snapshot, cs ClusterSpec, plan ClusterPlan, st Sessio
 // runResult adapts a (CreateResult, error) pair to the progress signature.
 func runResult(r CreateResult, err error) (any, error) { return r, err }
 
-// hostKeyNote is shown with a failure that happened after the operator was
-// deployed: the host key exists, is shown once, and would be lost with the screen.
-func hostKeyNote(key string) string {
-	if key == "" {
-		return ""
-	}
-	return stWarn.Render("The host key was created and is shown only now. Save it:") + "\n  " + key +
-		"\nThen rejoin as host with:\n  goose session join --host-key " + key + " --operator-url URL"
-}
-
 // createNote tells the player what exists after a failed create and how to go
 // on. Each command sits on its own line so it can be copied whole.
 func createNote(r CreateResult) string {
 	var parts []string
-	if n := hostKeyNote(r.HostKey); n != "" {
-		parts = append(parts, n)
-	}
 	if r.Kubeconfig != "" {
 		parts = append(parts, "The cluster may already exist. To continue:\n  goose operator deploy --kubeconfig "+r.Kubeconfig)
 	}

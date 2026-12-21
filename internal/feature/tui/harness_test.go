@@ -9,6 +9,7 @@ import (
 
 	"charm.land/bubbles/v2/spinner"
 	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 )
 
 // harness drives the model the way Bubble Tea would: it feeds messages in and
@@ -20,6 +21,9 @@ type harness struct {
 	b    Backend
 	// pending holds commands that had not finished when run gave up on them.
 	pending []chan tea.Msg
+	// fit, when set, fails the test whenever a screen draws outside w x h.
+	fit   bool
+	w, hh int
 }
 
 func newHarness(t *testing.T, b Backend) *harness {
@@ -34,8 +38,29 @@ func newHarness(t *testing.T, b Backend) *harness {
 func (h *harness) send(msg tea.Msg) {
 	h.t.Helper()
 	var cmd tea.Cmd
+	if ws, ok := msg.(tea.WindowSizeMsg); ok {
+		h.w, h.hh = ws.Width, ws.Height
+	}
 	h.m, cmd = h.m.Update(msg)
 	h.run(cmd)
+	if h.fit && h.w >= minWidth && h.hh >= minHeight {
+		h.assertFits()
+	}
+}
+
+// assertFits fails when the current view is taller or wider than the terminal.
+func (h *harness) assertFits() {
+	h.t.Helper()
+	v := h.view()
+	lines := strings.Split(v, "\n")
+	if len(lines) > h.hh {
+		h.t.Fatalf("view is %d lines in a %d-line terminal:\n%s", len(lines), h.hh, v)
+	}
+	for _, ln := range lines {
+		if w := lipgloss.Width(ln); w > h.w {
+			h.t.Fatalf("a line is %d columns wide in a %d-column terminal: %q\n%s", w, h.w, ln, v)
+		}
+	}
 }
 
 // run executes cmd (and any commands it fans out to) and feeds the resulting

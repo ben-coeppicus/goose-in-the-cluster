@@ -1,9 +1,6 @@
 package tui
 
-import (
-	tea "charm.land/bubbletea/v2"
-	"charm.land/lipgloss/v2"
-)
+import tea "charm.land/bubbletea/v2"
 
 // errScreen shows a failure, what state it left, and how to continue.
 type errScreen struct {
@@ -20,10 +17,9 @@ func (s *errScreen) Init() tea.Cmd { return nil }
 func (s *errScreen) Title() string { return s.title }
 
 func (s *errScreen) View() string {
-	w := lipgloss.NewStyle().Width(s.width)
-	out := w.Render(stErr.Render("✗ ") + s.err)
+	out := clip(stErr.Render("✗ ")+s.err, s.width, 6)
 	if s.note != "" {
-		out += "\n\n" + w.Render(s.note)
+		out += "\n\n" + clip(s.note, s.width, 7)
 	}
 	return out + "\n\n" + stMuted.Render("enter to go back")
 }

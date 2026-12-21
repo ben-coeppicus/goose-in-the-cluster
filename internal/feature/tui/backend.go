@@ -93,7 +93,7 @@ type BYOTarget struct {
 }
 
 // PreviewRow is one object a deploy would touch.
-type PreviewRow struct{ Action, Kind, Name string }
+type PreviewRow struct{ Action, Kind, Namespace, Name string }
 
 // BYOPreview is the dry run shown before a brought cluster is touched
 // (FR-10/11/13): the objects, the play-area boundary and the reset contract.

@@ -346,11 +346,11 @@ func TestBrokenConfigDoesNotBlockBareGoose(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "goose", "config.yaml"), []byte("log: [unclosed\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	n := stubLaunch(t, false)
+	stubLaunch(t, false)
 	if out, err := runRoot(t); err != nil || !strings.Contains(out, "Usage:") {
 		t.Fatalf("a pipe with a broken config must still get help (err=%v):\n%s", err, out)
 	}
-	n = stubLaunch(t, true)
+	n := stubLaunch(t, true)
 	if _, err := runRoot(t); err != nil || *n != 1 {
 		t.Fatalf("a terminal with a broken config must still open the launcher: err=%v launches=%d", err, *n)
 	}

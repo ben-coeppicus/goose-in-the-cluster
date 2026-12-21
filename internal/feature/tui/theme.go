@@ -19,7 +19,7 @@ var (
 	stErr      = lipgloss.NewStyle().Bold(true).Foreground(colErr)
 	stMuted    = lipgloss.NewStyle().Foreground(colMuted)
 	stLabel    = lipgloss.NewStyle().Foreground(colMuted).Width(10)
-	stDialogBd = lipgloss.NewStyle().Border(lipgloss.RoundedBorder()).BorderForeground(colAccent).Padding(1, 2)
+	stDialogBd = lipgloss.NewStyle().Border(lipgloss.RoundedBorder()).BorderForeground(colAccent).Padding(0, 2)
 )
 
 // formTheme is the huh theme: the stock Charm theme with the goose accent.

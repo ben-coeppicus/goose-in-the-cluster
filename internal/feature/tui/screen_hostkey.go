@@ -8,13 +8,22 @@ import (
 	"charm.land/lipgloss/v2"
 )
 
-// newHostKey shows the host key exactly once and will not move on until the
-// player says they saved it (FR-47).
-func newHostKey(r CreateResult, next func() (screen, tea.Cmd)) screen {
+// hostKeyScreen shows the host key and will not move on until the player picks
+// "I saved the host key" (FR-47). No single stray key satisfies it: it is a
+// select, not a yes/no, and one ctrl+c warns instead of quitting, because
+// quitting throws the one-time key away.
+type hostKeyScreen struct {
+	*formScreen
+	ctrlC int
+}
+
+// newHostKey shows r's host key exactly once; title says why it is shown.
+func newHostKey(title string, r CreateResult, next func() (screen, tea.Cmd)) screen {
 	var saved bool
 	form := huh.NewForm(huh.NewGroup(
-		huh.NewConfirm().Title("Did you save the host key?").
-			Affirmative("I saved it").Negative("Not yet").Value(&saved).
+		huh.NewSelect[bool]().Title("Did you save the host key?").
+			Options(huh.NewOption("Not yet", false), huh.NewOption("I saved the host key", true)).
+			Value(&saved).
 			Validate(func(v bool) error {
 				if !v {
 					return errors.New("save the host key first: it cannot be recovered")
@@ -33,5 +42,31 @@ func newHostKey(r CreateResult, next func() (screen, tea.Cmd)) screen {
 		}
 		return out
 	}
-	return newFormScreen("Session ready", intro, form, next, nil)
+	return &hostKeyScreen{formScreen: newFormScreen(title, intro, form, next, nil)}
+}
+
+// Busy keeps ctrl+c with this screen instead of quitting the program.
+func (s *hostKeyScreen) Busy() bool { return true }
+
+func (s *hostKeyScreen) Update(msg tea.Msg) (screen, tea.Cmd) {
+	if k, ok := msg.(tea.KeyPressMsg); ok && k.String() == "ctrl+c" {
+		s.ctrlC++
+		if s.ctrlC >= 2 {
+			return s, tea.Quit
+		}
+		return s, nil
+	}
+	next, cmd := s.formScreen.Update(msg)
+	if next == screen(s.formScreen) {
+		return s, cmd
+	}
+	return next, cmd
+}
+
+func (s *hostKeyScreen) View() string {
+	v := s.formScreen.View()
+	if s.ctrlC > 0 {
+		v += "\n" + stWarn.Render("Press ctrl+c again to quit and lose the host key.")
+	}
+	return v
 }

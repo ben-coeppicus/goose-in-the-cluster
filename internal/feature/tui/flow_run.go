@@ -75,7 +75,7 @@ func newModulePicker(e env, snap Snapshot, sessionID string, open, locked []Modu
 	)
 	form := huh.NewForm(
 		huh.NewGroup(
-			huh.NewSelect[string]().Title("Which module do you want to play?").Options(opts...).Value(&slug),
+			huh.NewSelect[string]().Title("Which module do you want to play?").Options(opts...).Height(8).Value(&slug),
 			huh.NewConfirm().Title("Change advanced run options?").Description("Skin, scoring, chaos packs and more. No keeps the defaults.").
 				Affirmative("Yes").Negative("No").Value(&advanced),
 		),
@@ -83,11 +83,15 @@ func newModulePicker(e env, snap Snapshot, sessionID string, open, locked []Modu
 			huh.NewConfirm().Title("Solo run (just you)?").Affirmative("Yes").Negative("No").Value(&solo),
 			huh.NewInput().Title("Skin").Description("Empty uses the default").Value(&skin),
 			huh.NewInput().Title("Scoring variant").Description("Empty uses the default").Value(&scoring),
+		).WithHideFunc(func() bool { return !advanced }),
+		huh.NewGroup(
 			huh.NewSelect[string]().Title("Hardening").Options(
 				huh.NewOption("module default", ""),
 				huh.NewOption("relaxed", "relaxed"), huh.NewOption("standard", "standard"), huh.NewOption("hardened", "hardened"),
 			).Value(&hardening),
 			huh.NewInput().Title("Chaos packs").Description("Comma-separated slugs; empty uses the default").Value(&chaos),
+		).WithHideFunc(func() bool { return !advanced }),
+		huh.NewGroup(
 			huh.NewInput().Title("Campaign").Value(&campaign),
 			huh.NewInput().Title("Chapter").Value(&chapter),
 			huh.NewInput().Title("Flock").Description("Empty means everyone").Value(&flock),
