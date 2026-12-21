@@ -155,3 +155,14 @@ func TestInitScriptDumpsDiagnosticsWhenKubeadmFails(t *testing.T) {
 		}
 	}
 }
+
+// etcd binds the private IP; on a fresh Hetzner server the NIC may not carry it
+// yet, so kubeadm init must wait for the address (found on the real run).
+func TestInitScriptWaitsForThePrivateIPToBeAssigned(t *testing.T) {
+	s := initScript("10.0.1.10", "standard")
+	w := strings.Index(s, "ip -4 -o addr show")
+	k := strings.Index(s, "kubeadm init")
+	if w < 0 || k < 0 || w > k || !strings.Contains(s, "10.0.1.10/") {
+		t.Fatalf("init script must wait for 10.0.1.10 on a NIC before kubeadm init:\n%s", s)
+	}
+}

@@ -31,6 +31,11 @@ EOF
 	}
 	return fmt.Sprintf(`set -eux
 %s
+for i in $(seq 1 60); do
+  ip -4 -o addr show | grep -q " %s/" && break
+  echo "waiting for private IP %s to be assigned ($i/60)"; sleep 3
+done
+ip -4 -o addr show | grep -q " %s/" || { echo "private IP %s never appeared"; ip -4 -o addr show; exit 1; }
 PUBLIC_IP="$(curl -fsS http://169.254.169.254/hetzner/v1/metadata/public-ipv4)"
 kubeadm init \
   --apiserver-cert-extra-sans="$PUBLIC_IP" \
@@ -53,7 +58,7 @@ mkdir -p /root/.kube
 cp /etc/kubernetes/admin.conf /root/.kube/config
 kubectl --kubeconfig=/etc/kubernetes/admin.conf apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
 kubectl --kubeconfig=/etc/kubernetes/admin.conf wait --for=condition=Ready node --all --timeout=300s
-`, audit, podCIDR, advertiseAddr, advertiseAddr, auditFlag)
+`, audit, advertiseAddr, advertiseAddr, advertiseAddr, advertiseAddr, podCIDR, advertiseAddr, advertiseAddr, auditFlag)
 }
 
 // joinCommandScript prints a fresh worker join command (token + CA hash).
