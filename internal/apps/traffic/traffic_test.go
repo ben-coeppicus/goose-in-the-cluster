@@ -118,3 +118,23 @@ func TestStGandersProfileBooksAndReads(t *testing.T) {
 		t.Fatalf("seen %v", seen)
 	}
 }
+
+func TestGagglecorpProfilePlacesRetailOrders(t *testing.T) {
+	var mu sync.Mutex
+	var seen []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		seen = append(seen, r.Method+" "+r.URL.Path)
+		mu.Unlock()
+		w.WriteHeader(http.StatusCreated)
+	}))
+	defer srv.Close()
+	if code := Run(context.Background(), []string{"--profile=gagglecorp", "--rate=low", "--url=" + srv.URL, "--duration=300ms"}, &bytes.Buffer{}); code != 0 {
+		t.Fatalf("exit %d", code)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if len(seen) == 0 || seen[0] != "POST /orders" {
+		t.Fatalf("seen %v", seen)
+	}
+}

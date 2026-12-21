@@ -77,10 +77,6 @@ func TestImagesHaveAppsYamlEntry(t *testing.T) {
 		t.Fatal(err)
 	}
 	known := map[string]bool{"goose-operator": true}
-	// The GaggleCorp capstone pins images built in a later task; Tasks 12-13 remove these.
-	for _, n := range []string{"retail-core", "logistics-api", "finance-ledger", "media-stream", "log-shipper", "nightly-reconcile"} {
-		known[n] = true
-	}
 	for _, a := range apps {
 		known[a.Name] = true
 	}

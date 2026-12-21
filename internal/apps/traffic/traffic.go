@@ -49,6 +49,7 @@ var profiles = map[string]visit{
 	"honkart-flash": honkartFlash,
 	"featherworks":  featherworksFloor,
 	"st-ganders":    stGanders,
+	"gagglecorp":    gagglecorpOrders,
 }
 
 func names() string {
@@ -86,6 +87,12 @@ func stGanders(ctx context.Context, c *http.Client, base string, n int64) error 
 	}
 	slot := "slot-" + strconv.FormatInt(n, 10)
 	return call(ctx, c, http.MethodPost, base+"/api/book", fmt.Appendf(nil, `{"patient":%q,"slot":%q}`, patient, slot))
+}
+
+// gagglecorpOrders places a retail order, which ships through logistics and books in the ledger.
+func gagglecorpOrders(ctx context.Context, c *http.Client, base string, n int64) error {
+	skus := []string{"goose-egg", "honk-horn", "feather-duster"}
+	return call(ctx, c, http.MethodPost, base+"/orders", fmt.Appendf(nil, `{"sku":%q,"qty":1}`, skus[int(n)%len(skus)]))
 }
 
 func call(ctx context.Context, c *http.Client, method, url string, body []byte) error {

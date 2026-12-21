@@ -25,3 +25,6 @@ apps:
   - {name: logistics-api, version: 2.3.0, base: static}
   - {name: finance-ledger, version: 1.9.0, base: static}
   - {name: media-stream, version: 3.2.0, base: static}
+  - {name: log-shipper, version: 1.1.0, base: static}
+  - {name: nightly-reconcile, version: 1.0.0, base: shell, bin: reconcile}
+  - {name: division-traffic, version: 1.0.0, base: shell, bin: traffic}

@@ -111,6 +111,7 @@ func TestLoadRegistry(t *testing.T) {
 		"cart": "1.0.0", "search": "1.0.0", "payments": "1.0.0", "flash-sale": "1.0.0", "floor-watch": "1.0.0",
 		"scheduling": "1.0.0", "patient-portal": "1.0.0", "billing": "1.0.0", "clinic-traffic": "1.0.0",
 		"retail-core": "4.0.0", "logistics-api": "2.3.0", "finance-ledger": "1.9.0", "media-stream": "3.2.0",
+		"log-shipper": "1.1.0", "nightly-reconcile": "1.0.0", "division-traffic": "1.0.0",
 		"factory-dashboard": "1.0.0", "ota-updater": "1.0.0",
 	}
 	if len(apps) != len(want) {
@@ -121,7 +122,7 @@ func TestLoadRegistry(t *testing.T) {
 			t.Errorf("%s: version %q, want %q", a.Name, a.Version, want[a.Name])
 		}
 		wantBase := "static"
-		if a.Name == "nightly-tidy" || a.Name == "telemetry-generator" || a.Name == "flash-sale" || a.Name == "floor-watch" || a.Name == "clinic-traffic" || a.Name == "ota-updater" {
+		if a.Name == "nightly-tidy" || a.Name == "telemetry-generator" || a.Name == "flash-sale" || a.Name == "floor-watch" || a.Name == "clinic-traffic" || a.Name == "nightly-reconcile" || a.Name == "division-traffic" || a.Name == "ota-updater" {
 			wantBase = "shell"
 		}
 		if a.Base != wantBase {
@@ -152,7 +153,7 @@ func TestShellAppsDeclareTheBinaryTheModulesInvoke(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := map[string]string{"nightly-tidy": "tidy", "telemetry-generator": "generate", "flash-sale": "traffic", "floor-watch": "traffic", "clinic-traffic": "traffic", "ota-updater": "ota"}
+	want := map[string]string{"nightly-tidy": "tidy", "telemetry-generator": "generate", "flash-sale": "traffic", "floor-watch": "traffic", "clinic-traffic": "traffic", "nightly-reconcile": "reconcile", "division-traffic": "traffic", "ota-updater": "ota"}
 	for _, a := range apps {
 		if got := a.BinName(); a.Base == "shell" && got != want[a.Name] {
 			t.Errorf("%s: BinName %q, want %q", a.Name, got, want[a.Name])
