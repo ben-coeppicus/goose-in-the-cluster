@@ -75,3 +75,55 @@ func TestStorefrontPrefersCheckoutDep(t *testing.T) {
 		t.Fatal("no traceparent sent to checkout")
 	}
 }
+
+func mountWithDeps(t *testing.T, spec string) *appkit.App {
+	t.Helper()
+	app := appkit.New("storefront", Version)
+	deps, err := app.Deps(spec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	Mount(app, "http://127.0.0.1:1", deps)
+	return app
+}
+
+func TestStorefrontSearchProxiesAndFailsSoft(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/search" || r.URL.Query().Get("q") != "horn" {
+			t.Errorf("upstream got %s?%s", r.URL.Path, r.URL.RawQuery)
+		}
+		_, _ = w.Write([]byte(`[{"sku":"honk-horn"}]`))
+	}))
+	app := mountWithDeps(t, "search="+up.URL)
+	if rec := call(app, "GET", "/api/search?q=horn", ""); rec.Code != 200 || !strings.Contains(rec.Body.String(), "honk-horn") {
+		t.Fatalf("got %d %s", rec.Code, rec.Body)
+	}
+	up.Close()
+	if rec := call(app, "GET", "/api/search?q=horn", ""); rec.Code != http.StatusBadGateway {
+		t.Fatalf("search down: %d, want 502", rec.Code)
+	}
+	if rec := call(app, "GET", "/healthz", ""); rec.Code != 200 {
+		t.Fatalf("healthz %d", rec.Code)
+	}
+}
+
+func TestStorefrontSearchWithoutDepIs502(t *testing.T) {
+	app := mountWithDeps(t, "")
+	if rec := call(app, "GET", "/api/search?q=x", ""); rec.Code != http.StatusBadGateway {
+		t.Fatalf("got %d", rec.Code)
+	}
+}
+
+func TestStorefrontProxiesCartAdds(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != "POST" || r.URL.Path != "/carts/c9/items" {
+			t.Errorf("upstream got %s %s", r.Method, r.URL.Path)
+		}
+		w.WriteHeader(http.StatusCreated)
+	}))
+	defer up.Close()
+	app := mountWithDeps(t, "cart="+up.URL)
+	if rec := call(app, "POST", "/api/cart/c9/items", `{"sku":"honk-horn","qty":1}`); rec.Code != http.StatusCreated {
+		t.Fatalf("got %d %s", rec.Code, rec.Body)
+	}
+}

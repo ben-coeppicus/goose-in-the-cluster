@@ -19,6 +19,9 @@ const Version = "2.4.1"
 // maxOrders bounds memory: the oldest order is dropped past this many.
 const maxOrders = 10000
 
+// prices are the catalog prices checkout charges when payments is configured.
+var prices = map[string]int{"goose-egg": 4200, "honk-horn": 1999, "feather-duster": 799}
+
 type order struct {
 	ID  string `json:"id"`
 	SKU string `json:"sku"`
@@ -34,12 +37,14 @@ type Service struct {
 	orders prometheus.Counter
 	errs   prometheus.Counter
 	app    *appkit.App
+	deps   *appkit.Deps
 }
 
 // Mount registers the checkout routes on app, wires the sabotage flag into
-// readiness and marks the app ready.
-func Mount(app *appkit.App) *Service {
-	s := &Service{byID: map[string]order{}, app: app,
+// readiness and marks the app ready. When deps names "payments", every order
+// is charged first and an unpaid order is never stored.
+func Mount(app *appkit.App, deps *appkit.Deps) *Service {
+	s := &Service{byID: map[string]order{}, app: app, deps: deps,
 		orders: prometheus.NewCounter(prometheus.CounterOpts{Name: "checkout_orders_total", Help: "Orders accepted."}),
 		errs:   prometheus.NewCounter(prometheus.CounterOpts{Name: "checkout_order_errors_total", Help: "Orders rejected or failed."}),
 	}
@@ -51,11 +56,21 @@ func Mount(app *appkit.App) *Service {
 	return s
 }
 
-func (s *Service) create(o order) order {
+// reserveID hands out the next order id so a charge can reference it before
+// the order is stored.
+func (s *Service) reserveID() string {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.next++
-	o.ID = "o-" + strconv.Itoa(s.next)
+	return "o-" + strconv.Itoa(s.next)
+}
+
+func (s *Service) create(o order) order {
+	if o.ID == "" {
+		o.ID = s.reserveID()
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	s.byID[o.ID] = o
 	s.ids = append(s.ids, o.ID)
 	if len(s.ids) > maxOrders {
@@ -82,6 +97,22 @@ func (s *Service) post(w http.ResponseWriter, r *http.Request) {
 		s.errs.Inc()
 		http.Error(w, "need {sku, qty>=1}", http.StatusBadRequest)
 		return
+	}
+	o.ID = s.reserveID()
+	if pay, ok := s.deps.Get("payments"); ok {
+		price, known := prices[o.SKU]
+		if !known {
+			s.errs.Inc()
+			http.Error(w, "unknown sku", http.StatusBadRequest)
+			return
+		}
+		b, _ := json.Marshal(map[string]any{"order": o.ID, "amount": price * o.Qty})
+		code, _, err := pay.Do(r.Context(), http.MethodPost, "/charges", b, r)
+		if err != nil || code != http.StatusCreated {
+			s.errs.Inc()
+			http.Error(w, "payment failed", http.StatusBadGateway)
+			return
+		}
 	}
 	o = s.create(o)
 	s.orders.Inc()

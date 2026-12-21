@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"time"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/appkit"
@@ -60,5 +61,31 @@ func Mount(app *appkit.App, checkoutURL string, deps *appkit.Deps) {
 		w.WriteHeader(resp.StatusCode)
 		_, _ = io.Copy(w, resp.Body)
 	})
+	mux.HandleFunc("GET /api/search", func(w http.ResponseWriter, r *http.Request) {
+		forward(w, r, app, deps, "search", http.MethodGet, "/search?"+r.URL.RawQuery, nil)
+	})
+	mux.HandleFunc("POST /api/cart/{id}/items", func(w http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<16))
+		forward(w, r, app, deps, "cart", http.MethodPost, "/carts/"+url.PathEscape(r.PathValue("id"))+"/items", body)
+	})
 	app.SetReady(true)
+}
+
+// forward relays a request to a named dependency; a missing or dead
+// dependency is a 502 and never touches the storefront's own readiness.
+func forward(w http.ResponseWriter, r *http.Request, app *appkit.App, deps *appkit.Deps, name, method, path string, body []byte) {
+	dep, ok := deps.Get(name)
+	if !ok {
+		app.Log.Error("dependency not configured", "dep", name)
+		http.Error(w, name+" is unavailable", http.StatusBadGateway)
+		return
+	}
+	code, resp, err := dep.Do(r.Context(), method, path, body, r)
+	if err != nil {
+		http.Error(w, name+" is unavailable", http.StatusBadGateway)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(code)
+	_, _ = w.Write(resp)
 }

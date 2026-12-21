@@ -10,6 +10,6 @@ import (
 
 func main() {
 	app := appkit.New("checkout", checkout.Version)
-	checkout.Mount(app)
+	checkout.Mount(app, app.MustDeps())
 	os.Exit(app.Main())
 }

@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/ben-coeppicus/goose-in-the-cluster/internal/platform/appkit"
@@ -19,7 +20,7 @@ func do(t *testing.T, app *appkit.App, method, path, body string) *httptest.Resp
 
 func TestCheckoutCreatesAndFetchesOrder(t *testing.T) {
 	app := appkit.New("checkout", Version)
-	Mount(app)
+	Mount(app, nil)
 	rec := do(t, app, http.MethodPost, "/orders", `{"sku":"goose-egg","qty":2}`)
 	if rec.Code != http.StatusCreated {
 		t.Fatalf("POST /orders: %d %s", rec.Code, rec.Body)
@@ -41,7 +42,7 @@ func TestCheckoutCreatesAndFetchesOrder(t *testing.T) {
 
 func TestCheckoutRejectsBadQty(t *testing.T) {
 	app := appkit.New("checkout", Version)
-	Mount(app)
+	Mount(app, nil)
 	for _, body := range []string{`{"sku":"x","qty":0}`, `{"sku":"","qty":1}`, `not json`} {
 		if rec := do(t, app, http.MethodPost, "/orders", body); rec.Code != http.StatusBadRequest {
 			t.Errorf("%q: got %d, want 400", body, rec.Code)
@@ -52,7 +53,7 @@ func TestCheckoutRejectsBadQty(t *testing.T) {
 func TestCheckoutSabotageFailsReadinessAndRefusesOrders(t *testing.T) {
 	t.Setenv("GOOSE_SABOTAGE", "true")
 	app := appkit.New("checkout", Version)
-	Mount(app)
+	Mount(app, nil)
 	if rec := do(t, app, http.MethodGet, "/healthz", ""); rec.Code != http.StatusServiceUnavailable {
 		t.Fatalf("healthz %d, want 503", rec.Code)
 	}
@@ -63,11 +64,69 @@ func TestCheckoutSabotageFailsReadinessAndRefusesOrders(t *testing.T) {
 
 func TestCheckoutOrderStoreIsBounded(t *testing.T) {
 	app := appkit.New("checkout", Version)
-	s := Mount(app)
+	s := Mount(app, nil)
 	for i := 0; i < maxOrders+50; i++ {
 		s.create(order{SKU: "x", Qty: 1})
 	}
 	if n := s.len(); n != maxOrders {
 		t.Fatalf("store holds %d orders, want cap %d", n, maxOrders)
+	}
+}
+
+func mountWithPayments(t *testing.T, payURL string) *appkit.App {
+	t.Helper()
+	app := appkit.New("checkout", Version)
+	deps, err := app.Deps("payments=" + payURL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	Mount(app, deps)
+	return app
+}
+
+func TestCheckoutChargesPayments(t *testing.T) {
+	var amount atomic.Int64
+	pay := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var c struct {
+			Order  string
+			Amount int
+		}
+		_ = json.NewDecoder(r.Body).Decode(&c)
+		if c.Order == "" {
+			t.Error("charge carries no order id")
+		}
+		amount.Store(int64(c.Amount))
+		w.WriteHeader(http.StatusCreated)
+		_, _ = w.Write([]byte(`{"id":"ch-1","status":"captured"}`))
+	}))
+	defer pay.Close()
+	app := mountWithPayments(t, pay.URL)
+	if rec := do(t, app, http.MethodPost, "/orders", `{"sku":"honk-horn","qty":3}`); rec.Code != http.StatusCreated {
+		t.Fatalf("order: %d %s", rec.Code, rec.Body)
+	}
+	if amount.Load() != 3*1999 {
+		t.Fatalf("charged %d, want %d", amount.Load(), 3*1999)
+	}
+}
+
+func TestCheckoutPaymentsDownStoresNothing(t *testing.T) {
+	app := appkit.New("checkout", Version)
+	deps, _ := app.Deps("payments=http://127.0.0.1:1")
+	s := Mount(app, deps)
+	if rec := do(t, app, http.MethodPost, "/orders", `{"sku":"honk-horn","qty":1}`); rec.Code != http.StatusBadGateway {
+		t.Fatalf("got %d, want 502", rec.Code)
+	}
+	if s.len() != 0 {
+		t.Fatalf("an unpaid order was stored (%d)", s.len())
+	}
+	if rec := do(t, app, http.MethodGet, "/healthz", ""); rec.Code != 200 {
+		t.Fatalf("readiness must not depend on payments: %d", rec.Code)
+	}
+}
+
+func TestCheckoutWithPaymentsRejectsUnknownSku(t *testing.T) {
+	app := mountWithPayments(t, "http://127.0.0.1:1")
+	if rec := do(t, app, http.MethodPost, "/orders", `{"sku":"mystery","qty":1}`); rec.Code != http.StatusBadRequest {
+		t.Fatalf("got %d, want 400", rec.Code)
 	}
 }
