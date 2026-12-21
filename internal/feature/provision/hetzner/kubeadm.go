@@ -82,3 +82,14 @@ func kubeconfigScript(privateIP string) string {
 sed 's#https://%s:6443#https://%%s:6443#' /etc/kubernetes/admin.conf
 `, privateIP)
 }
+
+// joinFailureDiagnostics runs when `kubeadm join` fails, so the job output
+// says why (kubelet journal, runtime state) instead of just "exit status 1".
+const joinFailureDiagnostics = `|| {
+  echo "=== kubeadm join failed: diagnostics ==="
+  journalctl -u kubelet --no-pager | tail -n 40 || true
+  systemctl is-active containerd || true
+  ip -4 -o addr show || true
+  cat /etc/default/kubelet || true
+  exit 1
+}`

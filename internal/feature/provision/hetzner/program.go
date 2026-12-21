@@ -122,7 +122,7 @@ func buildCluster(ctx *pulumi.Context, spec engine.Spec, creds engine.Credential
 	for i := 1; i < nodes; i++ {
 		workerConn := connection(servers[i].Ipv4Address, creds.SSHPrivateKey)
 		// Wait for the worker's cloud-init, then run the join command.
-		joinScript := pulumi.Sprintf(waitScript+"\n%s", joinCmd.Stdout)
+		joinScript := pulumi.Sprintf(waitScript+"\n%s "+joinFailureDiagnostics, joinCmd.Stdout)
 		if _, err := remote.NewCommand(ctx, fmt.Sprintf("%s-join-%d", name, i), &remote.CommandArgs{
 			Connection: workerConn,
 			Create:     joinScript,

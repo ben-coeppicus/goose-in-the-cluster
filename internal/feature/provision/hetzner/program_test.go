@@ -189,3 +189,9 @@ func TestWaitScriptPinsTheKubeletNodeIPToThePrivateAddress(t *testing.T) {
 		t.Fatal("waitScript is used as a Sprintf format; it must not contain %")
 	}
 }
+
+func TestJoinDumpsKubeletDiagnosticsOnFailure(t *testing.T) {
+	if !strings.Contains(joinFailureDiagnostics, "journalctl -u kubelet") || !strings.Contains(joinFailureDiagnostics, "exit 1") {
+		t.Fatalf("join diagnostics incomplete: %q", joinFailureDiagnostics)
+	}
+}
