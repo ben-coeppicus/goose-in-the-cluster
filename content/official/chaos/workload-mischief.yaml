@@ -165,3 +165,16 @@ incidents:
       params:
         namespace: "gagglecorp-media"
         name: "media-stream"
+  - id: "media-down"
+    title: "The Feed Goes Dark"
+    summary: "media-stream is scaled to zero. The feed stops while every other division carries on, and nothing upstream is wrong."
+    layer: "workload"
+    cost: 8
+    minTier: 1
+    severity: "low"
+    effect:
+      kind: "scaleDown"
+      params:
+        namespace: "gagglecorp-media"
+        name: "media-stream"
+        replicas: "0"

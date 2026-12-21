@@ -334,6 +334,10 @@ staging:
       namespace: "featherworks"
       spec:
         replicas: 1
+        # A poisoned config must really take this down, not hide behind the old
+        # pods while the new one never becomes Ready.
+        strategy:
+          type: "Recreate"
         selector:
           matchLabels:
             app: "factory-dashboard"

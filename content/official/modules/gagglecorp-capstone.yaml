@@ -516,6 +516,10 @@ staging:
       namespace: "gagglecorp-retail"
       spec:
         replicas: 3
+        # A poisoned config must really take this down, not hide behind the old
+        # pods while the new one never becomes Ready.
+        strategy:
+          type: "Recreate"
         selector:
           matchLabels:
             app: "retail-core"
@@ -556,7 +560,8 @@ staging:
       name: "logistics-api"
       namespace: "gagglecorp-logistics"
       spec:
-        replicas: 2
+        # Per-pod state (shipment ids / the ledger file): one pod, so every caller sees the same book.
+        replicas: 1
         selector:
           matchLabels:
             app: "logistics-api"
@@ -591,7 +596,8 @@ staging:
         - "day4-root-cause"
       spec:
         serviceName: "finance-ledger"
-        replicas: 2
+        # Per-pod state (shipment ids / the ledger file): one pod, so every caller sees the same book.
+        replicas: 1
         selector:
           matchLabels:
             app: "finance-ledger"
@@ -633,6 +639,10 @@ staging:
       namespace: "gagglecorp-media"
       spec:
         replicas: 2
+        # A poisoned config must really take this down, not hide behind the old
+        # pods while the new one never becomes Ready.
+        strategy:
+          type: "Recreate"
         selector:
           matchLabels:
             app: "media-stream"
@@ -689,6 +699,13 @@ staging:
                 image: "ghcr.io/ben-coeppicus/log-shipper:1.1.0"
                 ports:
                   - containerPort: 8080
+                resources:
+                  requests:
+                    cpu: "20m"
+                    memory: "32Mi"
+                  limits:
+                    cpu: "100m"
+                    memory: "96Mi"
                 readinessProbe:
                   httpGet:
                     path: "/healthz"

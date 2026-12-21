@@ -22,15 +22,15 @@ func TestGaggleCorpCascade(t *testing.T) {
 	for _, d := range []struct {
 		ns, name string
 		n        int32
-	}{{"gagglecorp-retail", "retail-core", 3}, {"gagglecorp-logistics", "logistics-api", 2}, {"gagglecorp-media", "media-stream", 2}} {
+	}{{"gagglecorp-retail", "retail-core", 3}, {"gagglecorp-logistics", "logistics-api", 1}, {"gagglecorp-media", "media-stream", 2}} {
 		eventually(t, 4*time.Minute, d.name+" ready", g.ready(d.ns, d.name, d.n))
 	}
-	eventually(t, 5*time.Minute, "finance-ledger 2/2 on its volumes", func() string {
+	eventually(t, 5*time.Minute, "finance-ledger ready on its volume", func() string {
 		var sts appsv1.StatefulSet
 		if err := g.k.Get(ctx, client.ObjectKey{Namespace: "gagglecorp-finance", Name: "finance-ledger"}, &sts); err != nil {
 			return err.Error()
 		}
-		if sts.Status.ReadyReplicas < 2 {
+		if sts.Status.ReadyReplicas < 1 {
 			return "ledger not ready yet"
 		}
 		return ""
@@ -56,7 +56,7 @@ func TestGaggleCorpCascade(t *testing.T) {
 	})
 	eventually(t, time.Minute, "retail-core to stay Ready", g.ready("gagglecorp-retail", "retail-core", 3))
 
-	g.scale("gagglecorp-logistics", "logistics-api", 2)
+	g.scale("gagglecorp-logistics", "logistics-api", 1)
 	eventually(t, 3*time.Minute, "orders to recover", func() string {
 		if code, body := proxy(t, "gagglecorp-retail", "retail-core", "POST", "/orders", order); code != 201 {
 			return strconv.Itoa(code) + " " + body

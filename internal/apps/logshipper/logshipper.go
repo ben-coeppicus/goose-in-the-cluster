@@ -26,6 +26,10 @@ const (
 	ringSize = 10000
 	maxBody  = 64 << 10
 	maxRead  = 1000
+	// maxLine caps one stored line, so the ring has a byte budget (10000 x 4 KiB)
+	// instead of 10000 whole request bodies.
+	maxLine       = 4 << 10
+	truncatedMark = " …[truncated]"
 )
 
 type line struct{ app, text string }
@@ -92,6 +96,9 @@ func Mount(app *appkit.App, sinkURL string) *Service {
 }
 
 func (s *Service) add(app, text string) {
+	if len(text) > maxLine {
+		text = text[:maxLine] + truncatedMark
+	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if len(s.ring) < ringSize {

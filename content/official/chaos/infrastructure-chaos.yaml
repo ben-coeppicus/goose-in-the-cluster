@@ -79,3 +79,15 @@ incidents:
       params:
         namespace: "featherworks"
         name: "fleet-registry"
+  - id: "dns-trouble-retail"
+    title: "Retail Cannot Find Its Neighbours"
+    summary: "Name resolution for retail-core turns flaky. The pods are fine; shipments and ledger entries cannot find their services."
+    layer: "infrastructure"
+    cost: 10
+    minTier: 2
+    severity: "medium"
+    effect:
+      kind: "dnsTrouble"
+      params:
+        namespace: "gagglecorp-retail"
+        name: "retail-core"

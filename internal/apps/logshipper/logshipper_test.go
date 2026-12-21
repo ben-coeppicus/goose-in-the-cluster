@@ -112,3 +112,21 @@ func TestShipperSabotageRefusesTraffic(t *testing.T) {
 		t.Fatalf("post %d", rec.Code)
 	}
 }
+
+// One 64 KiB body with no newline is one "line": without a per-line cap the
+// 10000-line ring could hold hundreds of MiB.
+func TestLongLinesAreTruncatedSoTheRingHasAByteBudget(t *testing.T) {
+	app := appkit.New("log-shipper", Version)
+	Mount(app, "")
+	if rec := do(app, "POST", "/logs?app=a", strings.Repeat("x", maxBody)); rec.Code != http.StatusAccepted {
+		t.Fatalf("post: %d", rec.Code)
+	}
+	var lines []string
+	_ = json.Unmarshal(do(app, "GET", "/logs?app=a", "").Body.Bytes(), &lines)
+	if len(lines) != 1 || len(lines[0]) > maxLine+len(truncatedMark) {
+		t.Fatalf("stored a %d byte line, cap is %d", len(lines[0]), maxLine)
+	}
+	if !strings.HasSuffix(lines[0], truncatedMark) {
+		t.Fatal("a truncated line must say so")
+	}
+}

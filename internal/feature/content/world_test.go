@@ -93,3 +93,91 @@ func TestImagesHaveAppsYamlEntry(t *testing.T) {
 		}
 	}
 }
+
+// consumers returns the staged Deployments in ns that envFrom the named ConfigMap.
+func consumers(b *pkgcontent.Bundle, ns, cm string) []map[string]any {
+	var out []map[string]any
+	for _, m := range b.Modules {
+		for _, mf := range m.Staging.Manifests {
+			if mf.Kind != "Deployment" || mf.Namespace != ns {
+				continue
+			}
+			tpl, _ := mf.Spec["template"].(map[string]any)
+			pod, _ := tpl["spec"].(map[string]any)
+			cs, _ := pod["containers"].([]any)
+			for _, c := range cs {
+				cm0, _ := c.(map[string]any)
+				ef, _ := cm0["envFrom"].([]any)
+				for _, e := range ef {
+					ref, _ := e.(map[string]any)["configMapRef"].(map[string]any)
+					if ref["name"] == cm {
+						out = append(out, mf.Spec)
+					}
+				}
+			}
+		}
+	}
+	return out
+}
+
+// A badConfig incident only does something when a Deployment reads the
+// ConfigMap it poisons.
+func TestBadConfigTargetsAreReadByAStagedDeployment(t *testing.T) {
+	b := loadOfficial(t)
+	for _, p := range b.ChaosPacks {
+		for _, in := range p.Incidents {
+			if in.Effect.Kind != "badConfig" {
+				continue
+			}
+			if len(consumers(b, in.Effect.Params["namespace"], in.Effect.Params["name"])) == 0 {
+				t.Errorf("%s/%s poisons ConfigMap %s/%s, which no staged Deployment envFroms", p.Slug, in.ID, in.Effect.Params["namespace"], in.Effect.Params["name"])
+			}
+		}
+	}
+}
+
+// These incidents promise an outage. A rolling update keeps the old pods
+// serving behind a poisoned new one (maxUnavailable rounds to 0 at 1-3
+// replicas), so the workload must be staged with Recreate for the promise to hold.
+func TestOutageIncidentsTargetRecreateDeployments(t *testing.T) {
+	b := loadOfficial(t)
+	promised := map[string]bool{"search-poison": true, "dashboard-poison": true, "retail-config-poison": true, "media-config-poison": true, "tamper-portal-config": true}
+	seen := 0
+	for _, p := range b.ChaosPacks {
+		for _, in := range p.Incidents {
+			if !promised[in.ID] {
+				continue
+			}
+			seen++
+			for _, spec := range consumers(b, in.Effect.Params["namespace"], in.Effect.Params["name"]) {
+				st, _ := spec["strategy"].(map[string]any)
+				if st["type"] != "Recreate" {
+					t.Errorf("%s targets %s/%s, which is not staged with strategy Recreate (a poisoned rollout would stall behind the old pods)", in.ID, in.Effect.Params["namespace"], in.Effect.Params["name"])
+				}
+			}
+		}
+	}
+	if seen != len(promised) {
+		t.Fatalf("found %d of %d promised incidents", seen, len(promised))
+	}
+}
+
+// finance-ledger and logistics-api keep per-pod state (a ledger file, a
+// shipment counter). Behind a Service with several replicas that state splits:
+// balances and shipment ids would depend on which pod answered.
+func TestPerPodStateAppsAreStagedAsASinglePod(t *testing.T) {
+	b := loadOfficial(t)
+	for _, m := range b.Modules {
+		for _, mf := range m.Staging.Manifests {
+			if mf.Kind != "Deployment" && mf.Kind != "StatefulSet" {
+				continue
+			}
+			if mf.Name != "finance-ledger" && mf.Name != "logistics-api" {
+				continue
+			}
+			if r, _ := mf.Spec["replicas"].(int); r != 1 {
+				t.Errorf("%s/%s %s is staged with replicas %v: its state is per pod, so it must be a single pod", m.Slug, mf.Name, mf.Kind, mf.Spec["replicas"])
+			}
+		}
+	}
+}
