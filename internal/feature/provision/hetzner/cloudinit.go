@@ -29,9 +29,25 @@ write_files:
       net.bridge.bridge-nf-call-iptables  = 1
       net.bridge.bridge-nf-call-ip6tables = 1
       net.ipv4.ip_forward                 = 1
+  # Hetzner attaches the private network as a second NIC that Ubuntu leaves
+  # unconfigured; bring it up with DHCP (it carries the node's 10.0.x.y IP).
+  - path: /etc/netplan/60-goose-private.yaml
+    permissions: "0600"
+    content: |
+      network:
+        version: 2
+        ethernets:
+          goose-private:
+            match:
+              name: "en*"
+            dhcp4: true
+            dhcp4-overrides:
+              use-dns: false
+              route-metric: 200
   - path: /etc/goose-k8s-version
     content: "` + kubernetesMinor + `"
 runcmd:
+  - netplan apply
   - swapoff -a
   - sed -i '/ swap / s/^/#/' /etc/fstab
   - modprobe overlay

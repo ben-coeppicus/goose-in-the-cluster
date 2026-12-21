@@ -166,3 +166,13 @@ func TestInitScriptWaitsForThePrivateIPToBeAssigned(t *testing.T) {
 		t.Fatalf("init script must wait for 10.0.1.10 on a NIC before kubeadm init:\n%s", s)
 	}
 }
+
+// Ubuntu on Hetzner only configures eth0; the private-network NIC must be
+// brought up with DHCP or the nodes have no private IP (found on the real run).
+func TestCloudInitConfiguresThePrivateNIC(t *testing.T) {
+	for _, want := range []string{"dhcp4: true", `name: "en*"`, "netplan apply"} {
+		if !strings.Contains(cloudInit, want) {
+			t.Fatalf("cloud-init missing %q", want)
+		}
+	}
+}
