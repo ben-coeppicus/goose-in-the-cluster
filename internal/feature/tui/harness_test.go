@@ -1,0 +1,100 @@
+package tui
+
+import (
+	"context"
+	"reflect"
+	"strings"
+	"testing"
+	"time"
+
+	"charm.land/bubbles/v2/spinner"
+	tea "charm.land/bubbletea/v2"
+)
+
+// harness drives the model the way Bubble Tea would: it feeds messages in and
+// executes the commands that come back, feeding their messages in turn.
+type harness struct {
+	t    *testing.T
+	m    tea.Model
+	quit bool
+	b    Backend
+}
+
+func newHarness(t *testing.T, b Backend) *harness {
+	t.Helper()
+	h := &harness{t: t, b: b}
+	h.m = newModel(context.Background(), b)
+	h.run(h.m.Init())
+	h.send(tea.WindowSizeMsg{Width: 100, Height: 30})
+	return h
+}
+
+func (h *harness) send(msg tea.Msg) {
+	h.t.Helper()
+	var cmd tea.Cmd
+	h.m, cmd = h.m.Update(msg)
+	h.run(cmd)
+}
+
+// run executes cmd (and any commands it fans out to) and feeds the resulting
+// messages back. Commands that block (spinner ticks) are abandoned.
+func (h *harness) run(cmd tea.Cmd) {
+	h.t.Helper()
+	if cmd == nil {
+		return
+	}
+	ch := make(chan tea.Msg, 1)
+	go func() { ch <- cmd() }()
+	var msg tea.Msg
+	select {
+	case msg = <-ch:
+	case <-time.After(40 * time.Millisecond):
+		return
+	}
+	if msg == nil {
+		return
+	}
+	if v := reflect.ValueOf(msg); v.Kind() == reflect.Slice && v.Type().Elem() == reflect.TypeOf((tea.Cmd)(nil)) {
+		for i := 0; i < v.Len(); i++ {
+			h.run(v.Index(i).Interface().(tea.Cmd))
+		}
+		return
+	}
+	switch msg.(type) {
+	case spinner.TickMsg:
+		return
+	case tea.QuitMsg:
+		h.quit = true
+		return
+	}
+	h.send(msg)
+}
+
+func (h *harness) key(code rune) { h.t.Helper(); h.send(tea.KeyPressMsg(tea.Key{Code: code})) }
+func (h *harness) enter()        { h.t.Helper(); h.key(tea.KeyEnter) }
+func (h *harness) esc()          { h.t.Helper(); h.key(tea.KeyEscape) }
+func (h *harness) down()         { h.t.Helper(); h.key(tea.KeyDown) }
+
+// typeText sends each rune as a key press.
+func (h *harness) typeText(s string) {
+	h.t.Helper()
+	for _, r := range s {
+		h.send(tea.KeyPressMsg(tea.Key{Code: r, Text: string(r)}))
+	}
+}
+
+func (h *harness) view() string { return h.m.View().Content }
+
+func (h *harness) mustContain(sub string) {
+	h.t.Helper()
+	if v := h.view(); !strings.Contains(v, sub) {
+		h.t.Fatalf("view does not contain %q:\n%s", sub, v)
+	}
+}
+
+func (h *harness) mustNotContain(sub string) {
+	h.t.Helper()
+	if v := h.view(); strings.Contains(v, sub) {
+		h.t.Fatalf("view unexpectedly contains %q:\n%s", sub, v)
+	}
+}
