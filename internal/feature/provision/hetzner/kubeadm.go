@@ -31,7 +31,9 @@ EOF
 	}
 	return fmt.Sprintf(`set -eux
 %s
+PUBLIC_IP="$(curl -fsS http://169.254.169.254/hetzner/v1/metadata/public-ipv4)"
 kubeadm init \
+  --apiserver-cert-extra-sans="$PUBLIC_IP" \
   --pod-network-cidr=%s \
   --apiserver-advertise-address=%s \
   --control-plane-endpoint=%s:6443 \

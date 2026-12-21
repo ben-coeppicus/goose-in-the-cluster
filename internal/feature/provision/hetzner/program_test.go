@@ -136,3 +136,12 @@ func TestNewSSHKey(t *testing.T) {
 		t.Fatalf("private key not PEM")
 	}
 }
+
+// The player reaches the API on the control plane's public IP, so the API
+// server certificate must carry it as a SAN (found on the first real run).
+func TestInitScriptAddsThePublicIPAsACertSAN(t *testing.T) {
+	s := initScript("10.0.1.10", "standard")
+	if !strings.Contains(s, "--apiserver-cert-extra-sans=") || !strings.Contains(s, "public-ipv4") {
+		t.Fatalf("kubeadm init must add the node's public IPv4 as a cert SAN:\n%s", s)
+	}
+}
