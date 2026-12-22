@@ -1,10 +1,3 @@
 {
-	"app_title": "GOOSE — Player",
-	"tagline": "The cluster is the game board.",
-	"scaffold_notice": "Scaffold only — the first playable build is on the way.",
-	"current_point_title": "Your first mission is being written",
-	"current_point_body": "Honkbert will guide you here, one story beat at a time. For now, enjoy the goose.",
-	"avatar_caption": "Your goose",
-	"language_label": "Language",
-	"theme_label": "Toggle theme"
+	"app_title": "GOOSE — Player"
 }

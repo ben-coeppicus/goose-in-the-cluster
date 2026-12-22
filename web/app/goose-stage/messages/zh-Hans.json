@@ -1,10 +1,3 @@
 {
-	"app_title": "GOOSE — Stage",
-	"tagline": "生产集群着火了。是鹅干的。大概是。",
-	"scaffold_notice": "仅为脚手架——首个可玩版本即将到来。",
-	"objectives_title": "目标",
-	"vitals_title": "集群生命体征",
-	"chaos_title": "混乱警报",
-	"coming_soon": "随首个可玩版本推出。",
-	"flock_caption": "鹅群"
+	"app_title": "GOOSE — Stage"
 }

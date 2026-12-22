@@ -1,10 +1,3 @@
 {
-	"app_title": "GOOSE — Stage",
-	"tagline": "Ein Produktions-Cluster brennt. Die Gans war's. Wahrscheinlich.",
-	"scaffold_notice": "Nur ein Gerüst — der erste spielbare Build ist unterwegs.",
-	"objectives_title": "Ziele",
-	"vitals_title": "Cluster-Vitalwerte",
-	"chaos_title": "Chaos-Alarme",
-	"coming_soon": "Kommt mit dem ersten spielbaren Build.",
-	"flock_caption": "Die Schar"
+	"app_title": "GOOSE — Stage"
 }
