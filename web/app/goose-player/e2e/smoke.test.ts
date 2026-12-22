@@ -48,3 +48,35 @@ test('every rail element carries a tooltip', async ({ page }) => {
 		expect(((await tip.getAttribute('data-tip')) ?? '').length).toBeGreaterThan(0);
 	}
 });
+
+const vitals = (overall: string) => ({
+	collectedAt: new Date().toISOString(),
+	overall,
+	nodes: [],
+	workloads: [],
+	recentEvents: []
+});
+
+test('rail shows cluster health from the vitals', async ({ page }) => {
+	await page.route('**/api/v1/cluster/vitals', (route) =>
+		route.fulfill({ json: vitals('degraded') })
+	);
+	await page.goto('/');
+	await expect(page.getByTestId('nav-rail').locator('[data-status="health"]')).toHaveAttribute(
+		'data-value',
+		'warn'
+	);
+});
+
+test('rail health falls back to unknown when vitals are unavailable', async ({ page }) => {
+	await page.route('**/api/v1/cluster/vitals', (route) =>
+		route.fulfill({ status: 503, json: { title: 'unavailable' } })
+	);
+	await page.goto('/');
+	const rail = page.getByTestId('nav-rail');
+	await expect(rail.locator('[data-status="connection"]')).not.toHaveAttribute(
+		'data-value',
+		'connecting'
+	);
+	await expect(rail.locator('[data-status="health"]')).toHaveAttribute('data-value', 'unknown');
+});
