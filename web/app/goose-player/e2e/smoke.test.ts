@@ -87,17 +87,7 @@ const gameRoutes = async (page: import('@playwright/test').Page, paused = false)
 	);
 	await page.route('**/api/v1/runs/R1', (route) =>
 		route.fulfill({
-			json: {
-				id: 'R1',
-				phase: 'adventure',
-				paused,
-				moduleTitle: 'First Day on the Job',
-				chaos: { tier: 2, budgetRemaining: 80, directorMode: 'adaptive' },
-				objectives: [
-					{ id: 'a', title: 'Diagnose the Crash Loop', state: 'pending', progress: 25 },
-					{ id: 'b', title: 'Apply the Fix', state: 'verified', progress: 100 }
-				]
-			}
+			json: { id: 'R1', phase: 'adventure', paused, moduleTitle: 'First Day on the Job' }
 		})
 	);
 	await page.route('**/api/v1/runs/R1/story', (route) =>
@@ -107,35 +97,26 @@ const gameRoutes = async (page: import('@playwright/test').Page, paused = false)
 	);
 };
 
-test('home shows session and run phase, module, beat, chaos and tasks', async ({ page }) => {
+test('home highlights the current beat with module and phase as a quiet line', async ({ page }) => {
 	await gameRoutes(page);
 	await page.goto('/');
 	const panel = page.getByTestId('game-status');
 	await expect(panel).toHaveAttribute('data-state', 'run');
-	await expect(panel.getByTestId('session-phase')).toHaveText('Session: Brief');
-	await expect(panel.getByTestId('run-phase')).toContainText('Adventure');
-	await expect(panel.getByTestId('paused')).toHaveCount(0);
-	await expect(panel.getByTestId('module-title')).toHaveText('First Day on the Job');
 	await expect(panel.getByTestId('beat')).toHaveText('Logs and Events');
 	await expect(panel.getByTestId('beat-kind')).toHaveText('Scripted');
-	await expect(panel.getByTestId('chaos')).toHaveAttribute(
-		'aria-label',
-		'tier 2 · Adaptive · budget 80%'
-	);
-
-	await expect(panel.locator('[data-task="a"]')).toContainText('Diagnose the Crash Loop');
-	await expect(panel.locator('[data-task="a"] [data-testid="task-state"]')).toHaveText('Pending');
-	await expect(panel.locator('[data-task="a"] [data-testid="task-progress"]')).toHaveText('25%');
-	await expect(panel.locator('[data-task="b"]')).toHaveAttribute('data-state', 'verified');
-	await expect(panel.locator('[data-task="b"] [data-testid="task-state"]')).toHaveText('Verified');
+	await expect(panel.getByTestId('module-title')).toHaveText('First Day on the Job');
+	await expect(panel.getByTestId('run-phase')).toContainText('Adventure');
+	await expect(panel.getByTestId('paused')).toHaveCount(0);
 });
 
-test('journey track puts the goose at the current phase', async ({ page }) => {
+test('home keeps to the highlight: no tasks, chaos or overview widgets', async ({ page }) => {
 	await gameRoutes(page);
 	await page.goto('/');
-	const journey = page.getByTestId('journey');
-	await expect(journey.locator('[data-current="true"]')).toHaveAttribute('data-stop', 'adventure');
-	await expect(journey.locator('[data-current="true"]')).toHaveCount(1);
+	const panel = page.getByTestId('game-status');
+	await expect(panel.getByTestId('beat')).toBeVisible();
+	await expect(
+		panel.locator('progress, ul, [data-testid="tasks"], [data-testid="chaos"]')
+	).toHaveCount(0);
 });
 
 test('home marks a paused run', async ({ page }) => {
@@ -144,15 +125,22 @@ test('home marks a paused run', async ({ page }) => {
 	await expect(page.getByTestId('paused')).toHaveText('Paused');
 });
 
-test('home says there is no run when the session has none', async ({ page }) => {
+test('home falls back to the run phase when there is no beat yet', async ({ page }) => {
+	await gameRoutes(page);
+	await page.route('**/api/v1/runs/R1/story', (route) => route.fulfill({ status: 404, json: {} }));
+	await page.goto('/');
+	await expect(page.getByTestId('beat')).toHaveText('Adventure');
+});
+
+test('home shows the session phase when there is no run', async ({ page }) => {
 	await page.route('**/api/v1/session', (route) =>
 		route.fulfill({ json: { id: 'S1', phase: 'lobby' } })
 	);
 	await page.goto('/');
 	const panel = page.getByTestId('game-status');
 	await expect(panel).toHaveAttribute('data-state', 'no-run');
-	await expect(panel.getByTestId('session-phase')).toHaveText('Session: Lobby');
-	await expect(panel).toContainText('No active run');
+	await expect(panel.getByTestId('beat')).toHaveText('Lobby');
+	await expect(panel.getByTestId('module-title')).toHaveText('No active run');
 });
 
 test('home says the operator is unreachable when the session call fails', async ({ page }) => {

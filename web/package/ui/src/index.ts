@@ -9,4 +9,3 @@ export * from './rail.js';
 export * from './idle.js';
 export { default as GameStatus } from './lib/GameStatus.svelte';
 export type { GameView, GameStatusLabels } from './lib/GameStatus.svelte';
-export * from './game.js';
