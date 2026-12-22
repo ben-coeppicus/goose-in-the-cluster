@@ -28,3 +28,13 @@ test('theme toggle and language switcher live in the rail', async ({ page }) => 
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dim');
 	await expect(rail.getByRole('button', { name: 'Language' })).toBeVisible();
 });
+
+test('rail items are square', async ({ page }) => {
+	await page.goto('/');
+	const box = await page
+		.getByTestId('nav-rail')
+		.getByRole('link', { name: 'Home', exact: true })
+		.boundingBox();
+	expect(box).not.toBeNull();
+	expect(Math.abs(box!.width - box!.height)).toBeLessThan(1);
+});

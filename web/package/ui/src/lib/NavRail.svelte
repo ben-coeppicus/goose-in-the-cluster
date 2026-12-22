@@ -149,7 +149,7 @@
 					<a
 						href={item.href}
 						class={[
-							'btn h-auto w-full flex-col gap-1 px-1 py-2 text-[10px] leading-tight font-medium',
+							'btn aspect-square h-auto w-full flex-col justify-center gap-1 p-1 text-[10px] leading-tight font-medium',
 							isActive(item, current) ? 'btn-soft btn-primary' : 'btn-ghost'
 						]}
 						aria-current={isActive(item, current) ? 'page' : undefined}
