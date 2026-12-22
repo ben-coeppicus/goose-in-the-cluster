@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { House } from '@lucide/svelte';
+	import { House, LayoutDashboard } from '@lucide/svelte';
 	import { AppShell, LocaleSwitcher, ThemeToggle, initTheme, type RailItem } from '@goose/ui';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, locales, setLocale } from '#lib/paraglide/runtime.js';
@@ -18,7 +18,8 @@
 	});
 
 	const items = $derived<RailItem[]>([
-		{ href: resolve('/'), label: m.nav_home(), icon: House, exact: true }
+		{ href: resolve('/'), label: m.nav_home(), icon: House, exact: true },
+		{ href: resolve('/dashboard'), label: m.nav_dashboard(), icon: LayoutDashboard }
 	]);
 </script>
 

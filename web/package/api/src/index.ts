@@ -17,6 +17,8 @@ import type { components, paths } from './gen/schema.js';
 
 export type { components, operations, paths } from './gen/schema.js';
 export { fetchGameState } from './gamestate.js';
+export { fetchDashboard } from './dashboard.js';
+export type { DashboardData, ReadinessReport } from './dashboard.js';
 export type { Beat, GameState } from './gamestate.js';
 
 /** The SSE event envelope; narrow `payload` on its `type` discriminant. */

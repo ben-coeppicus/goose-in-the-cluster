@@ -154,7 +154,7 @@
 					<a
 						href={item.href}
 						class={[
-							'btn aspect-square h-auto w-full flex-col justify-center gap-1 p-1 text-[10px] leading-tight font-medium',
+							'btn aspect-square h-auto w-full flex-col justify-center gap-1 p-0.5 text-[9px] leading-tight font-medium tracking-tighter',
 							isActive(item, current) ? 'btn-soft btn-primary' : 'btn-ghost'
 						]}
 						aria-current={isActive(item, current) ? 'page' : undefined}

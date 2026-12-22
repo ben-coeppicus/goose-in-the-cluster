@@ -42,8 +42,8 @@ test('rail items are square', async ({ page }) => {
 test('every rail element carries a tooltip', async ({ page }) => {
 	await page.goto('/');
 	const rail = page.getByTestId('nav-rail');
-	// brand, Home, connection, health, theme, language
-	await expect(rail.locator('.tooltip[data-tip]')).toHaveCount(6);
+	// brand, Home, Dashboard, connection, health, theme, language
+	await expect(rail.locator('.tooltip[data-tip]')).toHaveCount(7);
 	for (const tip of await rail.locator('.tooltip[data-tip]').all()) {
 		expect(((await tip.getAttribute('data-tip')) ?? '').length).toBeGreaterThan(0);
 	}
@@ -147,4 +147,173 @@ test('home says the operator is unreachable when the session call fails', async 
 	await page.route('**/api/v1/session', (route) => route.abort());
 	await page.goto('/');
 	await expect(page.getByTestId('game-status')).toHaveAttribute('data-state', 'offline');
+});
+
+const score = (name: string, rank: number, total: number) => ({
+	playerId: name,
+	displayName: name,
+	role: 'sre',
+	rank,
+	total,
+	dimensions: []
+});
+
+async function dashboardRoutes(
+	page: import('@playwright/test').Page,
+	opts: { run?: boolean; vitals?: boolean } = {}
+) {
+	const { run = true, vitals = true } = opts;
+	await page.route('**/api/v1/session', (route) =>
+		route.fulfill({ json: { id: 'S1', phase: 'brief', ...(run ? { activeRunId: 'R1' } : {}) } })
+	);
+	await page.route('**/api/v1/runs/R1', (route) =>
+		route.fulfill({
+			json: {
+				id: 'R1',
+				phase: 'adventure',
+				paused: false,
+				moduleTitle: 'First Day on the Job',
+				chaos: { tier: 2, budgetRemaining: 80, directorMode: 'adaptive' },
+				objectives: [
+					{ id: 'a', title: 'Diagnose the Crash Loop', state: 'active', progress: 25 },
+					{ id: 'b', title: 'Apply the Fix', state: 'verified', progress: 100 }
+				],
+				scoreboard: {
+					runId: 'R1',
+					updatedAt: 'x',
+					flock: {
+						total: 0.6,
+						dimensions: [
+							{ dimension: 'speed', raw: 6, weight: 0.1, weighted: 0.6 },
+							{ dimension: 'learning', raw: 0, weight: 0.35, weighted: 0 }
+						]
+					},
+					players: [score('dev-01', 1, 0.6), score('dev-02', 2, 0.2)]
+				}
+			}
+		})
+	);
+	await page.route('**/api/v1/runs/R1/story', (route) =>
+		route.fulfill({
+			json: { currentBeat: { id: 'x', title: 'Logs and Events', kind: 'scripted' } }
+		})
+	);
+	await page.route('**/api/v1/cluster/vitals', (route) =>
+		vitals
+			? route.fulfill({
+					json: {
+						overall: 'critical',
+						collectedAt: 'x',
+						nodes: [
+							{ name: 'n1', health: 'healthy', cpuPercent: 1, memoryPercent: 1 },
+							{ name: 'n2', health: 'critical', cpuPercent: 1, memoryPercent: 1 }
+						],
+						workloads: [
+							{
+								namespace: 'onboarding',
+								kind: 'Pod',
+								name: 'hello-goose',
+								health: 'critical',
+								readyReplicas: 0,
+								desiredReplicas: 1,
+								restarts: 41,
+								issues: ['CrashLoopBackOff']
+							},
+							{
+								namespace: 'onboarding',
+								kind: 'Deployment',
+								name: 'fine',
+								health: 'healthy',
+								readyReplicas: 1,
+								desiredReplicas: 1,
+								restarts: 0
+							}
+						],
+						recentEvents: [
+							{
+								type: 'warning',
+								reason: 'BackOff',
+								message: 'Back-off restarting failed container',
+								objectRef: 'onboarding/Pod/hello-goose',
+								at: '2026-12-22T01:00:00Z'
+							}
+						]
+					}
+				})
+			: route.fulfill({ status: 503, json: { code: 'x', message: 'x' } })
+	);
+	await page.route('**/api/v1/local/readiness', (route) =>
+		route.fulfill({
+			json: {
+				ready: false,
+				checkedAt: 'x',
+				checks: [
+					{ name: 'kubeconfig', passed: true, required: true },
+					{ name: 'operator-healthy', passed: false, required: true, detail: 'forbidden' }
+				]
+			}
+		})
+	);
+}
+
+test('rail links to the dashboard', async ({ page }) => {
+	await dashboardRoutes(page);
+	await page.goto('/');
+	await page.getByTestId('nav-rail').getByRole('link', { name: 'Dashboard', exact: true }).click();
+	await expect(page).toHaveURL(/\/dashboard$/);
+	await expect(
+		page.getByTestId('nav-rail').getByRole('link', { name: 'Dashboard', exact: true })
+	).toHaveAttribute('aria-current', 'page');
+});
+
+test('dashboard shows the run, its objectives and the scores', async ({ page }) => {
+	await dashboardRoutes(page);
+	await page.goto('/dashboard');
+	const run = page.getByTestId('dash-run');
+	await expect(run).toContainText('First Day on the Job');
+	await expect(run).toContainText('Logs and Events');
+	await expect(run).toContainText('tier 2 · Adaptive · budget 80%');
+	const objectives = page.getByTestId('dash-objectives');
+	await expect(objectives.locator('[data-objective="a"]')).toContainText('Diagnose the Crash Loop');
+	await expect(objectives.locator('[data-objective="a"]')).toContainText('Active');
+	await expect(objectives.locator('[data-objective="a"]')).toContainText('25%');
+	await expect(objectives.locator('[data-objective="b"]')).toContainText('Verified');
+	const scores = page.getByTestId('dash-scores');
+	await expect(scores).toContainText('0.6');
+	await expect(scores).toContainText('Speed');
+	await expect(scores.locator('tbody tr')).toHaveCount(2);
+	await expect(scores.locator('tbody tr').first()).toContainText('dev-01');
+});
+
+test('dashboard shows cluster health, what needs attention and readiness', async ({ page }) => {
+	await dashboardRoutes(page);
+	await page.goto('/dashboard');
+	const cluster = page.getByTestId('dash-cluster');
+	await expect(cluster).toContainText('Critical');
+	await expect(cluster).toContainText('1 of 2 nodes healthy');
+	await expect(cluster).toContainText('hello-goose');
+	await expect(cluster).toContainText('CrashLoopBackOff');
+	await expect(cluster).toContainText('41 restarts');
+	await expect(cluster).not.toContainText('fine');
+	await expect(cluster).toContainText('Back-off restarting failed container');
+	const readiness = page.getByTestId('dash-readiness');
+	await expect(readiness).toContainText('1 of 2 checks pass');
+	await expect(readiness).toContainText('operator-healthy');
+	await expect(readiness).toContainText('forbidden');
+});
+
+test('a failing section says unavailable and leaves the others alone', async ({ page }) => {
+	await dashboardRoutes(page, { vitals: false });
+	await page.goto('/dashboard');
+	await expect(page.getByTestId('dash-cluster')).toHaveAttribute('data-state', 'unavailable');
+	await expect(page.getByTestId('dash-cluster')).toContainText('Unavailable');
+	await expect(page.getByTestId('dash-run')).toContainText('First Day on the Job');
+});
+
+test('with no active run the run sections say so and the cluster still shows', async ({ page }) => {
+	await dashboardRoutes(page, { run: false });
+	await page.goto('/dashboard');
+	await expect(page.getByTestId('dash-run')).toContainText('No active run');
+	await expect(page.getByTestId('dash-scores')).toContainText('No active run');
+	await expect(page.getByTestId('dash-cluster')).toContainText('hello-goose');
 });
