@@ -83,7 +83,7 @@ func serveFile(w http.ResponseWriter, req *http.Request, site fs.FS, name string
 		http.NotFound(w, req)
 		return
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	info, err := f.Stat()
 	if err != nil {
 		http.NotFound(w, req)

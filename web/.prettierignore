@@ -8,3 +8,5 @@ pnpm-lock.yaml
 **/project.inlang/cache
 test-results
 playwright-report
+# mdsvex directives (:::note, ::media) are not CommonMark; `pnpm content:check` validates these instead
+app/goose-doc/src/content/**/*.md
