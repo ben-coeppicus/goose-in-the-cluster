@@ -16,6 +16,8 @@ import type { Client } from 'openapi-fetch';
 import type { components, paths } from './gen/schema.js';
 
 export type { components, operations, paths } from './gen/schema.js';
+export { fetchGameState } from './gamestate.js';
+export type { Beat, GameState } from './gamestate.js';
 
 /** The SSE event envelope; narrow `payload` on its `type` discriminant. */
 export type GooseEvent = components['schemas']['Event'];

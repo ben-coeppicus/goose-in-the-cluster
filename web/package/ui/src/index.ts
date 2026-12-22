@@ -7,3 +7,5 @@ export type { RailItem, RailLabels, RailPlacement } from './lib/NavRail.svelte';
 export { default as AppShell } from './lib/AppShell.svelte';
 export * from './rail.js';
 export * from './idle.js';
+export { default as GameStatus } from './lib/GameStatus.svelte';
+export type { GameView, GameStatusLabels } from './lib/GameStatus.svelte';

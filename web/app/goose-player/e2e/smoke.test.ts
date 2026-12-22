@@ -80,3 +80,68 @@ test('rail health falls back to unknown when vitals are unavailable', async ({ p
 	);
 	await expect(rail.locator('[data-status="health"]')).toHaveAttribute('data-value', 'unknown');
 });
+
+const gameRoutes = async (page: import('@playwright/test').Page, paused = false) => {
+	await page.route('**/api/v1/session', (route) =>
+		route.fulfill({ json: { id: 'S1', phase: 'brief', activeRunId: 'R1' } })
+	);
+	await page.route('**/api/v1/runs/R1', (route) =>
+		route.fulfill({
+			json: {
+				id: 'R1',
+				phase: 'adventure',
+				paused,
+				moduleTitle: 'First Day on the Job',
+				chaos: { tier: 2, budgetRemaining: 80, directorMode: 'adaptive' },
+				objectives: [
+					{ id: 'a', title: 'Diagnose the Crash Loop', state: 'pending', progress: 25 },
+					{ id: 'b', title: 'Apply the Fix', state: 'verified', progress: 100 }
+				]
+			}
+		})
+	);
+	await page.route('**/api/v1/runs/R1/story', (route) =>
+		route.fulfill({
+			json: { currentBeat: { id: 'x', title: 'Logs and Events', kind: 'scripted' } }
+		})
+	);
+};
+
+test('home shows session and run phase, module, beat, chaos and tasks', async ({ page }) => {
+	await gameRoutes(page);
+	await page.goto('/');
+	const panel = page.getByTestId('game-status');
+	await expect(panel).toHaveAttribute('data-state', 'run');
+	await expect(panel.getByTestId('session-phase')).toHaveText('Session: Brief');
+	await expect(panel.getByTestId('run-phase')).toHaveText('Run: Adventure');
+	await expect(panel.getByTestId('paused')).toHaveCount(0);
+	await expect(panel.getByTestId('module-title')).toHaveText('First Day on the Job');
+	await expect(panel.getByTestId('beat')).toHaveText('Logs and Events (Scripted)');
+	await expect(panel.getByTestId('chaos')).toHaveText('tier 2 · Adaptive · budget 80%');
+	await expect(panel.locator('[data-task="a"]')).toContainText('Diagnose the Crash Loop');
+	await expect(panel.locator('[data-task="a"]')).toContainText('Pending · 25%');
+	await expect(panel.locator('[data-task="b"]')).toContainText('Verified · 100%');
+});
+
+test('home marks a paused run', async ({ page }) => {
+	await gameRoutes(page, true);
+	await page.goto('/');
+	await expect(page.getByTestId('paused')).toHaveText('Paused');
+});
+
+test('home says there is no run when the session has none', async ({ page }) => {
+	await page.route('**/api/v1/session', (route) =>
+		route.fulfill({ json: { id: 'S1', phase: 'lobby' } })
+	);
+	await page.goto('/');
+	const panel = page.getByTestId('game-status');
+	await expect(panel).toHaveAttribute('data-state', 'no-run');
+	await expect(panel.getByTestId('session-phase')).toHaveText('Session: Lobby');
+	await expect(panel).toContainText('No active run');
+});
+
+test('home says the operator is unreachable when the session call fails', async ({ page }) => {
+	await page.route('**/api/v1/session', (route) => route.abort());
+	await page.goto('/');
+	await expect(page.getByTestId('game-status')).toHaveAttribute('data-state', 'offline');
+});
