@@ -6,6 +6,6 @@
 </script>
 
 <NavRail {...rail} />
-<div class="flex min-h-dvh flex-col bg-base-200 max-md:pt-12 max-md:pb-16 md:ps-20">
+<div class="flex min-h-dvh flex-col bg-base-200 max-md:pt-12 max-md:pb-16 md:ps-16">
 	{@render children()}
 </div>

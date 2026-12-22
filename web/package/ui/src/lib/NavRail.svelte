@@ -137,7 +137,7 @@
 
 <!-- Wide screens: a fixed, non-expanding rail. -->
 <aside
-	class="fixed inset-y-0 start-0 z-40 hidden w-20 flex-col items-center gap-3 border-e border-base-300 bg-base-100 py-3 md:flex {fade}"
+	class="fixed inset-y-0 start-0 z-40 hidden w-16 flex-col items-center gap-3 border-e border-base-300 bg-base-100 py-3 md:flex {fade}"
 	data-testid="nav-rail"
 	onfocusin={() => (visible = true)}
 >
