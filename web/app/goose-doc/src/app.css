@@ -1,5 +1,8 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@twinkleplop/theme-github';
+@import './code-dark.css';
 @plugin 'daisyui' {
 	/* Flat (depth 0) themes. Keep in sync with themeName() in @goose/ui. */
 	themes:
@@ -7,10 +10,248 @@
 		dim;
 }
 
+/* Editorial docs: a readable proportional face for prose, mono for code and
+   the product's voice (brand, labels, commands). */
 @theme {
-	--font-sans: 'JetBrains Mono Variable', ui-monospace, monospace;
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
 /* Shared packages are consumed as source; make Tailwind scan their classes. */
 @source '../../../package/ui/src';
+
+html {
+	scroll-padding-top: 5rem;
+}
+/* Invisible tooltip bubbles on edge buttons must not create a horizontal scrollbar. */
+html,
+body {
+	overflow-x: clip;
+}
+
+/* ---------- Prose ---------- */
+.prose-doc {
+	max-width: 46rem;
+	line-height: 1.75;
+	overflow-wrap: break-word;
+}
+.prose-doc > :first-child {
+	margin-top: 0;
+}
+.prose-doc h2,
+.prose-doc h3,
+.prose-doc h4 {
+	font-weight: 700;
+	line-height: 1.3;
+	scroll-margin-top: 5rem;
+}
+.prose-doc h2 {
+	margin: 2.5rem 0 1rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--color-base-300);
+	font-size: 1.5rem;
+}
+.prose-doc h2:first-child {
+	border-top: 0;
+	padding-top: 0;
+}
+.prose-doc h3 {
+	margin: 2rem 0 0.75rem;
+	font-size: 1.2rem;
+}
+.prose-doc h4 {
+	margin: 1.5rem 0 0.5rem;
+	font-size: 1rem;
+}
+.prose-doc p,
+.prose-doc ul,
+.prose-doc ol,
+.prose-doc pre,
+.prose-doc table,
+.prose-doc blockquote {
+	margin: 1rem 0;
+}
+.prose-doc ul {
+	list-style: disc;
+	padding-inline-start: 1.5rem;
+}
+.prose-doc ol {
+	list-style: decimal;
+	padding-inline-start: 1.5rem;
+}
+.prose-doc li {
+	margin: 0.35rem 0;
+}
+.prose-doc li::marker {
+	color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+}
+.prose-doc a {
+	color: var(--color-primary);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+.prose-doc a:hover {
+	text-decoration-thickness: 2px;
+}
+.prose-doc :not(pre) > code {
+	padding: 0.15em 0.4em;
+	border-radius: var(--radius-selector);
+	background: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+	font-family: var(--font-mono);
+	font-size: 0.875em;
+}
+.prose-doc blockquote {
+	padding-inline-start: 1rem;
+	border-inline-start: 4px solid var(--color-base-300);
+	color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+}
+.prose-doc table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 0.925rem;
+}
+.prose-doc th,
+.prose-doc td {
+	padding: 0.5rem 0.9rem;
+	border: 1px solid var(--color-base-300);
+	text-align: start;
+	vertical-align: top;
+}
+.prose-doc th {
+	background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+	font-weight: 600;
+}
+.prose-doc hr {
+	margin: 2rem 0;
+	border-color: var(--color-base-300);
+}
+.prose-doc img,
+.prose-doc video {
+	max-width: 100%;
+	height: auto;
+}
+.prose-doc :is(h2, h3, h4) > a.heading-anchor {
+	margin-inline-start: 0.4rem;
+	color: color-mix(in oklab, var(--color-base-content) 35%, transparent);
+	text-decoration: none;
+	opacity: 0;
+}
+.prose-doc :is(h2, h3, h4):hover > a.heading-anchor,
+.prose-doc a.heading-anchor:focus-visible {
+	opacity: 1;
+}
+
+/* ---------- Code ---------- */
+.prose-doc pre.twinkleplop {
+	position: relative;
+	padding: 1rem 1.1rem;
+	overflow-x: auto;
+	border: 1px solid var(--color-base-300);
+	border-radius: var(--radius-box);
+	background: var(--twp-background);
+	font-family: var(--font-mono);
+	font-size: 0.85rem;
+	line-height: 1.65;
+}
+.prose-doc pre.twinkleplop code {
+	padding: 0;
+	background: none;
+}
+.copy-button {
+	position: absolute;
+	inset-block-start: 0.5rem;
+	inset-inline-end: 0.5rem;
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: var(--radius-field);
+	border: 1px solid var(--color-base-300);
+	background: var(--color-base-100);
+	color: var(--color-base-content);
+	opacity: 0;
+	transition: opacity 0.15s;
+	cursor: pointer;
+}
+pre:hover > .copy-button,
+.copy-button:focus-visible,
+.copy-button[data-copied] {
+	opacity: 1;
+}
+/* A goose command session reads as a terminal. */
+.prose-doc pre.twinkleplop[data-language='shellsession'] {
+	background: #0d1117;
+	border-color: #30363d;
+	--twp-identifier: #e6edf3;
+	--twp-punctuation: #e6edf3;
+	--twp-comment: #8b949e;
+	--twp-keyword: #ff7b72;
+	--twp-string: #a5d6ff;
+	--twp-function: #d2a8ff;
+	--twp-variable: #e6edf3;
+	--twp-builtin: #79c0ff;
+	--twp-number: #79c0ff;
+	--twp-operator: #ff7b72;
+	--twp-prompt: #7ee787;
+	--twp-prompt_prefix: #7ee787;
+	--twp-output: #c9d1d9;
+	color: #e6edf3;
+}
+.prose-doc pre.twinkleplop[data-language='shellsession']::before {
+	content: '● ● ●';
+	display: block;
+	margin-bottom: 0.6rem;
+	color: #484f58;
+	font-size: 0.7rem;
+	letter-spacing: 0.15em;
+}
+
+/* ---------- Steps ---------- */
+.steps > ol {
+	counter-reset: step;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.steps > ol > li {
+	position: relative;
+	counter-increment: step;
+	margin: 0;
+	padding: 0 0 1.5rem;
+	padding-inline-start: 2.75rem;
+}
+.steps > ol > li::before {
+	content: counter(step);
+	position: absolute;
+	inset-inline-start: 0;
+	top: 0;
+	display: grid;
+	place-items: center;
+	width: 1.9rem;
+	height: 1.9rem;
+	border-radius: 9999px;
+	background: var(--color-primary);
+	color: var(--color-primary-content);
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+.steps > ol > li:not(:last-child)::after {
+	content: '';
+	position: absolute;
+	inset-inline-start: 0.9rem;
+	top: 2.1rem;
+	bottom: 0.2rem;
+	width: 2px;
+	background: var(--color-base-300);
+}
+
+/* Callout content: tighten the prose rhythm inside the box. */
+.callout-body > :first-child {
+	margin-top: 0;
+}
+.callout-body > :last-child {
+	margin-bottom: 0;
+}

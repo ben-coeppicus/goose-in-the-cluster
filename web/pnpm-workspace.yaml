@@ -16,6 +16,13 @@ catalog:
   '@lucide/svelte': ^1.94.0
   '@fontsource-variable/jetbrains-mono': ^5.3.1
   gsap: ^3.15.1
+  # goose-doc: Markdown pages, highlighting, search, catalog data.
+  mdsvex: ^1.2.0
+  pagefind: ^1.6.0
+  '@twinkleplop/theme-github': ^0.2.7
+  yaml: ^2.9.1
+  github-slugger: ^2.0.0
+  '@fontsource-variable/inter': ^5.3.2
   '@types/node': ^24.0.0
   svelte-check: ^4.8.1
   # typescript-eslint currently requires <6.1; SvelteKit 3 requires >=6.
@@ -38,6 +45,14 @@ catalog:
 
 minimumReleaseAgeExclude:
   - svelte@5.62.0
+  - '@shikijs/core@4.7.0'
+  - '@shikijs/engine-javascript@4.7.0'
+  - '@shikijs/engine-oniguruma@4.7.0'
+  - '@shikijs/langs@4.7.0'
+  - '@shikijs/primitive@4.7.0'
+  - '@shikijs/themes@4.7.0'
+  - '@shikijs/types@4.7.0'
+  - shiki@4.7.0
 
 onlyBuiltDependencies:
   - esbuild

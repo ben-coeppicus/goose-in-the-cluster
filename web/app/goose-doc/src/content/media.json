@@ -1,0 +1,4 @@
+{
+	"_comment": "Media library: id -> file under static/media/. Pages reference ids with ::media[Caption](id=...); an id with no entry renders a placeholder slot. Fed by the M14 recordings (FR-55/57).",
+	"entries": {}
+}

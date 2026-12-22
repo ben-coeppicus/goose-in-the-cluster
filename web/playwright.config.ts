@@ -25,7 +25,15 @@ export default defineConfig({
 		{
 			name: 'goose-doc',
 			testDir: './app/goose-doc/e2e',
+			testIgnore: /built\.test\.ts/,
 			use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:5175' }
+		},
+		{
+			// Production build served under /doc like the operator does (needs `pnpm --filter @goose/doc build`).
+			name: 'goose-doc-built',
+			testDir: './app/goose-doc/e2e',
+			testMatch: /built\.test\.ts/,
+			use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:5176' }
 		}
 	],
 	webServer: [
@@ -42,6 +50,11 @@ export default defineConfig({
 		{
 			command: 'pnpm --filter @goose/doc dev',
 			url: 'http://localhost:5175',
+			reuseExistingServer: !process.env.CI
+		},
+		{
+			command: 'node app/goose-doc/build-tools/serve-build.mjs 5176',
+			url: 'http://localhost:5176/doc/',
 			reuseExistingServer: !process.env.CI
 		}
 	]

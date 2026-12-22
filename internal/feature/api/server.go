@@ -119,7 +119,7 @@ func (s *Server) Router() http.Handler {
 
 	// Embedded web apps (FR-4/7): stage is the shared presentation, doc the docs.
 	mountSite(r, "/stage", webStage())
-	mountSite(r, "/doc", webDoc())
+	mountPrerendered(r, "/doc", webDoc())
 	r.Get("/", func(w http.ResponseWriter, req *http.Request) {
 		http.Redirect(w, req, "/stage/", http.StatusFound)
 	})

@@ -40,5 +40,14 @@ export default ts.config(
 		languageOptions: {
 			parserOptions: { parser: ts.parser }
 		}
+	},
+	{
+		// goose-doc builds every link through docHref()/mdHref() (resolve() + localizeHref()), which the
+		// rule cannot see through. {@html} is only fed by renderInline(), which escapes HTML first.
+		files: ['app/goose-doc/**/*.svelte'],
+		rules: {
+			'svelte/no-navigation-without-resolve': 'off',
+			'svelte/no-at-html-tags': 'off'
+		}
 	}
 );

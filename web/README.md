@@ -82,4 +82,23 @@ proxies `/api`:
   `GOOSE_DEV_VIEW_TOKEN`) — the browser never holds a credential.
 
 goose-stage builds with `base: '/stage'` (the operator serves it there); `pnpm dev`
-serves at `/`. goose-doc is not yet base-aware (`/doc`), a known gap.
+serves at `/`. goose-doc does the same with `/doc` (`app/goose-doc/build-tools/base.ts`).
+
+## goose-doc
+
+Prerendered docs: Markdown per locale (mdsvex) plus pages generated from `content/official`.
+
+- **Pages** live in `app/goose-doc/src/content/<locale>/<section>/<page>.md`. English is complete;
+  other locales fall back to English with a "not yet translated" banner. Authoring conventions
+  (frontmatter, links, callouts, tabs, steps, media slots) are in `app/goose-doc/src/content/README.md`.
+- **Catalog** (modules, companies, roles, badges, campaigns) is read from `content/official` through an
+  allow-list (`src/lib/catalog.server.ts`). Free text is cut to its first paragraph and story data
+  (beats, objectives, saboteur and twist details) is never published; a test guards this.
+- **UI strings** are in `app/goose-doc/messages/<locale>.json` (Paraglide). Translate a page by copying it
+  to the same path under your locale; `pnpm --filter @goose/doc i18n:report` lists what is missing.
+- **Checks:** `pnpm --filter @goose/doc content:check` compiles every page and verifies internal links.
+- **Build:** `pnpm --filter @goose/doc build` (Vite, optional sitemap, then Pagefind search index).
+  Set `GOOSE_DOC_SITE_URL` to also emit hreflang, canonical URLs and `sitemap.xml`.
+- **Preview like the operator:** `node app/goose-doc/build-tools/serve-build.mjs 5176`, then open `/doc/`.
+  The operator itself serves the embedded build with clean URLs and a real 404
+  (`internal/feature/api/web.go`).

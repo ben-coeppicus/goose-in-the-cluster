@@ -9,4 +9,11 @@ declare global {
 	}
 }
 
+declare global {
+	/** Injected by vite.config.ts. */
+	const __DOC_VERSION__: string;
+	/** Injected by vite.config.ts; '' when no public URL is configured. */
+	const __SITE_URL__: string;
+}
+
 export {};
