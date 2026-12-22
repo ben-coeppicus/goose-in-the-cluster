@@ -39,6 +39,17 @@ test('rail items are square', async ({ page }) => {
 	expect(Math.abs(box!.width - box!.height)).toBeLessThan(1);
 });
 
+test('rail items are icons only, named by aria-label and tooltip', async ({ page }) => {
+	await page.goto('/');
+	const links = page.getByTestId('nav-rail').locator('nav a');
+	await expect(links).toHaveCount(2);
+	for (const link of await links.all()) {
+		await expect(link).toHaveText('');
+		expect(await link.getAttribute('aria-label')).toBeTruthy();
+		await expect(link.locator('svg')).toHaveCount(1);
+	}
+});
+
 test('every rail element carries a tooltip', async ({ page }) => {
 	await page.goto('/');
 	const rail = page.getByTestId('nav-rail');

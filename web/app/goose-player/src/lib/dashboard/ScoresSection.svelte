@@ -12,7 +12,7 @@
 <section
 	data-testid="dash-scores"
 	data-state={!game ? 'unavailable' : board ? 'ok' : 'empty'}
-	class="flex flex-col gap-4 border-t border-base-300 pt-10"
+	class="flex flex-col gap-4"
 >
 	<h2 class="text-xl font-semibold">{m.dash_scores()}</h2>
 	{#if !game}

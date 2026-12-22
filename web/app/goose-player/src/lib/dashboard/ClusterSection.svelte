@@ -18,7 +18,7 @@
 <section
 	data-testid="dash-cluster"
 	data-state={vitals ? 'ok' : 'unavailable'}
-	class="flex flex-col gap-5 border-t border-base-300 pt-10"
+	class="flex flex-col gap-5"
 >
 	<h2 class="text-xl font-semibold">{m.dash_cluster()}</h2>
 	{#if !vitals}

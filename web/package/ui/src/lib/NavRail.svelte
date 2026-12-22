@@ -154,13 +154,13 @@
 					<a
 						href={item.href}
 						class={[
-							'btn aspect-square h-auto w-full flex-col justify-center gap-1 p-0.5 text-[9px] leading-tight font-medium tracking-tighter',
+							'btn aspect-square h-auto w-full justify-center p-0',
 							isActive(item, current) ? 'btn-soft btn-primary' : 'btn-ghost'
 						]}
+						aria-label={item.label}
 						aria-current={isActive(item, current) ? 'page' : undefined}
 					>
-						<item.icon size={22} />
-						<span class="w-full text-center break-words">{item.label}</span>
+						<item.icon size={24} />
 					</a>
 				</li>
 			{/each}
@@ -187,10 +187,10 @@
 		<a
 			href={item.href}
 			class={{ 'dock-active': isActive(item, current) }}
+			aria-label={item.label}
 			aria-current={isActive(item, current) ? 'page' : undefined}
 		>
-			<item.icon size={22} />
-			<span class="dock-label">{item.label}</span>
+			<item.icon size={24} />
 		</a>
 	{/each}
 </nav>

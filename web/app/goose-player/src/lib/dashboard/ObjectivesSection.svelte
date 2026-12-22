@@ -19,7 +19,7 @@
 <section
 	data-testid="dash-objectives"
 	data-state={!game ? 'unavailable' : game.run ? 'ok' : 'empty'}
-	class="flex flex-col gap-4 border-t border-base-300 pt-10"
+	class="flex flex-col gap-4"
 >
 	<h2 class="text-xl font-semibold">{m.dash_objectives()}</h2>
 	{#if !game}

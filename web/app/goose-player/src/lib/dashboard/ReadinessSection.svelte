@@ -10,7 +10,7 @@
 <section
 	data-testid="dash-readiness"
 	data-state={readiness ? 'ok' : 'unavailable'}
-	class="flex flex-col gap-4 border-t border-base-300 pt-10"
+	class="flex flex-col gap-4"
 >
 	<h2 class="text-xl font-semibold">{m.dash_readiness()}</h2>
 	{#if !readiness}
