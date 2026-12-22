@@ -25,6 +25,6 @@ test('theme toggle and language switcher live in the rail', async ({ page }) => 
 	await page.goto('/');
 	const rail = page.getByTestId('nav-rail');
 	await rail.getByRole('button', { name: 'Toggle theme' }).click();
-	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dim');
 	await expect(rail.getByRole('button', { name: 'Language' })).toBeVisible();
 });

@@ -1,8 +1,15 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/jetbrains-mono';
 @plugin 'daisyui' {
+	/* Flat (depth 0) themes. Keep in sync with themeName() in @goose/ui. */
 	themes:
-		light --default,
-		dark;
+		nord --default,
+		dim;
+}
+
+@theme {
+	--font-sans: 'JetBrains Mono Variable', ui-monospace, monospace;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
 /* Shared packages are consumed as source; make Tailwind scan their classes. */

@@ -15,6 +15,7 @@
 		"check": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
 	},
 	"dependencies": {
+		"@fontsource-variable/jetbrains-mono": "catalog:",
 		"@goose/api": "workspace:*",
 		"@goose/motion-grafik": "workspace:*",
 		"@goose/ui": "workspace:*",
