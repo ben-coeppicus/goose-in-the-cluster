@@ -120,6 +120,59 @@ test('home highlights the current beat with module and phase as a quiet line', a
 	await expect(panel.getByTestId('paused')).toHaveCount(0);
 });
 
+test('home shows the newest cluster event under the beat', async ({ page }) => {
+	await gameRoutes(page);
+	await page.route('**/api/v1/cluster/vitals', (route) =>
+		route.fulfill({
+			json: {
+				overall: 'critical',
+				collectedAt: 'x',
+				nodes: [],
+				workloads: [],
+				recentEvents: [
+					{
+						type: 'warning',
+						reason: 'BackOff',
+						message: 'Back-off restarting failed container',
+						objectRef: 'onboarding/Pod/hello-goose',
+						at: new Date(Date.now() - 300_000).toISOString()
+					},
+					{
+						type: 'normal',
+						reason: 'Pulled',
+						message: 'Image already present',
+						objectRef: 'onboarding/Pod/hello-goose',
+						at: new Date(Date.now() - 3_600_000).toISOString()
+					}
+				]
+			}
+		})
+	);
+	await page.goto('/');
+	const event = page.getByTestId('event');
+	await expect(event).toHaveAttribute('data-tone', 'warning');
+	await expect(event.getByTestId('event-label')).toContainText('Latest cluster event');
+	await expect(event.getByTestId('event-text')).toHaveText(
+		'BackOff: Back-off restarting failed container'
+	);
+	await expect(event.getByTestId('event-meta')).toHaveText(
+		'onboarding/Pod/hello-goose · 5 minutes ago'
+	);
+	await expect(page.getByTestId('beat')).toHaveText('Logs and Events');
+});
+
+test('home shows no event strip when the cluster has no events', async ({ page }) => {
+	await gameRoutes(page);
+	await page.route('**/api/v1/cluster/vitals', (route) =>
+		route.fulfill({
+			json: { overall: 'healthy', collectedAt: 'x', nodes: [], workloads: [], recentEvents: [] }
+		})
+	);
+	await page.goto('/');
+	await expect(page.getByTestId('beat')).toBeVisible();
+	await expect(page.getByTestId('event')).toHaveCount(0);
+});
+
 test('home keeps to the highlight: no tasks, chaos or overview widgets', async ({ page }) => {
 	await gameRoutes(page);
 	await page.goto('/');

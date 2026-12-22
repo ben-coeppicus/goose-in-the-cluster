@@ -1,5 +1,6 @@
 import { createSameOriginApi, fetchGameState, type GameState } from '@goose/api';
-import type { GameStatusLabels } from '@goose/ui';
+import { excerpt, timeAgo, type GameEvent, type GameStatusLabels } from '@goose/ui';
+import { getLocale } from '#lib/paraglide/runtime.js';
 import { m } from '#lib/paraglide/messages.js';
 
 const POLL_MS = 3000;
@@ -52,5 +53,18 @@ export function gameLabels(): GameStatusLabels {
 			reactive: m.beat_reactive(),
 			choice: m.beat_choice()
 		}
+	};
+}
+
+/** The newest narrator line as the home page's "what just happened" line. */
+export function narratorEvent(game: GameState | null): GameEvent | null {
+	const line = game?.narration;
+	if (!line) return null;
+	const spoken = line.speaker.replace(/-/g, ' ');
+	const speaker = spoken.charAt(0).toUpperCase() + spoken.slice(1);
+	return {
+		label: speaker || m.event_narrator(),
+		text: excerpt(line.text),
+		meta: timeAgo(line.at, Date.now(), getLocale())
 	};
 }

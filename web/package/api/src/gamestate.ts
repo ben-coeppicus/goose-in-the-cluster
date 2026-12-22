@@ -1,13 +1,17 @@
 import type { components } from './gen/schema.js';
-import type { GooseApi, Run, Session } from './index.js';
+import type { GooseApi, Run, Session, Vitals } from './index.js';
 
 export type Beat = components['schemas']['Beat'];
+export type NarratorLine = components['schemas']['NarratorLine'];
+export type ClusterEvent = components['schemas']['ClusterEvent'];
 
 /** What the home pages show: the session, its active run and that run's current beat. */
 export interface GameState {
 	session: Session;
 	run: Run | null;
 	beat: Beat | null;
+	/** The newest narrator line of the run's story. */
+	narration: NarratorLine | null;
 }
 
 /**
@@ -19,7 +23,7 @@ export async function fetchGameState(api: GooseApi): Promise<GameState> {
 	const { data: session } = await api.client.GET('/session');
 	if (!session) throw new Error('session unavailable');
 	const runId = session.activeRunId;
-	if (!runId) return { session, run: null, beat: null };
+	if (!runId) return { session, run: null, beat: null, narration: null };
 
 	const params = { params: { path: { runId } } };
 	const [run, story] = await Promise.allSettled([
@@ -29,6 +33,18 @@ export async function fetchGameState(api: GooseApi): Promise<GameState> {
 	return {
 		session,
 		run: (run.status === 'fulfilled' && run.value.data) || null,
-		beat: (story.status === 'fulfilled' && story.value.data?.currentBeat) || null
+		beat: (story.status === 'fulfilled' && story.value.data?.currentBeat) || null,
+		narration: (story.status === 'fulfilled' && story.value.data?.narration?.at(-1)) || null
 	};
+}
+
+/** The newest cluster event in the vitals, whatever order the API lists them in. */
+export function latestClusterEvent(
+	vitals: Pick<Vitals, 'recentEvents'> | null
+): ClusterEvent | null {
+	const events = vitals?.recentEvents ?? [];
+	return events.reduce<ClusterEvent | null>(
+		(newest, e) => (!newest || Date.parse(e.at) > Date.parse(newest.at) ? e : newest),
+		null
+	);
 }

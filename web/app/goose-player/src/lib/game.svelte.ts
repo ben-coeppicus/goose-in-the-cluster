@@ -1,20 +1,38 @@
-import { createSameOriginApi, fetchGameState, type GameState } from '@goose/api';
-import type { GameStatusLabels } from '@goose/ui';
+import {
+	createSameOriginApi,
+	fetchGameState,
+	latestClusterEvent,
+	type ClusterEvent,
+	type GameState
+} from '@goose/api';
+import { timeAgo, type GameEvent, type GameStatusLabels } from '@goose/ui';
+import { getLocale } from '#lib/paraglide/runtime.js';
 import { m } from '#lib/paraglide/messages.js';
 
 const POLL_MS = 3000;
 
 /** Live game state (session, run, beat), refreshed by polling. Call `start()` from onMount. */
 export function createGame() {
-	const view = $state<{ game: GameState | null; offline: boolean }>({ game: null, offline: false });
+	const view = $state<{ game: GameState | null; offline: boolean; cluster: ClusterEvent | null }>({
+		game: null,
+		offline: false,
+		cluster: null
+	});
 
 	async function refresh(api = createSameOriginApi()) {
-		try {
-			view.game = await fetchGameState(api);
-			view.offline = false;
-		} catch {
+		const [game, vitals] = await Promise.allSettled([
+			fetchGameState(api),
+			api.client.GET('/cluster/vitals')
+		]);
+		if (game.status === 'rejected') {
 			view.offline = true;
+			return;
 		}
+		view.game = game.value;
+		view.offline = false;
+		view.cluster = latestClusterEvent(
+			vitals.status === 'fulfilled' ? (vitals.value.data ?? null) : null
+		);
 	}
 
 	return {
@@ -52,5 +70,17 @@ export function gameLabels(): GameStatusLabels {
 			reactive: m.beat_reactive(),
 			choice: m.beat_choice()
 		}
+	};
+}
+
+/** The newest cluster event as the home page's "what just happened" line. */
+export function clusterEvent(event: ClusterEvent | null): GameEvent | null {
+	if (!event) return null;
+	const ago = timeAgo(event.at, Date.now(), getLocale());
+	return {
+		label: m.event_cluster(),
+		text: `${event.reason}: ${event.message}`,
+		meta: [event.objectRef, ago].filter(Boolean).join(' · '),
+		tone: event.type === 'warning' ? 'warning' : 'normal'
 	};
 }

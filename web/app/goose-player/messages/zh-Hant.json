@@ -70,5 +70,6 @@
 	"vital_healthy": "正常",
 	"vital_degraded": "降級",
 	"vital_critical": "嚴重",
-	"vital_unknown": "未知"
+	"vital_unknown": "未知",
+	"event_cluster": "最新叢集事件"
 }

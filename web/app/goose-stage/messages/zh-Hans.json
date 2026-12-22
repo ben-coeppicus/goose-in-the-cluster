@@ -28,5 +28,6 @@
 	"beat_scripted": "脚本",
 	"beat_chaos": "混沌",
 	"beat_reactive": "反应式",
-	"beat_choice": "选择"
+	"beat_choice": "选择",
+	"event_narrator": "旁白"
 }

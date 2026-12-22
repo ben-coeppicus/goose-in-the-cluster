@@ -70,5 +70,6 @@
 	"vital_healthy": "Gesund",
 	"vital_degraded": "Beeinträchtigt",
 	"vital_critical": "Kritisch",
-	"vital_unknown": "Unbekannt"
+	"vital_unknown": "Unbekannt",
+	"event_cluster": "Letztes Cluster-Ereignis"
 }

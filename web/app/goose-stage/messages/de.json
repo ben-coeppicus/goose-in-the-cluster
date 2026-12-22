@@ -28,5 +28,6 @@
 	"beat_scripted": "Geskriptet",
 	"beat_chaos": "Chaos",
 	"beat_reactive": "Reaktiv",
-	"beat_choice": "Auswahl"
+	"beat_choice": "Auswahl",
+	"event_narrator": "Erzähler"
 }

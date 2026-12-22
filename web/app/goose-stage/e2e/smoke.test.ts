@@ -125,3 +125,41 @@ test('home says the operator is unreachable when the session call fails', async 
 	await page.goto('/');
 	await expect(page.getByTestId('game-status')).toHaveAttribute('data-state', 'offline');
 });
+
+test('home shows the latest narrator line under the beat', async ({ page }) => {
+	await gameRoutes(page);
+	await page.route('**/api/v1/runs/R1/story', (route) =>
+		route.fulfill({
+			json: {
+				currentBeat: { id: 'x', title: 'Logs and Events', kind: 'scripted' },
+				narration: [
+					{
+						id: '1',
+						speaker: 'honkbert',
+						text: 'Older line.',
+						at: new Date(Date.now() - 3_600_000).toISOString()
+					},
+					{
+						id: '2',
+						speaker: 'chaos-goose',
+						text: 'Two places tell the **truth**.\n\n```\nkubectl logs x\n```\n\nMore.',
+						at: new Date(Date.now() - 120_000).toISOString()
+					}
+				]
+			}
+		})
+	);
+	await page.goto('/');
+	const event = page.getByTestId('event');
+	await expect(event.getByTestId('event-label')).toContainText('Chaos goose');
+	await expect(event.getByTestId('event-text')).toHaveText('Two places tell the truth.');
+	await expect(event.getByTestId('event-meta')).toHaveText('2 minutes ago');
+	await expect(page.getByTestId('beat')).toHaveText('Logs and Events');
+});
+
+test('home shows no event strip when the story has no narration', async ({ page }) => {
+	await gameRoutes(page);
+	await page.goto('/');
+	await expect(page.getByTestId('beat')).toBeVisible();
+	await expect(page.getByTestId('event')).toHaveCount(0);
+});
