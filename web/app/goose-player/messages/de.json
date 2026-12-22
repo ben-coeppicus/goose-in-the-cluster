@@ -1,3 +1,15 @@
 {
-	"app_title": "GOOSE — Player"
+	"app_title": "GOOSE — Player",
+	"brand_label": "GOOSE Startseite",
+	"nav_label": "Hauptnavigation",
+	"nav_home": "Start",
+	"connection_live": "Verbunden",
+	"connection_connecting": "Verbindung wird wiederhergestellt",
+	"connection_offline": "Offline",
+	"health_ok": "Cluster gesund",
+	"health_warn": "Cluster beeinträchtigt",
+	"health_critical": "Cluster kritisch",
+	"health_unknown": "Cluster-Zustand unbekannt",
+	"theme_label": "Design wechseln",
+	"language_label": "Sprache"
 }

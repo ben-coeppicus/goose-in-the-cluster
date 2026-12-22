@@ -1,3 +1,15 @@
 {
-	"app_title": "GOOSE — Player"
+	"app_title": "GOOSE — Player",
+	"brand_label": "GOOSE 首页",
+	"nav_label": "主导航",
+	"nav_home": "首页",
+	"connection_live": "已连接",
+	"connection_connecting": "正在重新连接",
+	"connection_offline": "离线",
+	"health_ok": "集群健康",
+	"health_warn": "集群性能下降",
+	"health_critical": "集群严重故障",
+	"health_unknown": "集群状态未知",
+	"theme_label": "切换主题",
+	"language_label": "语言"
 }

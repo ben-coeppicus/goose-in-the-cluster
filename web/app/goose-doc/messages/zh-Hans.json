@@ -1,3 +1,8 @@
 {
-	"app_title": "GOOSE — Docs"
+	"app_title": "GOOSE — Docs",
+	"brand_label": "GOOSE 首页",
+	"nav_label": "主导航",
+	"nav_home": "首页",
+	"theme_label": "切换主题",
+	"language_label": "语言"
 }

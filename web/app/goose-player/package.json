@@ -18,7 +18,8 @@
 		"@goose/api": "workspace:*",
 		"@goose/auth": "workspace:*",
 		"@goose/motion-grafik": "workspace:*",
-		"@goose/ui": "workspace:*"
+		"@goose/ui": "workspace:*",
+		"@lucide/svelte": "catalog:"
 	},
 	"devDependencies": {
 		"@inlang/paraglide-js": "catalog:",

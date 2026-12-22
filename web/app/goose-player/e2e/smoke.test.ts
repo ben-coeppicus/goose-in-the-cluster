@@ -1,6 +1,30 @@
 import { expect, test } from '@playwright/test';
 
-test('player shows its name', async ({ page }) => {
+test('player shows its name beside the rail', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('GOOSE — Player');
+	await expect(page.getByTestId('nav-rail')).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Home', exact: true }).first()).toHaveAttribute(
+		'aria-current',
+		'page'
+	);
+});
+
+test('rail reflects the daemon connection', async ({ page }) => {
+	await page.route('**/api/v1/local/state', (route) =>
+		route.fulfill({ json: { connection: 'reconnecting', gooseVersion: 'test' } })
+	);
+	await page.goto('/');
+	await expect(page.getByTestId('nav-rail').locator('[data-status="connection"]')).toHaveAttribute(
+		'data-value',
+		'connecting'
+	);
+});
+
+test('theme toggle and language switcher live in the rail', async ({ page }) => {
+	await page.goto('/');
+	const rail = page.getByTestId('nav-rail');
+	await rail.getByRole('button', { name: 'Toggle theme' }).click();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	await expect(rail.getByRole('button', { name: 'Language' })).toBeVisible();
 });

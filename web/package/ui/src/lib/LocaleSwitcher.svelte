@@ -6,7 +6,8 @@
 		current,
 		onselect,
 		hrefFor,
-		label = 'Language'
+		label = 'Language',
+		placement = 'default'
 	}: {
 		locales: readonly T[];
 		current: T;
@@ -15,6 +16,8 @@
 		/** Link-based switch (prerendered apps): href per locale, so SvelteKit crawls every localized page. */
 		hrefFor?: (locale: T) => string;
 		label?: string;
+		/** 'rail': icon-only, popover opens beside a left rail (mirrored in RTL). */
+		placement?: 'default' | 'rail';
 	} = $props();
 
 	const names: Record<string, string> = {
@@ -27,10 +30,12 @@
 	};
 </script>
 
-<div class="dropdown dropdown-end">
+<div class={['dropdown dropdown-end', placement === 'rail' && 'dropdown-right rtl:dropdown-left']}>
 	<div tabindex="0" role="button" class="btn btn-ghost" aria-label={label}>
 		<Languages size={18} />
-		<span class="hidden sm:inline">{names[current] ?? current}</span>
+		<span class={['hidden', placement === 'default' && 'sm:inline']}>
+			{names[current] ?? current}
+		</span>
 	</div>
 	<ul
 		tabindex="0"

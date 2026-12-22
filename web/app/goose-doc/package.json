@@ -15,7 +15,8 @@
 		"check": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
 	},
 	"dependencies": {
-		"@goose/ui": "workspace:*"
+		"@goose/ui": "workspace:*",
+		"@lucide/svelte": "catalog:"
 	},
 	"devDependencies": {
 		"@inlang/paraglide-js": "catalog:",

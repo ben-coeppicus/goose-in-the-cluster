@@ -1,3 +1,15 @@
 {
-	"app_title": "GOOSE — Player"
+	"app_title": "GOOSE — Player",
+	"brand_label": "GOOSE 首頁",
+	"nav_label": "主導覽",
+	"nav_home": "首頁",
+	"connection_live": "已連線",
+	"connection_connecting": "正在重新連線",
+	"connection_offline": "離線",
+	"health_ok": "叢集健康",
+	"health_warn": "叢集效能下降",
+	"health_critical": "叢集嚴重故障",
+	"health_unknown": "叢集狀態未知",
+	"theme_label": "切換主題",
+	"language_label": "語言"
 }

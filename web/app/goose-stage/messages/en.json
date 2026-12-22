@@ -1,3 +1,15 @@
 {
-	"app_title": "GOOSE — Stage"
+	"app_title": "GOOSE — Stage",
+	"brand_label": "GOOSE home",
+	"nav_label": "Main navigation",
+	"nav_home": "Home",
+	"connection_live": "Connected",
+	"connection_connecting": "Reconnecting",
+	"connection_offline": "Offline",
+	"health_ok": "Cluster healthy",
+	"health_warn": "Cluster degraded",
+	"health_critical": "Cluster critical",
+	"health_unknown": "Cluster health unknown",
+	"theme_label": "Toggle theme",
+	"language_label": "Language"
 }

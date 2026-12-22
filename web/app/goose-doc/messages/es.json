@@ -1,3 +1,8 @@
 {
-	"app_title": "GOOSE — Docs"
+	"app_title": "GOOSE — Docs",
+	"brand_label": "Inicio de GOOSE",
+	"nav_label": "Navegación principal",
+	"nav_home": "Inicio",
+	"theme_label": "Cambiar tema",
+	"language_label": "Idioma"
 }

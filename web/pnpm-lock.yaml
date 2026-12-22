@@ -301,6 +301,9 @@ importers:
       '@goose/ui':
         specifier: workspace:*
         version: link:../../package/ui
+      '@lucide/svelte':
+        specifier: 'catalog:'
+        version: 1.94.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
     devDependencies:
       '@inlang/paraglide-js':
         specifier: 'catalog:'
@@ -350,6 +353,9 @@ importers:
       '@goose/ui':
         specifier: workspace:*
         version: link:../../package/ui
+      '@lucide/svelte':
+        specifier: 'catalog:'
+        version: 1.94.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
     devDependencies:
       '@inlang/paraglide-js':
         specifier: 'catalog:'
@@ -396,6 +402,9 @@ importers:
       '@goose/ui':
         specifier: workspace:*
         version: link:../../package/ui
+      '@lucide/svelte':
+        specifier: 'catalog:'
+        version: 1.94.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
     devDependencies:
       '@inlang/paraglide-js':
         specifier: 'catalog:'
