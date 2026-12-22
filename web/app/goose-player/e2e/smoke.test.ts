@@ -38,3 +38,13 @@ test('rail items are square', async ({ page }) => {
 	expect(box).not.toBeNull();
 	expect(Math.abs(box!.width - box!.height)).toBeLessThan(1);
 });
+
+test('every rail element carries a tooltip', async ({ page }) => {
+	await page.goto('/');
+	const rail = page.getByTestId('nav-rail');
+	// brand, Home, connection, health, theme, language
+	await expect(rail.locator('.tooltip[data-tip]')).toHaveCount(6);
+	for (const tip of await rail.locator('.tooltip[data-tip]').all()) {
+		expect(((await tip.getAttribute('data-tip')) ?? '').length).toBeGreaterThan(0);
+	}
+});

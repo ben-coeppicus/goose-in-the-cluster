@@ -3,7 +3,14 @@
 	import { Moon, Sun } from '@lucide/svelte';
 	import { getTheme, setTheme, type Theme } from '../theme.js';
 
-	let { label = 'Toggle theme' }: { label?: string } = $props();
+	let {
+		label = 'Toggle theme',
+		placement = 'default'
+	}: {
+		label?: string;
+		/** 'rail': tooltip beside a left rail (mirrored in RTL); 'default': below. */
+		placement?: 'default' | 'rail';
+	} = $props();
 
 	let theme = $state<Theme>('light');
 	onMount(() => {
@@ -16,7 +23,15 @@
 	}
 </script>
 
-<button class="btn btn-circle btn-ghost" onclick={toggle} aria-label={label}>
+<button
+	class={[
+		'tooltip btn btn-circle btn-ghost',
+		placement === 'rail' ? 'tooltip-right rtl:tooltip-left' : 'tooltip-bottom'
+	]}
+	data-tip={label}
+	onclick={toggle}
+	aria-label={label}
+>
 	{#if theme === 'light'}
 		<Moon size={20} />
 	{:else}

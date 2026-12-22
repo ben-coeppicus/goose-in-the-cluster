@@ -45,7 +45,7 @@
 	}}
 >
 	{#snippet controls(placement)}
-		<ThemeToggle label={m.theme_label()} />
+		<ThemeToggle label={m.theme_label()} placement={placement === 'rail' ? 'rail' : 'default'} />
 		<LocaleSwitcher
 			{locales}
 			current={getLocale()}

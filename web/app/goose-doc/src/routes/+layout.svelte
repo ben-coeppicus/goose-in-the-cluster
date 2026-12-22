@@ -31,7 +31,7 @@
 	}}
 >
 	{#snippet controls(placement)}
-		<ThemeToggle label={m.theme_label()} />
+		<ThemeToggle label={m.theme_label()} placement={placement === 'rail' ? 'rail' : 'default'} />
 		<!-- Link-based switcher so SvelteKit crawls and prerenders every locale. -->
 		<LocaleSwitcher
 			{locales}

@@ -60,6 +60,10 @@
 		controls?: Snippet<[RailPlacement]>;
 	} = $props();
 
+	// daisyUI tooltips: beside the rail (mirrored in RTL), below the narrow-screen strip.
+	const TIP_RAIL = 'tooltip tooltip-right rtl:tooltip-left';
+	const TIP_STRIP = 'tooltip tooltip-bottom';
+
 	let visible = $state(true);
 
 	onMount(() => {
@@ -80,22 +84,23 @@
 	);
 </script>
 
-{#snippet brand()}
+{#snippet brand(tip: string)}
 	<a
 		href={brandHref}
-		class="flex items-center justify-center rounded-box p-1 text-base-content"
+		class="flex items-center justify-center rounded-box p-1 text-base-content {tip}"
 		aria-label={brandLabel}
+		data-tip={brandLabel}
 	>
 		<GooseMark size={36} />
 	</a>
 {/snippet}
 
-{#snippet indicators()}
+{#snippet indicators(tip: string)}
 	{#if status.connection}
 		<div
 			role="status"
-			class="flex size-8 items-center justify-center"
-			title={labels.connection[status.connection]}
+			class="flex size-8 items-center justify-center {tip}"
+			data-tip={labels.connection[status.connection]}
 			aria-label={labels.connection[status.connection]}
 			data-status="connection"
 			data-value={status.connection}
@@ -116,8 +121,8 @@
 	{#if status.health}
 		<div
 			role="status"
-			class="flex size-8 items-center justify-center"
-			title={labels.health[status.health]}
+			class="flex size-8 items-center justify-center {tip}"
+			data-tip={labels.health[status.health]}
 			aria-label={labels.health[status.health]}
 			data-status="health"
 			data-value={status.health}
@@ -141,11 +146,11 @@
 	data-testid="nav-rail"
 	onfocusin={() => (visible = true)}
 >
-	{@render brand()}
+	{@render brand(TIP_RAIL)}
 	<nav aria-label={labels.nav} class="w-full">
 		<ul class="flex w-full flex-col gap-1 p-1">
 			{#each items as item (item.href)}
-				<li>
+				<li class="w-full {TIP_RAIL}" data-tip={item.label}>
 					<a
 						href={item.href}
 						class={[
@@ -162,7 +167,7 @@
 		</ul>
 	</nav>
 	<div class="mt-auto flex flex-col items-center gap-1">
-		{@render indicators()}
+		{@render indicators(TIP_RAIL)}
 		{@render controls?.('rail')}
 	</div>
 </aside>
@@ -171,9 +176,9 @@
 <header
 	class="fixed inset-x-0 top-0 z-40 flex h-12 items-center gap-1 border-b border-base-300 bg-base-100 px-2 md:hidden {fade}"
 >
-	{@render brand()}
+	{@render brand(TIP_STRIP)}
 	<div class="ms-auto flex items-center gap-1">
-		{@render indicators()}
+		{@render indicators(TIP_STRIP)}
 		{@render controls?.('strip')}
 	</div>
 </header>

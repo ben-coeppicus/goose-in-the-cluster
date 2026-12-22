@@ -31,7 +31,16 @@
 </script>
 
 <div class={['dropdown dropdown-end', placement === 'rail' && 'dropdown-right rtl:dropdown-left']}>
-	<div tabindex="0" role="button" class="btn btn-ghost" aria-label={label}>
+	<div
+		tabindex="0"
+		role="button"
+		class={[
+			'tooltip btn btn-ghost',
+			placement === 'rail' ? 'tooltip-right rtl:tooltip-left' : 'tooltip-bottom'
+		]}
+		data-tip={label}
+		aria-label={label}
+	>
 		<Languages size={18} />
 		<span class={['hidden', placement === 'default' && 'sm:inline']}>
 			{names[current] ?? current}
