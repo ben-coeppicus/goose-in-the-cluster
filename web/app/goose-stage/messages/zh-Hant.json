@@ -41,5 +41,7 @@
 	"beat_choice": "選擇",
 	"director_adaptive": "自適應",
 	"director_manual": "手動",
-	"game_chaos_summary": "等級 {tier} · {mode} · 預算 {budget}%"
+	"game_chaos_summary": "等級 {tier} · {mode} · 預算 {budget}%",
+	"game_tier": "等級",
+	"game_budget": "預算"
 }

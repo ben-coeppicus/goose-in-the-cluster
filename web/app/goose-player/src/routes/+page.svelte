@@ -12,7 +12,7 @@
 	<title>{m.app_title()}</title>
 </svelte:head>
 
-<main class="flex flex-1 flex-col items-center justify-center gap-8 p-8">
-	<h1 class="text-center text-2xl font-black opacity-60">{m.app_title()}</h1>
+<main class="flex flex-1 flex-col">
+	<h1 class="sr-only">{m.app_title()}</h1>
 	<GameStatus game={game.view.game} offline={game.view.offline} labels={gameLabels()} />
 </main>

@@ -41,5 +41,7 @@
 	"beat_choice": "Choix",
 	"director_adaptive": "Adaptatif",
 	"director_manual": "Manuel",
-	"game_chaos_summary": "niveau {tier} · {mode} · budget {budget} %"
+	"game_chaos_summary": "niveau {tier} · {mode} · budget {budget} %",
+	"game_tier": "Niveau",
+	"game_budget": "Budget"
 }

@@ -90,14 +90,29 @@ test('home shows session and run phase, module, beat, chaos and tasks', async ({
 	const panel = page.getByTestId('game-status');
 	await expect(panel).toHaveAttribute('data-state', 'run');
 	await expect(panel.getByTestId('session-phase')).toHaveText('Session: Brief');
-	await expect(panel.getByTestId('run-phase')).toHaveText('Run: Adventure');
+	await expect(panel.getByTestId('run-phase')).toContainText('Adventure');
 	await expect(panel.getByTestId('paused')).toHaveCount(0);
 	await expect(panel.getByTestId('module-title')).toHaveText('First Day on the Job');
-	await expect(panel.getByTestId('beat')).toHaveText('Logs and Events (Scripted)');
-	await expect(panel.getByTestId('chaos')).toHaveText('tier 2 · Adaptive · budget 80%');
+	await expect(panel.getByTestId('beat')).toHaveText('Logs and Events');
+	await expect(panel.getByTestId('beat-kind')).toHaveText('Scripted');
+	await expect(panel.getByTestId('chaos')).toHaveAttribute(
+		'aria-label',
+		'tier 2 · Adaptive · budget 80%'
+	);
+
 	await expect(panel.locator('[data-task="a"]')).toContainText('Diagnose the Crash Loop');
-	await expect(panel.locator('[data-task="a"]')).toContainText('Pending · 25%');
-	await expect(panel.locator('[data-task="b"]')).toContainText('Verified · 100%');
+	await expect(panel.locator('[data-task="a"] [data-testid="task-state"]')).toHaveText('Pending');
+	await expect(panel.locator('[data-task="a"] [data-testid="task-progress"]')).toHaveText('25%');
+	await expect(panel.locator('[data-task="b"]')).toHaveAttribute('data-state', 'verified');
+	await expect(panel.locator('[data-task="b"] [data-testid="task-state"]')).toHaveText('Verified');
+});
+
+test('journey track puts the goose at the current phase', async ({ page }) => {
+	await gameRoutes(page);
+	await page.goto('/');
+	const journey = page.getByTestId('journey');
+	await expect(journey.locator('[data-current="true"]')).toHaveAttribute('data-stop', 'adventure');
+	await expect(journey.locator('[data-current="true"]')).toHaveCount(1);
 });
 
 test('home marks a paused run', async ({ page }) => {

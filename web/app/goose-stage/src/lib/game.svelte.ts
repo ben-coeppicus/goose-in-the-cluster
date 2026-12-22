@@ -39,6 +39,8 @@ export function gameLabels(): GameStatusLabels {
 		loading: m.game_loading(),
 		beat: m.game_beat(),
 		chaos: m.game_chaos(),
+		tier: m.game_tier(),
+		budget: m.game_budget(),
 		tasks: m.game_tasks(),
 		noTasks: m.game_no_tasks(),
 		phases: {
